@@ -272,9 +272,9 @@ NEW_COMMIT=$(git -C /tmp/SteamDatabase-Protobufs rev-parse HEAD)
 
 Test with several replays (from `clarity-examples`):
 ```bash
-./gradlew allchatRun --args "/home/spheenik/projects/replays/deadlock/newer/<replay>.dem" 2>&1 | grep -i "unknown"
-./gradlew allchatRun --args "/home/spheenik/projects/replays/dota/client/<replay>.dem" 2>&1 | grep -i "unknown"
-./gradlew allchatRun --args "/home/spheenik/projects/replays/cs2/350/<replay>.dem" 2>&1 | grep -i "unknown"
+./gradlew allchatRun --args "$HOME/projects/clarity/replays/deadlock/newer/<replay>.dem" 2>&1 | grep -i "unknown"
+./gradlew allchatRun --args "$HOME/projects/clarity/replays/dota/client/<replay>.dem" 2>&1 | grep -i "unknown"
+./gradlew allchatRun --args "$HOME/projects/clarity/replays/cs2/350/<replay>.dem" 2>&1 | grep -i "unknown"
 ```
 
 Expectation: no more `unknown message` warnings for the IDs we just added.
