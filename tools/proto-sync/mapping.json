@@ -202,6 +202,12 @@
     ],
     "type": "game-specific"
   },
+  "deadlock/base_modifier.proto": {
+    "upstream": [
+      "deadlock/base_modifier.proto"
+    ],
+    "type": "game-specific"
+  },
   "deadlock/citadel_gameevents.proto": {
     "upstream": [
       "deadlock/citadel_gameevents.proto"
