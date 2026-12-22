@@ -33,6 +33,8 @@ If Valve removes a field, message, or enum value, we do **NOT** remove it on our
 
 **Exception: rename with `_deprecated`.** If upstream renames a field to `foo_deprecated` and adds a new field with the old name (but a different field number or type), the old field on our side must also be renamed to `_deprecated` (protobuf does not allow duplicate field names within a message). Example: `pre_damage = 2` → `pre_damage_deprecated = 2`, new `pre_damage = 27` as a float.
 
+**Exception: the current game changed the definition.** When upstream gives a number another meaning (or relaxes `required` to `optional`), our definition follows the current game. This breaks API, so it needs the maintainer's approval and a release note.
+
 ### Only update what we already have
 - **Existing messages**: add new fields — yes
 - **Existing enums**: add new values — yes
@@ -96,17 +98,34 @@ git -C /tmp/SteamDatabase-Protobufs worktree remove /tmp/proto-sync-baseline
 
 ### Report structure
 
-The report has three sections:
+The additive part comes first. Its header counts what there is to add; only `+` lines are additions.
 
 1. **UPSTREAM STRUCTURAL CHANGES** — new/removed .proto files at Valve. For info only; usually no action needed.
 
-2. **File Diffs** — per Clarity file:
-   - `ENUM ... — new values:` → add to the Clarity file
-   - `MESSAGE ... — new fields:` → add to the Clarity file
-   - `MESSAGE ... — new nested message:` → add to the Clarity file (only if referenced by a new field)
+2. **File Diffs** — per Clarity file, compared against the union of its upstream sources. Messages and enums are named by their full dotted path, so nested ones (`CDOTAMatchMetadata.Team.Player`) appear like top-level ones.
+   - `... — new fields:` / `new values:` → upstream added them since the baseline; add to the Clarity file
+   - `... — PRE-EXISTING GAP, ...` → upstream already had them at the baseline, but we don't; add them too, or note why not
+   - `!! sources disagree on number N` → the games define the number differently; don't add it without a decision
+   - `// TYPE X NOT ON OUR SIDE` → the field's type is not on the file's `build.json` include path and not listed as a new nested type; add it first
+   - `... — TYPE DIFFERS` → an existing field has another type (or repeated/singular) upstream, listed per source. Don't change it: that is public API and a maintainer decision. `differed at baseline` marks old divergences
+   - `MESSAGE ... — new nested message/enum:` → referenced by one of the fields above; add it
    - `REMOVED upstream (KEEP!)` → don't touch, info only
 
-3. **USER MESSAGE DEFINITIONS FOR NEW MESSAGE IDs** — for each new message ID, the full message definition from upstream. Reference material for steps 6–7.
+3. **USER MESSAGE DEFINITIONS FOR NEW MESSAGE IDs** — for each message, game event (`GE_`) or temp entity (`TE_`) ID we lack, the full message definition from upstream. Reference material for steps 6–7.
+
+The remaining sections are informational. Don't change our protos for them without a maintainer decision.
+
+4. **NAMES AND NUMBERS CHANGED** — an enum number or field number whose name differs upstream, and an enum name whose number differs. Read every `!! MESSAGE ID` entry: a renumbered or reused ID makes us map the wrong class.
+
+5. **LABEL AND DEFAULT DIFFERENCES** — required/optional and `default` of existing fields.
+
+6. **NOT COMPARED**
+   - our proto files without a `mapping.json` entry → add one. A file without upstream counterpart gets `"upstream": []` and a `note` saying why
+   - our messages/enums found in none of their mapped sources → either removed or renamed upstream, or moved; `(in <file>)` names another upstream file that defines it, which then belongs in the mapping entry
+
+7. **PARSER WARNINGS** — statements the tool didn't understand, which were therefore not compared. Fix the parser.
+
+New top-level messages and enums are not reported.
 
 ---
 
@@ -116,7 +135,7 @@ Read the report and sanity-check it:
 - Do the changes make sense?
 - Are there conflicts with existing fields (same field number)?
 - Do new fields reference types we don't have? (e.g. `optional .ETimerAlertType timer_alert_type` — if `ETimerAlertType` isn't defined on our side, either add it or adjust the field)
-- **Check type resolution**: which types exist on which compilation path? (see `build.json` for the include structure). Look up missing types upstream and insert them in the right place.
+- **Check type resolution**: fields marked `NOT ON OUR SIDE` need their type first. Look it up upstream and insert it in the right place (see `build.json` for the include structure).
 - **Field-name conflicts**: if upstream renamed a field (e.g. `foo` → `foo_deprecated`) and added a new field with the old name, our old field must be renamed too.
 
 ---
@@ -148,7 +167,7 @@ Also for `SVC_Messages`, `EBaseUserMessages`, etc. if new values show up there.
 
 ## Step 4: Add new fields to existing messages
 
-For each `MESSAGE ... — new fields:` line in the report, add the new field to the corresponding Clarity file. Fields go at the end of the message, sorted by field number.
+For each `MESSAGE ... — new fields:` and `PRE-EXISTING GAP` block in the report, add the new field to the corresponding Clarity file. Fields go at the end of the message, sorted by field number.
 
 Watch out for fields referencing external types:
 - `.CMsgVector` → lives in `shared/common/networkbasetypes-common.proto`, should already be imported
@@ -160,7 +179,7 @@ Watch out for fields referencing external types:
 
 ## Step 5: Add nested messages
 
-When the report shows `new nested message:`, insert it inside the parent message. These are only shown when referenced by a new field.
+When the report shows `new nested message:` or `new nested enum:`, insert it inside the parent message. These are only shown when referenced by a reported field.
 
 Example: `CUserMsg_ParticleManager.AddFan` gets inserted as a nested message inside `CUserMsg_ParticleManager`.
 
@@ -236,7 +255,7 @@ For every ID reported there:
 1. **Enum value** must exist in `message_id.proto` (should be the case after Step 3)
 2. **Activate the EmbeddedPackets.java line** (remove the comment) — for embedded messages
 3. **Add the DemoPackets.java line** — for top-level messages (`unknown top level message`)
-4. **Add the proto message**: take the message definition from the report section "USER MESSAGE DEFINITIONS" and insert it into the appropriate `.proto` file (in the right place: common vs. s2!). The report only covers changes since the baseline; a message that already existed upstream before the last sync is not in it — search upstream directly (see "When no message definition is found upstream")
+4. **Add the proto message**: take the message definition from the report section "USER MESSAGE DEFINITIONS" and insert it into the appropriate `.proto` file (in the right place: common vs. s2!). The report only covers IDs missing from our enums; for an ID that was added earlier without its message, search upstream directly (see "When no message definition is found upstream")
 5. If the message is mapped to `null` (no proto needed), just activate the EmbeddedPackets line with `null`
 
 ---
@@ -304,7 +323,16 @@ Protobuf does not allow two fields with the same name in a message. Happens when
 ### Field-number conflict
 Shouldn't happen — if it does, it's a sign that the mapping is wrong. Check the report and mapping.
 
+### Custom options don't compile
+Upstream annotates fields and enum values with options we don't declare (`boxed_type`, `synthetic_default`, `network_connection_detail_token`, `allowed_from_client`). Drop them; keep `default` and `network_connection_token`.
+
+### Upstream `map<K, V>` fields
+Spell them as a nested `<FieldName>Entry { optional K key = 1; optional V value = 2; }` message and a `repeated` field of it.
+
+### `make.sh` exits 0 despite errors
+It does not stop on a failing `protoc` run, and the build then passes on stale Java. Read its output.
+
 ### Report shows no changes
-- Check that `_last_synced_commit` in `mapping.json` is correct
 - Check that the upstream clone is up to date (`git pull`)
-- Run with `--no-baseline` to see all differences
+- Check the NOT COMPARED section
+- `_last_synced_commit` only decides what is marked as new vs. gap; `--no-baseline` drops that distinction

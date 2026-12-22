@@ -4,7 +4,8 @@ proto_sync.py - Compare upstream SteamDatabase/Protobufs against clarity-protobu
 and generate a structured additive-diff report.
 
 Usage:
-    python3 proto_sync.py [--upstream-dir PATH] [--clarity-dir PATH] [--since COMMIT]
+    python3 proto_sync.py [--upstream-dir PATH] [--baseline-dir PATH | --no-baseline]
+                          [--clarity-dir PATH] [--mapping PATH] [--output PATH]
 
 If --upstream-dir is not given, clones SteamDatabase/Protobufs to a temp directory.
 """
@@ -29,21 +30,14 @@ from typing import Optional
 class EnumValue:
     name: str
     number: int
-    options: str = ""  # raw text after number, e.g. [(default) = true]
 
 @dataclass
 class Field:
-    label: str        # optional, required, repeated
+    label: str        # optional, required, repeated, oneof
     type_name: str    # uint32, string, .SomeMessage, etc.
     name: str
     number: int
     options: str = "" # raw text like [default = FOO]
-    raw: str = ""     # full original line
-
-@dataclass
-class OneOf:
-    name: str
-    fields: list[Field] = field(default_factory=list)
 
 @dataclass
 class Message:
@@ -51,8 +45,6 @@ class Message:
     fields: dict[int, Field] = field(default_factory=dict)          # number -> Field
     nested_messages: dict[str, "Message"] = field(default_factory=dict)
     nested_enums: dict[str, "Enum"] = field(default_factory=dict)
-    oneofs: dict[str, OneOf] = field(default_factory=dict)
-    raw_lines: list[str] = field(default_factory=list)  # for reconstruction
 
 @dataclass
 class Enum:
@@ -60,421 +52,415 @@ class Enum:
     values: dict[int, EnumValue] = field(default_factory=dict)  # number -> EnumValue
     values_by_name: dict[str, EnumValue] = field(default_factory=dict)
 
+    def names_at(self, number: int) -> list[str]:
+        return [v.name for v in self.values_by_name.values() if v.number == number]
+
 @dataclass
 class ProtoFile:
     path: str
-    options: dict[str, str] = field(default_factory=dict)
-    imports: list[str] = field(default_factory=list)
     messages: dict[str, Message] = field(default_factory=dict)
     enums: dict[str, Enum] = field(default_factory=dict)
-    raw_text: str = ""
+    warnings: list[str] = field(default_factory=list)
 
 
-# Regex patterns for proto parsing
-RE_OPTION = re.compile(r'^option\s+(\w+)\s*=\s*"([^"]+)"\s*;')
-RE_IMPORT = re.compile(r'^import\s+"([^"]+)"\s*;')
-RE_ENUM_START = re.compile(r'^enum\s+(\w+)\s*\{')
-RE_ENUM_VALUE = re.compile(r'^\s*(\w+)\s*=\s*(-?\d+)\s*(.*?)\s*;')
-RE_MSG_START = re.compile(r'^message\s+(\w+)\s*\{')
-RE_ONEOF_START = re.compile(r'^\s*oneof\s+(\w+)\s*\{')
+RE_TOKEN = re.compile(
+    r'(?P<comment>//[^\n]*|/\*.*?\*/)'
+    r'|(?P<string>"(?:[^"\\\n]|\\.)*"|\'(?:[^\'\\\n]|\\.)*\')'
+    r'|(?P<punct>[\[\]{};])'
+    r'|(?P<text>[^/"\'\[\]{};]+|.)',
+    re.DOTALL)
+NUMBER = r'(-?(?:0[xX][0-9a-fA-F]+|\d+))'
+RE_ENUM_VALUE = re.compile(rf'(\w+)\s*=\s*{NUMBER}\s*(?:\[.*\])?')
 RE_FIELD = re.compile(
-    r'^\s*(optional|required|repeated)?\s*'   # label (optional in proto3)
+    r'(?:(optional|required|repeated)\s+)?'    # label (optional in proto3)
     r'([\w.]+)\s+'                             # type
-    r'(\w+)\s*=\s*(\d+)\s*'                   # name = number
-    r'(.*?)\s*;'                               # rest (options, defaults)
+    rf'(\w+)\s*=\s*{NUMBER}\s*'                # name = number
+    r'(\[.*\])?'                               # options
 )
 RE_MAP_FIELD = re.compile(
-    r'^\s*map\s*<\s*([\w.]+)\s*,\s*([\w.]+)\s*>\s+'  # map<K, V>
-    r'(\w+)\s*=\s*(\d+)\s*'                            # name = number
-    r'(.*?)\s*;'                                        # rest
+    r'map\s*<\s*([\w.]+)\s*,\s*([\w.]+)\s*>\s*'
+    rf'(\w+)\s*=\s*{NUMBER}\s*'
+    r'(\[.*\])?'
 )
-RE_CLOSE_BRACE = re.compile(r'^\s*\}')
-RE_COMMENT = re.compile(r'//.*$')
-RE_EXTENSIONS = re.compile(r'^\s*extensions\s+')
-RE_RESERVED = re.compile(r'^\s*reserved\s+')
-RE_EXTEND = re.compile(r'^extend\s+(\w+)\s*\{')
+RE_IGNORED = re.compile(r'(?:syntax|package|import|option|extensions|reserved)\b.*')
+RE_BLOCK = re.compile(r'(message|enum|oneof)\s+(\w+)')
+RE_SKIPPED_BLOCK = re.compile(r'(?:extend|service|rpc)\b.*')
+
+
+def statements(text: str):
+    """Yield (statement, terminator, line) without comments. The terminator is
+    ';', '{', '}' or '' at the end of the file."""
+    buf: list[str] = []
+    line, start, brackets, aggregate = 1, None, 0, 0
+    for m in RE_TOKEN.finditer(text):
+        token = m.group()
+        if m.lastgroup == 'comment':
+            buf.append(' ')
+        else:
+            if m.lastgroup == 'punct':
+                if token == '[':
+                    brackets += 1
+                elif token == ']':
+                    brackets -= 1
+                elif token == '{' and (brackets or aggregate or ''.join(buf).rstrip().endswith('=')):
+                    aggregate += 1
+                elif token == '}' and aggregate:
+                    aggregate -= 1
+                elif not brackets and not aggregate:
+                    yield ' '.join(''.join(buf).split()), token, start or line
+                    buf, start = [], None
+                    continue
+            if start is None and token.strip():
+                start = line + token[:len(token) - len(token.lstrip())].count('\n')
+            buf.append(token)
+        line += token.count('\n')
+    rest = ' '.join(''.join(buf).split())
+    if rest:
+        yield rest, '', start or line
 
 
 def parse_proto(text: str, path: str = "") -> ProtoFile:
     """Parse a .proto file into structured representation."""
-    pf = ProtoFile(path=path, raw_text=text)
-    lines = text.split('\n')
-    _parse_scope(lines, 0, pf, None)
+    pf = ProtoFile(path=path)
+    _parse_block(statements(text), pf, None)
     return pf
 
 
-def _parse_scope(lines: list[str], idx: int, pf: ProtoFile, parent_msg: Optional[Message]) -> int:
-    """Parse lines within a scope (file-level or message-level). Returns next line index."""
-    while idx < len(lines):
-        line = lines[idx]
-        stripped = RE_COMMENT.sub('', line).strip()
+def _warn(pf: ProtoFile, line: int, text: str):
+    pf.warnings.append(f"{pf.path}:{line}: {text}")
 
-        if not stripped or stripped.startswith('//') or stripped.startswith('/*'):
-            # skip block comments simplistically
-            if '/*' in stripped and '*/' not in stripped:
-                while idx < len(lines) and '*/' not in lines[idx]:
-                    idx += 1
-            idx += 1
-            continue
 
-        # Close brace - end of current scope
-        if RE_CLOSE_BRACE.match(stripped):
-            return idx + 1
+def _parse_block(stream, pf: ProtoFile, node, in_oneof: bool = False):
+    """Parse the statements of the file (node None), a message, an enum or a oneof."""
+    for stmt, end, line in stream:
+        if end == '}':
+            if stmt:
+                _warn(pf, line, stmt)
+            if node is not None:
+                return
+            _warn(pf, line, '}')
+        elif end == '{':
+            _parse_opening(stream, pf, node, stmt, line)
+        elif stmt and not (end == ';' and _parse_statement(node, stmt, in_oneof)):
+            _warn(pf, line, stmt)
+    if node is not None:
+        _warn(pf, 0, f"unterminated block {node.name}")
 
-        # Option
-        m = RE_OPTION.match(stripped)
+
+def _parse_opening(stream, pf: ProtoFile, node, stmt: str, line: int):
+    m = RE_BLOCK.fullmatch(stmt)
+    kind, name = m.groups() if m else (None, None)
+    if kind == 'message' and not isinstance(node, Enum):
+        msg = Message(name=name)
+        _parse_block(stream, pf, msg)
+        (node.nested_messages if node else pf.messages)[name] = msg
+    elif kind == 'enum' and not isinstance(node, Enum):
+        enum = Enum(name=name)
+        _parse_block(stream, pf, enum)
+        (node.nested_enums if node else pf.enums)[name] = enum
+    elif kind == 'oneof' and isinstance(node, Message):
+        _parse_block(stream, pf, node, in_oneof=True)
+    else:
+        if not RE_SKIPPED_BLOCK.fullmatch(stmt):
+            _warn(pf, line, stmt + ' {')
+        depth = 1
+        for _, end, _ in stream:
+            depth += (end == '{') - (end == '}')
+            if not depth:
+                return
+
+
+def _number(text: str) -> int:
+    return int(text, 16 if 'x' in text.lower() else 10)
+
+
+def _parse_statement(node, stmt: str, in_oneof: bool) -> bool:
+    """Parse one ';'-terminated statement. False if it isn't recognised."""
+    if RE_IGNORED.fullmatch(stmt):
+        return True
+    if isinstance(node, Enum):
+        m = RE_ENUM_VALUE.fullmatch(stmt)
         if m:
-            pf.options[m.group(1)] = m.group(2)
-            idx += 1
-            continue
+            ev = EnumValue(name=m.group(1), number=_number(m.group(2)))
+            node.values[ev.number] = ev
+            node.values_by_name[ev.name] = ev
+        return bool(m)
+    if node is None:
+        return False
 
-        # Import
-        m = RE_IMPORT.match(stripped)
-        if m:
-            pf.imports.append(m.group(1))
-            idx += 1
-            continue
-
-        # Enum
-        m = RE_ENUM_START.match(stripped)
-        if m:
-            enum = Enum(name=m.group(1))
-            idx = _parse_enum(lines, idx + 1, enum)
-            if parent_msg:
-                parent_msg.nested_enums[enum.name] = enum
-            else:
-                pf.enums[enum.name] = enum
-            continue
-
-        # Message
-        m = RE_MSG_START.match(stripped)
-        if m:
-            msg = Message(name=m.group(1))
-            idx = _parse_scope(lines, idx + 1, pf, msg)
-            if parent_msg:
-                parent_msg.nested_messages[msg.name] = msg
-            else:
-                pf.messages[msg.name] = msg
-            continue
-
-        # Extend (treat like message for field extraction)
-        m = RE_EXTEND.match(stripped)
-        if m:
-            # skip extend blocks - they modify external types
-            depth = 1
-            idx += 1
-            while idx < len(lines) and depth > 0:
-                l = lines[idx]
-                depth += l.count('{') - l.count('}')
-                idx += 1
-            continue
-
-        # Oneof
-        m = RE_ONEOF_START.match(stripped)
-        if m and parent_msg is not None:
-            oo = OneOf(name=m.group(1))
-            idx = _parse_oneof(lines, idx + 1, oo)
-            parent_msg.oneofs[oo.name] = oo
-            for f in oo.fields:
-                parent_msg.fields[f.number] = f
-            continue
-
-        # Map field
-        m = RE_MAP_FIELD.match(stripped)
-        if m and parent_msg is not None:
-            f = Field(
-                label="repeated",
-                type_name=f"map<{m.group(1)}, {m.group(2)}>",
-                name=m.group(3),
-                number=int(m.group(4)),
-                options=m.group(5).strip(),
-                raw=stripped,
-            )
-            parent_msg.fields[f.number] = f
-            idx += 1
-            continue
-
-        # Regular field
-        m = RE_FIELD.match(stripped)
-        if m and parent_msg is not None:
-            f = Field(
-                label=m.group(1) or "",
-                type_name=m.group(2),
-                name=m.group(3),
-                number=int(m.group(4)),
-                options=m.group(5).strip(),
-                raw=stripped,
-            )
-            parent_msg.fields[f.number] = f
-            idx += 1
-            continue
-
-        # extensions, reserved, etc. - skip
-        if RE_EXTENSIONS.match(stripped) or RE_RESERVED.match(stripped):
-            idx += 1
-            continue
-
-        idx += 1
-    return idx
-
-
-def _parse_enum(lines: list[str], idx: int, enum: Enum) -> int:
-    """Parse enum values until closing brace."""
-    while idx < len(lines):
-        line = lines[idx]
-        stripped = RE_COMMENT.sub('', line).strip()
-
-        if RE_CLOSE_BRACE.match(stripped):
-            return idx + 1
-
-        m = RE_ENUM_VALUE.match(stripped)
-        if m:
-            ev = EnumValue(
-                name=m.group(1),
-                number=int(m.group(2)),
-                options=m.group(3).strip(),
-            )
-            enum.values[ev.number] = ev
-            enum.values_by_name[ev.name] = ev
-
-        idx += 1
-    return idx
-
-
-def _parse_oneof(lines: list[str], idx: int, oo: OneOf) -> int:
-    """Parse oneof fields until closing brace."""
-    while idx < len(lines):
-        line = lines[idx]
-        stripped = RE_COMMENT.sub('', line).strip()
-
-        if RE_CLOSE_BRACE.match(stripped):
-            return idx + 1
-
-        m = RE_FIELD.match(stripped)
-        if m:
-            f = Field(
-                label="oneof",
-                type_name=m.group(2),
-                name=m.group(3),
-                number=int(m.group(4)),
-                options=m.group(5).strip() if m.group(5) else "",
-                raw=stripped,
-            )
-            oo.fields.append(f)
-
-        idx += 1
-    return idx
+    m = RE_MAP_FIELD.fullmatch(stmt)
+    if m:
+        key_type, value_type, name, number, options = m.groups()
+        # we spell maps as the repeated entry message protoc would generate
+        entry = ''.join(part[:1].upper() + part[1:] for part in name.split('_')) + "Entry"
+        node.nested_messages[entry] = Message(name=entry, fields={
+            1: Field("optional", key_type, "key", 1),
+            2: Field("optional", value_type, "value", 2),
+        })
+        f = Field("repeated", entry, name, _number(number), options or "")
+    else:
+        m = RE_FIELD.fullmatch(stmt)
+        if not m:
+            return False
+        label, type_name, name, number, options = m.groups()
+        f = Field("oneof" if in_oneof else label or "", type_name, name, _number(number), options or "")
+    node.fields[f.number] = f
+    return True
 
 
 # ---------------------------------------------------------------------------
 # Diff engine
 # ---------------------------------------------------------------------------
 
-@dataclass
-class EnumDiff:
-    enum_name: str
-    new_values: list[EnumValue] = field(default_factory=list)
-    removed_values: list[EnumValue] = field(default_factory=list)
+# Every message and enum is addressed by its full dotted path, so nested ones are
+# compared exactly like top-level ones.
+Scope = dict  # path -> Message | Enum
+
+
+def flatten(pf: ProtoFile) -> Scope:
+    scope: Scope = {}
+
+    def walk(prefix: str, messages: dict, enums: dict):
+        for name, enum in enums.items():
+            scope[prefix + name] = enum
+        for name, msg in messages.items():
+            scope[prefix + name] = msg
+            walk(prefix + name + ".", msg.nested_messages, msg.nested_enums)
+
+    walk("", pf.messages, pf.enums)
+    return scope
+
+
+def entries(node) -> dict:
+    """number -> Field of a message, or number -> EnumValue of an enum."""
+    return node.values if isinstance(node, Enum) else node.fields
+
+
+def signature(f: Field) -> tuple[bool, str]:
+    return f.label == "repeated", f.type_name.split('.')[-1]
+
+
+RE_DEFAULT = re.compile(r'\bdefault\s*=\s*("(?:[^"\\]|\\.)*"|[^,\]\s]+)')
+
+
+def presence(f: Field) -> tuple[bool, Optional[str]]:
+    """(required, default) of a field."""
+    m = RE_DEFAULT.search(f.options)
+    return f.label == "required", m.group(1) if m else None
+
+
+def format_presence(f: Field) -> str:
+    required, default = presence(f)
+    label = "required" if required else "repeated" if f.label == "repeated" else "optional"
+    return label if default is None else f"{label} [default = {default}]"
+
 
 @dataclass
-class FieldDiff:
-    new_fields: list[Field] = field(default_factory=list)
-    removed_fields: list[Field] = field(default_factory=list)
+class Variant:
+    """One distinct upstream definition of a field or enum value clarity lacks."""
+    item: object
+    sources: list[str] = field(default_factory=list)
+    unknown_type: bool = False
 
 @dataclass
-class MessageDiff:
-    message_name: str
-    field_diff: FieldDiff = field(default_factory=FieldDiff)
-    new_nested_enums: list[Enum] = field(default_factory=list)
-    new_nested_messages: list[Message] = field(default_factory=list)
-    nested_enum_diffs: list[EnumDiff] = field(default_factory=list)
-    nested_message_diffs: list["MessageDiff"] = field(default_factory=list)
-    removed_fields: list[Field] = field(default_factory=list)
+class Missing:
+    """A field or enum value clarity lacks, with the upstream sources carrying it."""
+    number: int
+    variants: list[Variant]
+    gap: bool       # upstream already had it at the baseline
+
+@dataclass
+class Change:
+    """Where upstream sources differ from what we have."""
+    ours: str
+    theirs: list    # [(definition, [source, ...], note)]
+
+@dataclass
+class ScopeDiff:
+    path: str
+    is_enum: bool
+    missing: list[Missing] = field(default_factory=list)
+    removed: list = field(default_factory=list)
+    type_changes: list[Change] = field(default_factory=list)
+    name_changes: list = field(default_factory=list)      # [(number, Change)]
+    number_changes: list = field(default_factory=list)    # [(name, Change)]
+    presence_changes: list = field(default_factory=list)  # [(Field, Change)]
+
+    @property
+    def has_changes(self) -> bool:
+        return bool(self.missing or self.removed or self.type_changes)
 
 @dataclass
 class FileDiff:
     clarity_path: str
     upstream_sources: list[str]
-    new_enums: list[Enum] = field(default_factory=list)
-    new_messages: list[Message] = field(default_factory=list)
-    enum_diffs: list[EnumDiff] = field(default_factory=list)
-    message_diffs: list[MessageDiff] = field(default_factory=list)
+    scopes: list[ScopeDiff] = field(default_factory=list)
+    nested_types: list = field(default_factory=list)  # [(path, Message | Enum)]
+    orphans: list[str] = field(default_factory=list)  # our types no source defines
 
     @property
     def has_changes(self) -> bool:
-        return bool(self.new_enums or self.new_messages or self.enum_diffs or self.message_diffs)
+        return bool(self.nested_types or any(d.has_changes for d in self.scopes))
 
 
-def diff_enums(clarity_enum: Enum, upstream_enum: Enum) -> Optional[EnumDiff]:
-    """Find enum values present in upstream but missing in clarity."""
-    d = EnumDiff(enum_name=clarity_enum.name)
+def find_change(ours, theirs: dict, old: dict, key, fmt) -> Optional[Change]:
+    """Compare our value with each source's. `old` has an entry, possibly None,
+    for every source that defines the scope at the baseline."""
+    changed: dict = {}
+    for source, value in theirs.items():
+        if key(value) == key(ours):
+            continue
+        note = ""
+        if source in old:
+            was = old[source]
+            note = ("  // differed at baseline" if was is not None and key(was) == key(value)
+                    else "  // changed since baseline")
+        text = fmt(value)
+        changed.setdefault((text, note), (text, [], note))[1].append(source)
+    return Change(fmt(ours), list(changed.values())) if changed else None
 
-    for num, ev in upstream_enum.values.items():
-        if num not in clarity_enum.values and ev.name not in clarity_enum.values_by_name:
-            d.new_values.append(ev)
 
-    for num, ev in clarity_enum.values.items():
-        if num not in upstream_enum.values and ev.name not in upstream_enum.values_by_name:
-            d.removed_values.append(ev)
+def diff_enum_identities(d: ScopeDiff, ours: Enum, upstream: dict, baseline: dict):
+    """Numbers whose name changed, and names whose number changed."""
+    names = lambda values: ' / '.join(values)
+    for number in sorted(ours.values):
+        have = ours.names_at(number)
+        theirs = {s: found for s, node in upstream.items()
+                  if (found := node.names_at(number)) and not set(found) & set(have)}
+        old = {s: node.names_at(number) or None for s, node in baseline.items()}
+        change = find_change(have, theirs, old, tuple, names)
+        if change:
+            d.name_changes.append((number, change))
 
-    if d.new_values or d.removed_values:
-        return d
+    number_of = lambda node, name: node.values_by_name[name].number if name in node.values_by_name else None
+    for name, value in sorted(ours.values_by_name.items(), key=lambda x: x[1].number):
+        theirs = {s: n for s, node in upstream.items() if (n := number_of(node, name)) is not None}
+        old = {s: number_of(node, name) for s, node in baseline.items()}
+        change = find_change(value.number, theirs, old, int, str)
+        if change:
+            d.number_changes.append((name, change))
+
+
+def diff_fields(d: ScopeDiff, ours: Message, upstream: dict, baseline: dict):
+    """Type, name, label and default differences of the fields we have."""
+    for number, have in sorted(ours.fields.items()):
+        theirs = {s: node.fields[number] for s, node in upstream.items() if number in node.fields}
+        old = {s: node.fields.get(number) for s, node in baseline.items()}
+        change = find_change(have, theirs, old, signature, format_entry)
+        if change:
+            d.type_changes.append(change)
+        change = find_change(have, theirs, old, lambda f: f.name, lambda f: f.name)
+        if change:
+            d.name_changes.append((number, change))
+        change = find_change(have, theirs, old, presence, format_presence)
+        if change:
+            d.presence_changes.append((have, change))
+
+
+def diff_scope(path: str, ours, upstream: dict, baseline: dict) -> ScopeDiff:
+    """Compare one clarity message/enum against its definition in each source."""
+    d = ScopeDiff(path=path, is_enum=isinstance(ours, Enum))
+    have = entries(ours)
+    had = {n for node in baseline.values() for n in entries(node)}
+
+    theirs: dict[int, dict[str, object]] = {}
+    for source, node in upstream.items():
+        for n, item in entries(node).items():
+            theirs.setdefault(n, {})[source] = item
+
+    for n, by_source in sorted(theirs.items()):
+        if n in have:
+            continue
+        if d.is_enum and all(v.name in ours.values_by_name for v in by_source.values()):
+            continue
+        variants: dict = {}
+        for source, item in by_source.items():
+            key = item.name if d.is_enum else (item.name, signature(item))
+            variants.setdefault(key, Variant(item)).sources.append(source)
+        d.missing.append(Missing(n, list(variants.values()), n in had))
+
+    (diff_enum_identities if d.is_enum else diff_fields)(d, ours, upstream, baseline)
+
+    names = {item.name for by_source in theirs.values() for item in by_source.values()}
+    d.removed = [item for n, item in sorted(have.items())
+                 if n not in theirs and not (d.is_enum and item.name in names)]
+    return d
+
+
+def resolve_type(type_name: str, scope_path: str, known: dict) -> Optional[str]:
+    """Resolve a field's type to a path in `known`, following protobuf scoping."""
+    if type_name.startswith('.'):
+        return type_name[1:] if type_name[1:] in known else None
+    parts = scope_path.split('.')
+    for depth in range(len(parts), -1, -1):
+        candidate = '.'.join(parts[:depth] + [type_name])
+        if candidate in known:
+            return candidate
     return None
 
 
-def diff_messages(clarity_msg: Message, upstream_msg: Message) -> Optional[MessageDiff]:
-    """Find fields/nested types present in upstream but missing in clarity."""
-    d = MessageDiff(message_name=clarity_msg.name)
-    has_changes = False
-
-    # Field diff
-    for num, f in upstream_msg.fields.items():
-        if num not in clarity_msg.fields:
-            d.field_diff.new_fields.append(f)
-            has_changes = True
-
-    for num, f in clarity_msg.fields.items():
-        if num not in upstream_msg.fields:
-            d.field_diff.removed_fields.append(f)
-            has_changes = True
-
-    # Nested enum diff
-    for name, ue in upstream_msg.nested_enums.items():
-        if name in clarity_msg.nested_enums:
-            ed = diff_enums(clarity_msg.nested_enums[name], ue)
-            if ed:
-                d.nested_enum_diffs.append(ed)
-                has_changes = True
-        else:
-            d.new_nested_enums.append(ue)
-            has_changes = True
-
-    # Nested message diff
-    for name, um in upstream_msg.nested_messages.items():
-        if name in clarity_msg.nested_messages:
-            md = diff_messages(clarity_msg.nested_messages[name], um)
-            if md:
-                d.nested_message_diffs.append(md)
-                has_changes = True
-        else:
-            d.new_nested_messages.append(um)
-            has_changes = True
-
-    return d if has_changes else None
+def required_nested_types(scopes: list[ScopeDiff], ours: Scope, known: dict) -> list:
+    """Nested types clarity lacks that the missing fields (transitively) refer to."""
+    needed: dict = {}
+    pending = [(d.path, v.item) for d in scopes if not d.is_enum
+               for m in d.missing for v in m.variants]
+    while pending:
+        scope_path, f = pending.pop()
+        path = resolve_type(f.type_name, scope_path, known)
+        if not path or path in ours or path in needed or '.' not in path:
+            continue
+        if path.rsplit('.', 1)[0] not in ours:
+            continue
+        node = needed[path] = known[path]
+        inner = [(path, node)]
+        while inner:
+            inner_path, msg = inner.pop()
+            if isinstance(msg, Message):
+                pending.extend((inner_path, x) for x in msg.fields.values())
+                inner.extend((f"{inner_path}.{n}", m) for n, m in msg.nested_messages.items())
+    return sorted(needed.items())
 
 
-def diff_files(clarity_pf: ProtoFile, upstream_pf: ProtoFile) -> FileDiff:
-    """Compute additive diff between clarity and upstream proto files."""
-    fd = FileDiff(clarity_path=clarity_pf.path, upstream_sources=[upstream_pf.path])
+SCALAR_TYPES = {
+    "double", "float", "int32", "int64", "uint32", "uint64", "sint32", "sint64",
+    "fixed32", "fixed64", "sfixed32", "sfixed64", "bool", "string", "bytes",
+}
 
-    # Top-level enums
-    for name, ue in upstream_pf.enums.items():
-        if name in clarity_pf.enums:
-            ed = diff_enums(clarity_pf.enums[name], ue)
-            if ed:
-                fd.enum_diffs.append(ed)
-        else:
-            fd.new_enums.append(ue)
 
-    # Top-level messages
-    for name, um in upstream_pf.messages.items():
-        if name in clarity_pf.messages:
-            md = diff_messages(clarity_pf.messages[name], um)
-            if md:
-                fd.message_diffs.append(md)
-        else:
-            fd.new_messages.append(um)
+def diff_file(clarity_pf: ProtoFile, upstream: dict[str, ProtoFile],
+              baseline: dict[str, ProtoFile], visible: Scope) -> FileDiff:
+    """Compare one clarity file against the union of its upstream sources.
+    `visible` holds every type on the file's include path."""
+    fd = FileDiff(clarity_path=clarity_pf.path, upstream_sources=list(upstream))
+    ours = flatten(clarity_pf)
+    up = {source: flatten(pf) for source, pf in upstream.items()}
+    base = {source: flatten(pf) for source, pf in baseline.items()}
 
+    known: dict = {}
+    for scope in up.values():
+        for path, node in scope.items():
+            known.setdefault(path, node)
+
+    for path in known:
+        if path in ours:
+            fd.scopes.append(diff_scope(path, ours[path],
+                                        {s: scope[path] for s, scope in up.items() if path in scope},
+                                        {s: scope[path] for s, scope in base.items() if path in scope}))
+
+    fd.orphans = [path for path in ours
+                  if path not in known and ('.' not in path or path.rsplit('.', 1)[0] in known)]
+    fd.nested_types = required_nested_types(fd.scopes, ours, known)
+
+    reachable = set(visible) | {path for path in known
+                                if any(path == n or path.startswith(n + ".") for n, _ in fd.nested_types)}
+    for d in fd.scopes:
+        if d.is_enum:
+            continue
+        for m in d.missing:
+            for v in m.variants:
+                v.unknown_type = (v.item.type_name not in SCALAR_TYPES
+                                  and not resolve_type(v.item.type_name, d.path, reachable))
     return fd
-
-
-def merge_file_diffs(diffs: list[FileDiff]) -> FileDiff:
-    """Merge multiple upstream diffs into one (union for shared files)."""
-    if len(diffs) == 1:
-        return diffs[0]
-
-    merged = FileDiff(
-        clarity_path=diffs[0].clarity_path,
-        upstream_sources=[s for d in diffs for s in d.upstream_sources],
-    )
-
-    # Collect all new enums by name (union)
-    seen_enums = {}
-    for d in diffs:
-        for e in d.new_enums:
-            if e.name not in seen_enums:
-                seen_enums[e.name] = e
-                merged.new_enums.append(e)
-
-    # Merge enum diffs (union of new values)
-    enum_diff_map: dict[str, EnumDiff] = {}
-    for d in diffs:
-        for ed in d.enum_diffs:
-            if ed.enum_name not in enum_diff_map:
-                enum_diff_map[ed.enum_name] = EnumDiff(enum_name=ed.enum_name)
-            target = enum_diff_map[ed.enum_name]
-            seen_nums = {ev.number for ev in target.new_values}
-            for ev in ed.new_values:
-                if ev.number not in seen_nums:
-                    target.new_values.append(ev)
-                    seen_nums.add(ev.number)
-            # For removed: only mark as removed if ALL upstream sources removed it
-            # (simplified: just take from first diff that has removals)
-            if not target.removed_values and ed.removed_values:
-                target.removed_values = ed.removed_values
-
-    merged.enum_diffs = [ed for ed in enum_diff_map.values() if ed.new_values or ed.removed_values]
-
-    # Collect new messages (union)
-    seen_msgs = {}
-    for d in diffs:
-        for m in d.new_messages:
-            if m.name not in seen_msgs:
-                seen_msgs[m.name] = m
-                merged.new_messages.append(m)
-
-    # Merge message diffs (union of new fields)
-    msg_diff_map: dict[str, MessageDiff] = {}
-    for d in diffs:
-        for md in d.message_diffs:
-            if md.message_name not in msg_diff_map:
-                msg_diff_map[md.message_name] = MessageDiff(message_name=md.message_name)
-            target = msg_diff_map[md.message_name]
-            seen_nums = {f.number for f in target.field_diff.new_fields}
-            for f in md.field_diff.new_fields:
-                if f.number not in seen_nums:
-                    target.field_diff.new_fields.append(f)
-                    seen_nums.add(f.number)
-            # new nested enums
-            seen_ne = {e.name for e in target.new_nested_enums}
-            for e in md.new_nested_enums:
-                if e.name not in seen_ne:
-                    target.new_nested_enums.append(e)
-                    seen_ne.add(e.name)
-            # new nested messages
-            seen_nm = {m.name for m in target.new_nested_messages}
-            for m in md.new_nested_messages:
-                if m.name not in seen_nm:
-                    target.new_nested_messages.append(m)
-                    seen_nm.add(m.name)
-            # nested enum diffs
-            for ned in md.nested_enum_diffs:
-                existing = next((x for x in target.nested_enum_diffs if x.enum_name == ned.enum_name), None)
-                if not existing:
-                    target.nested_enum_diffs.append(ned)
-                else:
-                    seen = {ev.number for ev in existing.new_values}
-                    for ev in ned.new_values:
-                        if ev.number not in seen:
-                            existing.new_values.append(ev)
-                            seen.add(ev.number)
-
-    merged.message_diffs = [md for md in msg_diff_map.values()
-                            if md.field_diff.new_fields or md.field_diff.removed_fields
-                            or md.new_nested_enums or md.new_nested_messages
-                            or md.nested_enum_diffs or md.nested_message_diffs]
-
-    return merged
 
 
 # ---------------------------------------------------------------------------
@@ -499,10 +485,7 @@ def format_message(msg: Message, indent: str = "  ") -> str:
     for nm in msg.nested_messages.values():
         lines.append(format_message(nm, indent + "  "))
     for num in sorted(msg.fields.keys()):
-        f = msg.fields[num]
-        label = f"{f.label} " if f.label and f.label != "oneof" else ""
-        opts = f" {f.options}" if f.options else ""
-        lines.append(f"{indent}  {label}{f.type_name} {f.name} = {f.number}{opts};")
+        lines.append(format_field(msg.fields[num], indent + "  "))
     lines.append(f"{indent}}}")
     return '\n'.join(lines)
 
@@ -513,72 +496,141 @@ def format_field(f: Field, indent: str = "    ") -> str:
     return f"{indent}{label}{f.type_name} {f.name} = {f.number}{opts};"
 
 
+def format_entry(item) -> str:
+    if isinstance(item, EnumValue):
+        return f"{item.name} = {item.number};"
+    return format_field(item, '').strip()
+
+
+def format_missing(m: Missing) -> list[str]:
+    lines = []
+    for v in m.variants:
+        notes = []
+        if len(m.variants) > 1:
+            notes.append(', '.join(v.sources))
+        if v.unknown_type:
+            notes.append(f"TYPE {v.item.type_name} NOT ON OUR SIDE")
+        note = f"  // {'; '.join(notes)}" if notes else ""
+        lines.append(f"    + {format_entry(v.item)}{note}")
+    if len(m.variants) > 1:
+        lines.insert(0, f"    !! sources disagree on number {m.number}:")
+    return lines
+
+
+def format_change(change: Change, subject: str) -> list[str]:
+    lines = [f"    ~ {subject}ours: {change.ours}"]
+    for definition, sources, note in change.theirs:
+        lines.append(f"      {', '.join(sources)}: {definition}{note}")
+    return lines
+
+
+def format_scope(d: ScopeDiff) -> list[str]:
+    title = f"{'ENUM' if d.is_enum else 'MESSAGE'} {d.path}"
+    noun = "values" if d.is_enum else "fields"
+    lines = []
+    for gap, heading in ((False, f"new {noun}"),
+                         (True, f"PRE-EXISTING GAP, {noun} upstream already had at the baseline")):
+        found = [m for m in d.missing if m.gap == gap]
+        if found:
+            lines.append(f"\n  {title} — {heading}:")
+            for m in found:
+                lines.extend(format_missing(m))
+    if d.type_changes:
+        lines.append(f"\n  {title} — TYPE DIFFERS (maintainer decision, do not add):")
+        for change in d.type_changes:
+            lines.extend(format_change(change, ""))
+    if d.removed:
+        lines.append(f"\n  {title} — removed upstream (KEEP in clarity!):")
+        for item in d.removed:
+            lines.append(f"    - {format_entry(item)}  // REMOVED upstream, RETAIN")
+    return lines
+
+
+def banner(*titles: str) -> list[str]:
+    return ["=" * 70, *(f"  {t}" for t in titles), "=" * 70]
+
+
+def format_identities(diffs: list[FileDiff]) -> list[str]:
+    lines = []
+    for fd in diffs:
+        found = []
+        for d in fd.scopes:
+            kind = "ENUM" if d.is_enum else "MESSAGE"
+            alert = "!! MESSAGE ID " if d.path in MESSAGE_ID_ENUMS else ""
+            number_word = "number" if d.is_enum else "field"
+            if d.name_changes:
+                found.append(f"  {kind} {d.path} — {alert}name changed:")
+                for number, change in d.name_changes:
+                    found.extend(format_change(change, f"{number_word} {number}, "))
+            if d.number_changes:
+                found.append(f"  {kind} {d.path} — {alert}number changed:")
+                for name, change in d.number_changes:
+                    found.extend(format_change(change, f"{name}, "))
+        if found:
+            lines += [f"\n {fd.clarity_path}", *found]
+    return lines
+
+
+def format_presence_changes(diffs: list[FileDiff]) -> list[str]:
+    lines = []
+    for fd in diffs:
+        found = []
+        for d in fd.scopes:
+            for f, change in d.presence_changes:
+                theirs = '; '.join(f"{definition} ({', '.join(sources)}){note}"
+                                   for definition, sources, note in change.theirs)
+                found.append(f"    {d.path}.{f.name} = {f.number}: ours {change.ours} | {theirs}")
+        if found:
+            lines += [f"\n {fd.clarity_path}", *found]
+    return lines
+
+
+def format_not_compared(diffs: list[FileDiff], unmapped: list[str], own: dict[str, str],
+                        elsewhere) -> list[str]:
+    lines = []
+    if unmapped:
+        lines.append("\n  Our proto files without a mapping.json entry:")
+        lines.extend(f"    {path}" for path in unmapped)
+    if own:
+        lines.append("\n  Clarity's own files, no upstream counterpart:")
+        lines.extend(f"    {path} — {note}" for path, note in own.items())
+    orphaned = [fd for fd in diffs if fd.orphans]
+    if orphaned:
+        lines.append("\n  Our messages/enums found in none of their mapped sources:")
+        for fd in orphaned:
+            names = []
+            for path in fd.orphans:
+                found = elsewhere(path, fd.upstream_sources)
+                names.append(f"{path} (in {', '.join(found)})" if found else path)
+            lines.append(f"    {fd.clarity_path}: {', '.join(names)}")
+    return lines
+
+
 def generate_report(diffs: list[FileDiff]) -> str:
-    """Generate human-readable report from file diffs."""
+    """Generate the additive part of the report from file diffs."""
     sections = []
     changed = [d for d in diffs if d.has_changes]
 
     if not changed:
-        return "No additive changes found. Clarity protos are up to date with upstream."
+        return "No additive changes found. Differences in existing definitions are listed in the sections below."
 
+    additions = sum(len(d.missing) for fd in changed for d in fd.scopes)
     sections.append(f"# Proto Sync Report")
-    sections.append(f"# {len(changed)} file(s) with changes\n")
+    sections.append(f"# {len(changed)} file(s) with changes, {additions} field(s)/value(s) to add\n")
 
-    for fd in sorted(changed, key=lambda d: d.clarity_path):
-        lines = []
-        lines.append(f"{'='*70}")
-        lines.append(f"  {fd.clarity_path}")
-        lines.append(f"  Sources: {', '.join(fd.upstream_sources)}")
-        lines.append(f"{'='*70}")
+    for fd in changed:
+        lines = banner(fd.clarity_path, f"Sources: {', '.join(fd.upstream_sources)}")
 
-        # New enums
-        for enum in fd.new_enums:
-            lines.append(f"\n  NEW ENUM:")
-            lines.append(format_enum(enum))
+        for d in fd.scopes:
+            lines.extend(format_scope(d))
 
-        # Enum diffs
-        for ed in fd.enum_diffs:
-            if ed.new_values:
-                lines.append(f"\n  ENUM {ed.enum_name} — new values:")
-                for ev in sorted(ed.new_values, key=lambda v: v.number):
-                    lines.append(f"    + {ev.name} = {ev.number};")
-            if ed.removed_values:
-                lines.append(f"\n  ENUM {ed.enum_name} — removed upstream (KEEP in clarity!):")
-                for ev in sorted(ed.removed_values, key=lambda v: v.number):
-                    lines.append(f"    - {ev.name} = {ev.number};  // REMOVED upstream, RETAIN")
-
-        # New messages
-        for msg in fd.new_messages:
-            lines.append(f"\n  NEW MESSAGE:")
-            lines.append(format_message(msg))
-
-        # Message diffs
-        for md in fd.message_diffs:
-            parts = []
-            if md.field_diff.new_fields:
-                parts.append(f"\n  MESSAGE {md.message_name} — new fields:")
-                for f in sorted(md.field_diff.new_fields, key=lambda x: x.number):
-                    parts.append(f"    + {format_field(f, '').strip()}")
-            if md.field_diff.removed_fields:
-                parts.append(f"\n  MESSAGE {md.message_name} — removed upstream (KEEP!):")
-                for f in sorted(md.field_diff.removed_fields, key=lambda x: x.number):
-                    parts.append(f"    - {format_field(f, '').strip()}  // REMOVED upstream, RETAIN")
-            if md.new_nested_enums:
-                for ne in md.new_nested_enums:
-                    parts.append(f"\n  MESSAGE {md.message_name} — new nested enum:")
-                    parts.append(format_enum(ne, "    "))
-            if md.new_nested_messages:
-                for nm in md.new_nested_messages:
-                    parts.append(f"\n  MESSAGE {md.message_name} — new nested message:")
-                    parts.append(format_message(nm, "    "))
-            if md.nested_enum_diffs:
-                for ned in md.nested_enum_diffs:
-                    if ned.new_values:
-                        parts.append(f"\n  MESSAGE {md.message_name} > ENUM {ned.enum_name} — new values:")
-                        for ev in sorted(ned.new_values, key=lambda v: v.number):
-                            parts.append(f"    + {ev.name} = {ev.number};")
-            if parts:
-                lines.extend(parts)
+        for path, node in fd.nested_types:
+            if any(path.startswith(other + ".") for other, _ in fd.nested_types):
+                continue
+            parent = path.rsplit('.', 1)[0]
+            kind, formatter = ("enum", format_enum) if isinstance(node, Enum) else ("message", format_message)
+            lines.append(f"\n  MESSAGE {parent} — new nested {kind}:")
+            lines.append(formatter(node, "    "))
 
         lines.append("")
         sections.append('\n'.join(lines))
@@ -590,19 +642,13 @@ def generate_report(diffs: list[FileDiff]) -> str:
 # CLI / Orchestration
 # ---------------------------------------------------------------------------
 
-def clone_upstream(repo: str, target_dir: str, commit: Optional[str] = None) -> str:
-    """Clone upstream repo. If commit is given, fetch full history to that point."""
+def clone_upstream(repo: str, target_dir: str, full_history: bool) -> str:
+    """Clone upstream repo. The baseline worktree needs the full history."""
     url = f"https://github.com/{repo}.git"
-    if commit:
-        print(f"Cloning {url} (full, for baseline {commit[:10]})...", file=sys.stderr)
-        subprocess.run(["git", "clone", url, target_dir],
-                        check=True, capture_output=True)
-        subprocess.run(["git", "checkout", commit], cwd=target_dir,
-                        check=True, capture_output=True)
-    else:
-        print(f"Cloning {url} (shallow)...", file=sys.stderr)
-        subprocess.run(["git", "clone", "--depth=1", url, target_dir],
-                        check=True, capture_output=True)
+    depth = [] if full_history else ["--depth=1"]
+    print(f"Cloning {url} ({'full' if full_history else 'shallow'})...", file=sys.stderr)
+    subprocess.run(["git", "clone", *depth, url, target_dir],
+                    check=True, capture_output=True)
     return target_dir
 
 
@@ -642,149 +688,6 @@ def parse_upstream_file(upstream_dir: str, rel_path: str) -> Optional[ProtoFile]
         return None
     with open(full) as f:
         return parse_proto(f.read(), rel_path)
-
-
-def filter_new_only(full_diff: FileDiff, baseline_diff: Optional[FileDiff]) -> FileDiff:
-    """Filter a full upstream-vs-clarity diff to only include things that are
-    genuinely new since the baseline (i.e., not pre-existing upstream items
-    that clarity intentionally doesn't track).
-
-    Strategy: something is "new" if it appears in the full diff AND also appears
-    in the upstream old→new diff (meaning upstream added it since last sync).
-    For things that already existed upstream at baseline time, they were
-    intentionally not included in clarity.
-    """
-    if baseline_diff is None:
-        # No baseline available — show everything (first-time mode)
-        return full_diff
-
-    # Build sets of what upstream added since baseline
-    baseline_new_enum_names = {e.name for e in baseline_diff.new_enums}
-    baseline_new_msg_names = {m.name for m in baseline_diff.new_messages}
-    baseline_enum_new_values: dict[str, set[int]] = {}
-    for ed in baseline_diff.enum_diffs:
-        baseline_enum_new_values[ed.enum_name] = {ev.number for ev in ed.new_values}
-    baseline_msg_new_fields: dict[str, set[int]] = {}
-    baseline_msg_new_nested_enums: dict[str, set[str]] = {}
-    baseline_msg_new_nested_msgs: dict[str, set[str]] = {}
-    for md in baseline_diff.message_diffs:
-        baseline_msg_new_fields[md.message_name] = {f.number for f in md.field_diff.new_fields}
-        baseline_msg_new_nested_enums[md.message_name] = {e.name for e in md.new_nested_enums}
-        baseline_msg_new_nested_msgs[md.message_name] = {m.name for m in md.new_nested_messages}
-
-    filtered = FileDiff(
-        clarity_path=full_diff.clarity_path,
-        upstream_sources=full_diff.upstream_sources,
-    )
-
-    # Filter new enums: only include if upstream also added them since baseline
-    for e in full_diff.new_enums:
-        if e.name in baseline_new_enum_names:
-            filtered.new_enums.append(e)
-
-    # Filter enum diffs: only new values that upstream added since baseline
-    for ed in full_diff.enum_diffs:
-        baseline_nums = baseline_enum_new_values.get(ed.enum_name, set())
-        filtered_new = [ev for ev in ed.new_values if ev.number in baseline_nums]
-        if filtered_new or ed.removed_values:
-            filtered.enum_diffs.append(EnumDiff(
-                enum_name=ed.enum_name,
-                new_values=filtered_new,
-                removed_values=ed.removed_values,
-            ))
-
-    # Filter new messages: only if upstream added them since baseline
-    for m in full_diff.new_messages:
-        if m.name in baseline_new_msg_names:
-            filtered.new_messages.append(m)
-
-    # Filter message diffs
-    for md in full_diff.message_diffs:
-        b_fields = baseline_msg_new_fields.get(md.message_name, set())
-        b_nested_enums = baseline_msg_new_nested_enums.get(md.message_name, set())
-        b_nested_msgs = baseline_msg_new_nested_msgs.get(md.message_name, set())
-
-        new_fields = [f for f in md.field_diff.new_fields if f.number in b_fields]
-        new_nested_enums = [e for e in md.new_nested_enums if e.name in b_nested_enums]
-        new_nested_msgs = [m for m in md.new_nested_messages if m.name in b_nested_msgs]
-
-        # Nested enum diffs - filter values
-        filtered_nested_enum_diffs = []
-        for ned in md.nested_enum_diffs:
-            # Look for this in baseline's nested enum diffs
-            baseline_ned = None
-            for bmd in baseline_diff.message_diffs:
-                if bmd.message_name == md.message_name:
-                    baseline_ned = next((x for x in bmd.nested_enum_diffs if x.enum_name == ned.enum_name), None)
-                    break
-            if baseline_ned:
-                b_vals = {ev.number for ev in baseline_ned.new_values}
-                filtered_vals = [ev for ev in ned.new_values if ev.number in b_vals]
-                if filtered_vals:
-                    filtered_nested_enum_diffs.append(EnumDiff(
-                        enum_name=ned.enum_name,
-                        new_values=filtered_vals,
-                    ))
-            # If the nested enum itself is new (in new_nested_enums), it's already handled above
-
-        if (new_fields or md.field_diff.removed_fields or new_nested_enums
-                or new_nested_msgs or filtered_nested_enum_diffs):
-            filtered.message_diffs.append(MessageDiff(
-                message_name=md.message_name,
-                field_diff=FieldDiff(
-                    new_fields=new_fields,
-                    removed_fields=md.field_diff.removed_fields,
-                ),
-                new_nested_enums=new_nested_enums,
-                new_nested_messages=new_nested_msgs,
-                nested_enum_diffs=filtered_nested_enum_diffs,
-                nested_message_diffs=md.nested_message_diffs,  # pass through for now
-            ))
-
-    return filtered
-
-
-def strip_new_items(fd: FileDiff) -> FileDiff:
-    """Remove new top-level messages/enums from a diff, keeping only updates to
-    existing ones. However, keep new nested messages/enums that are referenced
-    by new fields in their parent message (they're required for the field to work)."""
-    stripped = FileDiff(
-        clarity_path=fd.clarity_path,
-        upstream_sources=fd.upstream_sources,
-        new_enums=[],       # drop top-level
-        new_messages=[],    # drop top-level
-        enum_diffs=fd.enum_diffs,
-        message_diffs=[],
-    )
-    for md in fd.message_diffs:
-        if not (md.field_diff.new_fields or md.field_diff.removed_fields
-                or md.nested_enum_diffs or md.nested_message_diffs):
-            continue
-
-        # Find nested messages/enums referenced by new fields
-        referenced_types = set()
-        for f in md.field_diff.new_fields:
-            # e.g. ".CUserMsg_ParticleManager.AddFan" or "AddFan"
-            t = f.type_name.lstrip('.')
-            # Could be fully qualified — extract the last component(s)
-            parts = t.split('.')
-            referenced_types.add(parts[-1])  # short name
-            referenced_types.add(t)          # full name
-
-        needed_nested_msgs = [m for m in md.new_nested_messages
-                              if m.name in referenced_types]
-        needed_nested_enums = [e for e in md.new_nested_enums
-                               if e.name in referenced_types]
-
-        stripped.message_diffs.append(MessageDiff(
-            message_name=md.message_name,
-            field_diff=md.field_diff,
-            new_nested_enums=needed_nested_enums,
-            new_nested_messages=needed_nested_msgs,
-            nested_enum_diffs=md.nested_enum_diffs,
-            nested_message_diffs=md.nested_message_diffs,
-        ))
-    return stripped
 
 
 def detect_upstream_structural_changes(upstream_dir: str, baseline_dir: Optional[str]) -> str:
@@ -840,36 +743,50 @@ def detect_upstream_structural_changes(upstream_dir: str, baseline_dir: Optional
 # User message resolution: find message definitions for new message IDs
 # ---------------------------------------------------------------------------
 
-# Mapping from enum value name patterns to expected message class name patterns
-# These are the naming conventions Valve uses
+# Enums of embedded message IDs -> upstream game directories defining their messages
+ALL_GAMES = ["dota2", "csgo", "deadlock"]
+MESSAGE_ID_ENUMS = {
+    "EDotaUserMessages": ["dota2"],
+    "ECstrike15UserMessages": ["csgo"],
+    "CitadelUserMessageIds": ["deadlock"],
+    "CitadelEntityMessageIds": ["deadlock"],
+    "ECitadelGameEvents": ["deadlock"],
+    "ECsgoGameEvents": ["csgo"],
+    "EBaseUserMessages": ALL_GAMES,
+    "EBaseEntityMessages": ALL_GAMES,
+    "EBaseGameEvents": ALL_GAMES,
+    "ETEProtobufIds": ALL_GAMES,
+    "NET_Messages": ALL_GAMES,
+    "SVC_Messages": ALL_GAMES,
+    "CLC_Messages": ALL_GAMES,
+}
+
+# Enum value name prefix -> message name prefixes Valve uses for it
 USERMSG_ENUM_TO_MSG_PREFIX = {
-    # Dota: DOTA_UM_Foo -> CDOTAUserMsg_Foo
-    "DOTA_UM_": "CDOTAUserMsg_",
-    "DOTA_EM_": "CDOTAEntityMsg_",
-    # CS:GO: CS_UM_Foo -> CCSUsrMsg_Foo
-    "CS_UM_": "CCSUsrMsg_",
-    # Deadlock: k_EUserMsg_Foo -> CCitadelUserMsg_Foo
-    "k_EUserMsg_": "CCitadelUserMsg_",
-    "k_EEntityMsg_": "CCitadelEntityMsg_",
-    # Base: UM_Foo -> CUserMessage_Foo or CUserMsg_Foo
-    "UM_": "CUserMessage",
-    "EM_": "CEntityMessage",
+    "DOTA_UM_": ("CDOTAUserMsg_", "CDOTAUserMessage_"),
+    "DOTA_EM_": ("CDOTAEntityMsg_",),
+    "CS_UM_": ("CCSUsrMsg_",),
+    "k_EUserMsg_": ("CCitadelUserMsg_", "CCitadelUserMessage_"),
+    "k_EEntityMsg_": ("CCitadelEntityMsg_",),
+    "UM_": ("CUserMessage", "CUserMsg_", "CUserMessage_"),
+    "EM_": ("CEntityMessage",),
+    "GE_": ("CMsg", "CMsgTE"),
+    "TE_": ("CMsgTE",),
+    "net_": ("CNETMsg_",),
+    "svc_": ("CSVCMsg_",),
+    "clc_": ("CCLCMsg_",),
 }
 
 
 def derive_message_name(enum_value_name: str) -> list[str]:
     """Derive possible message class names from an enum value name."""
-    candidates = []
-    for prefix, msg_prefix in USERMSG_ENUM_TO_MSG_PREFIX.items():
+    for prefix, msg_prefixes in USERMSG_ENUM_TO_MSG_PREFIX.items():
         if enum_value_name.startswith(prefix):
             suffix = enum_value_name[len(prefix):]
-            candidates.append(f"{msg_prefix}{suffix}")
-            # Some messages use slightly different naming
-            if msg_prefix == "CUserMessage":
-                candidates.append(f"CUserMessage{suffix}")
-                candidates.append(f"CUserMsg_{suffix}")
-            break
-    return candidates
+            if prefix in ("GE_", "TE_"):
+                suffix = suffix.removesuffix("Id")
+            return [f"{msg_prefix}{suffix}" for msg_prefix in msg_prefixes]
+    return []
 
 
 def find_message_in_upstream(msg_names: list[str], upstream_dir: str,
@@ -899,35 +816,13 @@ def resolve_new_user_messages(all_diffs: list[FileDiff], upstream_dir: str) -> s
     """For each new message ID enum value, find the corresponding message
     definition upstream and format it for the report."""
 
-    # Collect new enum values from message_id files
-    message_id_enums = [
-        "EDotaUserMessages", "ECstrike15UserMessages",
-        "CitadelUserMessageIds", "CitadelEntityMessageIds",
-        "EBaseUserMessages", "EBaseEntityMessages",
-        "SVC_Messages", "CLC_Messages",
-    ]
-
-    # Map game prefixes to search directories
-    enum_to_game = {
-        "EDotaUserMessages": ["dota2"],
-        "ECstrike15UserMessages": ["csgo"],
-        "CitadelUserMessageIds": ["deadlock"],
-        "CitadelEntityMessageIds": ["deadlock"],
-        "EBaseUserMessages": ["dota2", "csgo", "deadlock"],
-        "EBaseEntityMessages": ["dota2", "csgo", "deadlock"],
-        "SVC_Messages": ["dota2", "csgo", "deadlock"],
-    }
-
-    new_ids: list[tuple[str, EnumValue, list[str]]] = []  # (enum_name, value, game_dirs)
+    new_ids: list[tuple[str, EnumValue, list[str], bool]] = []  # (enum_name, value, game_dirs, gap)
 
     for fd in all_diffs:
-        if "message_id" not in fd.clarity_path:
-            continue
-        for ed in fd.enum_diffs:
-            if ed.enum_name in message_id_enums and ed.new_values:
-                game_dirs = enum_to_game.get(ed.enum_name, ["dota2", "csgo", "deadlock"])
-                for ev in ed.new_values:
-                    new_ids.append((ed.enum_name, ev, game_dirs))
+        for d in fd.scopes:
+            if d.path in MESSAGE_ID_ENUMS:
+                for m in d.missing:
+                    new_ids.append((d.path, m.variants[0].item, MESSAGE_ID_ENUMS[d.path], m.gap))
 
     if not new_ids:
         return ""
@@ -940,7 +835,9 @@ def resolve_new_user_messages(all_diffs: list[FileDiff], upstream_dir: str) -> s
         "",
     ]
 
-    for enum_name, ev, game_dirs in sorted(new_ids, key=lambda x: (x[0], x[1].number)):
+    for enum_name, ev, game_dirs, gap in sorted(new_ids, key=lambda x: (x[0], x[1].number)):
+        if gap:
+            lines.append("  PRE-EXISTING GAP:")
         candidates = derive_message_name(ev.name)
         if not candidates:
             lines.append(f"  {enum_name}.{ev.name} = {ev.number}")
@@ -963,71 +860,114 @@ def resolve_new_user_messages(all_diffs: list[FileDiff], upstream_dir: str) -> s
     return '\n'.join(lines)
 
 
+LEGACY_DIRS = ("dota/s1/", "cs/csgo/", "shared/s1/")
+
+
+def load_clarity_protos(clarity_proto_dir: str) -> dict[str, ProtoFile]:
+    """Parse all our protos, keyed by their path relative to the proto dir."""
+    files = {}
+    for path in sorted(Path(clarity_proto_dir).rglob("*.proto")):
+        rel = path.relative_to(clarity_proto_dir).as_posix()
+        files[rel] = parse_proto(path.read_text(), rel)
+    return files
+
+
+def visible_types(clarity_proto_dir: str, files: dict[str, ProtoFile], rel: str) -> Scope:
+    """Every type on the include path protoc gets for this file."""
+    with open(os.path.join(clarity_proto_dir, "build.json")) as f:
+        builds = {entry["path"]: entry["include"] for entry in json.load(f)}
+    own_dir = os.path.dirname(rel)
+    dirs = [own_dir, *builds[own_dir]]
+    scope: Scope = {}
+    for other, pf in files.items():
+        if os.path.dirname(other) in dirs:
+            scope.update(flatten(pf))
+    return scope
+
+
 def run_sync(clarity_proto_dir: str, upstream_dir: str, mapping_path: str,
              baseline_dir: Optional[str] = None) -> str:
     """Main sync logic. Returns report string.
 
-    If baseline_dir is provided, only reports changes that are genuinely new
-    since the baseline (upstream old→new), filtering out pre-existing upstream
-    content that clarity intentionally doesn't include.
+    Everything clarity lacks in its existing messages and enums is reported. With
+    baseline_dir, what upstream already had at the baseline is marked as a gap.
     """
     mapping, meta = load_mapping(mapping_path)
+    ours = load_clarity_protos(clarity_proto_dir)
+    warnings = [w for pf in ours.values() for w in pf.warnings]
+
+    parsed: dict = {}
+
+    def parse_once(root: str, rel: str) -> Optional[ProtoFile]:
+        if (root, rel) not in parsed:
+            pf = parsed[root, rel] = parse_upstream_file(root, rel)
+            if pf:
+                prefix = "baseline " if root == baseline_dir else "upstream "
+                warnings.extend(prefix + w for w in pf.warnings)
+        return parsed[root, rel]
+
+    def elsewhere(path: str, sources: list[str]) -> list[str]:
+        """Other upstream files of the same games which define this type."""
+        found = []
+        for game in dict.fromkeys(source.split('/')[0] for source in sources):
+            for proto in sorted(Path(upstream_dir, game).glob("*.proto")):
+                rel = f"{game}/{proto.name}"
+                if rel not in sources and path in flatten(parse_once(upstream_dir, rel)):
+                    found.append(rel)
+        return found
 
     all_diffs = []
+    own = {}
 
     for clarity_rel, config in sorted(mapping.items()):
-        clarity_path = os.path.join(clarity_proto_dir, clarity_rel)
-        if not os.path.exists(clarity_path):
+        clarity_pf = ours.get(clarity_rel)
+        if not clarity_pf:
             print(f"  SKIP {clarity_rel} (file not found in clarity)", file=sys.stderr)
             continue
+        if not config["upstream"]:
+            own[clarity_rel] = config["note"]
+            continue
 
-        with open(clarity_path) as f:
-            clarity_pf = parse_proto(f.read(), clarity_rel)
-
-        # Parse all upstream sources (current HEAD) and diff against clarity
-        file_diffs = []
-        baseline_diffs = []
+        upstream = {}
+        baseline = {}
         for upstream_rel in config["upstream"]:
-            # Current upstream
-            upstream_pf = parse_upstream_file(upstream_dir, upstream_rel)
+            upstream_pf = parse_once(upstream_dir, upstream_rel)
             if not upstream_pf:
                 print(f"  SKIP upstream {upstream_rel} (not found)", file=sys.stderr)
                 continue
+            upstream[upstream_rel] = upstream_pf
 
-            fd = diff_files(clarity_pf, upstream_pf)
-            file_diffs.append(fd)
-
-            # Baseline: diff old upstream vs new upstream to find what's actually new
             if baseline_dir:
-                old_pf = parse_upstream_file(baseline_dir, upstream_rel)
+                old_pf = parse_once(baseline_dir, upstream_rel)
                 if old_pf:
-                    # What does new upstream have that old upstream didn't?
-                    baseline_fd = diff_files(old_pf, upstream_pf)
-                    baseline_diffs.append(baseline_fd)
+                    baseline[upstream_rel] = old_pf
 
-        if file_diffs:
-            merged = merge_file_diffs(file_diffs)
-            baseline_merged = merge_file_diffs(baseline_diffs) if baseline_diffs else None
-            filtered = filter_new_only(merged, baseline_merged)
-            # Default: only show updates to existing messages/enums
-            # (no new top-level messages/enums unless explicitly opted in)
-            if not config.get("include_new_items"):
-                filtered = strip_new_items(filtered)
-            all_diffs.append(filtered)
+        if upstream:
+            all_diffs.append(diff_file(clarity_pf, upstream, baseline,
+                                       visible_types(clarity_proto_dir, ours, clarity_rel)))
 
-    report = generate_report(all_diffs)
+    unmapped = [rel for rel in ours if rel not in mapping and not rel.startswith(LEGACY_DIRS)]
 
-    # Append user message resolution section
-    usermsg_section = resolve_new_user_messages(all_diffs, upstream_dir)
-    if usermsg_section:
-        report = report + "\n\n" + usermsg_section
+    sections = [
+        detect_upstream_structural_changes(upstream_dir, baseline_dir),
+        generate_report(all_diffs),
+        resolve_new_user_messages(all_diffs, upstream_dir),
+    ]
+    for titles, lines in (
+        (("NAMES AND NUMBERS CHANGED (informational)",
+          "Do not rename or renumber on our side without a maintainer decision."),
+         format_identities(all_diffs)),
+        (("LABEL AND DEFAULT DIFFERENCES (informational, maintainer decision)",),
+         format_presence_changes(all_diffs)),
+        (("NOT COMPARED (informational)",),
+         format_not_compared(all_diffs, unmapped, own, elsewhere)),
+        (("PARSER WARNINGS (these statements were not compared)",),
+         [f"    {w}" for w in warnings]),
+    ):
+        if lines:
+            sections.append('\n'.join(banner(*titles) + lines) + '\n')
 
-    # Prepend structural changes section
-    structural = detect_upstream_structural_changes(upstream_dir, baseline_dir)
-    if structural:
-        report = structural + "\n\n" + report
-
-    return report
+    return '\n\n'.join(section for section in sections if section)
 
 
 def main():
@@ -1064,15 +1004,12 @@ def main():
         upstream_dir = args.upstream_dir
     else:
         tmpdir = tempfile.mkdtemp(prefix="proto-sync-upstream-")
-        if last_synced and not args.no_baseline and not args.baseline_dir:
-            # Need full clone for baseline worktree
-            clone_upstream("SteamDatabase/Protobufs", tmpdir, commit=None)
-        else:
-            clone_upstream("SteamDatabase/Protobufs", tmpdir)
+        clone_upstream("SteamDatabase/Protobufs", tmpdir,
+                       bool(last_synced) and not args.no_baseline and not args.baseline_dir)
         upstream_dir = tmpdir
 
     # Resolve baseline
-    baseline_dir = args.baseline_dir
+    baseline_dir = None if args.no_baseline else args.baseline_dir
     worktree_dir = None
     if not baseline_dir and last_synced and not args.no_baseline:
         worktree_dir = tempfile.mkdtemp(prefix="proto-sync-baseline-")
@@ -1089,7 +1026,7 @@ def main():
     print(f"Clarity protos:  {clarity_dir}", file=sys.stderr)
     print(f"Upstream (HEAD): {upstream_dir}", file=sys.stderr)
     if baseline_dir:
-        print(f"Baseline (old):  {baseline_dir} ({last_synced[:10]}...)", file=sys.stderr)
+        print(f"Baseline (old):  {baseline_dir}", file=sys.stderr)
     else:
         print(f"Baseline: none (showing all differences)", file=sys.stderr)
     print(file=sys.stderr)
