@@ -181,6 +181,14 @@ public final class DemoUserMessages {
      * <code>GAME_PARTICLE_MANAGER_EVENT_SET_OVERRIDE_TEXTURE = 41;</code>
      */
     GAME_PARTICLE_MANAGER_EVENT_SET_OVERRIDE_TEXTURE(41, 41),
+    /**
+     * <code>GAME_PARTICLE_MANAGER_EVENT_SET_CONTROL_POINT_CLIENT_SNAPSHOT = 42;</code>
+     */
+    GAME_PARTICLE_MANAGER_EVENT_SET_CONTROL_POINT_CLIENT_SNAPSHOT(42, 42),
+    /**
+     * <code>GAME_PARTICLE_MANAGER_EVENT_ADD_TRANSFORMED_INSTANCE = 43;</code>
+     */
+    GAME_PARTICLE_MANAGER_EVENT_ADD_TRANSFORMED_INSTANCE(43, 43),
     ;
 
     /**
@@ -351,6 +359,14 @@ public final class DemoUserMessages {
      * <code>GAME_PARTICLE_MANAGER_EVENT_SET_OVERRIDE_TEXTURE = 41;</code>
      */
     public static final int GAME_PARTICLE_MANAGER_EVENT_SET_OVERRIDE_TEXTURE_VALUE = 41;
+    /**
+     * <code>GAME_PARTICLE_MANAGER_EVENT_SET_CONTROL_POINT_CLIENT_SNAPSHOT = 42;</code>
+     */
+    public static final int GAME_PARTICLE_MANAGER_EVENT_SET_CONTROL_POINT_CLIENT_SNAPSHOT_VALUE = 42;
+    /**
+     * <code>GAME_PARTICLE_MANAGER_EVENT_ADD_TRANSFORMED_INSTANCE = 43;</code>
+     */
+    public static final int GAME_PARTICLE_MANAGER_EVENT_ADD_TRANSFORMED_INSTANCE_VALUE = 43;
 
 
     public final int getNumber() { return value; }
@@ -399,6 +415,8 @@ public final class DemoUserMessages {
         case 39: return GAME_PARTICLE_MANAGER_EVENT_REMOVE_FAN;
         case 40: return GAME_PARTICLE_MANAGER_EVENT_CREATE_SMOKE_GRID;
         case 41: return GAME_PARTICLE_MANAGER_EVENT_SET_OVERRIDE_TEXTURE;
+        case 42: return GAME_PARTICLE_MANAGER_EVENT_SET_CONTROL_POINT_CLIENT_SNAPSHOT;
+        case 43: return GAME_PARTICLE_MANAGER_EVENT_ADD_TRANSFORMED_INSTANCE;
         default: return null;
       }
     }
@@ -1005,6 +1023,32 @@ public final class DemoUserMessages {
      * <code>optional .CUserMsg_ParticleManager.SetOverrideTexture set_override_texture = 44;</code>
      */
     skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetOverrideTextureOrBuilder getSetOverrideTextureOrBuilder();
+
+    /**
+     * <code>optional .CUserMsg_ParticleManager.SetControlPointClientSnapshot set_control_point_client_snapshot = 45;</code>
+     */
+    boolean hasSetControlPointClientSnapshot();
+    /**
+     * <code>optional .CUserMsg_ParticleManager.SetControlPointClientSnapshot set_control_point_client_snapshot = 45;</code>
+     */
+    skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot getSetControlPointClientSnapshot();
+    /**
+     * <code>optional .CUserMsg_ParticleManager.SetControlPointClientSnapshot set_control_point_client_snapshot = 45;</code>
+     */
+    skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshotOrBuilder getSetControlPointClientSnapshotOrBuilder();
+
+    /**
+     * <code>optional .CUserMsg_ParticleManager.AddTransformedInstance add_transformed_instance = 46;</code>
+     */
+    boolean hasAddTransformedInstance();
+    /**
+     * <code>optional .CUserMsg_ParticleManager.AddTransformedInstance add_transformed_instance = 46;</code>
+     */
+    skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance getAddTransformedInstance();
+    /**
+     * <code>optional .CUserMsg_ParticleManager.AddTransformedInstance add_transformed_instance = 46;</code>
+     */
+    skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstanceOrBuilder getAddTransformedInstanceOrBuilder();
   }
   /**
    * Protobuf type {@code CUserMsg_ParticleManager}
@@ -1609,6 +1653,32 @@ public final class DemoUserMessages {
               bitField1_ |= 0x00000400;
               break;
             }
+            case 362: {
+              skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot.Builder subBuilder = null;
+              if (((bitField1_ & 0x00000800) == 0x00000800)) {
+                subBuilder = setControlPointClientSnapshot_.toBuilder();
+              }
+              setControlPointClientSnapshot_ = input.readMessage(skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot.PARSER, extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(setControlPointClientSnapshot_);
+                setControlPointClientSnapshot_ = subBuilder.buildPartial();
+              }
+              bitField1_ |= 0x00000800;
+              break;
+            }
+            case 370: {
+              skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance.Builder subBuilder = null;
+              if (((bitField1_ & 0x00001000) == 0x00001000)) {
+                subBuilder = addTransformedInstance_.toBuilder();
+              }
+              addTransformedInstance_ = input.readMessage(skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance.PARSER, extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(addTransformedInstance_);
+                addTransformedInstance_ = subBuilder.buildPartial();
+              }
+              bitField1_ |= 0x00001000;
+              break;
+            }
           }
         }
       } catch (skadistats.clarity.protobuf.InvalidProtocolBufferException e) {
@@ -1646,6 +1716,1068 @@ public final class DemoUserMessages {
     @java.lang.Override
     public skadistats.clarity.protobuf.Parser<CUserMsg_ParticleManager> getParserForType() {
       return PARSER;
+    }
+
+    public interface SetControlPointClientSnapshotOrBuilder extends
+        // @@protoc_insertion_point(interface_extends:CUserMsg_ParticleManager.SetControlPointClientSnapshot)
+        skadistats.clarity.protobuf.MessageOrBuilder {
+
+      /**
+       * <code>optional int32 control_point = 1;</code>
+       */
+      boolean hasControlPoint();
+      /**
+       * <code>optional int32 control_point = 1;</code>
+       */
+      int getControlPoint();
+
+      /**
+       * <code>optional string snapshot_name = 2;</code>
+       */
+      boolean hasSnapshotName();
+      /**
+       * <code>optional string snapshot_name = 2;</code>
+       */
+      java.lang.String getSnapshotName();
+      /**
+       * <code>optional string snapshot_name = 2;</code>
+       */
+      skadistats.clarity.protobuf.ByteString
+          getSnapshotNameBytes();
+    }
+    /**
+     * Protobuf type {@code CUserMsg_ParticleManager.SetControlPointClientSnapshot}
+     */
+    public static final class SetControlPointClientSnapshot extends
+        skadistats.clarity.protobuf.GeneratedMessage implements
+        // @@protoc_insertion_point(message_implements:CUserMsg_ParticleManager.SetControlPointClientSnapshot)
+        SetControlPointClientSnapshotOrBuilder {
+      // Use SetControlPointClientSnapshot.newBuilder() to construct.
+      private SetControlPointClientSnapshot(skadistats.clarity.protobuf.GeneratedMessage.Builder<?> builder) {
+        super(builder);
+        this.unknownFields = builder.getUnknownFields();
+      }
+      private SetControlPointClientSnapshot(boolean noInit) { this.unknownFields = skadistats.clarity.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+      private static final SetControlPointClientSnapshot defaultInstance;
+      public static SetControlPointClientSnapshot getDefaultInstance() {
+        return defaultInstance;
+      }
+
+      public SetControlPointClientSnapshot getDefaultInstanceForType() {
+        return defaultInstance;
+      }
+
+      private final skadistats.clarity.protobuf.UnknownFieldSet unknownFields;
+      @java.lang.Override
+      public final skadistats.clarity.protobuf.UnknownFieldSet
+          getUnknownFields() {
+        return this.unknownFields;
+      }
+      private SetControlPointClientSnapshot(
+          skadistats.clarity.protobuf.CodedInputStream input,
+          skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+        initFields();
+        int mutable_bitField0_ = 0;
+        skadistats.clarity.protobuf.UnknownFieldSet.Builder unknownFields =
+            skadistats.clarity.protobuf.UnknownFieldSet.newBuilder();
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              default: {
+                if (!parseUnknownField(input, unknownFields,
+                                       extensionRegistry, tag)) {
+                  done = true;
+                }
+                break;
+              }
+              case 8: {
+                bitField0_ |= 0x00000001;
+                controlPoint_ = input.readInt32();
+                break;
+              }
+              case 18: {
+                skadistats.clarity.protobuf.ByteString bs = input.readBytes();
+                bitField0_ |= 0x00000002;
+                snapshotName_ = bs;
+                break;
+              }
+            }
+          }
+        } catch (skadistats.clarity.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(this);
+        } catch (java.io.IOException e) {
+          throw new skadistats.clarity.protobuf.InvalidProtocolBufferException(
+              e.getMessage()).setUnfinishedMessage(this);
+        } finally {
+          this.unknownFields = unknownFields.build();
+          makeExtensionsImmutable();
+        }
+      }
+      public static final skadistats.clarity.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.internal_static_CUserMsg_ParticleManager_SetControlPointClientSnapshot_descriptor;
+      }
+
+      protected skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.internal_static_CUserMsg_ParticleManager_SetControlPointClientSnapshot_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot.class, skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot.Builder.class);
+      }
+
+      public static skadistats.clarity.protobuf.Parser<SetControlPointClientSnapshot> PARSER =
+          new skadistats.clarity.protobuf.AbstractParser<SetControlPointClientSnapshot>() {
+        public SetControlPointClientSnapshot parsePartialFrom(
+            skadistats.clarity.protobuf.CodedInputStream input,
+            skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+            throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+          return new SetControlPointClientSnapshot(input, extensionRegistry);
+        }
+      };
+
+      @java.lang.Override
+      public skadistats.clarity.protobuf.Parser<SetControlPointClientSnapshot> getParserForType() {
+        return PARSER;
+      }
+
+      private int bitField0_;
+      public static final int CONTROL_POINT_FIELD_NUMBER = 1;
+      private int controlPoint_;
+      /**
+       * <code>optional int32 control_point = 1;</code>
+       */
+      public boolean hasControlPoint() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>optional int32 control_point = 1;</code>
+       */
+      public int getControlPoint() {
+        return controlPoint_;
+      }
+
+      public static final int SNAPSHOT_NAME_FIELD_NUMBER = 2;
+      private java.lang.Object snapshotName_;
+      /**
+       * <code>optional string snapshot_name = 2;</code>
+       */
+      public boolean hasSnapshotName() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>optional string snapshot_name = 2;</code>
+       */
+      public java.lang.String getSnapshotName() {
+        java.lang.Object ref = snapshotName_;
+        if (ref instanceof java.lang.String) {
+          return (java.lang.String) ref;
+        } else {
+          skadistats.clarity.protobuf.ByteString bs = 
+              (skadistats.clarity.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            snapshotName_ = s;
+          }
+          return s;
+        }
+      }
+      /**
+       * <code>optional string snapshot_name = 2;</code>
+       */
+      public skadistats.clarity.protobuf.ByteString
+          getSnapshotNameBytes() {
+        java.lang.Object ref = snapshotName_;
+        if (ref instanceof java.lang.String) {
+          skadistats.clarity.protobuf.ByteString b = 
+              skadistats.clarity.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          snapshotName_ = b;
+          return b;
+        } else {
+          return (skadistats.clarity.protobuf.ByteString) ref;
+        }
+      }
+
+      private void initFields() {
+        controlPoint_ = 0;
+        snapshotName_ = "";
+      }
+      private byte memoizedIsInitialized = -1;
+      public final boolean isInitialized() {
+        byte isInitialized = memoizedIsInitialized;
+        if (isInitialized == 1) return true;
+        if (isInitialized == 0) return false;
+
+        memoizedIsInitialized = 1;
+        return true;
+      }
+
+      public void writeTo(skadistats.clarity.protobuf.CodedOutputStream output)
+                          throws java.io.IOException {
+        getSerializedSize();
+        if (((bitField0_ & 0x00000001) == 0x00000001)) {
+          output.writeInt32(1, controlPoint_);
+        }
+        if (((bitField0_ & 0x00000002) == 0x00000002)) {
+          output.writeBytes(2, getSnapshotNameBytes());
+        }
+        getUnknownFields().writeTo(output);
+      }
+
+      private int memoizedSerializedSize = -1;
+      public int getSerializedSize() {
+        int size = memoizedSerializedSize;
+        if (size != -1) return size;
+
+        size = 0;
+        if (((bitField0_ & 0x00000001) == 0x00000001)) {
+          size += skadistats.clarity.protobuf.CodedOutputStream
+            .computeInt32Size(1, controlPoint_);
+        }
+        if (((bitField0_ & 0x00000002) == 0x00000002)) {
+          size += skadistats.clarity.protobuf.CodedOutputStream
+            .computeBytesSize(2, getSnapshotNameBytes());
+        }
+        size += getUnknownFields().getSerializedSize();
+        memoizedSerializedSize = size;
+        return size;
+      }
+
+      private static final long serialVersionUID = 0L;
+      @java.lang.Override
+      protected java.lang.Object writeReplace()
+          throws java.io.ObjectStreamException {
+        return super.writeReplace();
+      }
+
+      public static skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot parseFrom(
+          skadistats.clarity.protobuf.ByteString data)
+          throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data);
+      }
+      public static skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot parseFrom(
+          skadistats.clarity.protobuf.ByteString data,
+          skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data, extensionRegistry);
+      }
+      public static skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot parseFrom(byte[] data)
+          throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data);
+      }
+      public static skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot parseFrom(
+          byte[] data,
+          skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data, extensionRegistry);
+      }
+      public static skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot parseFrom(java.io.InputStream input)
+          throws java.io.IOException {
+        return PARSER.parseFrom(input);
+      }
+      public static skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot parseFrom(
+          java.io.InputStream input,
+          skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        return PARSER.parseFrom(input, extensionRegistry);
+      }
+      public static skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot parseDelimitedFrom(java.io.InputStream input)
+          throws java.io.IOException {
+        return PARSER.parseDelimitedFrom(input);
+      }
+      public static skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot parseDelimitedFrom(
+          java.io.InputStream input,
+          skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        return PARSER.parseDelimitedFrom(input, extensionRegistry);
+      }
+      public static skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot parseFrom(
+          skadistats.clarity.protobuf.CodedInputStream input)
+          throws java.io.IOException {
+        return PARSER.parseFrom(input);
+      }
+      public static skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot parseFrom(
+          skadistats.clarity.protobuf.CodedInputStream input,
+          skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        return PARSER.parseFrom(input, extensionRegistry);
+      }
+
+      public static Builder newBuilder() { return Builder.create(); }
+      public Builder newBuilderForType() { return newBuilder(); }
+      public static Builder newBuilder(skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot prototype) {
+        return newBuilder().mergeFrom(prototype);
+      }
+      public Builder toBuilder() { return newBuilder(this); }
+
+      @java.lang.Override
+      protected Builder newBuilderForType(
+          skadistats.clarity.protobuf.GeneratedMessage.BuilderParent parent) {
+        Builder builder = new Builder(parent);
+        return builder;
+      }
+      /**
+       * Protobuf type {@code CUserMsg_ParticleManager.SetControlPointClientSnapshot}
+       */
+      public static final class Builder extends
+          skadistats.clarity.protobuf.GeneratedMessage.Builder<Builder> implements
+          // @@protoc_insertion_point(builder_implements:CUserMsg_ParticleManager.SetControlPointClientSnapshot)
+          skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshotOrBuilder {
+        public static final skadistats.clarity.protobuf.Descriptors.Descriptor
+            getDescriptor() {
+          return skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.internal_static_CUserMsg_ParticleManager_SetControlPointClientSnapshot_descriptor;
+        }
+
+        protected skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
+            internalGetFieldAccessorTable() {
+          return skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.internal_static_CUserMsg_ParticleManager_SetControlPointClientSnapshot_fieldAccessorTable
+              .ensureFieldAccessorsInitialized(
+                  skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot.class, skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot.Builder.class);
+        }
+
+        // Construct using skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot.newBuilder()
+        private Builder() {
+          maybeForceBuilderInitialization();
+        }
+
+        private Builder(
+            skadistats.clarity.protobuf.GeneratedMessage.BuilderParent parent) {
+          super(parent);
+          maybeForceBuilderInitialization();
+        }
+        private void maybeForceBuilderInitialization() {
+          if (skadistats.clarity.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+          }
+        }
+        private static Builder create() {
+          return new Builder();
+        }
+
+        public Builder clear() {
+          super.clear();
+          controlPoint_ = 0;
+          bitField0_ = (bitField0_ & ~0x00000001);
+          snapshotName_ = "";
+          bitField0_ = (bitField0_ & ~0x00000002);
+          return this;
+        }
+
+        public Builder clone() {
+          return create().mergeFrom(buildPartial());
+        }
+
+        public skadistats.clarity.protobuf.Descriptors.Descriptor
+            getDescriptorForType() {
+          return skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.internal_static_CUserMsg_ParticleManager_SetControlPointClientSnapshot_descriptor;
+        }
+
+        public skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot getDefaultInstanceForType() {
+          return skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot.getDefaultInstance();
+        }
+
+        public skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot build() {
+          skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot result = buildPartial();
+          if (!result.isInitialized()) {
+            throw newUninitializedMessageException(result);
+          }
+          return result;
+        }
+
+        public skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot buildPartial() {
+          skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot result = new skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot(this);
+          int from_bitField0_ = bitField0_;
+          int to_bitField0_ = 0;
+          if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+            to_bitField0_ |= 0x00000001;
+          }
+          result.controlPoint_ = controlPoint_;
+          if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+            to_bitField0_ |= 0x00000002;
+          }
+          result.snapshotName_ = snapshotName_;
+          result.bitField0_ = to_bitField0_;
+          onBuilt();
+          return result;
+        }
+
+        public Builder mergeFrom(skadistats.clarity.protobuf.Message other) {
+          if (other instanceof skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot) {
+            return mergeFrom((skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot)other);
+          } else {
+            super.mergeFrom(other);
+            return this;
+          }
+        }
+
+        public Builder mergeFrom(skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot other) {
+          if (other == skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot.getDefaultInstance()) return this;
+          if (other.hasControlPoint()) {
+            setControlPoint(other.getControlPoint());
+          }
+          if (other.hasSnapshotName()) {
+            bitField0_ |= 0x00000002;
+            snapshotName_ = other.snapshotName_;
+            onChanged();
+          }
+          this.mergeUnknownFields(other.getUnknownFields());
+          return this;
+        }
+
+        public final boolean isInitialized() {
+          return true;
+        }
+
+        public Builder mergeFrom(
+            skadistats.clarity.protobuf.CodedInputStream input,
+            skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+            throws java.io.IOException {
+          skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot parsedMessage = null;
+          try {
+            parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          } catch (skadistats.clarity.protobuf.InvalidProtocolBufferException e) {
+            parsedMessage = (skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot) e.getUnfinishedMessage();
+            throw e;
+          } finally {
+            if (parsedMessage != null) {
+              mergeFrom(parsedMessage);
+            }
+          }
+          return this;
+        }
+        private int bitField0_;
+
+        private int controlPoint_ ;
+        /**
+         * <code>optional int32 control_point = 1;</code>
+         */
+        public boolean hasControlPoint() {
+          return ((bitField0_ & 0x00000001) == 0x00000001);
+        }
+        /**
+         * <code>optional int32 control_point = 1;</code>
+         */
+        public int getControlPoint() {
+          return controlPoint_;
+        }
+        /**
+         * <code>optional int32 control_point = 1;</code>
+         */
+        public Builder setControlPoint(int value) {
+          bitField0_ |= 0x00000001;
+          controlPoint_ = value;
+          onChanged();
+          return this;
+        }
+        /**
+         * <code>optional int32 control_point = 1;</code>
+         */
+        public Builder clearControlPoint() {
+          bitField0_ = (bitField0_ & ~0x00000001);
+          controlPoint_ = 0;
+          onChanged();
+          return this;
+        }
+
+        private java.lang.Object snapshotName_ = "";
+        /**
+         * <code>optional string snapshot_name = 2;</code>
+         */
+        public boolean hasSnapshotName() {
+          return ((bitField0_ & 0x00000002) == 0x00000002);
+        }
+        /**
+         * <code>optional string snapshot_name = 2;</code>
+         */
+        public java.lang.String getSnapshotName() {
+          java.lang.Object ref = snapshotName_;
+          if (!(ref instanceof java.lang.String)) {
+            skadistats.clarity.protobuf.ByteString bs =
+                (skadistats.clarity.protobuf.ByteString) ref;
+            java.lang.String s = bs.toStringUtf8();
+            if (bs.isValidUtf8()) {
+              snapshotName_ = s;
+            }
+            return s;
+          } else {
+            return (java.lang.String) ref;
+          }
+        }
+        /**
+         * <code>optional string snapshot_name = 2;</code>
+         */
+        public skadistats.clarity.protobuf.ByteString
+            getSnapshotNameBytes() {
+          java.lang.Object ref = snapshotName_;
+          if (ref instanceof String) {
+            skadistats.clarity.protobuf.ByteString b = 
+                skadistats.clarity.protobuf.ByteString.copyFromUtf8(
+                    (java.lang.String) ref);
+            snapshotName_ = b;
+            return b;
+          } else {
+            return (skadistats.clarity.protobuf.ByteString) ref;
+          }
+        }
+        /**
+         * <code>optional string snapshot_name = 2;</code>
+         */
+        public Builder setSnapshotName(
+            java.lang.String value) {
+          if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000002;
+          snapshotName_ = value;
+          onChanged();
+          return this;
+        }
+        /**
+         * <code>optional string snapshot_name = 2;</code>
+         */
+        public Builder clearSnapshotName() {
+          bitField0_ = (bitField0_ & ~0x00000002);
+          snapshotName_ = getDefaultInstance().getSnapshotName();
+          onChanged();
+          return this;
+        }
+        /**
+         * <code>optional string snapshot_name = 2;</code>
+         */
+        public Builder setSnapshotNameBytes(
+            skadistats.clarity.protobuf.ByteString value) {
+          if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000002;
+          snapshotName_ = value;
+          onChanged();
+          return this;
+        }
+
+        // @@protoc_insertion_point(builder_scope:CUserMsg_ParticleManager.SetControlPointClientSnapshot)
+      }
+
+      static {
+        defaultInstance = new SetControlPointClientSnapshot(true);
+        defaultInstance.initFields();
+      }
+
+      // @@protoc_insertion_point(class_scope:CUserMsg_ParticleManager.SetControlPointClientSnapshot)
+    }
+
+    public interface AddTransformedInstanceOrBuilder extends
+        // @@protoc_insertion_point(interface_extends:CUserMsg_ParticleManager.AddTransformedInstance)
+        skadistats.clarity.protobuf.MessageOrBuilder {
+
+      /**
+       * <code>optional .CMsgTransform transform = 1;</code>
+       */
+      boolean hasTransform();
+      /**
+       * <code>optional .CMsgTransform transform = 1;</code>
+       */
+      skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.CMsgTransform getTransform();
+      /**
+       * <code>optional .CMsgTransform transform = 1;</code>
+       */
+      skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.CMsgTransformOrBuilder getTransformOrBuilder();
+    }
+    /**
+     * Protobuf type {@code CUserMsg_ParticleManager.AddTransformedInstance}
+     */
+    public static final class AddTransformedInstance extends
+        skadistats.clarity.protobuf.GeneratedMessage implements
+        // @@protoc_insertion_point(message_implements:CUserMsg_ParticleManager.AddTransformedInstance)
+        AddTransformedInstanceOrBuilder {
+      // Use AddTransformedInstance.newBuilder() to construct.
+      private AddTransformedInstance(skadistats.clarity.protobuf.GeneratedMessage.Builder<?> builder) {
+        super(builder);
+        this.unknownFields = builder.getUnknownFields();
+      }
+      private AddTransformedInstance(boolean noInit) { this.unknownFields = skadistats.clarity.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+      private static final AddTransformedInstance defaultInstance;
+      public static AddTransformedInstance getDefaultInstance() {
+        return defaultInstance;
+      }
+
+      public AddTransformedInstance getDefaultInstanceForType() {
+        return defaultInstance;
+      }
+
+      private final skadistats.clarity.protobuf.UnknownFieldSet unknownFields;
+      @java.lang.Override
+      public final skadistats.clarity.protobuf.UnknownFieldSet
+          getUnknownFields() {
+        return this.unknownFields;
+      }
+      private AddTransformedInstance(
+          skadistats.clarity.protobuf.CodedInputStream input,
+          skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+        initFields();
+        int mutable_bitField0_ = 0;
+        skadistats.clarity.protobuf.UnknownFieldSet.Builder unknownFields =
+            skadistats.clarity.protobuf.UnknownFieldSet.newBuilder();
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              default: {
+                if (!parseUnknownField(input, unknownFields,
+                                       extensionRegistry, tag)) {
+                  done = true;
+                }
+                break;
+              }
+              case 10: {
+                skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.CMsgTransform.Builder subBuilder = null;
+                if (((bitField0_ & 0x00000001) == 0x00000001)) {
+                  subBuilder = transform_.toBuilder();
+                }
+                transform_ = input.readMessage(skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.CMsgTransform.PARSER, extensionRegistry);
+                if (subBuilder != null) {
+                  subBuilder.mergeFrom(transform_);
+                  transform_ = subBuilder.buildPartial();
+                }
+                bitField0_ |= 0x00000001;
+                break;
+              }
+            }
+          }
+        } catch (skadistats.clarity.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(this);
+        } catch (java.io.IOException e) {
+          throw new skadistats.clarity.protobuf.InvalidProtocolBufferException(
+              e.getMessage()).setUnfinishedMessage(this);
+        } finally {
+          this.unknownFields = unknownFields.build();
+          makeExtensionsImmutable();
+        }
+      }
+      public static final skadistats.clarity.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.internal_static_CUserMsg_ParticleManager_AddTransformedInstance_descriptor;
+      }
+
+      protected skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.internal_static_CUserMsg_ParticleManager_AddTransformedInstance_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance.class, skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance.Builder.class);
+      }
+
+      public static skadistats.clarity.protobuf.Parser<AddTransformedInstance> PARSER =
+          new skadistats.clarity.protobuf.AbstractParser<AddTransformedInstance>() {
+        public AddTransformedInstance parsePartialFrom(
+            skadistats.clarity.protobuf.CodedInputStream input,
+            skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+            throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+          return new AddTransformedInstance(input, extensionRegistry);
+        }
+      };
+
+      @java.lang.Override
+      public skadistats.clarity.protobuf.Parser<AddTransformedInstance> getParserForType() {
+        return PARSER;
+      }
+
+      private int bitField0_;
+      public static final int TRANSFORM_FIELD_NUMBER = 1;
+      private skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.CMsgTransform transform_;
+      /**
+       * <code>optional .CMsgTransform transform = 1;</code>
+       */
+      public boolean hasTransform() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>optional .CMsgTransform transform = 1;</code>
+       */
+      public skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.CMsgTransform getTransform() {
+        return transform_;
+      }
+      /**
+       * <code>optional .CMsgTransform transform = 1;</code>
+       */
+      public skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.CMsgTransformOrBuilder getTransformOrBuilder() {
+        return transform_;
+      }
+
+      private void initFields() {
+        transform_ = skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.CMsgTransform.getDefaultInstance();
+      }
+      private byte memoizedIsInitialized = -1;
+      public final boolean isInitialized() {
+        byte isInitialized = memoizedIsInitialized;
+        if (isInitialized == 1) return true;
+        if (isInitialized == 0) return false;
+
+        memoizedIsInitialized = 1;
+        return true;
+      }
+
+      public void writeTo(skadistats.clarity.protobuf.CodedOutputStream output)
+                          throws java.io.IOException {
+        getSerializedSize();
+        if (((bitField0_ & 0x00000001) == 0x00000001)) {
+          output.writeMessage(1, transform_);
+        }
+        getUnknownFields().writeTo(output);
+      }
+
+      private int memoizedSerializedSize = -1;
+      public int getSerializedSize() {
+        int size = memoizedSerializedSize;
+        if (size != -1) return size;
+
+        size = 0;
+        if (((bitField0_ & 0x00000001) == 0x00000001)) {
+          size += skadistats.clarity.protobuf.CodedOutputStream
+            .computeMessageSize(1, transform_);
+        }
+        size += getUnknownFields().getSerializedSize();
+        memoizedSerializedSize = size;
+        return size;
+      }
+
+      private static final long serialVersionUID = 0L;
+      @java.lang.Override
+      protected java.lang.Object writeReplace()
+          throws java.io.ObjectStreamException {
+        return super.writeReplace();
+      }
+
+      public static skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance parseFrom(
+          skadistats.clarity.protobuf.ByteString data)
+          throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data);
+      }
+      public static skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance parseFrom(
+          skadistats.clarity.protobuf.ByteString data,
+          skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data, extensionRegistry);
+      }
+      public static skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance parseFrom(byte[] data)
+          throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data);
+      }
+      public static skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance parseFrom(
+          byte[] data,
+          skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data, extensionRegistry);
+      }
+      public static skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance parseFrom(java.io.InputStream input)
+          throws java.io.IOException {
+        return PARSER.parseFrom(input);
+      }
+      public static skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance parseFrom(
+          java.io.InputStream input,
+          skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        return PARSER.parseFrom(input, extensionRegistry);
+      }
+      public static skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance parseDelimitedFrom(java.io.InputStream input)
+          throws java.io.IOException {
+        return PARSER.parseDelimitedFrom(input);
+      }
+      public static skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance parseDelimitedFrom(
+          java.io.InputStream input,
+          skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        return PARSER.parseDelimitedFrom(input, extensionRegistry);
+      }
+      public static skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance parseFrom(
+          skadistats.clarity.protobuf.CodedInputStream input)
+          throws java.io.IOException {
+        return PARSER.parseFrom(input);
+      }
+      public static skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance parseFrom(
+          skadistats.clarity.protobuf.CodedInputStream input,
+          skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        return PARSER.parseFrom(input, extensionRegistry);
+      }
+
+      public static Builder newBuilder() { return Builder.create(); }
+      public Builder newBuilderForType() { return newBuilder(); }
+      public static Builder newBuilder(skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance prototype) {
+        return newBuilder().mergeFrom(prototype);
+      }
+      public Builder toBuilder() { return newBuilder(this); }
+
+      @java.lang.Override
+      protected Builder newBuilderForType(
+          skadistats.clarity.protobuf.GeneratedMessage.BuilderParent parent) {
+        Builder builder = new Builder(parent);
+        return builder;
+      }
+      /**
+       * Protobuf type {@code CUserMsg_ParticleManager.AddTransformedInstance}
+       */
+      public static final class Builder extends
+          skadistats.clarity.protobuf.GeneratedMessage.Builder<Builder> implements
+          // @@protoc_insertion_point(builder_implements:CUserMsg_ParticleManager.AddTransformedInstance)
+          skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstanceOrBuilder {
+        public static final skadistats.clarity.protobuf.Descriptors.Descriptor
+            getDescriptor() {
+          return skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.internal_static_CUserMsg_ParticleManager_AddTransformedInstance_descriptor;
+        }
+
+        protected skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
+            internalGetFieldAccessorTable() {
+          return skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.internal_static_CUserMsg_ParticleManager_AddTransformedInstance_fieldAccessorTable
+              .ensureFieldAccessorsInitialized(
+                  skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance.class, skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance.Builder.class);
+        }
+
+        // Construct using skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance.newBuilder()
+        private Builder() {
+          maybeForceBuilderInitialization();
+        }
+
+        private Builder(
+            skadistats.clarity.protobuf.GeneratedMessage.BuilderParent parent) {
+          super(parent);
+          maybeForceBuilderInitialization();
+        }
+        private void maybeForceBuilderInitialization() {
+          if (skadistats.clarity.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+            getTransformFieldBuilder();
+          }
+        }
+        private static Builder create() {
+          return new Builder();
+        }
+
+        public Builder clear() {
+          super.clear();
+          if (transformBuilder_ == null) {
+            transform_ = skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.CMsgTransform.getDefaultInstance();
+          } else {
+            transformBuilder_.clear();
+          }
+          bitField0_ = (bitField0_ & ~0x00000001);
+          return this;
+        }
+
+        public Builder clone() {
+          return create().mergeFrom(buildPartial());
+        }
+
+        public skadistats.clarity.protobuf.Descriptors.Descriptor
+            getDescriptorForType() {
+          return skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.internal_static_CUserMsg_ParticleManager_AddTransformedInstance_descriptor;
+        }
+
+        public skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance getDefaultInstanceForType() {
+          return skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance.getDefaultInstance();
+        }
+
+        public skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance build() {
+          skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance result = buildPartial();
+          if (!result.isInitialized()) {
+            throw newUninitializedMessageException(result);
+          }
+          return result;
+        }
+
+        public skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance buildPartial() {
+          skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance result = new skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance(this);
+          int from_bitField0_ = bitField0_;
+          int to_bitField0_ = 0;
+          if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+            to_bitField0_ |= 0x00000001;
+          }
+          if (transformBuilder_ == null) {
+            result.transform_ = transform_;
+          } else {
+            result.transform_ = transformBuilder_.build();
+          }
+          result.bitField0_ = to_bitField0_;
+          onBuilt();
+          return result;
+        }
+
+        public Builder mergeFrom(skadistats.clarity.protobuf.Message other) {
+          if (other instanceof skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance) {
+            return mergeFrom((skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance)other);
+          } else {
+            super.mergeFrom(other);
+            return this;
+          }
+        }
+
+        public Builder mergeFrom(skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance other) {
+          if (other == skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance.getDefaultInstance()) return this;
+          if (other.hasTransform()) {
+            mergeTransform(other.getTransform());
+          }
+          this.mergeUnknownFields(other.getUnknownFields());
+          return this;
+        }
+
+        public final boolean isInitialized() {
+          return true;
+        }
+
+        public Builder mergeFrom(
+            skadistats.clarity.protobuf.CodedInputStream input,
+            skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+            throws java.io.IOException {
+          skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance parsedMessage = null;
+          try {
+            parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          } catch (skadistats.clarity.protobuf.InvalidProtocolBufferException e) {
+            parsedMessage = (skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance) e.getUnfinishedMessage();
+            throw e;
+          } finally {
+            if (parsedMessage != null) {
+              mergeFrom(parsedMessage);
+            }
+          }
+          return this;
+        }
+        private int bitField0_;
+
+        private skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.CMsgTransform transform_ = skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.CMsgTransform.getDefaultInstance();
+        private skadistats.clarity.protobuf.SingleFieldBuilder<
+            skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.CMsgTransform, skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.CMsgTransform.Builder, skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.CMsgTransformOrBuilder> transformBuilder_;
+        /**
+         * <code>optional .CMsgTransform transform = 1;</code>
+         */
+        public boolean hasTransform() {
+          return ((bitField0_ & 0x00000001) == 0x00000001);
+        }
+        /**
+         * <code>optional .CMsgTransform transform = 1;</code>
+         */
+        public skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.CMsgTransform getTransform() {
+          if (transformBuilder_ == null) {
+            return transform_;
+          } else {
+            return transformBuilder_.getMessage();
+          }
+        }
+        /**
+         * <code>optional .CMsgTransform transform = 1;</code>
+         */
+        public Builder setTransform(skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.CMsgTransform value) {
+          if (transformBuilder_ == null) {
+            if (value == null) {
+              throw new NullPointerException();
+            }
+            transform_ = value;
+            onChanged();
+          } else {
+            transformBuilder_.setMessage(value);
+          }
+          bitField0_ |= 0x00000001;
+          return this;
+        }
+        /**
+         * <code>optional .CMsgTransform transform = 1;</code>
+         */
+        public Builder setTransform(
+            skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.CMsgTransform.Builder builderForValue) {
+          if (transformBuilder_ == null) {
+            transform_ = builderForValue.build();
+            onChanged();
+          } else {
+            transformBuilder_.setMessage(builderForValue.build());
+          }
+          bitField0_ |= 0x00000001;
+          return this;
+        }
+        /**
+         * <code>optional .CMsgTransform transform = 1;</code>
+         */
+        public Builder mergeTransform(skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.CMsgTransform value) {
+          if (transformBuilder_ == null) {
+            if (((bitField0_ & 0x00000001) == 0x00000001) &&
+                transform_ != skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.CMsgTransform.getDefaultInstance()) {
+              transform_ =
+                skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.CMsgTransform.newBuilder(transform_).mergeFrom(value).buildPartial();
+            } else {
+              transform_ = value;
+            }
+            onChanged();
+          } else {
+            transformBuilder_.mergeFrom(value);
+          }
+          bitField0_ |= 0x00000001;
+          return this;
+        }
+        /**
+         * <code>optional .CMsgTransform transform = 1;</code>
+         */
+        public Builder clearTransform() {
+          if (transformBuilder_ == null) {
+            transform_ = skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.CMsgTransform.getDefaultInstance();
+            onChanged();
+          } else {
+            transformBuilder_.clear();
+          }
+          bitField0_ = (bitField0_ & ~0x00000001);
+          return this;
+        }
+        /**
+         * <code>optional .CMsgTransform transform = 1;</code>
+         */
+        public skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.CMsgTransform.Builder getTransformBuilder() {
+          bitField0_ |= 0x00000001;
+          onChanged();
+          return getTransformFieldBuilder().getBuilder();
+        }
+        /**
+         * <code>optional .CMsgTransform transform = 1;</code>
+         */
+        public skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.CMsgTransformOrBuilder getTransformOrBuilder() {
+          if (transformBuilder_ != null) {
+            return transformBuilder_.getMessageOrBuilder();
+          } else {
+            return transform_;
+          }
+        }
+        /**
+         * <code>optional .CMsgTransform transform = 1;</code>
+         */
+        private skadistats.clarity.protobuf.SingleFieldBuilder<
+            skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.CMsgTransform, skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.CMsgTransform.Builder, skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.CMsgTransformOrBuilder> 
+            getTransformFieldBuilder() {
+          if (transformBuilder_ == null) {
+            transformBuilder_ = new skadistats.clarity.protobuf.SingleFieldBuilder<
+                skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.CMsgTransform, skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.CMsgTransform.Builder, skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.CMsgTransformOrBuilder>(
+                    getTransform(),
+                    getParentForChildren(),
+                    isClean());
+            transform_ = null;
+          }
+          return transformBuilder_;
+        }
+
+        // @@protoc_insertion_point(builder_scope:CUserMsg_ParticleManager.AddTransformedInstance)
+      }
+
+      static {
+        defaultInstance = new AddTransformedInstance(true);
+        defaultInstance.initFields();
+      }
+
+      // @@protoc_insertion_point(class_scope:CUserMsg_ParticleManager.AddTransformedInstance)
     }
 
     public interface ReleaseParticleIndexOrBuilder extends
@@ -14654,6 +15786,15 @@ public final class DemoUserMessages {
        */
       skadistats.clarity.protobuf.ByteString
           getTextBytes();
+
+      /**
+       * <code>optional bool localize = 2;</code>
+       */
+      boolean hasLocalize();
+      /**
+       * <code>optional bool localize = 2;</code>
+       */
+      boolean getLocalize();
     }
     /**
      * Protobuf type {@code CUserMsg_ParticleManager.SetParticleText}
@@ -14711,6 +15852,11 @@ public final class DemoUserMessages {
                 skadistats.clarity.protobuf.ByteString bs = input.readBytes();
                 bitField0_ |= 0x00000001;
                 text_ = bs;
+                break;
+              }
+              case 16: {
+                bitField0_ |= 0x00000002;
+                localize_ = input.readBool();
                 break;
               }
             }
@@ -14795,8 +15941,24 @@ public final class DemoUserMessages {
         }
       }
 
+      public static final int LOCALIZE_FIELD_NUMBER = 2;
+      private boolean localize_;
+      /**
+       * <code>optional bool localize = 2;</code>
+       */
+      public boolean hasLocalize() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>optional bool localize = 2;</code>
+       */
+      public boolean getLocalize() {
+        return localize_;
+      }
+
       private void initFields() {
         text_ = "";
+        localize_ = false;
       }
       private byte memoizedIsInitialized = -1;
       public final boolean isInitialized() {
@@ -14814,6 +15976,9 @@ public final class DemoUserMessages {
         if (((bitField0_ & 0x00000001) == 0x00000001)) {
           output.writeBytes(1, getTextBytes());
         }
+        if (((bitField0_ & 0x00000002) == 0x00000002)) {
+          output.writeBool(2, localize_);
+        }
         getUnknownFields().writeTo(output);
       }
 
@@ -14826,6 +15991,10 @@ public final class DemoUserMessages {
         if (((bitField0_ & 0x00000001) == 0x00000001)) {
           size += skadistats.clarity.protobuf.CodedOutputStream
             .computeBytesSize(1, getTextBytes());
+        }
+        if (((bitField0_ & 0x00000002) == 0x00000002)) {
+          size += skadistats.clarity.protobuf.CodedOutputStream
+            .computeBoolSize(2, localize_);
         }
         size += getUnknownFields().getSerializedSize();
         memoizedSerializedSize = size;
@@ -14946,6 +16115,8 @@ public final class DemoUserMessages {
           super.clear();
           text_ = "";
           bitField0_ = (bitField0_ & ~0x00000001);
+          localize_ = false;
+          bitField0_ = (bitField0_ & ~0x00000002);
           return this;
         }
 
@@ -14978,6 +16149,10 @@ public final class DemoUserMessages {
             to_bitField0_ |= 0x00000001;
           }
           result.text_ = text_;
+          if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+            to_bitField0_ |= 0x00000002;
+          }
+          result.localize_ = localize_;
           result.bitField0_ = to_bitField0_;
           onBuilt();
           return result;
@@ -14998,6 +16173,9 @@ public final class DemoUserMessages {
             bitField0_ |= 0x00000001;
             text_ = other.text_;
             onChanged();
+          }
+          if (other.hasLocalize()) {
+            setLocalize(other.getLocalize());
           }
           this.mergeUnknownFields(other.getUnknownFields());
           return this;
@@ -15098,6 +16276,38 @@ public final class DemoUserMessages {
   }
   bitField0_ |= 0x00000001;
           text_ = value;
+          onChanged();
+          return this;
+        }
+
+        private boolean localize_ ;
+        /**
+         * <code>optional bool localize = 2;</code>
+         */
+        public boolean hasLocalize() {
+          return ((bitField0_ & 0x00000002) == 0x00000002);
+        }
+        /**
+         * <code>optional bool localize = 2;</code>
+         */
+        public boolean getLocalize() {
+          return localize_;
+        }
+        /**
+         * <code>optional bool localize = 2;</code>
+         */
+        public Builder setLocalize(boolean value) {
+          bitField0_ |= 0x00000002;
+          localize_ = value;
+          onChanged();
+          return this;
+        }
+        /**
+         * <code>optional bool localize = 2;</code>
+         */
+        public Builder clearLocalize() {
+          bitField0_ = (bitField0_ & ~0x00000002);
+          localize_ = false;
           onChanged();
           return this;
         }
@@ -23493,6 +24703,15 @@ public final class DemoUserMessages {
        * <code>optional uint32 max_particle_count = 3;</code>
        */
       int getMaxParticleCount();
+
+      /**
+       * <code>optional bool reuse_existing_sims = 4;</code>
+       */
+      boolean hasReuseExistingSims();
+      /**
+       * <code>optional bool reuse_existing_sims = 4;</code>
+       */
+      boolean getReuseExistingSims();
     }
     /**
      * Protobuf type {@code CUserMsg_ParticleManager.CreatePhysicsSim}
@@ -23560,6 +24779,11 @@ public final class DemoUserMessages {
               case 24: {
                 bitField0_ |= 0x00000004;
                 maxParticleCount_ = input.readUInt32();
+                break;
+              }
+              case 32: {
+                bitField0_ |= 0x00000008;
+                reuseExistingSims_ = input.readBool();
                 break;
               }
             }
@@ -23674,10 +24898,26 @@ public final class DemoUserMessages {
         return maxParticleCount_;
       }
 
+      public static final int REUSE_EXISTING_SIMS_FIELD_NUMBER = 4;
+      private boolean reuseExistingSims_;
+      /**
+       * <code>optional bool reuse_existing_sims = 4;</code>
+       */
+      public boolean hasReuseExistingSims() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      /**
+       * <code>optional bool reuse_existing_sims = 4;</code>
+       */
+      public boolean getReuseExistingSims() {
+        return reuseExistingSims_;
+      }
+
       private void initFields() {
         propGroupName_ = "";
         useHighQualitySimulation_ = false;
         maxParticleCount_ = 0;
+        reuseExistingSims_ = false;
       }
       private byte memoizedIsInitialized = -1;
       public final boolean isInitialized() {
@@ -23701,6 +24941,9 @@ public final class DemoUserMessages {
         if (((bitField0_ & 0x00000004) == 0x00000004)) {
           output.writeUInt32(3, maxParticleCount_);
         }
+        if (((bitField0_ & 0x00000008) == 0x00000008)) {
+          output.writeBool(4, reuseExistingSims_);
+        }
         getUnknownFields().writeTo(output);
       }
 
@@ -23721,6 +24964,10 @@ public final class DemoUserMessages {
         if (((bitField0_ & 0x00000004) == 0x00000004)) {
           size += skadistats.clarity.protobuf.CodedOutputStream
             .computeUInt32Size(3, maxParticleCount_);
+        }
+        if (((bitField0_ & 0x00000008) == 0x00000008)) {
+          size += skadistats.clarity.protobuf.CodedOutputStream
+            .computeBoolSize(4, reuseExistingSims_);
         }
         size += getUnknownFields().getSerializedSize();
         memoizedSerializedSize = size;
@@ -23845,6 +25092,8 @@ public final class DemoUserMessages {
           bitField0_ = (bitField0_ & ~0x00000002);
           maxParticleCount_ = 0;
           bitField0_ = (bitField0_ & ~0x00000004);
+          reuseExistingSims_ = false;
+          bitField0_ = (bitField0_ & ~0x00000008);
           return this;
         }
 
@@ -23885,6 +25134,10 @@ public final class DemoUserMessages {
             to_bitField0_ |= 0x00000004;
           }
           result.maxParticleCount_ = maxParticleCount_;
+          if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+            to_bitField0_ |= 0x00000008;
+          }
+          result.reuseExistingSims_ = reuseExistingSims_;
           result.bitField0_ = to_bitField0_;
           onBuilt();
           return result;
@@ -23911,6 +25164,9 @@ public final class DemoUserMessages {
           }
           if (other.hasMaxParticleCount()) {
             setMaxParticleCount(other.getMaxParticleCount());
+          }
+          if (other.hasReuseExistingSims()) {
+            setReuseExistingSims(other.getReuseExistingSims());
           }
           this.mergeUnknownFields(other.getUnknownFields());
           return this;
@@ -24075,6 +25331,38 @@ public final class DemoUserMessages {
         public Builder clearMaxParticleCount() {
           bitField0_ = (bitField0_ & ~0x00000004);
           maxParticleCount_ = 0;
+          onChanged();
+          return this;
+        }
+
+        private boolean reuseExistingSims_ ;
+        /**
+         * <code>optional bool reuse_existing_sims = 4;</code>
+         */
+        public boolean hasReuseExistingSims() {
+          return ((bitField0_ & 0x00000008) == 0x00000008);
+        }
+        /**
+         * <code>optional bool reuse_existing_sims = 4;</code>
+         */
+        public boolean getReuseExistingSims() {
+          return reuseExistingSims_;
+        }
+        /**
+         * <code>optional bool reuse_existing_sims = 4;</code>
+         */
+        public Builder setReuseExistingSims(boolean value) {
+          bitField0_ |= 0x00000008;
+          reuseExistingSims_ = value;
+          onChanged();
+          return this;
+        }
+        /**
+         * <code>optional bool reuse_existing_sims = 4;</code>
+         */
+        public Builder clearReuseExistingSims() {
+          bitField0_ = (bitField0_ & ~0x00000008);
+          reuseExistingSims_ = false;
           onChanged();
           return this;
         }
@@ -32033,6 +33321,48 @@ public final class DemoUserMessages {
       return setOverrideTexture_;
     }
 
+    public static final int SET_CONTROL_POINT_CLIENT_SNAPSHOT_FIELD_NUMBER = 45;
+    private skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot setControlPointClientSnapshot_;
+    /**
+     * <code>optional .CUserMsg_ParticleManager.SetControlPointClientSnapshot set_control_point_client_snapshot = 45;</code>
+     */
+    public boolean hasSetControlPointClientSnapshot() {
+      return ((bitField1_ & 0x00000800) == 0x00000800);
+    }
+    /**
+     * <code>optional .CUserMsg_ParticleManager.SetControlPointClientSnapshot set_control_point_client_snapshot = 45;</code>
+     */
+    public skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot getSetControlPointClientSnapshot() {
+      return setControlPointClientSnapshot_;
+    }
+    /**
+     * <code>optional .CUserMsg_ParticleManager.SetControlPointClientSnapshot set_control_point_client_snapshot = 45;</code>
+     */
+    public skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshotOrBuilder getSetControlPointClientSnapshotOrBuilder() {
+      return setControlPointClientSnapshot_;
+    }
+
+    public static final int ADD_TRANSFORMED_INSTANCE_FIELD_NUMBER = 46;
+    private skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance addTransformedInstance_;
+    /**
+     * <code>optional .CUserMsg_ParticleManager.AddTransformedInstance add_transformed_instance = 46;</code>
+     */
+    public boolean hasAddTransformedInstance() {
+      return ((bitField1_ & 0x00001000) == 0x00001000);
+    }
+    /**
+     * <code>optional .CUserMsg_ParticleManager.AddTransformedInstance add_transformed_instance = 46;</code>
+     */
+    public skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance getAddTransformedInstance() {
+      return addTransformedInstance_;
+    }
+    /**
+     * <code>optional .CUserMsg_ParticleManager.AddTransformedInstance add_transformed_instance = 46;</code>
+     */
+    public skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstanceOrBuilder getAddTransformedInstanceOrBuilder() {
+      return addTransformedInstance_;
+    }
+
     private void initFields() {
       type_ = skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.PARTICLE_MESSAGE.GAME_PARTICLE_MANAGER_EVENT_CREATE;
       index_ = 0;
@@ -32077,6 +33407,8 @@ public final class DemoUserMessages {
       removeFan_ = skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.RemoveFan.getDefaultInstance();
       createSmokeGrid_ = skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.CreateSmokeGrid.getDefaultInstance();
       setOverrideTexture_ = skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetOverrideTexture.getDefaultInstance();
+      setControlPointClientSnapshot_ = skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot.getDefaultInstance();
+      addTransformedInstance_ = skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance.getDefaultInstance();
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -32234,6 +33566,12 @@ public final class DemoUserMessages {
       }
       if (((bitField1_ & 0x00000400) == 0x00000400)) {
         output.writeMessage(44, setOverrideTexture_);
+      }
+      if (((bitField1_ & 0x00000800) == 0x00000800)) {
+        output.writeMessage(45, setControlPointClientSnapshot_);
+      }
+      if (((bitField1_ & 0x00001000) == 0x00001000)) {
+        output.writeMessage(46, addTransformedInstance_);
       }
       extensionWriter.writeUntil(202, output);
       getUnknownFields().writeTo(output);
@@ -32417,6 +33755,14 @@ public final class DemoUserMessages {
         size += skadistats.clarity.protobuf.CodedOutputStream
           .computeMessageSize(44, setOverrideTexture_);
       }
+      if (((bitField1_ & 0x00000800) == 0x00000800)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeMessageSize(45, setControlPointClientSnapshot_);
+      }
+      if (((bitField1_ & 0x00001000) == 0x00001000)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeMessageSize(46, addTransformedInstance_);
+      }
       size += extensionsSerializedSize();
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -32569,6 +33915,8 @@ public final class DemoUserMessages {
           getRemoveFanFieldBuilder();
           getCreateSmokeGridFieldBuilder();
           getSetOverrideTextureFieldBuilder();
+          getSetControlPointClientSnapshotFieldBuilder();
+          getAddTransformedInstanceFieldBuilder();
         }
       }
       private static Builder create() {
@@ -32827,6 +34175,18 @@ public final class DemoUserMessages {
           setOverrideTextureBuilder_.clear();
         }
         bitField1_ = (bitField1_ & ~0x00000400);
+        if (setControlPointClientSnapshotBuilder_ == null) {
+          setControlPointClientSnapshot_ = skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot.getDefaultInstance();
+        } else {
+          setControlPointClientSnapshotBuilder_.clear();
+        }
+        bitField1_ = (bitField1_ & ~0x00000800);
+        if (addTransformedInstanceBuilder_ == null) {
+          addTransformedInstance_ = skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance.getDefaultInstance();
+        } else {
+          addTransformedInstanceBuilder_.clear();
+        }
+        bitField1_ = (bitField1_ & ~0x00001000);
         return this;
       }
 
@@ -33193,6 +34553,22 @@ public final class DemoUserMessages {
         } else {
           result.setOverrideTexture_ = setOverrideTextureBuilder_.build();
         }
+        if (((from_bitField1_ & 0x00000800) == 0x00000800)) {
+          to_bitField1_ |= 0x00000800;
+        }
+        if (setControlPointClientSnapshotBuilder_ == null) {
+          result.setControlPointClientSnapshot_ = setControlPointClientSnapshot_;
+        } else {
+          result.setControlPointClientSnapshot_ = setControlPointClientSnapshotBuilder_.build();
+        }
+        if (((from_bitField1_ & 0x00001000) == 0x00001000)) {
+          to_bitField1_ |= 0x00001000;
+        }
+        if (addTransformedInstanceBuilder_ == null) {
+          result.addTransformedInstance_ = addTransformedInstance_;
+        } else {
+          result.addTransformedInstance_ = addTransformedInstanceBuilder_.build();
+        }
         result.bitField0_ = to_bitField0_;
         result.bitField1_ = to_bitField1_;
         onBuilt();
@@ -33338,6 +34714,12 @@ public final class DemoUserMessages {
         }
         if (other.hasSetOverrideTexture()) {
           mergeSetOverrideTexture(other.getSetOverrideTexture());
+        }
+        if (other.hasSetControlPointClientSnapshot()) {
+          mergeSetControlPointClientSnapshot(other.getSetControlPointClientSnapshot());
+        }
+        if (other.hasAddTransformedInstance()) {
+          mergeAddTransformedInstance(other.getAddTransformedInstance());
         }
         this.mergeExtensionFields(other);
         this.mergeUnknownFields(other.getUnknownFields());
@@ -38203,6 +39585,238 @@ public final class DemoUserMessages {
         return setOverrideTextureBuilder_;
       }
 
+      private skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot setControlPointClientSnapshot_ = skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot.getDefaultInstance();
+      private skadistats.clarity.protobuf.SingleFieldBuilder<
+          skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot, skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot.Builder, skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshotOrBuilder> setControlPointClientSnapshotBuilder_;
+      /**
+       * <code>optional .CUserMsg_ParticleManager.SetControlPointClientSnapshot set_control_point_client_snapshot = 45;</code>
+       */
+      public boolean hasSetControlPointClientSnapshot() {
+        return ((bitField1_ & 0x00000800) == 0x00000800);
+      }
+      /**
+       * <code>optional .CUserMsg_ParticleManager.SetControlPointClientSnapshot set_control_point_client_snapshot = 45;</code>
+       */
+      public skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot getSetControlPointClientSnapshot() {
+        if (setControlPointClientSnapshotBuilder_ == null) {
+          return setControlPointClientSnapshot_;
+        } else {
+          return setControlPointClientSnapshotBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>optional .CUserMsg_ParticleManager.SetControlPointClientSnapshot set_control_point_client_snapshot = 45;</code>
+       */
+      public Builder setSetControlPointClientSnapshot(skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot value) {
+        if (setControlPointClientSnapshotBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          setControlPointClientSnapshot_ = value;
+          onChanged();
+        } else {
+          setControlPointClientSnapshotBuilder_.setMessage(value);
+        }
+        bitField1_ |= 0x00000800;
+        return this;
+      }
+      /**
+       * <code>optional .CUserMsg_ParticleManager.SetControlPointClientSnapshot set_control_point_client_snapshot = 45;</code>
+       */
+      public Builder setSetControlPointClientSnapshot(
+          skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot.Builder builderForValue) {
+        if (setControlPointClientSnapshotBuilder_ == null) {
+          setControlPointClientSnapshot_ = builderForValue.build();
+          onChanged();
+        } else {
+          setControlPointClientSnapshotBuilder_.setMessage(builderForValue.build());
+        }
+        bitField1_ |= 0x00000800;
+        return this;
+      }
+      /**
+       * <code>optional .CUserMsg_ParticleManager.SetControlPointClientSnapshot set_control_point_client_snapshot = 45;</code>
+       */
+      public Builder mergeSetControlPointClientSnapshot(skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot value) {
+        if (setControlPointClientSnapshotBuilder_ == null) {
+          if (((bitField1_ & 0x00000800) == 0x00000800) &&
+              setControlPointClientSnapshot_ != skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot.getDefaultInstance()) {
+            setControlPointClientSnapshot_ =
+              skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot.newBuilder(setControlPointClientSnapshot_).mergeFrom(value).buildPartial();
+          } else {
+            setControlPointClientSnapshot_ = value;
+          }
+          onChanged();
+        } else {
+          setControlPointClientSnapshotBuilder_.mergeFrom(value);
+        }
+        bitField1_ |= 0x00000800;
+        return this;
+      }
+      /**
+       * <code>optional .CUserMsg_ParticleManager.SetControlPointClientSnapshot set_control_point_client_snapshot = 45;</code>
+       */
+      public Builder clearSetControlPointClientSnapshot() {
+        if (setControlPointClientSnapshotBuilder_ == null) {
+          setControlPointClientSnapshot_ = skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot.getDefaultInstance();
+          onChanged();
+        } else {
+          setControlPointClientSnapshotBuilder_.clear();
+        }
+        bitField1_ = (bitField1_ & ~0x00000800);
+        return this;
+      }
+      /**
+       * <code>optional .CUserMsg_ParticleManager.SetControlPointClientSnapshot set_control_point_client_snapshot = 45;</code>
+       */
+      public skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot.Builder getSetControlPointClientSnapshotBuilder() {
+        bitField1_ |= 0x00000800;
+        onChanged();
+        return getSetControlPointClientSnapshotFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>optional .CUserMsg_ParticleManager.SetControlPointClientSnapshot set_control_point_client_snapshot = 45;</code>
+       */
+      public skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshotOrBuilder getSetControlPointClientSnapshotOrBuilder() {
+        if (setControlPointClientSnapshotBuilder_ != null) {
+          return setControlPointClientSnapshotBuilder_.getMessageOrBuilder();
+        } else {
+          return setControlPointClientSnapshot_;
+        }
+      }
+      /**
+       * <code>optional .CUserMsg_ParticleManager.SetControlPointClientSnapshot set_control_point_client_snapshot = 45;</code>
+       */
+      private skadistats.clarity.protobuf.SingleFieldBuilder<
+          skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot, skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot.Builder, skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshotOrBuilder> 
+          getSetControlPointClientSnapshotFieldBuilder() {
+        if (setControlPointClientSnapshotBuilder_ == null) {
+          setControlPointClientSnapshotBuilder_ = new skadistats.clarity.protobuf.SingleFieldBuilder<
+              skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot, skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshot.Builder, skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.SetControlPointClientSnapshotOrBuilder>(
+                  getSetControlPointClientSnapshot(),
+                  getParentForChildren(),
+                  isClean());
+          setControlPointClientSnapshot_ = null;
+        }
+        return setControlPointClientSnapshotBuilder_;
+      }
+
+      private skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance addTransformedInstance_ = skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance.getDefaultInstance();
+      private skadistats.clarity.protobuf.SingleFieldBuilder<
+          skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance, skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance.Builder, skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstanceOrBuilder> addTransformedInstanceBuilder_;
+      /**
+       * <code>optional .CUserMsg_ParticleManager.AddTransformedInstance add_transformed_instance = 46;</code>
+       */
+      public boolean hasAddTransformedInstance() {
+        return ((bitField1_ & 0x00001000) == 0x00001000);
+      }
+      /**
+       * <code>optional .CUserMsg_ParticleManager.AddTransformedInstance add_transformed_instance = 46;</code>
+       */
+      public skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance getAddTransformedInstance() {
+        if (addTransformedInstanceBuilder_ == null) {
+          return addTransformedInstance_;
+        } else {
+          return addTransformedInstanceBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>optional .CUserMsg_ParticleManager.AddTransformedInstance add_transformed_instance = 46;</code>
+       */
+      public Builder setAddTransformedInstance(skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance value) {
+        if (addTransformedInstanceBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          addTransformedInstance_ = value;
+          onChanged();
+        } else {
+          addTransformedInstanceBuilder_.setMessage(value);
+        }
+        bitField1_ |= 0x00001000;
+        return this;
+      }
+      /**
+       * <code>optional .CUserMsg_ParticleManager.AddTransformedInstance add_transformed_instance = 46;</code>
+       */
+      public Builder setAddTransformedInstance(
+          skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance.Builder builderForValue) {
+        if (addTransformedInstanceBuilder_ == null) {
+          addTransformedInstance_ = builderForValue.build();
+          onChanged();
+        } else {
+          addTransformedInstanceBuilder_.setMessage(builderForValue.build());
+        }
+        bitField1_ |= 0x00001000;
+        return this;
+      }
+      /**
+       * <code>optional .CUserMsg_ParticleManager.AddTransformedInstance add_transformed_instance = 46;</code>
+       */
+      public Builder mergeAddTransformedInstance(skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance value) {
+        if (addTransformedInstanceBuilder_ == null) {
+          if (((bitField1_ & 0x00001000) == 0x00001000) &&
+              addTransformedInstance_ != skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance.getDefaultInstance()) {
+            addTransformedInstance_ =
+              skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance.newBuilder(addTransformedInstance_).mergeFrom(value).buildPartial();
+          } else {
+            addTransformedInstance_ = value;
+          }
+          onChanged();
+        } else {
+          addTransformedInstanceBuilder_.mergeFrom(value);
+        }
+        bitField1_ |= 0x00001000;
+        return this;
+      }
+      /**
+       * <code>optional .CUserMsg_ParticleManager.AddTransformedInstance add_transformed_instance = 46;</code>
+       */
+      public Builder clearAddTransformedInstance() {
+        if (addTransformedInstanceBuilder_ == null) {
+          addTransformedInstance_ = skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance.getDefaultInstance();
+          onChanged();
+        } else {
+          addTransformedInstanceBuilder_.clear();
+        }
+        bitField1_ = (bitField1_ & ~0x00001000);
+        return this;
+      }
+      /**
+       * <code>optional .CUserMsg_ParticleManager.AddTransformedInstance add_transformed_instance = 46;</code>
+       */
+      public skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance.Builder getAddTransformedInstanceBuilder() {
+        bitField1_ |= 0x00001000;
+        onChanged();
+        return getAddTransformedInstanceFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>optional .CUserMsg_ParticleManager.AddTransformedInstance add_transformed_instance = 46;</code>
+       */
+      public skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstanceOrBuilder getAddTransformedInstanceOrBuilder() {
+        if (addTransformedInstanceBuilder_ != null) {
+          return addTransformedInstanceBuilder_.getMessageOrBuilder();
+        } else {
+          return addTransformedInstance_;
+        }
+      }
+      /**
+       * <code>optional .CUserMsg_ParticleManager.AddTransformedInstance add_transformed_instance = 46;</code>
+       */
+      private skadistats.clarity.protobuf.SingleFieldBuilder<
+          skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance, skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance.Builder, skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstanceOrBuilder> 
+          getAddTransformedInstanceFieldBuilder() {
+        if (addTransformedInstanceBuilder_ == null) {
+          addTransformedInstanceBuilder_ = new skadistats.clarity.protobuf.SingleFieldBuilder<
+              skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance, skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstance.Builder, skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.CUserMsg_ParticleManager.AddTransformedInstanceOrBuilder>(
+                  getAddTransformedInstance(),
+                  getParentForChildren(),
+                  isClean());
+          addTransformedInstance_ = null;
+        }
+        return addTransformedInstanceBuilder_;
+      }
+
       // @@protoc_insertion_point(builder_scope:CUserMsg_ParticleManager)
     }
 
@@ -38219,6 +39833,16 @@ public final class DemoUserMessages {
   private static
     skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_CUserMsg_ParticleManager_fieldAccessorTable;
+  private static final skadistats.clarity.protobuf.Descriptors.Descriptor
+    internal_static_CUserMsg_ParticleManager_SetControlPointClientSnapshot_descriptor;
+  private static
+    skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_CUserMsg_ParticleManager_SetControlPointClientSnapshot_fieldAccessorTable;
+  private static final skadistats.clarity.protobuf.Descriptors.Descriptor
+    internal_static_CUserMsg_ParticleManager_AddTransformedInstance_descriptor;
+  private static
+    skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_CUserMsg_ParticleManager_AddTransformedInstance_fieldAccessorTable;
   private static final skadistats.clarity.protobuf.Descriptors.Descriptor
     internal_static_CUserMsg_ParticleManager_ReleaseParticleIndex_descriptor;
   private static
@@ -38455,7 +40079,7 @@ public final class DemoUserMessages {
     java.lang.String[] descriptorData = {
       "\n\027usermessages-demo.proto\032\035networkbasety" +
       "pes-common.proto\032\033networkbasetypes-demo." +
-      "proto\"\210?\n\030CUserMsg_ParticleManager\022C\n\004ty" +
+      "proto\"\374A\n\030CUserMsg_ParticleManager\022C\n\004ty" +
       "pe\030\001 \002(\0162\021.PARTICLE_MESSAGE:\"GAME_PARTIC" +
       "LE_MANAGER_EVENT_CREATE\022\r\n\005index\030\002 \002(\r\022N" +
       "\n\026release_particle_index\030\003 \001(\0132..CUserMs" +
@@ -38540,178 +40164,191 @@ public final class DemoUserMessages {
       "\0132).CUserMsg_ParticleManager.CreateSmoke" +
       "Grid\022J\n\024set_override_texture\030, \001(\0132,.CUs" +
       "erMsg_ParticleManager.SetOverrideTexture" +
-      "\032\026\n\024ReleaseParticleIndex\032\276\002\n\016CreateParti" +
-      "cle\022\033\n\023particle_name_index\030\001 \001(\006\022\023\n\013atta" +
-      "ch_type\030\002 \001(\005\022\037\n\rentity_handle\030\003 \001(\r:\01016",
-      "777215\022-\n\033entity_handle_for_modifiers\030\004 " +
-      "\001(\r:\01016777215\022\035\n\025apply_voice_ban_rules\030\005" +
-      " \001(\010\022\025\n\rteam_behavior\030\006 \001(\005\022#\n\033control_p" +
-      "oint_configuration\030\007 \001(\t\022\017\n\007cluster\030\010 \001(" +
-      "\010\022\023\n\013endcap_time\030\t \001(\002\022)\n\024aggregation_po" +
-      "sition\030\n \001(\0132\013.CMsgVector\032.\n\017DestroyPart" +
-      "icle\022\033\n\023destroy_immediately\030\001 \001(\010\032X\n\030Des" +
-      "troyParticleInvolving\022\033\n\023destroy_immedia" +
-      "tely\030\001 \001(\010\022\037\n\rentity_handle\030\003 \001(\r:\01016777" +
-      "215\032\206\001\n\024DestroyParticleNamed\022\033\n\023particle",
-      "_name_index\030\001 \001(\006\022\037\n\rentity_handle\030\002 \001(\r" +
-      ":\01016777215\022\033\n\023destroy_immediately\030\003 \001(\010\022" +
-      "\023\n\013play_endcap\030\004 \001(\010\032O\n\027UpdateParticle_O" +
-      "BSOLETE\022\025\n\rcontrol_point\030\001 \001(\005\022\035\n\010positi" +
-      "on\030\002 \001(\0132\013.CMsgVector\032Q\n\032UpdateParticleF" +
-      "wd_OBSOLETE\022\025\n\rcontrol_point\030\001 \001(\005\022\034\n\007fo" +
-      "rward\030\002 \001(\0132\013.CMsgVector\032\257\001\n\035UpdateParti" +
-      "cleOrient_OBSOLETE\022\025\n\rcontrol_point\030\001 \001(" +
-      "\005\022\034\n\007forward\030\002 \001(\0132\013.CMsgVector\022%\n\020depre" +
-      "cated_right\030\003 \001(\0132\013.CMsgVector\022\027\n\002up\030\004 \001",
-      "(\0132\013.CMsgVector\022\031\n\004left\030\005 \001(\0132\013.CMsgVect" +
-      "or\032\225\001\n\027UpdateParticleTransform\022\025\n\rcontro" +
-      "l_point\030\001 \001(\005\022\035\n\010position\030\002 \001(\0132\013.CMsgVe" +
-      "ctor\022$\n\013orientation\030\003 \001(\0132\017.CMsgQuaterni" +
-      "on\022\036\n\026interpolation_interval\030\004 \001(\002\032N\n\026Up" +
-      "dateParticleFallback\022\025\n\rcontrol_point\030\001 " +
-      "\001(\005\022\035\n\010position\030\002 \001(\0132\013.CMsgVector\032t\n\024Up" +
-      "dateParticleOffset\022\025\n\rcontrol_point\030\001 \001(" +
-      "\005\022\"\n\rorigin_offset\030\002 \001(\0132\013.CMsgVector\022!\n" +
-      "\014angle_offset\030\003 \001(\0132\013.CMsgQAngle\032\201\002\n\021Upd",
-      "ateParticleEnt\022\025\n\rcontrol_point\030\001 \001(\005\022\037\n" +
-      "\rentity_handle\030\002 \001(\r:\01016777215\022\023\n\013attach" +
-      "_type\030\003 \001(\005\022\022\n\nattachment\030\004 \001(\005\022&\n\021fallb" +
-      "ack_position\030\005 \001(\0132\013.CMsgVector\022\031\n\021inclu" +
-      "de_wearables\030\006 \001(\010\022$\n\017offset_position\030\007 " +
-      "\001(\0132\013.CMsgVector\022\"\n\roffset_angles\030\010 \001(\0132" +
-      "\013.CMsgQAngle\032J\n\027UpdateParticleSetFrozen\022" +
-      "\022\n\nset_frozen\030\001 \001(\010\022\033\n\023transition_durati" +
-      "on\030\002 \001(\002\032/\n\030UpdateParticleShouldDraw\022\023\n\013" +
-      "should_draw\030\001 \001(\010\032o\n\034ChangeControlPointA",
-      "ttachment\022\026\n\016attachment_old\030\001 \001(\005\022\026\n\016att" +
-      "achment_new\030\002 \001(\005\022\037\n\rentity_handle\030\003 \001(\r" +
-      ":\01016777215\032V\n\024UpdateEntityPosition\022\037\n\ren" +
-      "tity_handle\030\001 \001(\r:\01016777215\022\035\n\010position\030" +
-      "\002 \001(\0132\013.CMsgVector\032e\n\030SetParticleFoWProp" +
-      "erties\022\031\n\021fow_control_point\030\001 \001(\005\022\032\n\022fow" +
-      "_control_point2\030\002 \001(\005\022\022\n\nfow_radius\030\003 \001(" +
-      "\002\032.\n\031SetParticleShouldCheckFoW\022\021\n\tcheck_" +
-      "fow\030\001 \001(\010\032A\n\024SetControlPointModel\022\025\n\rcon" +
-      "trol_point\030\001 \001(\005\022\022\n\nmodel_name\030\002 \001(\t\032G\n\027",
-      "SetControlPointSnapshot\022\025\n\rcontrol_point" +
-      "\030\001 \001(\005\022\025\n\rsnapshot_name\030\002 \001(\t\032\037\n\017SetPart" +
-      "icleText\022\014\n\004text\030\001 \001(\t\032C\n\023SetTextureAttr" +
-      "ibute\022\026\n\016attribute_name\030\001 \001(\t\022\024\n\014texture" +
-      "_name\030\002 \001(\t\032/\n\031SetSceneObjectGenericFlag" +
-      "\022\022\n\nflag_value\030\001 \001(\010\0329\n\032SetSceneObjectTi" +
-      "ntAndDesat\022\014\n\004tint\030\001 \001(\007\022\r\n\005desat\030\002 \001(\002\032" +
-      "*\n\022ParticleSkipToTime\022\024\n\014skip_to_time\030\001 " +
-      "\001(\002\032\'\n\021ParticleCanFreeze\022\022\n\ncan_freeze\030\001" +
-      " \001(\010\032F\n ParticleFreezeTransitionOverride",
-      "\022\"\n\032freeze_transition_override\030\001 \001(\002\032k\n\027" +
-      "FreezeParticleInvolving\022\022\n\nset_frozen\030\001 " +
-      "\001(\010\022\033\n\023transition_duration\030\002 \001(\002\022\037\n\renti" +
-      "ty_handle\030\003 \001(\r:\01016777215\032]\n\033AddModellis" +
-      "tOverrideElement\022\022\n\nmodel_name\030\001 \001(\t\022\031\n\021" +
-      "spawn_probability\030\002 \001(\002\022\017\n\007groupid\030\003 \001(\r" +
-      "\032)\n\026ClearModellistOverride\022\017\n\007groupid\030\001 " +
-      "\001(\r\032\350\005\n\034SetParticleNamedValueContext\022^\n\014" +
-      "float_values\030\001 \003(\0132H.CUserMsg_ParticleMa" +
-      "nager.SetParticleNamedValueContext.Float",
-      "ContextValue\022`\n\rvector_values\030\002 \003(\0132I.CU" +
-      "serMsg_ParticleManager.SetParticleNamedV" +
-      "alueContext.VectorContextValue\022f\n\020transf" +
-      "orm_values\030\003 \003(\0132L.CUserMsg_ParticleMana" +
-      "ger.SetParticleNamedValueContext.Transfo" +
-      "rmContextValue\022]\n\016ehandle_values\030\004 \003(\0132E" +
+      "\022b\n!set_control_point_client_snapshot\030- " +
+      "\001(\01327.CUserMsg_ParticleManager.SetContro" +
+      "lPointClientSnapshot\022R\n\030add_transformed_",
+      "instance\030. \001(\01320.CUserMsg_ParticleManage" +
+      "r.AddTransformedInstance\032M\n\035SetControlPo" +
+      "intClientSnapshot\022\025\n\rcontrol_point\030\001 \001(\005" +
+      "\022\025\n\rsnapshot_name\030\002 \001(\t\032;\n\026AddTransforme" +
+      "dInstance\022!\n\ttransform\030\001 \001(\0132\016.CMsgTrans" +
+      "form\032\026\n\024ReleaseParticleIndex\032\276\002\n\016CreateP" +
+      "article\022\033\n\023particle_name_index\030\001 \001(\006\022\023\n\013" +
+      "attach_type\030\002 \001(\005\022\037\n\rentity_handle\030\003 \001(\r" +
+      ":\01016777215\022-\n\033entity_handle_for_modifier" +
+      "s\030\004 \001(\r:\01016777215\022\035\n\025apply_voice_ban_rul",
+      "es\030\005 \001(\010\022\025\n\rteam_behavior\030\006 \001(\005\022#\n\033contr" +
+      "ol_point_configuration\030\007 \001(\t\022\017\n\007cluster\030" +
+      "\010 \001(\010\022\023\n\013endcap_time\030\t \001(\002\022)\n\024aggregatio" +
+      "n_position\030\n \001(\0132\013.CMsgVector\032.\n\017Destroy" +
+      "Particle\022\033\n\023destroy_immediately\030\001 \001(\010\032X\n" +
+      "\030DestroyParticleInvolving\022\033\n\023destroy_imm" +
+      "ediately\030\001 \001(\010\022\037\n\rentity_handle\030\003 \001(\r:\0101" +
+      "6777215\032\206\001\n\024DestroyParticleNamed\022\033\n\023part" +
+      "icle_name_index\030\001 \001(\006\022\037\n\rentity_handle\030\002" +
+      " \001(\r:\01016777215\022\033\n\023destroy_immediately\030\003 ",
+      "\001(\010\022\023\n\013play_endcap\030\004 \001(\010\032O\n\027UpdatePartic" +
+      "le_OBSOLETE\022\025\n\rcontrol_point\030\001 \001(\005\022\035\n\010po" +
+      "sition\030\002 \001(\0132\013.CMsgVector\032Q\n\032UpdateParti" +
+      "cleFwd_OBSOLETE\022\025\n\rcontrol_point\030\001 \001(\005\022\034" +
+      "\n\007forward\030\002 \001(\0132\013.CMsgVector\032\257\001\n\035UpdateP" +
+      "articleOrient_OBSOLETE\022\025\n\rcontrol_point\030" +
+      "\001 \001(\005\022\034\n\007forward\030\002 \001(\0132\013.CMsgVector\022%\n\020d" +
+      "eprecated_right\030\003 \001(\0132\013.CMsgVector\022\027\n\002up" +
+      "\030\004 \001(\0132\013.CMsgVector\022\031\n\004left\030\005 \001(\0132\013.CMsg" +
+      "Vector\032\225\001\n\027UpdateParticleTransform\022\025\n\rco",
+      "ntrol_point\030\001 \001(\005\022\035\n\010position\030\002 \001(\0132\013.CM" +
+      "sgVector\022$\n\013orientation\030\003 \001(\0132\017.CMsgQuat" +
+      "ernion\022\036\n\026interpolation_interval\030\004 \001(\002\032N" +
+      "\n\026UpdateParticleFallback\022\025\n\rcontrol_poin" +
+      "t\030\001 \001(\005\022\035\n\010position\030\002 \001(\0132\013.CMsgVector\032t" +
+      "\n\024UpdateParticleOffset\022\025\n\rcontrol_point\030" +
+      "\001 \001(\005\022\"\n\rorigin_offset\030\002 \001(\0132\013.CMsgVecto" +
+      "r\022!\n\014angle_offset\030\003 \001(\0132\013.CMsgQAngle\032\201\002\n" +
+      "\021UpdateParticleEnt\022\025\n\rcontrol_point\030\001 \001(" +
+      "\005\022\037\n\rentity_handle\030\002 \001(\r:\01016777215\022\023\n\013at",
+      "tach_type\030\003 \001(\005\022\022\n\nattachment\030\004 \001(\005\022&\n\021f" +
+      "allback_position\030\005 \001(\0132\013.CMsgVector\022\031\n\021i" +
+      "nclude_wearables\030\006 \001(\010\022$\n\017offset_positio" +
+      "n\030\007 \001(\0132\013.CMsgVector\022\"\n\roffset_angles\030\010 " +
+      "\001(\0132\013.CMsgQAngle\032J\n\027UpdateParticleSetFro" +
+      "zen\022\022\n\nset_frozen\030\001 \001(\010\022\033\n\023transition_du" +
+      "ration\030\002 \001(\002\032/\n\030UpdateParticleShouldDraw" +
+      "\022\023\n\013should_draw\030\001 \001(\010\032o\n\034ChangeControlPo" +
+      "intAttachment\022\026\n\016attachment_old\030\001 \001(\005\022\026\n" +
+      "\016attachment_new\030\002 \001(\005\022\037\n\rentity_handle\030\003",
+      " \001(\r:\01016777215\032V\n\024UpdateEntityPosition\022\037" +
+      "\n\rentity_handle\030\001 \001(\r:\01016777215\022\035\n\010posit" +
+      "ion\030\002 \001(\0132\013.CMsgVector\032e\n\030SetParticleFoW" +
+      "Properties\022\031\n\021fow_control_point\030\001 \001(\005\022\032\n" +
+      "\022fow_control_point2\030\002 \001(\005\022\022\n\nfow_radius\030" +
+      "\003 \001(\002\032.\n\031SetParticleShouldCheckFoW\022\021\n\tch" +
+      "eck_fow\030\001 \001(\010\032A\n\024SetControlPointModel\022\025\n" +
+      "\rcontrol_point\030\001 \001(\005\022\022\n\nmodel_name\030\002 \001(\t" +
+      "\032G\n\027SetControlPointSnapshot\022\025\n\rcontrol_p" +
+      "oint\030\001 \001(\005\022\025\n\rsnapshot_name\030\002 \001(\t\0321\n\017Set",
+      "ParticleText\022\014\n\004text\030\001 \001(\t\022\020\n\010localize\030\002" +
+      " \001(\010\032C\n\023SetTextureAttribute\022\026\n\016attribute" +
+      "_name\030\001 \001(\t\022\024\n\014texture_name\030\002 \001(\t\032/\n\031Set" +
+      "SceneObjectGenericFlag\022\022\n\nflag_value\030\001 \001" +
+      "(\010\0329\n\032SetSceneObjectTintAndDesat\022\014\n\004tint" +
+      "\030\001 \001(\007\022\r\n\005desat\030\002 \001(\002\032*\n\022ParticleSkipToT" +
+      "ime\022\024\n\014skip_to_time\030\001 \001(\002\032\'\n\021ParticleCan" +
+      "Freeze\022\022\n\ncan_freeze\030\001 \001(\010\032F\n ParticleFr" +
+      "eezeTransitionOverride\022\"\n\032freeze_transit" +
+      "ion_override\030\001 \001(\002\032k\n\027FreezeParticleInvo",
+      "lving\022\022\n\nset_frozen\030\001 \001(\010\022\033\n\023transition_" +
+      "duration\030\002 \001(\002\022\037\n\rentity_handle\030\003 \001(\r:\0101" +
+      "6777215\032]\n\033AddModellistOverrideElement\022\022" +
+      "\n\nmodel_name\030\001 \001(\t\022\031\n\021spawn_probability\030" +
+      "\002 \001(\002\022\017\n\007groupid\030\003 \001(\r\032)\n\026ClearModellist" +
+      "Override\022\017\n\007groupid\030\001 \001(\r\032\350\005\n\034SetParticl" +
+      "eNamedValueContext\022^\n\014float_values\030\001 \003(\013" +
+      "2H.CUserMsg_ParticleManager.SetParticleN" +
+      "amedValueContext.FloatContextValue\022`\n\rve" +
+      "ctor_values\030\002 \003(\0132I.CUserMsg_ParticleMan",
+      "ager.SetParticleNamedValueContext.Vector" +
+      "ContextValue\022f\n\020transform_values\030\003 \003(\0132L" +
       ".CUserMsg_ParticleManager.SetParticleNam" +
-      "edValueContext.EHandleContext\032;\n\021FloatCo" +
-      "ntextValue\022\027\n\017value_name_hash\030\001 \001(\r\022\r\n\005v" +
-      "alue\030\002 \001(\002\032I\n\022VectorContextValue\022\027\n\017valu",
-      "e_name_hash\030\001 \001(\r\022\032\n\005value\030\002 \001(\0132\013.CMsgV" +
-      "ector\032o\n\025TransformContextValue\022\027\n\017value_" +
-      "name_hash\030\001 \001(\r\022\033\n\006angles\030\002 \001(\0132\013.CMsgQA" +
-      "ngle\022 \n\013translation\030\003 \001(\0132\013.CMsgVector\032F" +
-      "\n\016EHandleContext\022\027\n\017value_name_hash\030\001 \001(" +
-      "\r\022\033\n\tent_index\030\002 \001(\r:\01016777215\032l\n\020Create" +
-      "PhysicsSim\022\027\n\017prop_group_name\030\001 \001(\t\022#\n\033u" +
-      "se_high_quality_simulation\030\002 \001(\010\022\032\n\022max_" +
-      "particle_count\030\003 \001(\r\032\023\n\021DestroyPhysicsSi" +
-      "m\032\036\n\010SetVData\022\022\n\nvdata_name\030\001 \001(\t\032F\n\023Set",
-      "MaterialOverride\022\025\n\rmaterial_name\030\001 \001(\t\022" +
-      "\030\n\020include_children\030\002 \001(\010\032\343\003\n\006AddFan\022\016\n\006" +
-      "active\030\001 \001(\010\022 \n\013bounds_mins\030\002 \001(\0132\013.CMsg" +
-      "Vector\022 \n\013bounds_maxs\030\003 \001(\0132\013.CMsgVector" +
-      "\022\037\n\nfan_origin\030\004 \001(\0132\013.CMsgVector\022&\n\021fan" +
-      "_origin_offset\030\005 \001(\0132\013.CMsgVector\022\"\n\rfan" +
-      "_direction\030\006 \001(\0132\013.CMsgVector\022\r\n\005force\030\007" +
-      " \001(\002\022\027\n\017fan_force_curve\030\010 \001(\t\022\017\n\007falloff" +
-      "\030\t \001(\010\022\032\n\022pull_towards_point\030\n \001(\010\022\026\n\016cu" +
-      "rve_min_dist\030\013 \001(\002\022\026\n\016curve_max_dist\030\014 \001",
-      "(\002\022\020\n\010fan_type\030\r \001(\r\022\031\n\021cone_start_radiu" +
-      "s\030\016 \001(\002\022\027\n\017cone_end_radius\030\017 \001(\002\022\023\n\013cone" +
-      "_length\030\020 \001(\002\022\037\n\rentity_handle\030\021 \001(\r:\01016" +
-      "777215\022\027\n\017attachment_name\030\022 \001(\t\032\344\001\n\tUpda" +
-      "teFan\022\016\n\006active\030\001 \001(\010\022\037\n\nfan_origin\030\002 \001(" +
-      "\0132\013.CMsgVector\022&\n\021fan_origin_offset\030\003 \001(" +
-      "\0132\013.CMsgVector\022\"\n\rfan_direction\030\004 \001(\0132\013." +
-      "CMsgVector\022 \n\013bounds_mins\030\005 \001(\0132\013.CMsgVe" +
-      "ctor\022 \n\013bounds_maxs\030\006 \001(\0132\013.CMsgVector\022\026" +
-      "\n\016fan_ramp_ratio\030\007 \001(\002\032\013\n\tRemoveFan\032I\n\030S",
-      "etParticleClusterGrowth\022\020\n\010duration\030\001 \001(" +
-      "\002\022\033\n\006origin\030\002 \001(\0132\013.CMsgVector\032*\n\022SetOve" +
-      "rrideTexture\022\024\n\014texture_name\030\001 \001(\t\032%\n\017Cr" +
-      "eateSmokeGrid\022\022\n\nvdata_name\030\001 \001(\t*\005\010d\020\312\001" +
-      "*\323\020\n\020PARTICLE_MESSAGE\022&\n\"GAME_PARTICLE_M" +
-      "ANAGER_EVENT_CREATE\020\000\022&\n\"GAME_PARTICLE_M" +
-      "ANAGER_EVENT_UPDATE\020\001\022.\n*GAME_PARTICLE_M" +
-      "ANAGER_EVENT_UPDATE_FORWARD\020\002\0222\n.GAME_PA" +
-      "RTICLE_MANAGER_EVENT_UPDATE_ORIENTATION\020" +
-      "\003\022/\n+GAME_PARTICLE_MANAGER_EVENT_UPDATE_",
-      "FALLBACK\020\004\022*\n&GAME_PARTICLE_MANAGER_EVEN" +
-      "T_UPDATE_ENT\020\005\022-\n)GAME_PARTICLE_MANAGER_" +
-      "EVENT_UPDATE_OFFSET\020\006\022\'\n#GAME_PARTICLE_M" +
-      "ANAGER_EVENT_DESTROY\020\007\0221\n-GAME_PARTICLE_" +
-      "MANAGER_EVENT_DESTROY_INVOLVING\020\010\022\'\n#GAM" +
-      "E_PARTICLE_MANAGER_EVENT_RELEASE\020\t\022\'\n#GA" +
-      "ME_PARTICLE_MANAGER_EVENT_LATENCY\020\n\022+\n\'G" +
-      "AME_PARTICLE_MANAGER_EVENT_SHOULD_DRAW\020\013" +
-      "\022&\n\"GAME_PARTICLE_MANAGER_EVENT_FROZEN\020\014" +
-      "\022?\n;GAME_PARTICLE_MANAGER_EVENT_CHANGE_C",
-      "ONTROL_POINT_ATTACHMENT\020\r\0226\n2GAME_PARTIC" +
-      "LE_MANAGER_EVENT_UPDATE_ENTITY_POSITION\020" +
-      "\016\0222\n.GAME_PARTICLE_MANAGER_EVENT_SET_FOW" +
-      "_PROPERTIES\020\017\022(\n$GAME_PARTICLE_MANAGER_E" +
-      "VENT_SET_TEXT\020\020\0224\n0GAME_PARTICLE_MANAGER" +
-      "_EVENT_SET_SHOULD_CHECK_FOW\020\021\0227\n3GAME_PA" +
-      "RTICLE_MANAGER_EVENT_SET_CONTROL_POINT_M" +
-      "ODEL\020\022\022:\n6GAME_PARTICLE_MANAGER_EVENT_SE" +
-      "T_CONTROL_POINT_SNAPSHOT\020\023\0225\n1GAME_PARTI" +
-      "CLE_MANAGER_EVENT_SET_TEXTURE_ATTRIBUTE\020",
-      "\024\022=\n9GAME_PARTICLE_MANAGER_EVENT_SET_SCE" +
-      "NE_OBJECT_GENERIC_FLAG\020\025\022?\n;GAME_PARTICL" +
-      "E_MANAGER_EVENT_SET_SCENE_OBJECT_TINT_AN" +
-      "D_DESAT\020\026\022-\n)GAME_PARTICLE_MANAGER_EVENT" +
-      "_DESTROY_NAMED\020\027\022,\n(GAME_PARTICLE_MANAGE" +
-      "R_EVENT_SKIP_TO_TIME\020\030\022*\n&GAME_PARTICLE_" +
-      "MANAGER_EVENT_CAN_FREEZE\020\031\0227\n3GAME_PARTI" +
-      "CLE_MANAGER_EVENT_SET_NAMED_VALUE_CONTEX" +
-      "T\020\032\0220\n,GAME_PARTICLE_MANAGER_EVENT_UPDAT" +
-      "E_TRANSFORM\020\033\022:\n6GAME_PARTICLE_MANAGER_E",
-      "VENT_FREEZE_TRANSITION_OVERRIDE\020\034\0220\n,GAM" +
-      "E_PARTICLE_MANAGER_EVENT_FREEZE_INVOLVIN" +
-      "G\020\035\022>\n:GAME_PARTICLE_MANAGER_EVENT_ADD_M" +
-      "ODELLIST_OVERRIDE_ELEMENT\020\036\0228\n4GAME_PART" +
-      "ICLE_MANAGER_EVENT_CLEAR_MODELLIST_OVERR" +
-      "IDE\020\037\0222\n.GAME_PARTICLE_MANAGER_EVENT_CRE" +
-      "ATE_PHYSICS_SIM\020 \0223\n/GAME_PARTICLE_MANAG" +
-      "ER_EVENT_DESTROY_PHYSICS_SIM\020!\022)\n%GAME_P" +
-      "ARTICLE_MANAGER_EVENT_SET_VDATA\020\"\0225\n1GAM" +
-      "E_PARTICLE_MANAGER_EVENT_SET_MATERIAL_OV",
-      "ERRIDE\020#\022\'\n#GAME_PARTICLE_MANAGER_EVENT_" +
-      "ADD_FAN\020$\022*\n&GAME_PARTICLE_MANAGER_EVENT" +
-      "_UPDATE_FAN\020%\0222\n.GAME_PARTICLE_MANAGER_E" +
-      "VENT_SET_CLUSTER_GROWTH\020&\022*\n&GAME_PARTIC" +
-      "LE_MANAGER_EVENT_REMOVE_FAN\020\'\0221\n-GAME_PA" +
-      "RTICLE_MANAGER_EVENT_CREATE_SMOKE_GRID\020(" +
-      "\0224\n0GAME_PARTICLE_MANAGER_EVENT_SET_OVER" +
-      "RIDE_TEXTURE\020)B=\n)skadistats.clarity.wir" +
-      "e.shared.demo.protoB\020DemoUserMessages"
+      "edValueContext.TransformContextValue\022]\n\016" +
+      "ehandle_values\030\004 \003(\0132E.CUserMsg_Particle" +
+      "Manager.SetParticleNamedValueContext.EHa" +
+      "ndleContext\032;\n\021FloatContextValue\022\027\n\017valu" +
+      "e_name_hash\030\001 \001(\r\022\r\n\005value\030\002 \001(\002\032I\n\022Vect" +
+      "orContextValue\022\027\n\017value_name_hash\030\001 \001(\r\022" +
+      "\032\n\005value\030\002 \001(\0132\013.CMsgVector\032o\n\025Transform",
+      "ContextValue\022\027\n\017value_name_hash\030\001 \001(\r\022\033\n" +
+      "\006angles\030\002 \001(\0132\013.CMsgQAngle\022 \n\013translatio" +
+      "n\030\003 \001(\0132\013.CMsgVector\032F\n\016EHandleContext\022\027" +
+      "\n\017value_name_hash\030\001 \001(\r\022\033\n\tent_index\030\002 \001" +
+      "(\r:\01016777215\032\211\001\n\020CreatePhysicsSim\022\027\n\017pro" +
+      "p_group_name\030\001 \001(\t\022#\n\033use_high_quality_s" +
+      "imulation\030\002 \001(\010\022\032\n\022max_particle_count\030\003 " +
+      "\001(\r\022\033\n\023reuse_existing_sims\030\004 \001(\010\032\023\n\021Dest" +
+      "royPhysicsSim\032\036\n\010SetVData\022\022\n\nvdata_name\030" +
+      "\001 \001(\t\032F\n\023SetMaterialOverride\022\025\n\rmaterial",
+      "_name\030\001 \001(\t\022\030\n\020include_children\030\002 \001(\010\032\343\003" +
+      "\n\006AddFan\022\016\n\006active\030\001 \001(\010\022 \n\013bounds_mins\030" +
+      "\002 \001(\0132\013.CMsgVector\022 \n\013bounds_maxs\030\003 \001(\0132" +
+      "\013.CMsgVector\022\037\n\nfan_origin\030\004 \001(\0132\013.CMsgV" +
+      "ector\022&\n\021fan_origin_offset\030\005 \001(\0132\013.CMsgV" +
+      "ector\022\"\n\rfan_direction\030\006 \001(\0132\013.CMsgVecto" +
+      "r\022\r\n\005force\030\007 \001(\002\022\027\n\017fan_force_curve\030\010 \001(" +
+      "\t\022\017\n\007falloff\030\t \001(\010\022\032\n\022pull_towards_point" +
+      "\030\n \001(\010\022\026\n\016curve_min_dist\030\013 \001(\002\022\026\n\016curve_" +
+      "max_dist\030\014 \001(\002\022\020\n\010fan_type\030\r \001(\r\022\031\n\021cone",
+      "_start_radius\030\016 \001(\002\022\027\n\017cone_end_radius\030\017" +
+      " \001(\002\022\023\n\013cone_length\030\020 \001(\002\022\037\n\rentity_hand" +
+      "le\030\021 \001(\r:\01016777215\022\027\n\017attachment_name\030\022 " +
+      "\001(\t\032\344\001\n\tUpdateFan\022\016\n\006active\030\001 \001(\010\022\037\n\nfan" +
+      "_origin\030\002 \001(\0132\013.CMsgVector\022&\n\021fan_origin" +
+      "_offset\030\003 \001(\0132\013.CMsgVector\022\"\n\rfan_direct" +
+      "ion\030\004 \001(\0132\013.CMsgVector\022 \n\013bounds_mins\030\005 " +
+      "\001(\0132\013.CMsgVector\022 \n\013bounds_maxs\030\006 \001(\0132\013." +
+      "CMsgVector\022\026\n\016fan_ramp_ratio\030\007 \001(\002\032\013\n\tRe" +
+      "moveFan\032I\n\030SetParticleClusterGrowth\022\020\n\010d",
+      "uration\030\001 \001(\002\022\033\n\006origin\030\002 \001(\0132\013.CMsgVect" +
+      "or\032*\n\022SetOverrideTexture\022\024\n\014texture_name" +
+      "\030\001 \001(\t\032%\n\017CreateSmokeGrid\022\022\n\nvdata_name\030" +
+      "\001 \001(\t*\005\010d\020\312\001*\320\021\n\020PARTICLE_MESSAGE\022&\n\"GAM" +
+      "E_PARTICLE_MANAGER_EVENT_CREATE\020\000\022&\n\"GAM" +
+      "E_PARTICLE_MANAGER_EVENT_UPDATE\020\001\022.\n*GAM" +
+      "E_PARTICLE_MANAGER_EVENT_UPDATE_FORWARD\020" +
+      "\002\0222\n.GAME_PARTICLE_MANAGER_EVENT_UPDATE_" +
+      "ORIENTATION\020\003\022/\n+GAME_PARTICLE_MANAGER_E" +
+      "VENT_UPDATE_FALLBACK\020\004\022*\n&GAME_PARTICLE_",
+      "MANAGER_EVENT_UPDATE_ENT\020\005\022-\n)GAME_PARTI" +
+      "CLE_MANAGER_EVENT_UPDATE_OFFSET\020\006\022\'\n#GAM" +
+      "E_PARTICLE_MANAGER_EVENT_DESTROY\020\007\0221\n-GA" +
+      "ME_PARTICLE_MANAGER_EVENT_DESTROY_INVOLV" +
+      "ING\020\010\022\'\n#GAME_PARTICLE_MANAGER_EVENT_REL" +
+      "EASE\020\t\022\'\n#GAME_PARTICLE_MANAGER_EVENT_LA" +
+      "TENCY\020\n\022+\n\'GAME_PARTICLE_MANAGER_EVENT_S" +
+      "HOULD_DRAW\020\013\022&\n\"GAME_PARTICLE_MANAGER_EV" +
+      "ENT_FROZEN\020\014\022?\n;GAME_PARTICLE_MANAGER_EV" +
+      "ENT_CHANGE_CONTROL_POINT_ATTACHMENT\020\r\0226\n",
+      "2GAME_PARTICLE_MANAGER_EVENT_UPDATE_ENTI" +
+      "TY_POSITION\020\016\0222\n.GAME_PARTICLE_MANAGER_E" +
+      "VENT_SET_FOW_PROPERTIES\020\017\022(\n$GAME_PARTIC" +
+      "LE_MANAGER_EVENT_SET_TEXT\020\020\0224\n0GAME_PART" +
+      "ICLE_MANAGER_EVENT_SET_SHOULD_CHECK_FOW\020" +
+      "\021\0227\n3GAME_PARTICLE_MANAGER_EVENT_SET_CON" +
+      "TROL_POINT_MODEL\020\022\022:\n6GAME_PARTICLE_MANA" +
+      "GER_EVENT_SET_CONTROL_POINT_SNAPSHOT\020\023\0225" +
+      "\n1GAME_PARTICLE_MANAGER_EVENT_SET_TEXTUR" +
+      "E_ATTRIBUTE\020\024\022=\n9GAME_PARTICLE_MANAGER_E",
+      "VENT_SET_SCENE_OBJECT_GENERIC_FLAG\020\025\022?\n;" +
+      "GAME_PARTICLE_MANAGER_EVENT_SET_SCENE_OB" +
+      "JECT_TINT_AND_DESAT\020\026\022-\n)GAME_PARTICLE_M" +
+      "ANAGER_EVENT_DESTROY_NAMED\020\027\022,\n(GAME_PAR" +
+      "TICLE_MANAGER_EVENT_SKIP_TO_TIME\020\030\022*\n&GA" +
+      "ME_PARTICLE_MANAGER_EVENT_CAN_FREEZE\020\031\0227" +
+      "\n3GAME_PARTICLE_MANAGER_EVENT_SET_NAMED_" +
+      "VALUE_CONTEXT\020\032\0220\n,GAME_PARTICLE_MANAGER" +
+      "_EVENT_UPDATE_TRANSFORM\020\033\022:\n6GAME_PARTIC" +
+      "LE_MANAGER_EVENT_FREEZE_TRANSITION_OVERR",
+      "IDE\020\034\0220\n,GAME_PARTICLE_MANAGER_EVENT_FRE" +
+      "EZE_INVOLVING\020\035\022>\n:GAME_PARTICLE_MANAGER" +
+      "_EVENT_ADD_MODELLIST_OVERRIDE_ELEMENT\020\036\022" +
+      "8\n4GAME_PARTICLE_MANAGER_EVENT_CLEAR_MOD" +
+      "ELLIST_OVERRIDE\020\037\0222\n.GAME_PARTICLE_MANAG" +
+      "ER_EVENT_CREATE_PHYSICS_SIM\020 \0223\n/GAME_PA" +
+      "RTICLE_MANAGER_EVENT_DESTROY_PHYSICS_SIM" +
+      "\020!\022)\n%GAME_PARTICLE_MANAGER_EVENT_SET_VD" +
+      "ATA\020\"\0225\n1GAME_PARTICLE_MANAGER_EVENT_SET" +
+      "_MATERIAL_OVERRIDE\020#\022\'\n#GAME_PARTICLE_MA",
+      "NAGER_EVENT_ADD_FAN\020$\022*\n&GAME_PARTICLE_M" +
+      "ANAGER_EVENT_UPDATE_FAN\020%\0222\n.GAME_PARTIC" +
+      "LE_MANAGER_EVENT_SET_CLUSTER_GROWTH\020&\022*\n" +
+      "&GAME_PARTICLE_MANAGER_EVENT_REMOVE_FAN\020" +
+      "\'\0221\n-GAME_PARTICLE_MANAGER_EVENT_CREATE_" +
+      "SMOKE_GRID\020(\0224\n0GAME_PARTICLE_MANAGER_EV" +
+      "ENT_SET_OVERRIDE_TEXTURE\020)\022A\n=GAME_PARTI" +
+      "CLE_MANAGER_EVENT_SET_CONTROL_POINT_CLIE" +
+      "NT_SNAPSHOT\020*\0228\n4GAME_PARTICLE_MANAGER_E" +
+      "VENT_ADD_TRANSFORMED_INSTANCE\020+B=\n)skadi",
+      "stats.clarity.wire.shared.demo.protoB\020De" +
+      "moUserMessages"
     };
     skadistats.clarity.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new skadistats.clarity.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -38732,189 +40369,201 @@ public final class DemoUserMessages {
     internal_static_CUserMsg_ParticleManager_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMsg_ParticleManager_descriptor,
-        new java.lang.String[] { "Type", "Index", "ReleaseParticleIndex", "CreateParticle", "DestroyParticle", "DestroyParticleInvolving", "UpdateParticle", "UpdateParticleFwd", "UpdateParticleOrient", "UpdateParticleFallback", "UpdateParticleOffset", "UpdateParticleEnt", "UpdateParticleShouldDraw", "UpdateParticleSetFrozen", "ChangeControlPointAttachment", "UpdateEntityPosition", "SetParticleFowProperties", "SetParticleText", "SetParticleShouldCheckFow", "SetControlPointModel", "SetControlPointSnapshot", "SetTextureAttribute", "SetSceneObjectGenericFlag", "SetSceneObjectTintAndDesat", "DestroyParticleNamed", "ParticleSkipToTime", "ParticleCanFreeze", "SetNamedValueContext", "UpdateParticleTransform", "ParticleFreezeTransitionOverride", "FreezeParticleInvolving", "AddModellistOverrideElement", "ClearModellistOverride", "CreatePhysicsSim", "DestroyPhysicsSim", "SetVdata", "SetMaterialOverride", "AddFan", "UpdateFan", "SetParticleClusterGrowth", "RemoveFan", "CreateSmokeGrid", "SetOverrideTexture", });
-    internal_static_CUserMsg_ParticleManager_ReleaseParticleIndex_descriptor =
+        new java.lang.String[] { "Type", "Index", "ReleaseParticleIndex", "CreateParticle", "DestroyParticle", "DestroyParticleInvolving", "UpdateParticle", "UpdateParticleFwd", "UpdateParticleOrient", "UpdateParticleFallback", "UpdateParticleOffset", "UpdateParticleEnt", "UpdateParticleShouldDraw", "UpdateParticleSetFrozen", "ChangeControlPointAttachment", "UpdateEntityPosition", "SetParticleFowProperties", "SetParticleText", "SetParticleShouldCheckFow", "SetControlPointModel", "SetControlPointSnapshot", "SetTextureAttribute", "SetSceneObjectGenericFlag", "SetSceneObjectTintAndDesat", "DestroyParticleNamed", "ParticleSkipToTime", "ParticleCanFreeze", "SetNamedValueContext", "UpdateParticleTransform", "ParticleFreezeTransitionOverride", "FreezeParticleInvolving", "AddModellistOverrideElement", "ClearModellistOverride", "CreatePhysicsSim", "DestroyPhysicsSim", "SetVdata", "SetMaterialOverride", "AddFan", "UpdateFan", "SetParticleClusterGrowth", "RemoveFan", "CreateSmokeGrid", "SetOverrideTexture", "SetControlPointClientSnapshot", "AddTransformedInstance", });
+    internal_static_CUserMsg_ParticleManager_SetControlPointClientSnapshot_descriptor =
       internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(0);
+    internal_static_CUserMsg_ParticleManager_SetControlPointClientSnapshot_fieldAccessorTable = new
+      skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_CUserMsg_ParticleManager_SetControlPointClientSnapshot_descriptor,
+        new java.lang.String[] { "ControlPoint", "SnapshotName", });
+    internal_static_CUserMsg_ParticleManager_AddTransformedInstance_descriptor =
+      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(1);
+    internal_static_CUserMsg_ParticleManager_AddTransformedInstance_fieldAccessorTable = new
+      skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_CUserMsg_ParticleManager_AddTransformedInstance_descriptor,
+        new java.lang.String[] { "Transform", });
+    internal_static_CUserMsg_ParticleManager_ReleaseParticleIndex_descriptor =
+      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(2);
     internal_static_CUserMsg_ParticleManager_ReleaseParticleIndex_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMsg_ParticleManager_ReleaseParticleIndex_descriptor,
         new java.lang.String[] { });
     internal_static_CUserMsg_ParticleManager_CreateParticle_descriptor =
-      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(1);
+      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(3);
     internal_static_CUserMsg_ParticleManager_CreateParticle_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMsg_ParticleManager_CreateParticle_descriptor,
         new java.lang.String[] { "ParticleNameIndex", "AttachType", "EntityHandle", "EntityHandleForModifiers", "ApplyVoiceBanRules", "TeamBehavior", "ControlPointConfiguration", "Cluster", "EndcapTime", "AggregationPosition", });
     internal_static_CUserMsg_ParticleManager_DestroyParticle_descriptor =
-      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(2);
+      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(4);
     internal_static_CUserMsg_ParticleManager_DestroyParticle_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMsg_ParticleManager_DestroyParticle_descriptor,
         new java.lang.String[] { "DestroyImmediately", });
     internal_static_CUserMsg_ParticleManager_DestroyParticleInvolving_descriptor =
-      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(3);
+      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(5);
     internal_static_CUserMsg_ParticleManager_DestroyParticleInvolving_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMsg_ParticleManager_DestroyParticleInvolving_descriptor,
         new java.lang.String[] { "DestroyImmediately", "EntityHandle", });
     internal_static_CUserMsg_ParticleManager_DestroyParticleNamed_descriptor =
-      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(4);
+      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(6);
     internal_static_CUserMsg_ParticleManager_DestroyParticleNamed_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMsg_ParticleManager_DestroyParticleNamed_descriptor,
         new java.lang.String[] { "ParticleNameIndex", "EntityHandle", "DestroyImmediately", "PlayEndcap", });
     internal_static_CUserMsg_ParticleManager_UpdateParticle_OBSOLETE_descriptor =
-      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(5);
+      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(7);
     internal_static_CUserMsg_ParticleManager_UpdateParticle_OBSOLETE_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMsg_ParticleManager_UpdateParticle_OBSOLETE_descriptor,
         new java.lang.String[] { "ControlPoint", "Position", });
     internal_static_CUserMsg_ParticleManager_UpdateParticleFwd_OBSOLETE_descriptor =
-      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(6);
+      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(8);
     internal_static_CUserMsg_ParticleManager_UpdateParticleFwd_OBSOLETE_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMsg_ParticleManager_UpdateParticleFwd_OBSOLETE_descriptor,
         new java.lang.String[] { "ControlPoint", "Forward", });
     internal_static_CUserMsg_ParticleManager_UpdateParticleOrient_OBSOLETE_descriptor =
-      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(7);
+      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(9);
     internal_static_CUserMsg_ParticleManager_UpdateParticleOrient_OBSOLETE_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMsg_ParticleManager_UpdateParticleOrient_OBSOLETE_descriptor,
         new java.lang.String[] { "ControlPoint", "Forward", "DeprecatedRight", "Up", "Left", });
     internal_static_CUserMsg_ParticleManager_UpdateParticleTransform_descriptor =
-      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(8);
+      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(10);
     internal_static_CUserMsg_ParticleManager_UpdateParticleTransform_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMsg_ParticleManager_UpdateParticleTransform_descriptor,
         new java.lang.String[] { "ControlPoint", "Position", "Orientation", "InterpolationInterval", });
     internal_static_CUserMsg_ParticleManager_UpdateParticleFallback_descriptor =
-      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(9);
+      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(11);
     internal_static_CUserMsg_ParticleManager_UpdateParticleFallback_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMsg_ParticleManager_UpdateParticleFallback_descriptor,
         new java.lang.String[] { "ControlPoint", "Position", });
     internal_static_CUserMsg_ParticleManager_UpdateParticleOffset_descriptor =
-      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(10);
+      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(12);
     internal_static_CUserMsg_ParticleManager_UpdateParticleOffset_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMsg_ParticleManager_UpdateParticleOffset_descriptor,
         new java.lang.String[] { "ControlPoint", "OriginOffset", "AngleOffset", });
     internal_static_CUserMsg_ParticleManager_UpdateParticleEnt_descriptor =
-      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(11);
+      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(13);
     internal_static_CUserMsg_ParticleManager_UpdateParticleEnt_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMsg_ParticleManager_UpdateParticleEnt_descriptor,
         new java.lang.String[] { "ControlPoint", "EntityHandle", "AttachType", "Attachment", "FallbackPosition", "IncludeWearables", "OffsetPosition", "OffsetAngles", });
     internal_static_CUserMsg_ParticleManager_UpdateParticleSetFrozen_descriptor =
-      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(12);
+      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(14);
     internal_static_CUserMsg_ParticleManager_UpdateParticleSetFrozen_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMsg_ParticleManager_UpdateParticleSetFrozen_descriptor,
         new java.lang.String[] { "SetFrozen", "TransitionDuration", });
     internal_static_CUserMsg_ParticleManager_UpdateParticleShouldDraw_descriptor =
-      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(13);
+      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(15);
     internal_static_CUserMsg_ParticleManager_UpdateParticleShouldDraw_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMsg_ParticleManager_UpdateParticleShouldDraw_descriptor,
         new java.lang.String[] { "ShouldDraw", });
     internal_static_CUserMsg_ParticleManager_ChangeControlPointAttachment_descriptor =
-      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(14);
+      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(16);
     internal_static_CUserMsg_ParticleManager_ChangeControlPointAttachment_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMsg_ParticleManager_ChangeControlPointAttachment_descriptor,
         new java.lang.String[] { "AttachmentOld", "AttachmentNew", "EntityHandle", });
     internal_static_CUserMsg_ParticleManager_UpdateEntityPosition_descriptor =
-      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(15);
+      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(17);
     internal_static_CUserMsg_ParticleManager_UpdateEntityPosition_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMsg_ParticleManager_UpdateEntityPosition_descriptor,
         new java.lang.String[] { "EntityHandle", "Position", });
     internal_static_CUserMsg_ParticleManager_SetParticleFoWProperties_descriptor =
-      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(16);
+      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(18);
     internal_static_CUserMsg_ParticleManager_SetParticleFoWProperties_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMsg_ParticleManager_SetParticleFoWProperties_descriptor,
         new java.lang.String[] { "FowControlPoint", "FowControlPoint2", "FowRadius", });
     internal_static_CUserMsg_ParticleManager_SetParticleShouldCheckFoW_descriptor =
-      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(17);
+      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(19);
     internal_static_CUserMsg_ParticleManager_SetParticleShouldCheckFoW_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMsg_ParticleManager_SetParticleShouldCheckFoW_descriptor,
         new java.lang.String[] { "CheckFow", });
     internal_static_CUserMsg_ParticleManager_SetControlPointModel_descriptor =
-      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(18);
+      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(20);
     internal_static_CUserMsg_ParticleManager_SetControlPointModel_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMsg_ParticleManager_SetControlPointModel_descriptor,
         new java.lang.String[] { "ControlPoint", "ModelName", });
     internal_static_CUserMsg_ParticleManager_SetControlPointSnapshot_descriptor =
-      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(19);
+      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(21);
     internal_static_CUserMsg_ParticleManager_SetControlPointSnapshot_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMsg_ParticleManager_SetControlPointSnapshot_descriptor,
         new java.lang.String[] { "ControlPoint", "SnapshotName", });
     internal_static_CUserMsg_ParticleManager_SetParticleText_descriptor =
-      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(20);
+      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(22);
     internal_static_CUserMsg_ParticleManager_SetParticleText_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMsg_ParticleManager_SetParticleText_descriptor,
-        new java.lang.String[] { "Text", });
+        new java.lang.String[] { "Text", "Localize", });
     internal_static_CUserMsg_ParticleManager_SetTextureAttribute_descriptor =
-      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(21);
+      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(23);
     internal_static_CUserMsg_ParticleManager_SetTextureAttribute_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMsg_ParticleManager_SetTextureAttribute_descriptor,
         new java.lang.String[] { "AttributeName", "TextureName", });
     internal_static_CUserMsg_ParticleManager_SetSceneObjectGenericFlag_descriptor =
-      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(22);
+      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(24);
     internal_static_CUserMsg_ParticleManager_SetSceneObjectGenericFlag_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMsg_ParticleManager_SetSceneObjectGenericFlag_descriptor,
         new java.lang.String[] { "FlagValue", });
     internal_static_CUserMsg_ParticleManager_SetSceneObjectTintAndDesat_descriptor =
-      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(23);
+      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(25);
     internal_static_CUserMsg_ParticleManager_SetSceneObjectTintAndDesat_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMsg_ParticleManager_SetSceneObjectTintAndDesat_descriptor,
         new java.lang.String[] { "Tint", "Desat", });
     internal_static_CUserMsg_ParticleManager_ParticleSkipToTime_descriptor =
-      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(24);
+      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(26);
     internal_static_CUserMsg_ParticleManager_ParticleSkipToTime_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMsg_ParticleManager_ParticleSkipToTime_descriptor,
         new java.lang.String[] { "SkipToTime", });
     internal_static_CUserMsg_ParticleManager_ParticleCanFreeze_descriptor =
-      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(25);
+      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(27);
     internal_static_CUserMsg_ParticleManager_ParticleCanFreeze_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMsg_ParticleManager_ParticleCanFreeze_descriptor,
         new java.lang.String[] { "CanFreeze", });
     internal_static_CUserMsg_ParticleManager_ParticleFreezeTransitionOverride_descriptor =
-      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(26);
+      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(28);
     internal_static_CUserMsg_ParticleManager_ParticleFreezeTransitionOverride_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMsg_ParticleManager_ParticleFreezeTransitionOverride_descriptor,
         new java.lang.String[] { "FreezeTransitionOverride", });
     internal_static_CUserMsg_ParticleManager_FreezeParticleInvolving_descriptor =
-      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(27);
+      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(29);
     internal_static_CUserMsg_ParticleManager_FreezeParticleInvolving_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMsg_ParticleManager_FreezeParticleInvolving_descriptor,
         new java.lang.String[] { "SetFrozen", "TransitionDuration", "EntityHandle", });
     internal_static_CUserMsg_ParticleManager_AddModellistOverrideElement_descriptor =
-      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(28);
+      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(30);
     internal_static_CUserMsg_ParticleManager_AddModellistOverrideElement_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMsg_ParticleManager_AddModellistOverrideElement_descriptor,
         new java.lang.String[] { "ModelName", "SpawnProbability", "Groupid", });
     internal_static_CUserMsg_ParticleManager_ClearModellistOverride_descriptor =
-      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(29);
+      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(31);
     internal_static_CUserMsg_ParticleManager_ClearModellistOverride_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMsg_ParticleManager_ClearModellistOverride_descriptor,
         new java.lang.String[] { "Groupid", });
     internal_static_CUserMsg_ParticleManager_SetParticleNamedValueContext_descriptor =
-      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(30);
+      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(32);
     internal_static_CUserMsg_ParticleManager_SetParticleNamedValueContext_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMsg_ParticleManager_SetParticleNamedValueContext_descriptor,
@@ -38944,61 +40593,61 @@ public final class DemoUserMessages {
         internal_static_CUserMsg_ParticleManager_SetParticleNamedValueContext_EHandleContext_descriptor,
         new java.lang.String[] { "ValueNameHash", "EntIndex", });
     internal_static_CUserMsg_ParticleManager_CreatePhysicsSim_descriptor =
-      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(31);
+      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(33);
     internal_static_CUserMsg_ParticleManager_CreatePhysicsSim_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMsg_ParticleManager_CreatePhysicsSim_descriptor,
-        new java.lang.String[] { "PropGroupName", "UseHighQualitySimulation", "MaxParticleCount", });
+        new java.lang.String[] { "PropGroupName", "UseHighQualitySimulation", "MaxParticleCount", "ReuseExistingSims", });
     internal_static_CUserMsg_ParticleManager_DestroyPhysicsSim_descriptor =
-      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(32);
+      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(34);
     internal_static_CUserMsg_ParticleManager_DestroyPhysicsSim_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMsg_ParticleManager_DestroyPhysicsSim_descriptor,
         new java.lang.String[] { });
     internal_static_CUserMsg_ParticleManager_SetVData_descriptor =
-      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(33);
+      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(35);
     internal_static_CUserMsg_ParticleManager_SetVData_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMsg_ParticleManager_SetVData_descriptor,
         new java.lang.String[] { "VdataName", });
     internal_static_CUserMsg_ParticleManager_SetMaterialOverride_descriptor =
-      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(34);
+      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(36);
     internal_static_CUserMsg_ParticleManager_SetMaterialOverride_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMsg_ParticleManager_SetMaterialOverride_descriptor,
         new java.lang.String[] { "MaterialName", "IncludeChildren", });
     internal_static_CUserMsg_ParticleManager_AddFan_descriptor =
-      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(35);
+      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(37);
     internal_static_CUserMsg_ParticleManager_AddFan_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMsg_ParticleManager_AddFan_descriptor,
         new java.lang.String[] { "Active", "BoundsMins", "BoundsMaxs", "FanOrigin", "FanOriginOffset", "FanDirection", "Force", "FanForceCurve", "Falloff", "PullTowardsPoint", "CurveMinDist", "CurveMaxDist", "FanType", "ConeStartRadius", "ConeEndRadius", "ConeLength", "EntityHandle", "AttachmentName", });
     internal_static_CUserMsg_ParticleManager_UpdateFan_descriptor =
-      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(36);
+      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(38);
     internal_static_CUserMsg_ParticleManager_UpdateFan_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMsg_ParticleManager_UpdateFan_descriptor,
         new java.lang.String[] { "Active", "FanOrigin", "FanOriginOffset", "FanDirection", "BoundsMins", "BoundsMaxs", "FanRampRatio", });
     internal_static_CUserMsg_ParticleManager_RemoveFan_descriptor =
-      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(37);
+      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(39);
     internal_static_CUserMsg_ParticleManager_RemoveFan_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMsg_ParticleManager_RemoveFan_descriptor,
         new java.lang.String[] { });
     internal_static_CUserMsg_ParticleManager_SetParticleClusterGrowth_descriptor =
-      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(38);
+      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(40);
     internal_static_CUserMsg_ParticleManager_SetParticleClusterGrowth_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMsg_ParticleManager_SetParticleClusterGrowth_descriptor,
         new java.lang.String[] { "Duration", "Origin", });
     internal_static_CUserMsg_ParticleManager_SetOverrideTexture_descriptor =
-      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(39);
+      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(41);
     internal_static_CUserMsg_ParticleManager_SetOverrideTexture_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMsg_ParticleManager_SetOverrideTexture_descriptor,
         new java.lang.String[] { "TextureName", });
     internal_static_CUserMsg_ParticleManager_CreateSmokeGrid_descriptor =
-      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(40);
+      internal_static_CUserMsg_ParticleManager_descriptor.getNestedTypes().get(42);
     internal_static_CUserMsg_ParticleManager_CreateSmokeGrid_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMsg_ParticleManager_CreateSmokeGrid_descriptor,

@@ -16,6 +16,7 @@ message CMatchAdditionalUnitInventory {
 message CMatchPlayerPermanentBuff {
   optional uint32 permanent_buff = 1;
   optional uint32 stack_count = 2;
+  optional uint32 grant_time = 3;
 }
 
 message CMatchHeroSelectEvent {
@@ -117,6 +118,9 @@ message CMsgDOTAMatch {
     optional .DOTA_GC_TEAM team_number = 80 [default = DOTA_GC_TEAM_GOOD_GUYS];
     optional uint32 team_slot = 81;
     optional uint32 selected_facet = 82;
+    optional int32 item_10 = 83 [default = -1];
+    optional int32 item_10_lvl = 84;
+    optional uint32 disable_duration = 85;
   }
 
   message BroadcasterInfo {
@@ -208,6 +212,7 @@ message CMsgMatchTips {
     optional uint32 source_account_id = 1;
     optional uint32 target_account_id = 2;
     optional uint32 tip_amount = 3;
+    optional .EEvent event_id = 4 [default = EVENT_ID_NONE];
   }
 
   optional .EEvent event_id = 1 [default = EVENT_ID_NONE];
@@ -219,3 +224,11 @@ message CMsgTrackedStat {
   optional int32 tracked_stat_value = 2;
 }
 
+message CMsgDarkCarnivalRewards {
+  message Player {
+    optional uint32 player_slot = 1;
+    optional uint32 cogs_granted = 2;
+  }
+
+  repeated .CMsgDarkCarnivalRewards.Player players = 1;
+}

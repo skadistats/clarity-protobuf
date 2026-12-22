@@ -87,6 +87,7 @@ public class EmbeddedPackets {
 //      /* 119 */ K2C.put(DOTAS2MessageId.EBaseUserMessages.UM_SayTextChannel_VALUE, S2UserMessages.CUserMessageSayTextChannel.class);
 //      /* 120 */ K2C.put(DOTAS2MessageId.EBaseUserMessages.UM_Shake_VALUE, S2UserMessages.CUserMessageShake.class);
 //      /* 121 */ K2C.put(DOTAS2MessageId.EBaseUserMessages.UM_ShakeDir_VALUE, S2UserMessages.CUserMessageShakeDir.class);
+//      /* 122 */ K2C.put(DOTAS2MessageId.EBaseUserMessages.UM_WaterShake_VALUE, S2UserMessages.CUserMessageWaterShake.class);
 //      /* 125 */ K2C.put(DOTAS2MessageId.EBaseUserMessages.UM_ScreenTilt_VALUE, S2UserMessages.CUserMessageScreenTilt.class);
 //      /* 126 */ K2C.put(DOTAS2MessageId.EBaseUserMessages.UM_Train_VALUE, S2UserMessages.CUserMessageTrain.class);
 //      /* 127 */ K2C.put(DOTAS2MessageId.EBaseUserMessages.UM_VGUIMenu_VALUE, S2UserMessages.CUserMessageVGUIMenu.class);
@@ -113,6 +114,7 @@ public class EmbeddedPackets {
 //      /* 168 */ K2C.put(DOTAS2MessageId.EBaseUserMessages.UM_UsageReport_VALUE, null);
 //      /* 169 */ K2C.put(DOTAS2MessageId.EBaseUserMessages.UM_RemoteServerCommand_VALUE, null);
 //      /* 170 */ K2C.put(DOTAS2MessageId.EBaseUserMessages.UM_RemoteServerResponse_VALUE, S2UserMessages.CUserMessageRemoteServerResponse.class);
+//      /* 171 */ K2C.put(DOTAS2MessageId.EBaseUserMessages.UM_EntitySpawnGroupChanged_VALUE, S2UserMessages.CUserMessageEntitySpawnGroupChanged.class);
 
         /* 205 */ K2C.put(S2GameEvents.EBaseGameEvents.GE_Source1LegacyGameEventList_VALUE, CommonNetMessages.CSVCMsg_GameEventList.class);
         /* 206 */ K2C.put(S2GameEvents.EBaseGameEvents.GE_Source1LegacyListenEvents_VALUE, S2GameEvents.CMsgSource1LegacyListenEvents.class);
@@ -128,6 +130,7 @@ public class EmbeddedPackets {
 //      /* 203 */ K2C.put(S2GameEvents.EBaseGameEvents.GE_ClearEntityDecalsEvent_VALUE, S2GameEvents.CMsgClearEntityDecalsEvent.class);
 //      /* 204 */ K2C.put(S2GameEvents.EBaseGameEvents.GE_ClearDecalsForSkeletonInstanceEvent_VALUE, S2GameEvents.CMsgClearDecalsForSkeletonInstanceEvent.class);
 //      /* 211 */ K2C.put(S2GameEvents.EBaseGameEvents.GE_SosSetLibraryStackFields_VALUE, S2GameEvents.CMsgSosSetLibraryStackFields.class);
+//      /* 215 */ K2C.put(S2GameEvents.EBaseGameEvents.GE_MoveWorldDecalsEvent_VALUE, S2GameEvents.CMsgMoveWorldDecalsEvent.class);
 
         /* 400 */ K2C.put(S2TempEntities.ETEProtobufIds.TE_EffectDispatchId_VALUE, S2TempEntities.CMsgTEEffectDispatch.class);
         /* 401 */ K2C.put(S2TempEntities.ETEProtobufIds.TE_ArmorRicochetId_VALUE, S2TempEntities.CMsgTEArmorRicochet.class);
@@ -279,7 +282,7 @@ public class EmbeddedPackets {
 //      /* 465 */ K2C.put(DOTAS2MessageId.EDotaUserMessages.DOTA_UM_AIDebugLine_VALUE, DOTAUserMessages.CDOTAUserMsg_AIDebugLine.class);
 //      /* 467 */ K2C.put(DOTAS2MessageId.EDotaUserMessages.DOTA_UM_CombatHeroPositions_VALUE, DOTAUserMessages.CDOTAUserMsg_CombatHeroPositions.class);
 //      /* 468 */ K2C.put(DOTAS2MessageId.EDotaUserMessages.DOTA_UM_CombatLogData_VALUE, null);
-//      /* 476 */ K2C.put(DOTAS2MessageId.EDotaUserMessages.DOTA_UM_InvalidCommand_VALUE, DOTAUserMessages.CDOTAUserMsg_InvalidCommand.class);
+        /* 476 */ K2C.put(DOTAS2MessageId.EDotaUserMessages.DOTA_UM_InvalidCommand_VALUE, DOTAUserMessages.CDOTAUserMsg_InvalidCommand.class);
 //      /* 480 */ K2C.put(DOTAS2MessageId.EDotaUserMessages.DOTA_UM_MinimapDebugPoint_VALUE, DOTAUserMessages.CDOTAUserMsg_MinimapDebugPoint.class);
 //      /* 484 */ K2C.put(DOTAS2MessageId.EDotaUserMessages.DOTA_UM_SetNextAutobuyItem_VALUE, DOTAUserMessages.CDOTAUserMsg_SetNextAutobuyItem.class);
 //      /* 487 */ K2C.put(DOTAS2MessageId.EDotaUserMessages.DOTA_UM_TutorialTipInfo_VALUE, DOTAUserMessages.CDOTAUserMsg_TutorialTipInfo.class);
@@ -325,7 +328,7 @@ public class EmbeddedPackets {
 //      /* 562 */ K2C.put(DOTAS2MessageId.EDotaUserMessages.DOTA_UM_KillcamDamageTaken_VALUE, DOTAUserMessages.CDOTAUserMsg_KillcamDamageTaken.class);
 //      /* 566 */ K2C.put(DOTAS2MessageId.EDotaUserMessages.DOTA_UM_RequestItemSuggestions_VALUE, DOTAUserMessages.CDOTAUserMessage_RequestItemSuggestions.class);
 //      /* 569 */ K2C.put(DOTAS2MessageId.EDotaUserMessages.DOTA_UM_ChatWheelCooldown_VALUE, DOTAUserMessages.CDOTAUserMessage_ChatWheelCooldown.class);
-//      /* 570 */ K2C.put(DOTAS2MessageId.EDotaUserMessages.DOTA_UM_DismissAllStatPopups_VALUE, DOTAUserMessages.CDOTAUserMessage_DismissAllStatPopups.class);
+        /* 570 */ K2C.put(DOTAS2MessageId.EDotaUserMessages.DOTA_UM_DismissAllStatPopups_VALUE, DOTAUserMessages.CDOTAUserMsg_DismissAllStatPopups.class);
 //      /* 573 */ K2C.put(DOTAS2MessageId.EDotaUserMessages.DOTA_UM_AbilityDraftRequestAbility_VALUE, DOTAUserMessages.CDOTAUserMessage_AbilityDraftRequestAbility.class);
 //      /* 578 */ K2C.put(DOTAS2MessageId.EDotaUserMessages.DOTA_UM_ReplaceQueryUnit_VALUE, DOTAUserMessages.CDOTAUserMsg_ReplaceQueryUnit.class);
 //      /* 579 */ K2C.put(DOTAS2MessageId.EDotaUserMessages.DOTA_UM_EmptyTeleportAlert_VALUE, DOTAUserMessages.CDOTAUserMsg_EmptyTeleportAlert.class);

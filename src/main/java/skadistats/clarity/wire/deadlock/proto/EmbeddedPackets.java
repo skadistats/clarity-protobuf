@@ -175,6 +175,8 @@ public class EmbeddedPackets {
 //      /* 371 */ K2C.put(DeadlockMessageId.CitadelUserMessageIds.k_EUserMsg_LocalLobby_VALUE, CitadelUserMessages.CCitadelUserMsg_LocalLobby.class);
 //      /* 372 */ K2C.put(DeadlockMessageId.CitadelUserMessageIds.k_EUserMsg_SoulBagPickup_VALUE, CitadelUserMessages.CCitadelUserMsg_SoulBagPickup.class);
 //      /* 373 */ K2C.put(DeadlockMessageId.CitadelUserMessageIds.k_EUserMsg_HeroReleaseVote_VALUE, CitadelUserMessages.CCitadelUserMsg_HeroReleaseVote.class);
+//      /* 374 */ K2C.put(DeadlockMessageId.CitadelUserMessageIds.k_EUserMsg_ItemAcquired_VALUE, CitadelUserMessages.CCitadelUserMsg_ItemAcquired.class);
+//      /* 375 */ K2C.put(DeadlockMessageId.CitadelUserMessageIds.k_EUserMsg_MapTargetingCursor_VALUE, CitadelUserMessages.CCitadelUserMsg_MapTargetingCursor.class);
 
         /* 400 */ K2C.put(S2TempEntities.ETEProtobufIds.TE_EffectDispatchId_VALUE, S2TempEntities.CMsgTEEffectDispatch.class);
         /* 401 */ K2C.put(S2TempEntities.ETEProtobufIds.TE_ArmorRicochetId_VALUE, S2TempEntities.CMsgTEArmorRicochet.class);

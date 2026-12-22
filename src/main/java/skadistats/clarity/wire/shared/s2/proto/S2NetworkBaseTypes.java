@@ -49,6 +49,10 @@ public final class S2NetworkBaseTypes {
      * <code>SPAWN_GROUP_CREATE_NEW_SCENE_WORLD = 256;</code>
      */
     SPAWN_GROUP_CREATE_NEW_SCENE_WORLD(8, 256),
+    /**
+     * <code>SPAWN_GROUP_DONT_SAVE_RESTORE = 512;</code>
+     */
+    SPAWN_GROUP_DONT_SAVE_RESTORE(9, 512),
     ;
 
     /**
@@ -87,6 +91,10 @@ public final class S2NetworkBaseTypes {
      * <code>SPAWN_GROUP_CREATE_NEW_SCENE_WORLD = 256;</code>
      */
     public static final int SPAWN_GROUP_CREATE_NEW_SCENE_WORLD_VALUE = 256;
+    /**
+     * <code>SPAWN_GROUP_DONT_SAVE_RESTORE = 512;</code>
+     */
+    public static final int SPAWN_GROUP_DONT_SAVE_RESTORE_VALUE = 512;
 
 
     public final int getNumber() { return value; }
@@ -102,6 +110,7 @@ public final class S2NetworkBaseTypes {
         case 64: return SPAWN_GROUP_BLOCK_UNTIL_LOADED;
         case 128: return SPAWN_GROUP_LOAD_STREAMING_DATA;
         case 256: return SPAWN_GROUP_CREATE_NEW_SCENE_WORLD;
+        case 512: return SPAWN_GROUP_DONT_SAVE_RESTORE;
         default: return null;
       }
     }
@@ -4928,7 +4937,7 @@ public final class S2NetworkBaseTypes {
       "\031CNETMsg_SpawnGroup_Unload\022\030\n\020spawngroup" +
       "handle\030\001 \001(\r\022\r\n\005flags\030\002 \001(\r\022\021\n\ttickcount" +
       "\030\003 \001(\005\"<\n CNETMsg_SpawnGroup_LoadComplet" +
-      "ed\022\030\n\020spawngrouphandle\030\001 \001(\r*\353\002\n\021SpawnGr" +
+      "ed\022\030\n\020spawngrouphandle\030\001 \001(\r*\217\003\n\021SpawnGr" +
       "oupFlags_t\022\'\n#SPAWN_GROUP_LOAD_ENTITIES_" +
       "FROM_SAVE\020\001\022#\n\037SPAWN_GROUP_DONT_SPAWN_EN" +
       "TITIES\020\002\022!\n\035SPAWN_GROUP_SYNCHRONOUS_SPAW" +
@@ -4937,9 +4946,10 @@ public final class S2NetworkBaseTypes {
       "TITIES\020\020\022\035\n\031SPAWN_GROUP_SAVE_ENTITIES\020 \022" +
       "\"\n\036SPAWN_GROUP_BLOCK_UNTIL_LOADED\020@\022$\n\037S" +
       "PAWN_GROUP_LOAD_STREAMING_DATA\020\200\001\022\'\n\"SPA" +
-      "WN_GROUP_CREATE_NEW_SCENE_WORLD\020\200\002B=\n\'sk" +
-      "adistats.clarity.wire.shared.s2.protoB\022S" +
-      "2NetworkBaseTypes"
+      "WN_GROUP_CREATE_NEW_SCENE_WORLD\020\200\002\022\"\n\035SP" +
+      "AWN_GROUP_DONT_SAVE_RESTORE\020\200\004B=\n\'skadis" +
+      "tats.clarity.wire.shared.s2.protoB\022S2Net" +
+      "workBaseTypes"
     };
     skadistats.clarity.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new skadistats.clarity.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {

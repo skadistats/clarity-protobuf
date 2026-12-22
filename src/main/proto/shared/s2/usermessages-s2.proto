@@ -336,6 +336,13 @@ message CUserMessage_UtilMsg_Response {
 }
 
 message CUserMessage_DllStatus {
+  message CModule {
+    optional uint64 base_addr = 1;
+    optional string name = 2;
+    optional uint32 size = 3;
+    optional uint32 timestamp = 4;
+  }
+
   message CVDiagnostic {
     optional uint32 id = 1;
     optional uint32 extended = 2;
@@ -350,6 +357,7 @@ message CUserMessage_DllStatus {
   optional int32 osversion = 5;
   optional uint64 client_time = 6;
   repeated .CUserMessage_DllStatus.CVDiagnostic diagnostics = 7;
+  repeated .CUserMessage_DllStatus.CModule modules = 8;
 }
 
 message CUserMessageRequestInventory {
@@ -394,4 +402,9 @@ message CUserMessage_PlayResponseConditional {
   optional .CMsgVector ent_origin = 4;
   optional float pre_delay = 5;
   optional int32 mix_priority = 6;
+}
+
+message CUserMessageEntitySpawnGroupChanged {
+  optional uint32 spawn_group_handle = 1;
+  repeated uint32 entity_handles = 2;
 }

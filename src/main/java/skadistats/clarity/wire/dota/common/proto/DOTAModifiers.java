@@ -540,6 +540,15 @@ public final class DOTAModifiers {
      * <code>repeated float custom_float_values = 44;</code>
      */
     float getCustomFloatValues(int index);
+
+    /**
+     * <code>optional float effectiveness = 45;</code>
+     */
+    boolean hasEffectiveness();
+    /**
+     * <code>optional float effectiveness = 45;</code>
+     */
+    float getEffectiveness();
   }
   /**
    * Protobuf type {@code CDOTAModifierBuffTableEntry}
@@ -873,6 +882,11 @@ public final class DOTAModifiers {
                 customFloatValues_.add(input.readFloat());
               }
               input.popLimit(limit);
+              break;
+            }
+            case 365: {
+              bitField1_ |= 0x00000400;
+              effectiveness_ = input.readFloat();
               break;
             }
           }
@@ -1797,6 +1811,21 @@ public final class DOTAModifiers {
       return customFloatValues_.get(index);
     }
 
+    public static final int EFFECTIVENESS_FIELD_NUMBER = 45;
+    private float effectiveness_;
+    /**
+     * <code>optional float effectiveness = 45;</code>
+     */
+    public boolean hasEffectiveness() {
+      return ((bitField1_ & 0x00000400) == 0x00000400);
+    }
+    /**
+     * <code>optional float effectiveness = 45;</code>
+     */
+    public float getEffectiveness() {
+      return effectiveness_;
+    }
+
     private void initFields() {
       entryType_ = skadistats.clarity.wire.dota.common.proto.DOTAModifiers.DOTA_MODIFIER_ENTRY_TYPE.DOTA_MODIFIER_ENTRY_TYPE_ACTIVE;
       parent_ = 16777215;
@@ -1842,6 +1871,7 @@ public final class DOTAModifiers {
       hasShard_ = false;
       customIntValues_ = java.util.Collections.emptyList();
       customFloatValues_ = java.util.Collections.emptyList();
+      effectiveness_ = 0F;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -2003,6 +2033,9 @@ public final class DOTAModifiers {
       }
       for (int i = 0; i < customFloatValues_.size(); i++) {
         output.writeFloat(44, customFloatValues_.get(i));
+      }
+      if (((bitField1_ & 0x00000400) == 0x00000400)) {
+        output.writeFloat(45, effectiveness_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -2195,6 +2228,10 @@ public final class DOTAModifiers {
         dataSize = 4 * getCustomFloatValuesList().size();
         size += dataSize;
         size += 2 * getCustomFloatValuesList().size();
+      }
+      if (((bitField1_ & 0x00000400) == 0x00000400)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeFloatSize(45, effectiveness_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -2411,6 +2448,8 @@ public final class DOTAModifiers {
         bitField1_ = (bitField1_ & ~0x00000400);
         customFloatValues_ = java.util.Collections.emptyList();
         bitField1_ = (bitField1_ & ~0x00000800);
+        effectiveness_ = 0F;
+        bitField1_ = (bitField1_ & ~0x00001000);
         return this;
       }
 
@@ -2627,6 +2666,10 @@ public final class DOTAModifiers {
           bitField1_ = (bitField1_ & ~0x00000800);
         }
         result.customFloatValues_ = customFloatValues_;
+        if (((from_bitField1_ & 0x00001000) == 0x00001000)) {
+          to_bitField1_ |= 0x00000400;
+        }
+        result.effectiveness_ = effectiveness_;
         result.bitField0_ = to_bitField0_;
         result.bitField1_ = to_bitField1_;
         onBuilt();
@@ -2803,6 +2846,9 @@ public final class DOTAModifiers {
             customFloatValues_.addAll(other.customFloatValues_);
           }
           onChanged();
+        }
+        if (other.hasEffectiveness()) {
+          setEffectiveness(other.getEffectiveness());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -4803,6 +4849,38 @@ public final class DOTAModifiers {
         return this;
       }
 
+      private float effectiveness_ ;
+      /**
+       * <code>optional float effectiveness = 45;</code>
+       */
+      public boolean hasEffectiveness() {
+        return ((bitField1_ & 0x00001000) == 0x00001000);
+      }
+      /**
+       * <code>optional float effectiveness = 45;</code>
+       */
+      public float getEffectiveness() {
+        return effectiveness_;
+      }
+      /**
+       * <code>optional float effectiveness = 45;</code>
+       */
+      public Builder setEffectiveness(float value) {
+        bitField1_ |= 0x00001000;
+        effectiveness_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional float effectiveness = 45;</code>
+       */
+      public Builder clearEffectiveness() {
+        bitField1_ = (bitField1_ & ~0x00001000);
+        effectiveness_ = 0F;
+        onChanged();
+        return this;
+      }
+
       // @@protoc_insertion_point(builder_scope:CDOTAModifierBuffTableEntry)
     }
 
@@ -5404,7 +5482,7 @@ public final class DOTAModifiers {
   static {
     java.lang.String[] descriptorData = {
       "\n\024dota_modifiers.proto\032\035networkbasetypes" +
-      "-common.proto\"\305\010\n\033CDOTAModifierBuffTable" +
+      "-common.proto\"\334\010\n\033CDOTAModifierBuffTable" +
       "Entry\022N\n\nentry_type\030\001 \002(\0162\031.DOTA_MODIFIE" +
       "R_ENTRY_TYPE:\037DOTA_MODIFIER_ENTRY_TYPE_A" +
       "CTIVE\022\030\n\006parent\030\002 \002(\r:\01016777215\022\r\n\005index" +
@@ -5431,13 +5509,14 @@ public final class DOTAModifiers {
       "6777215\022\031\n\021aura_within_range\030\' \001(\010\022\021\n\tmo" +
       "ve_slow\030( \001(\002\022\023\n\013has_scepter\030) \001(\010\022\021\n\tha" +
       "s_shard\030* \001(\010\022\031\n\021custom_int_values\030+ \003(\005" +
-      "\022\033\n\023custom_float_values\030, \003(\002\"I\n\025CDOTALu" +
-      "aModifierEntry\022\025\n\rmodifier_type\030\001 \002(\005\022\031\n",
-      "\021modifier_filename\030\002 \002(\t*e\n\030DOTA_MODIFIE" +
-      "R_ENTRY_TYPE\022#\n\037DOTA_MODIFIER_ENTRY_TYPE" +
-      "_ACTIVE\020\001\022$\n DOTA_MODIFIER_ENTRY_TYPE_RE" +
-      "MOVED\020\002B:\n)skadistats.clarity.wire.dota." +
-      "common.protoB\rDOTAModifiers"
+      "\022\033\n\023custom_float_values\030, \003(\002\022\025\n\reffecti" +
+      "veness\030- \001(\002\"I\n\025CDOTALuaModifierEntry\022\025\n",
+      "\rmodifier_type\030\001 \002(\005\022\031\n\021modifier_filenam" +
+      "e\030\002 \002(\t*e\n\030DOTA_MODIFIER_ENTRY_TYPE\022#\n\037D" +
+      "OTA_MODIFIER_ENTRY_TYPE_ACTIVE\020\001\022$\n DOTA" +
+      "_MODIFIER_ENTRY_TYPE_REMOVED\020\002B:\n)skadis" +
+      "tats.clarity.wire.dota.common.protoB\rDOT" +
+      "AModifiers"
     };
     skadistats.clarity.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new skadistats.clarity.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -5457,7 +5536,7 @@ public final class DOTAModifiers {
     internal_static_CDOTAModifierBuffTableEntry_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CDOTAModifierBuffTableEntry_descriptor,
-        new java.lang.String[] { "EntryType", "Parent", "Index", "SerialNum", "ModifierClass", "AbilityLevel", "StackCount", "CreationTime", "Duration", "Caster", "Ability", "Armor", "FadeTime", "Subtle", "ChannelTime", "VStart", "VEnd", "PortalLoopAppear", "PortalLoopDisappear", "HeroLoopAppear", "HeroLoopDisappear", "MovementSpeed", "Aura", "Activity", "Damage", "Range", "DdModifierIndex", "DdAbilityId", "IllusionLabel", "Active", "PlayerIds", "LuaName", "AttackSpeed", "AuraOwner", "BonusAllStats", "BonusHealth", "BonusMana", "CustomEntity", "AuraWithinRange", "MoveSlow", "HasScepter", "HasShard", "CustomIntValues", "CustomFloatValues", });
+        new java.lang.String[] { "EntryType", "Parent", "Index", "SerialNum", "ModifierClass", "AbilityLevel", "StackCount", "CreationTime", "Duration", "Caster", "Ability", "Armor", "FadeTime", "Subtle", "ChannelTime", "VStart", "VEnd", "PortalLoopAppear", "PortalLoopDisappear", "HeroLoopAppear", "HeroLoopDisappear", "MovementSpeed", "Aura", "Activity", "Damage", "Range", "DdModifierIndex", "DdAbilityId", "IllusionLabel", "Active", "PlayerIds", "LuaName", "AttackSpeed", "AuraOwner", "BonusAllStats", "BonusHealth", "BonusMana", "CustomEntity", "AuraWithinRange", "MoveSlow", "HasScepter", "HasShard", "CustomIntValues", "CustomFloatValues", "Effectiveness", });
     internal_static_CDOTALuaModifierEntry_descriptor =
       getDescriptor().getMessageTypes().get(1);
     internal_static_CDOTALuaModifierEntry_fieldAccessorTable = new

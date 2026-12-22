@@ -175,6 +175,7 @@ message CCitadelUserMsg_HeroKilled {
 	optional int32 victim_team_number = 7;
 	optional int32 killfeed_gold = 8;
 	optional uint32 killer_ability_id = 9;
+	optional bool first_blood = 10;
 }
 
 message CCitadelEntityMsg_BreakablePropSpawnDebris {
@@ -446,4 +447,18 @@ message CCitadelUserMsg_PlayerTyping {
 	optional float game_time = 2;
 	optional bool all_chat = 3;
 	optional bool typing = 4;
+}
+
+message CCitadelUserMsg_ItemAcquired {
+	optional uint32 player = 1 [default = 16777215];
+	optional uint32 ability_id = 2;
+	optional uint32 upgrade_bits = 3;
+	optional bool purchased = 4;
+}
+
+message CCitadelUserMsg_MapTargetingCursor {
+	optional int32 sender_player_slot = 1 [default = -1];
+	optional int32 x = 2;
+	optional int32 y = 3;
+	optional bool active = 4;
 }

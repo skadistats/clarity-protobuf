@@ -1,7 +1,7 @@
 {
-  "_comment": "Maps clarity proto files to their upstream SteamDatabase/Protobufs source(s). For shared files, all listed upstream sources should be unioned. Default behavior: only show updates to existing messages/enums (no new items).",
+  "_comment": "Maps clarity proto files to their upstream SteamDatabase/Protobufs source(s). For shared files, all listed upstream sources should be unioned. Only updates to existing messages/enums are reported. An entry with an empty upstream list is clarity's own file; its note says why.",
   "_upstream_repo": "SteamDatabase/Protobufs",
-  "_last_synced_commit": "6bb065ae2ea23afdbd949b5a89d2e1648ecc3312",
+  "_last_synced_commit": "2ae68afe6cac0b89fde6a2f6a0aad9cf4d341ab4",
   "shared/common/network_connection-common.proto": {
     "upstream": [
       "csgo/network_connection.proto",
@@ -142,9 +142,21 @@
     ],
     "type": "game-specific"
   },
+  "dota/s2/dota_gcmessages_common_craftworks.proto": {
+    "upstream": [
+      "dota2/dota_gcmessages_common_craftworks.proto"
+    ],
+    "type": "game-specific"
+  },
   "dota/s2/dota_gcmessages_common_match_management.proto": {
     "upstream": [
       "dota2/dota_gcmessages_common_match_management.proto"
+    ],
+    "type": "game-specific"
+  },
+  "dota/s2/dota_gcmessages_common_monster_hunter.proto": {
+    "upstream": [
+      "dota2/dota_gcmessages_common_monster_hunter.proto"
     ],
     "type": "game-specific"
   },
@@ -162,6 +174,14 @@
   },
   "dota/s2/dota_shared_enums.proto": {
     "upstream": [
+      "dota2/dota_shared_enums.proto",
+      "dota2/events.proto"
+    ],
+    "type": "game-specific"
+  },
+  "dota/s2/dota_usermessages_s2.proto": {
+    "upstream": [
+      "dota2/dota_usermessages.proto",
       "dota2/dota_shared_enums.proto"
     ],
     "type": "game-specific"
@@ -186,6 +206,11 @@
       "csgo/cstrike15_usermessages.proto"
     ],
     "type": "game-specific"
+  },
+  "cs/cs2/claritymessages.proto": {
+    "upstream": [],
+    "type": "clarity-own",
+    "note": "PlayerInfo has the wire shape of CMsgPlayerInfo (csgo/networkbasetypes.proto) under its own name and field names"
   },
   "cs/cs2/cs_gameevents.proto": {
     "upstream": [

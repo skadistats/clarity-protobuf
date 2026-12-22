@@ -1,0 +1,23 @@
+option java_package = "skadistats.clarity.wire.dota.s2.proto";
+option java_outer_classname = "DOTAS2GcMessagesCommonMonsterHunter";
+
+import "dota_usermessages_s2.proto";
+
+message CMsgMonsterHunterMatchRewards {
+  message Player {
+    message HuntReward {
+      optional int32 hero_id = 1;
+      optional .CMsgMonsterHunterMaterialQuantity materials = 2;
+      optional bool success = 3;
+    }
+
+    optional uint32 player_slot = 1;
+    optional .CMsgMonsterHunterMaterialQuantity possible_match_reward_materials = 2;
+    optional .CMsgMonsterHunterMaterialQuantity actual_match_reward_materials = 3;
+    optional .CMsgMonsterHunterMatchRewards.Player.HuntReward hunt_reward = 4;
+    repeated .CMsgMonsterHunterMatchRewards.Player.HuntReward denial_rewards = 5;
+    optional bool hunter_duel = 6;
+  }
+
+  repeated .CMsgMonsterHunterMatchRewards.Player players = 1;
+}

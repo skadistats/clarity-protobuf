@@ -19,6 +19,7 @@ enum EBaseGameEvents {
 	GE_SosStopSoundEventHash = 212;
 	GE_ClothStiffenAnimEvent = 213;
 	GE_ClothEffectAnimEvent = 214;
+	GE_MoveWorldDecalsEvent = 215;
 }
 
 message CMsgVDebugGameSessionIDEvent {
@@ -123,4 +124,10 @@ message CMsgSosSetSoundEventParams {
 message CMsgSosSetLibraryStackFields {
 	optional fixed32 stack_hash = 1;
 	optional bytes packed_fields = 5;
+}
+
+message CMsgMoveWorldDecalsEvent {
+	optional .CMsgVector mins = 1;
+	optional .CMsgVector maxs = 2;
+	optional .CMsgVector offset = 3;
 }

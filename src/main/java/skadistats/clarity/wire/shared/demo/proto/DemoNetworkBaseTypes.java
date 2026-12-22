@@ -1895,6 +1895,24 @@ public final class DemoNetworkBaseTypes {
      * <code>optional int32 filesDownloaded = 8;</code>
      */
     int getFilesDownloaded();
+
+    /**
+     * <code>optional bool clan_member = 9;</code>
+     */
+    boolean hasClanMember();
+    /**
+     * <code>optional bool clan_member = 9;</code>
+     */
+    boolean getClanMember();
+
+    /**
+     * <code>optional bool clan_officer = 10;</code>
+     */
+    boolean hasClanOfficer();
+    /**
+     * <code>optional bool clan_officer = 10;</code>
+     */
+    boolean getClanOfficer();
   }
   /**
    * Protobuf type {@code CMsgPlayerInfo}
@@ -2003,6 +2021,16 @@ public final class DemoNetworkBaseTypes {
             case 64: {
               bitField0_ |= 0x00000040;
               filesDownloaded_ = input.readInt32();
+              break;
+            }
+            case 72: {
+              bitField0_ |= 0x00000080;
+              clanMember_ = input.readBool();
+              break;
+            }
+            case 80: {
+              bitField0_ |= 0x00000100;
+              clanOfficer_ = input.readBool();
               break;
             }
           }
@@ -2202,6 +2230,36 @@ public final class DemoNetworkBaseTypes {
       return filesDownloaded_;
     }
 
+    public static final int CLAN_MEMBER_FIELD_NUMBER = 9;
+    private boolean clanMember_;
+    /**
+     * <code>optional bool clan_member = 9;</code>
+     */
+    public boolean hasClanMember() {
+      return ((bitField0_ & 0x00000080) == 0x00000080);
+    }
+    /**
+     * <code>optional bool clan_member = 9;</code>
+     */
+    public boolean getClanMember() {
+      return clanMember_;
+    }
+
+    public static final int CLAN_OFFICER_FIELD_NUMBER = 10;
+    private boolean clanOfficer_;
+    /**
+     * <code>optional bool clan_officer = 10;</code>
+     */
+    public boolean hasClanOfficer() {
+      return ((bitField0_ & 0x00000100) == 0x00000100);
+    }
+    /**
+     * <code>optional bool clan_officer = 10;</code>
+     */
+    public boolean getClanOfficer() {
+      return clanOfficer_;
+    }
+
     private void initFields() {
       name_ = "";
       xuid_ = 0L;
@@ -2211,6 +2269,8 @@ public final class DemoNetworkBaseTypes {
       ishltv_ = false;
       customFiles_ = java.util.Collections.emptyList();
       filesDownloaded_ = 0;
+      clanMember_ = false;
+      clanOfficer_ = false;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -2248,6 +2308,12 @@ public final class DemoNetworkBaseTypes {
       }
       if (((bitField0_ & 0x00000040) == 0x00000040)) {
         output.writeInt32(8, filesDownloaded_);
+      }
+      if (((bitField0_ & 0x00000080) == 0x00000080)) {
+        output.writeBool(9, clanMember_);
+      }
+      if (((bitField0_ & 0x00000100) == 0x00000100)) {
+        output.writeBool(10, clanOfficer_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -2291,6 +2357,14 @@ public final class DemoNetworkBaseTypes {
       if (((bitField0_ & 0x00000040) == 0x00000040)) {
         size += skadistats.clarity.protobuf.CodedOutputStream
           .computeInt32Size(8, filesDownloaded_);
+      }
+      if (((bitField0_ & 0x00000080) == 0x00000080)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeBoolSize(9, clanMember_);
+      }
+      if (((bitField0_ & 0x00000100) == 0x00000100)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeBoolSize(10, clanOfficer_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -2425,6 +2499,10 @@ public final class DemoNetworkBaseTypes {
         bitField0_ = (bitField0_ & ~0x00000040);
         filesDownloaded_ = 0;
         bitField0_ = (bitField0_ & ~0x00000080);
+        clanMember_ = false;
+        bitField0_ = (bitField0_ & ~0x00000100);
+        clanOfficer_ = false;
+        bitField0_ = (bitField0_ & ~0x00000200);
         return this;
       }
 
@@ -2486,6 +2564,14 @@ public final class DemoNetworkBaseTypes {
           to_bitField0_ |= 0x00000040;
         }
         result.filesDownloaded_ = filesDownloaded_;
+        if (((from_bitField0_ & 0x00000100) == 0x00000100)) {
+          to_bitField0_ |= 0x00000080;
+        }
+        result.clanMember_ = clanMember_;
+        if (((from_bitField0_ & 0x00000200) == 0x00000200)) {
+          to_bitField0_ |= 0x00000100;
+        }
+        result.clanOfficer_ = clanOfficer_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -2534,6 +2620,12 @@ public final class DemoNetworkBaseTypes {
         }
         if (other.hasFilesDownloaded()) {
           setFilesDownloaded(other.getFilesDownloaded());
+        }
+        if (other.hasClanMember()) {
+          setClanMember(other.getClanMember());
+        }
+        if (other.hasClanOfficer()) {
+          setClanOfficer(other.getClanOfficer());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -2896,6 +2988,70 @@ public final class DemoNetworkBaseTypes {
         return this;
       }
 
+      private boolean clanMember_ ;
+      /**
+       * <code>optional bool clan_member = 9;</code>
+       */
+      public boolean hasClanMember() {
+        return ((bitField0_ & 0x00000100) == 0x00000100);
+      }
+      /**
+       * <code>optional bool clan_member = 9;</code>
+       */
+      public boolean getClanMember() {
+        return clanMember_;
+      }
+      /**
+       * <code>optional bool clan_member = 9;</code>
+       */
+      public Builder setClanMember(boolean value) {
+        bitField0_ |= 0x00000100;
+        clanMember_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional bool clan_member = 9;</code>
+       */
+      public Builder clearClanMember() {
+        bitField0_ = (bitField0_ & ~0x00000100);
+        clanMember_ = false;
+        onChanged();
+        return this;
+      }
+
+      private boolean clanOfficer_ ;
+      /**
+       * <code>optional bool clan_officer = 10;</code>
+       */
+      public boolean hasClanOfficer() {
+        return ((bitField0_ & 0x00000200) == 0x00000200);
+      }
+      /**
+       * <code>optional bool clan_officer = 10;</code>
+       */
+      public boolean getClanOfficer() {
+        return clanOfficer_;
+      }
+      /**
+       * <code>optional bool clan_officer = 10;</code>
+       */
+      public Builder setClanOfficer(boolean value) {
+        bitField0_ |= 0x00000200;
+        clanOfficer_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional bool clan_officer = 10;</code>
+       */
+      public Builder clearClanOfficer() {
+        bitField0_ = (bitField0_ & ~0x00000200);
+        clanOfficer_ = false;
+        onChanged();
+        return this;
+      }
+
       // @@protoc_insertion_point(builder_scope:CMsgPlayerInfo)
     }
 
@@ -3116,6 +3272,39 @@ public final class DemoNetworkBaseTypes {
      */
     skadistats.clarity.protobuf.ByteString
         getLandmarknameBytes();
+
+    /**
+     * <code>repeated .QuantizedFloatEncoderAlias_t quantized_float_encoder_aliases = 20;</code>
+     */
+    java.util.List<skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t> 
+        getQuantizedFloatEncoderAliasesList();
+    /**
+     * <code>repeated .QuantizedFloatEncoderAlias_t quantized_float_encoder_aliases = 20;</code>
+     */
+    skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t getQuantizedFloatEncoderAliases(int index);
+    /**
+     * <code>repeated .QuantizedFloatEncoderAlias_t quantized_float_encoder_aliases = 20;</code>
+     */
+    int getQuantizedFloatEncoderAliasesCount();
+    /**
+     * <code>repeated .QuantizedFloatEncoderAlias_t quantized_float_encoder_aliases = 20;</code>
+     */
+    java.util.List<? extends skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_tOrBuilder> 
+        getQuantizedFloatEncoderAliasesOrBuilderList();
+    /**
+     * <code>repeated .QuantizedFloatEncoderAlias_t quantized_float_encoder_aliases = 20;</code>
+     */
+    skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_tOrBuilder getQuantizedFloatEncoderAliasesOrBuilder(
+        int index);
+
+    /**
+     * <code>optional float max_coord = 21;</code>
+     */
+    boolean hasMaxCoord();
+    /**
+     * <code>optional float max_coord = 21;</code>
+     */
+    float getMaxCoord();
   }
   /**
    * Protobuf type {@code CSVCMsg_GameSessionConfiguration}
@@ -3271,6 +3460,19 @@ public final class DemoNetworkBaseTypes {
               noSteamServer_ = input.readBool();
               break;
             }
+            case 162: {
+              if (!((mutable_bitField0_ & 0x00080000) == 0x00080000)) {
+                quantizedFloatEncoderAliases_ = new java.util.ArrayList<skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t>();
+                mutable_bitField0_ |= 0x00080000;
+              }
+              quantizedFloatEncoderAliases_.add(input.readMessage(skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t.PARSER, extensionRegistry));
+              break;
+            }
+            case 173: {
+              bitField0_ |= 0x00080000;
+              maxCoord_ = input.readFloat();
+              break;
+            }
           }
         }
       } catch (skadistats.clarity.protobuf.InvalidProtocolBufferException e) {
@@ -3279,6 +3481,9 @@ public final class DemoNetworkBaseTypes {
         throw new skadistats.clarity.protobuf.InvalidProtocolBufferException(
             e.getMessage()).setUnfinishedMessage(this);
       } finally {
+        if (((mutable_bitField0_ & 0x00080000) == 0x00080000)) {
+          quantizedFloatEncoderAliases_ = java.util.Collections.unmodifiableList(quantizedFloatEncoderAliases_);
+        }
         this.unknownFields = unknownFields.build();
         makeExtensionsImmutable();
       }
@@ -3785,6 +3990,56 @@ public final class DemoNetworkBaseTypes {
       }
     }
 
+    public static final int QUANTIZED_FLOAT_ENCODER_ALIASES_FIELD_NUMBER = 20;
+    private java.util.List<skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t> quantizedFloatEncoderAliases_;
+    /**
+     * <code>repeated .QuantizedFloatEncoderAlias_t quantized_float_encoder_aliases = 20;</code>
+     */
+    public java.util.List<skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t> getQuantizedFloatEncoderAliasesList() {
+      return quantizedFloatEncoderAliases_;
+    }
+    /**
+     * <code>repeated .QuantizedFloatEncoderAlias_t quantized_float_encoder_aliases = 20;</code>
+     */
+    public java.util.List<? extends skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_tOrBuilder> 
+        getQuantizedFloatEncoderAliasesOrBuilderList() {
+      return quantizedFloatEncoderAliases_;
+    }
+    /**
+     * <code>repeated .QuantizedFloatEncoderAlias_t quantized_float_encoder_aliases = 20;</code>
+     */
+    public int getQuantizedFloatEncoderAliasesCount() {
+      return quantizedFloatEncoderAliases_.size();
+    }
+    /**
+     * <code>repeated .QuantizedFloatEncoderAlias_t quantized_float_encoder_aliases = 20;</code>
+     */
+    public skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t getQuantizedFloatEncoderAliases(int index) {
+      return quantizedFloatEncoderAliases_.get(index);
+    }
+    /**
+     * <code>repeated .QuantizedFloatEncoderAlias_t quantized_float_encoder_aliases = 20;</code>
+     */
+    public skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_tOrBuilder getQuantizedFloatEncoderAliasesOrBuilder(
+        int index) {
+      return quantizedFloatEncoderAliases_.get(index);
+    }
+
+    public static final int MAX_COORD_FIELD_NUMBER = 21;
+    private float maxCoord_;
+    /**
+     * <code>optional float max_coord = 21;</code>
+     */
+    public boolean hasMaxCoord() {
+      return ((bitField0_ & 0x00080000) == 0x00080000);
+    }
+    /**
+     * <code>optional float max_coord = 21;</code>
+     */
+    public float getMaxCoord() {
+      return maxCoord_;
+    }
+
     private void initFields() {
       isMultiplayer_ = false;
       isLoadsavegame_ = false;
@@ -3805,6 +4060,8 @@ public final class DemoNetworkBaseTypes {
       isTransition_ = false;
       previouslevel_ = "";
       landmarkname_ = "";
+      quantizedFloatEncoderAliases_ = java.util.Collections.emptyList();
+      maxCoord_ = 0F;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -3875,6 +4132,12 @@ public final class DemoNetworkBaseTypes {
       }
       if (((bitField0_ & 0x00008000) == 0x00008000)) {
         output.writeBool(19, noSteamServer_);
+      }
+      for (int i = 0; i < quantizedFloatEncoderAliases_.size(); i++) {
+        output.writeMessage(20, quantizedFloatEncoderAliases_.get(i));
+      }
+      if (((bitField0_ & 0x00080000) == 0x00080000)) {
+        output.writeFloat(21, maxCoord_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -3960,6 +4223,14 @@ public final class DemoNetworkBaseTypes {
       if (((bitField0_ & 0x00008000) == 0x00008000)) {
         size += skadistats.clarity.protobuf.CodedOutputStream
           .computeBoolSize(19, noSteamServer_);
+      }
+      for (int i = 0; i < quantizedFloatEncoderAliases_.size(); i++) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeMessageSize(20, quantizedFloatEncoderAliases_.get(i));
+      }
+      if (((bitField0_ & 0x00080000) == 0x00080000)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeFloatSize(21, maxCoord_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -4070,6 +4341,7 @@ public final class DemoNetworkBaseTypes {
       }
       private void maybeForceBuilderInitialization() {
         if (skadistats.clarity.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+          getQuantizedFloatEncoderAliasesFieldBuilder();
         }
       }
       private static Builder create() {
@@ -4116,6 +4388,14 @@ public final class DemoNetworkBaseTypes {
         bitField0_ = (bitField0_ & ~0x00020000);
         landmarkname_ = "";
         bitField0_ = (bitField0_ & ~0x00040000);
+        if (quantizedFloatEncoderAliasesBuilder_ == null) {
+          quantizedFloatEncoderAliases_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00080000);
+        } else {
+          quantizedFloatEncoderAliasesBuilder_.clear();
+        }
+        maxCoord_ = 0F;
+        bitField0_ = (bitField0_ & ~0x00100000);
         return this;
       }
 
@@ -4220,6 +4500,19 @@ public final class DemoNetworkBaseTypes {
           to_bitField0_ |= 0x00040000;
         }
         result.landmarkname_ = landmarkname_;
+        if (quantizedFloatEncoderAliasesBuilder_ == null) {
+          if (((bitField0_ & 0x00080000) == 0x00080000)) {
+            quantizedFloatEncoderAliases_ = java.util.Collections.unmodifiableList(quantizedFloatEncoderAliases_);
+            bitField0_ = (bitField0_ & ~0x00080000);
+          }
+          result.quantizedFloatEncoderAliases_ = quantizedFloatEncoderAliases_;
+        } else {
+          result.quantizedFloatEncoderAliases_ = quantizedFloatEncoderAliasesBuilder_.build();
+        }
+        if (((from_bitField0_ & 0x00100000) == 0x00100000)) {
+          to_bitField0_ |= 0x00080000;
+        }
+        result.maxCoord_ = maxCoord_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -4306,6 +4599,35 @@ public final class DemoNetworkBaseTypes {
           bitField0_ |= 0x00040000;
           landmarkname_ = other.landmarkname_;
           onChanged();
+        }
+        if (quantizedFloatEncoderAliasesBuilder_ == null) {
+          if (!other.quantizedFloatEncoderAliases_.isEmpty()) {
+            if (quantizedFloatEncoderAliases_.isEmpty()) {
+              quantizedFloatEncoderAliases_ = other.quantizedFloatEncoderAliases_;
+              bitField0_ = (bitField0_ & ~0x00080000);
+            } else {
+              ensureQuantizedFloatEncoderAliasesIsMutable();
+              quantizedFloatEncoderAliases_.addAll(other.quantizedFloatEncoderAliases_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.quantizedFloatEncoderAliases_.isEmpty()) {
+            if (quantizedFloatEncoderAliasesBuilder_.isEmpty()) {
+              quantizedFloatEncoderAliasesBuilder_.dispose();
+              quantizedFloatEncoderAliasesBuilder_ = null;
+              quantizedFloatEncoderAliases_ = other.quantizedFloatEncoderAliases_;
+              bitField0_ = (bitField0_ & ~0x00080000);
+              quantizedFloatEncoderAliasesBuilder_ = 
+                skadistats.clarity.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getQuantizedFloatEncoderAliasesFieldBuilder() : null;
+            } else {
+              quantizedFloatEncoderAliasesBuilder_.addAllMessages(other.quantizedFloatEncoderAliases_);
+            }
+          }
+        }
+        if (other.hasMaxCoord()) {
+          setMaxCoord(other.getMaxCoord());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -5253,6 +5575,278 @@ public final class DemoNetworkBaseTypes {
         return this;
       }
 
+      private java.util.List<skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t> quantizedFloatEncoderAliases_ =
+        java.util.Collections.emptyList();
+      private void ensureQuantizedFloatEncoderAliasesIsMutable() {
+        if (!((bitField0_ & 0x00080000) == 0x00080000)) {
+          quantizedFloatEncoderAliases_ = new java.util.ArrayList<skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t>(quantizedFloatEncoderAliases_);
+          bitField0_ |= 0x00080000;
+         }
+      }
+
+      private skadistats.clarity.protobuf.RepeatedFieldBuilder<
+          skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t, skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t.Builder, skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_tOrBuilder> quantizedFloatEncoderAliasesBuilder_;
+
+      /**
+       * <code>repeated .QuantizedFloatEncoderAlias_t quantized_float_encoder_aliases = 20;</code>
+       */
+      public java.util.List<skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t> getQuantizedFloatEncoderAliasesList() {
+        if (quantizedFloatEncoderAliasesBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(quantizedFloatEncoderAliases_);
+        } else {
+          return quantizedFloatEncoderAliasesBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .QuantizedFloatEncoderAlias_t quantized_float_encoder_aliases = 20;</code>
+       */
+      public int getQuantizedFloatEncoderAliasesCount() {
+        if (quantizedFloatEncoderAliasesBuilder_ == null) {
+          return quantizedFloatEncoderAliases_.size();
+        } else {
+          return quantizedFloatEncoderAliasesBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .QuantizedFloatEncoderAlias_t quantized_float_encoder_aliases = 20;</code>
+       */
+      public skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t getQuantizedFloatEncoderAliases(int index) {
+        if (quantizedFloatEncoderAliasesBuilder_ == null) {
+          return quantizedFloatEncoderAliases_.get(index);
+        } else {
+          return quantizedFloatEncoderAliasesBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .QuantizedFloatEncoderAlias_t quantized_float_encoder_aliases = 20;</code>
+       */
+      public Builder setQuantizedFloatEncoderAliases(
+          int index, skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t value) {
+        if (quantizedFloatEncoderAliasesBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureQuantizedFloatEncoderAliasesIsMutable();
+          quantizedFloatEncoderAliases_.set(index, value);
+          onChanged();
+        } else {
+          quantizedFloatEncoderAliasesBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .QuantizedFloatEncoderAlias_t quantized_float_encoder_aliases = 20;</code>
+       */
+      public Builder setQuantizedFloatEncoderAliases(
+          int index, skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t.Builder builderForValue) {
+        if (quantizedFloatEncoderAliasesBuilder_ == null) {
+          ensureQuantizedFloatEncoderAliasesIsMutable();
+          quantizedFloatEncoderAliases_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          quantizedFloatEncoderAliasesBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .QuantizedFloatEncoderAlias_t quantized_float_encoder_aliases = 20;</code>
+       */
+      public Builder addQuantizedFloatEncoderAliases(skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t value) {
+        if (quantizedFloatEncoderAliasesBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureQuantizedFloatEncoderAliasesIsMutable();
+          quantizedFloatEncoderAliases_.add(value);
+          onChanged();
+        } else {
+          quantizedFloatEncoderAliasesBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .QuantizedFloatEncoderAlias_t quantized_float_encoder_aliases = 20;</code>
+       */
+      public Builder addQuantizedFloatEncoderAliases(
+          int index, skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t value) {
+        if (quantizedFloatEncoderAliasesBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureQuantizedFloatEncoderAliasesIsMutable();
+          quantizedFloatEncoderAliases_.add(index, value);
+          onChanged();
+        } else {
+          quantizedFloatEncoderAliasesBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .QuantizedFloatEncoderAlias_t quantized_float_encoder_aliases = 20;</code>
+       */
+      public Builder addQuantizedFloatEncoderAliases(
+          skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t.Builder builderForValue) {
+        if (quantizedFloatEncoderAliasesBuilder_ == null) {
+          ensureQuantizedFloatEncoderAliasesIsMutable();
+          quantizedFloatEncoderAliases_.add(builderForValue.build());
+          onChanged();
+        } else {
+          quantizedFloatEncoderAliasesBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .QuantizedFloatEncoderAlias_t quantized_float_encoder_aliases = 20;</code>
+       */
+      public Builder addQuantizedFloatEncoderAliases(
+          int index, skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t.Builder builderForValue) {
+        if (quantizedFloatEncoderAliasesBuilder_ == null) {
+          ensureQuantizedFloatEncoderAliasesIsMutable();
+          quantizedFloatEncoderAliases_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          quantizedFloatEncoderAliasesBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .QuantizedFloatEncoderAlias_t quantized_float_encoder_aliases = 20;</code>
+       */
+      public Builder addAllQuantizedFloatEncoderAliases(
+          java.lang.Iterable<? extends skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t> values) {
+        if (quantizedFloatEncoderAliasesBuilder_ == null) {
+          ensureQuantizedFloatEncoderAliasesIsMutable();
+          skadistats.clarity.protobuf.AbstractMessageLite.Builder.addAll(
+              values, quantizedFloatEncoderAliases_);
+          onChanged();
+        } else {
+          quantizedFloatEncoderAliasesBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .QuantizedFloatEncoderAlias_t quantized_float_encoder_aliases = 20;</code>
+       */
+      public Builder clearQuantizedFloatEncoderAliases() {
+        if (quantizedFloatEncoderAliasesBuilder_ == null) {
+          quantizedFloatEncoderAliases_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00080000);
+          onChanged();
+        } else {
+          quantizedFloatEncoderAliasesBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .QuantizedFloatEncoderAlias_t quantized_float_encoder_aliases = 20;</code>
+       */
+      public Builder removeQuantizedFloatEncoderAliases(int index) {
+        if (quantizedFloatEncoderAliasesBuilder_ == null) {
+          ensureQuantizedFloatEncoderAliasesIsMutable();
+          quantizedFloatEncoderAliases_.remove(index);
+          onChanged();
+        } else {
+          quantizedFloatEncoderAliasesBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .QuantizedFloatEncoderAlias_t quantized_float_encoder_aliases = 20;</code>
+       */
+      public skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t.Builder getQuantizedFloatEncoderAliasesBuilder(
+          int index) {
+        return getQuantizedFloatEncoderAliasesFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .QuantizedFloatEncoderAlias_t quantized_float_encoder_aliases = 20;</code>
+       */
+      public skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_tOrBuilder getQuantizedFloatEncoderAliasesOrBuilder(
+          int index) {
+        if (quantizedFloatEncoderAliasesBuilder_ == null) {
+          return quantizedFloatEncoderAliases_.get(index);  } else {
+          return quantizedFloatEncoderAliasesBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .QuantizedFloatEncoderAlias_t quantized_float_encoder_aliases = 20;</code>
+       */
+      public java.util.List<? extends skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_tOrBuilder> 
+           getQuantizedFloatEncoderAliasesOrBuilderList() {
+        if (quantizedFloatEncoderAliasesBuilder_ != null) {
+          return quantizedFloatEncoderAliasesBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(quantizedFloatEncoderAliases_);
+        }
+      }
+      /**
+       * <code>repeated .QuantizedFloatEncoderAlias_t quantized_float_encoder_aliases = 20;</code>
+       */
+      public skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t.Builder addQuantizedFloatEncoderAliasesBuilder() {
+        return getQuantizedFloatEncoderAliasesFieldBuilder().addBuilder(
+            skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .QuantizedFloatEncoderAlias_t quantized_float_encoder_aliases = 20;</code>
+       */
+      public skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t.Builder addQuantizedFloatEncoderAliasesBuilder(
+          int index) {
+        return getQuantizedFloatEncoderAliasesFieldBuilder().addBuilder(
+            index, skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .QuantizedFloatEncoderAlias_t quantized_float_encoder_aliases = 20;</code>
+       */
+      public java.util.List<skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t.Builder> 
+           getQuantizedFloatEncoderAliasesBuilderList() {
+        return getQuantizedFloatEncoderAliasesFieldBuilder().getBuilderList();
+      }
+      private skadistats.clarity.protobuf.RepeatedFieldBuilder<
+          skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t, skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t.Builder, skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_tOrBuilder> 
+          getQuantizedFloatEncoderAliasesFieldBuilder() {
+        if (quantizedFloatEncoderAliasesBuilder_ == null) {
+          quantizedFloatEncoderAliasesBuilder_ = new skadistats.clarity.protobuf.RepeatedFieldBuilder<
+              skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t, skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t.Builder, skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_tOrBuilder>(
+                  quantizedFloatEncoderAliases_,
+                  ((bitField0_ & 0x00080000) == 0x00080000),
+                  getParentForChildren(),
+                  isClean());
+          quantizedFloatEncoderAliases_ = null;
+        }
+        return quantizedFloatEncoderAliasesBuilder_;
+      }
+
+      private float maxCoord_ ;
+      /**
+       * <code>optional float max_coord = 21;</code>
+       */
+      public boolean hasMaxCoord() {
+        return ((bitField0_ & 0x00100000) == 0x00100000);
+      }
+      /**
+       * <code>optional float max_coord = 21;</code>
+       */
+      public float getMaxCoord() {
+        return maxCoord_;
+      }
+      /**
+       * <code>optional float max_coord = 21;</code>
+       */
+      public Builder setMaxCoord(float value) {
+        bitField0_ |= 0x00100000;
+        maxCoord_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional float max_coord = 21;</code>
+       */
+      public Builder clearMaxCoord() {
+        bitField0_ = (bitField0_ & ~0x00100000);
+        maxCoord_ = 0F;
+        onChanged();
+        return this;
+      }
+
       // @@protoc_insertion_point(builder_scope:CSVCMsg_GameSessionConfiguration)
     }
 
@@ -5262,6 +5856,872 @@ public final class DemoNetworkBaseTypes {
     }
 
     // @@protoc_insertion_point(class_scope:CSVCMsg_GameSessionConfiguration)
+  }
+
+  public interface QuantizedFloatEncoderAlias_tOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:QuantizedFloatEncoderAlias_t)
+      skadistats.clarity.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>optional string name = 1;</code>
+     */
+    boolean hasName();
+    /**
+     * <code>optional string name = 1;</code>
+     */
+    java.lang.String getName();
+    /**
+     * <code>optional string name = 1;</code>
+     */
+    skadistats.clarity.protobuf.ByteString
+        getNameBytes();
+
+    /**
+     * <code>optional int32 bit_count = 2;</code>
+     */
+    boolean hasBitCount();
+    /**
+     * <code>optional int32 bit_count = 2;</code>
+     */
+    int getBitCount();
+
+    /**
+     * <code>optional int32 encode_flags = 3;</code>
+     */
+    boolean hasEncodeFlags();
+    /**
+     * <code>optional int32 encode_flags = 3;</code>
+     */
+    int getEncodeFlags();
+
+    /**
+     * <code>optional float min_value = 4;</code>
+     */
+    boolean hasMinValue();
+    /**
+     * <code>optional float min_value = 4;</code>
+     */
+    float getMinValue();
+
+    /**
+     * <code>optional float max_value = 5;</code>
+     */
+    boolean hasMaxValue();
+    /**
+     * <code>optional float max_value = 5;</code>
+     */
+    float getMaxValue();
+
+    /**
+     * <code>optional bool validate = 6;</code>
+     */
+    boolean hasValidate();
+    /**
+     * <code>optional bool validate = 6;</code>
+     */
+    boolean getValidate();
+  }
+  /**
+   * Protobuf type {@code QuantizedFloatEncoderAlias_t}
+   */
+  public static final class QuantizedFloatEncoderAlias_t extends
+      skadistats.clarity.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:QuantizedFloatEncoderAlias_t)
+      QuantizedFloatEncoderAlias_tOrBuilder {
+    // Use QuantizedFloatEncoderAlias_t.newBuilder() to construct.
+    private QuantizedFloatEncoderAlias_t(skadistats.clarity.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private QuantizedFloatEncoderAlias_t(boolean noInit) { this.unknownFields = skadistats.clarity.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final QuantizedFloatEncoderAlias_t defaultInstance;
+    public static QuantizedFloatEncoderAlias_t getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public QuantizedFloatEncoderAlias_t getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final skadistats.clarity.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final skadistats.clarity.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private QuantizedFloatEncoderAlias_t(
+        skadistats.clarity.protobuf.CodedInputStream input,
+        skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      skadistats.clarity.protobuf.UnknownFieldSet.Builder unknownFields =
+          skadistats.clarity.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 10: {
+              skadistats.clarity.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000001;
+              name_ = bs;
+              break;
+            }
+            case 16: {
+              bitField0_ |= 0x00000002;
+              bitCount_ = input.readInt32();
+              break;
+            }
+            case 24: {
+              bitField0_ |= 0x00000004;
+              encodeFlags_ = input.readInt32();
+              break;
+            }
+            case 37: {
+              bitField0_ |= 0x00000008;
+              minValue_ = input.readFloat();
+              break;
+            }
+            case 45: {
+              bitField0_ |= 0x00000010;
+              maxValue_ = input.readFloat();
+              break;
+            }
+            case 48: {
+              bitField0_ |= 0x00000020;
+              validate_ = input.readBool();
+              break;
+            }
+          }
+        }
+      } catch (skadistats.clarity.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new skadistats.clarity.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final skadistats.clarity.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.internal_static_QuantizedFloatEncoderAlias_t_descriptor;
+    }
+
+    protected skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.internal_static_QuantizedFloatEncoderAlias_t_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t.class, skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t.Builder.class);
+    }
+
+    public static skadistats.clarity.protobuf.Parser<QuantizedFloatEncoderAlias_t> PARSER =
+        new skadistats.clarity.protobuf.AbstractParser<QuantizedFloatEncoderAlias_t>() {
+      public QuantizedFloatEncoderAlias_t parsePartialFrom(
+          skadistats.clarity.protobuf.CodedInputStream input,
+          skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+        return new QuantizedFloatEncoderAlias_t(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public skadistats.clarity.protobuf.Parser<QuantizedFloatEncoderAlias_t> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int NAME_FIELD_NUMBER = 1;
+    private java.lang.Object name_;
+    /**
+     * <code>optional string name = 1;</code>
+     */
+    public boolean hasName() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>optional string name = 1;</code>
+     */
+    public java.lang.String getName() {
+      java.lang.Object ref = name_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        skadistats.clarity.protobuf.ByteString bs = 
+            (skadistats.clarity.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          name_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string name = 1;</code>
+     */
+    public skadistats.clarity.protobuf.ByteString
+        getNameBytes() {
+      java.lang.Object ref = name_;
+      if (ref instanceof java.lang.String) {
+        skadistats.clarity.protobuf.ByteString b = 
+            skadistats.clarity.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        name_ = b;
+        return b;
+      } else {
+        return (skadistats.clarity.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int BIT_COUNT_FIELD_NUMBER = 2;
+    private int bitCount_;
+    /**
+     * <code>optional int32 bit_count = 2;</code>
+     */
+    public boolean hasBitCount() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>optional int32 bit_count = 2;</code>
+     */
+    public int getBitCount() {
+      return bitCount_;
+    }
+
+    public static final int ENCODE_FLAGS_FIELD_NUMBER = 3;
+    private int encodeFlags_;
+    /**
+     * <code>optional int32 encode_flags = 3;</code>
+     */
+    public boolean hasEncodeFlags() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional int32 encode_flags = 3;</code>
+     */
+    public int getEncodeFlags() {
+      return encodeFlags_;
+    }
+
+    public static final int MIN_VALUE_FIELD_NUMBER = 4;
+    private float minValue_;
+    /**
+     * <code>optional float min_value = 4;</code>
+     */
+    public boolean hasMinValue() {
+      return ((bitField0_ & 0x00000008) == 0x00000008);
+    }
+    /**
+     * <code>optional float min_value = 4;</code>
+     */
+    public float getMinValue() {
+      return minValue_;
+    }
+
+    public static final int MAX_VALUE_FIELD_NUMBER = 5;
+    private float maxValue_;
+    /**
+     * <code>optional float max_value = 5;</code>
+     */
+    public boolean hasMaxValue() {
+      return ((bitField0_ & 0x00000010) == 0x00000010);
+    }
+    /**
+     * <code>optional float max_value = 5;</code>
+     */
+    public float getMaxValue() {
+      return maxValue_;
+    }
+
+    public static final int VALIDATE_FIELD_NUMBER = 6;
+    private boolean validate_;
+    /**
+     * <code>optional bool validate = 6;</code>
+     */
+    public boolean hasValidate() {
+      return ((bitField0_ & 0x00000020) == 0x00000020);
+    }
+    /**
+     * <code>optional bool validate = 6;</code>
+     */
+    public boolean getValidate() {
+      return validate_;
+    }
+
+    private void initFields() {
+      name_ = "";
+      bitCount_ = 0;
+      encodeFlags_ = 0;
+      minValue_ = 0F;
+      maxValue_ = 0F;
+      validate_ = false;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(skadistats.clarity.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeBytes(1, getNameBytes());
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeInt32(2, bitCount_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeInt32(3, encodeFlags_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        output.writeFloat(4, minValue_);
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        output.writeFloat(5, maxValue_);
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        output.writeBool(6, validate_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeBytesSize(1, getNameBytes());
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeInt32Size(2, bitCount_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeInt32Size(3, encodeFlags_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeFloatSize(4, minValue_);
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeFloatSize(5, maxValue_);
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeBoolSize(6, validate_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t parseFrom(
+        skadistats.clarity.protobuf.ByteString data)
+        throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t parseFrom(
+        skadistats.clarity.protobuf.ByteString data,
+        skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t parseFrom(byte[] data)
+        throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t parseFrom(
+        byte[] data,
+        skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t parseFrom(
+        java.io.InputStream input,
+        skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t parseDelimitedFrom(
+        java.io.InputStream input,
+        skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t parseFrom(
+        skadistats.clarity.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t parseFrom(
+        skadistats.clarity.protobuf.CodedInputStream input,
+        skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        skadistats.clarity.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code QuantizedFloatEncoderAlias_t}
+     */
+    public static final class Builder extends
+        skadistats.clarity.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:QuantizedFloatEncoderAlias_t)
+        skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_tOrBuilder {
+      public static final skadistats.clarity.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.internal_static_QuantizedFloatEncoderAlias_t_descriptor;
+      }
+
+      protected skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.internal_static_QuantizedFloatEncoderAlias_t_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t.class, skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t.Builder.class);
+      }
+
+      // Construct using skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          skadistats.clarity.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (skadistats.clarity.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        name_ = "";
+        bitField0_ = (bitField0_ & ~0x00000001);
+        bitCount_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        encodeFlags_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000004);
+        minValue_ = 0F;
+        bitField0_ = (bitField0_ & ~0x00000008);
+        maxValue_ = 0F;
+        bitField0_ = (bitField0_ & ~0x00000010);
+        validate_ = false;
+        bitField0_ = (bitField0_ & ~0x00000020);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public skadistats.clarity.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.internal_static_QuantizedFloatEncoderAlias_t_descriptor;
+      }
+
+      public skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t getDefaultInstanceForType() {
+        return skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t.getDefaultInstance();
+      }
+
+      public skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t build() {
+        skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t buildPartial() {
+        skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t result = new skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.name_ = name_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.bitCount_ = bitCount_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.encodeFlags_ = encodeFlags_;
+        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+          to_bitField0_ |= 0x00000008;
+        }
+        result.minValue_ = minValue_;
+        if (((from_bitField0_ & 0x00000010) == 0x00000010)) {
+          to_bitField0_ |= 0x00000010;
+        }
+        result.maxValue_ = maxValue_;
+        if (((from_bitField0_ & 0x00000020) == 0x00000020)) {
+          to_bitField0_ |= 0x00000020;
+        }
+        result.validate_ = validate_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(skadistats.clarity.protobuf.Message other) {
+        if (other instanceof skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t) {
+          return mergeFrom((skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t other) {
+        if (other == skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t.getDefaultInstance()) return this;
+        if (other.hasName()) {
+          bitField0_ |= 0x00000001;
+          name_ = other.name_;
+          onChanged();
+        }
+        if (other.hasBitCount()) {
+          setBitCount(other.getBitCount());
+        }
+        if (other.hasEncodeFlags()) {
+          setEncodeFlags(other.getEncodeFlags());
+        }
+        if (other.hasMinValue()) {
+          setMinValue(other.getMinValue());
+        }
+        if (other.hasMaxValue()) {
+          setMaxValue(other.getMaxValue());
+        }
+        if (other.hasValidate()) {
+          setValidate(other.getValidate());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      public Builder mergeFrom(
+          skadistats.clarity.protobuf.CodedInputStream input,
+          skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (skadistats.clarity.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.QuantizedFloatEncoderAlias_t) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private java.lang.Object name_ = "";
+      /**
+       * <code>optional string name = 1;</code>
+       */
+      public boolean hasName() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>optional string name = 1;</code>
+       */
+      public java.lang.String getName() {
+        java.lang.Object ref = name_;
+        if (!(ref instanceof java.lang.String)) {
+          skadistats.clarity.protobuf.ByteString bs =
+              (skadistats.clarity.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            name_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string name = 1;</code>
+       */
+      public skadistats.clarity.protobuf.ByteString
+          getNameBytes() {
+        java.lang.Object ref = name_;
+        if (ref instanceof String) {
+          skadistats.clarity.protobuf.ByteString b = 
+              skadistats.clarity.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          name_ = b;
+          return b;
+        } else {
+          return (skadistats.clarity.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string name = 1;</code>
+       */
+      public Builder setName(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000001;
+        name_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string name = 1;</code>
+       */
+      public Builder clearName() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        name_ = getDefaultInstance().getName();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string name = 1;</code>
+       */
+      public Builder setNameBytes(
+          skadistats.clarity.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000001;
+        name_ = value;
+        onChanged();
+        return this;
+      }
+
+      private int bitCount_ ;
+      /**
+       * <code>optional int32 bit_count = 2;</code>
+       */
+      public boolean hasBitCount() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>optional int32 bit_count = 2;</code>
+       */
+      public int getBitCount() {
+        return bitCount_;
+      }
+      /**
+       * <code>optional int32 bit_count = 2;</code>
+       */
+      public Builder setBitCount(int value) {
+        bitField0_ |= 0x00000002;
+        bitCount_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 bit_count = 2;</code>
+       */
+      public Builder clearBitCount() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        bitCount_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int encodeFlags_ ;
+      /**
+       * <code>optional int32 encode_flags = 3;</code>
+       */
+      public boolean hasEncodeFlags() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional int32 encode_flags = 3;</code>
+       */
+      public int getEncodeFlags() {
+        return encodeFlags_;
+      }
+      /**
+       * <code>optional int32 encode_flags = 3;</code>
+       */
+      public Builder setEncodeFlags(int value) {
+        bitField0_ |= 0x00000004;
+        encodeFlags_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 encode_flags = 3;</code>
+       */
+      public Builder clearEncodeFlags() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        encodeFlags_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private float minValue_ ;
+      /**
+       * <code>optional float min_value = 4;</code>
+       */
+      public boolean hasMinValue() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      /**
+       * <code>optional float min_value = 4;</code>
+       */
+      public float getMinValue() {
+        return minValue_;
+      }
+      /**
+       * <code>optional float min_value = 4;</code>
+       */
+      public Builder setMinValue(float value) {
+        bitField0_ |= 0x00000008;
+        minValue_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional float min_value = 4;</code>
+       */
+      public Builder clearMinValue() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        minValue_ = 0F;
+        onChanged();
+        return this;
+      }
+
+      private float maxValue_ ;
+      /**
+       * <code>optional float max_value = 5;</code>
+       */
+      public boolean hasMaxValue() {
+        return ((bitField0_ & 0x00000010) == 0x00000010);
+      }
+      /**
+       * <code>optional float max_value = 5;</code>
+       */
+      public float getMaxValue() {
+        return maxValue_;
+      }
+      /**
+       * <code>optional float max_value = 5;</code>
+       */
+      public Builder setMaxValue(float value) {
+        bitField0_ |= 0x00000010;
+        maxValue_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional float max_value = 5;</code>
+       */
+      public Builder clearMaxValue() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        maxValue_ = 0F;
+        onChanged();
+        return this;
+      }
+
+      private boolean validate_ ;
+      /**
+       * <code>optional bool validate = 6;</code>
+       */
+      public boolean hasValidate() {
+        return ((bitField0_ & 0x00000020) == 0x00000020);
+      }
+      /**
+       * <code>optional bool validate = 6;</code>
+       */
+      public boolean getValidate() {
+        return validate_;
+      }
+      /**
+       * <code>optional bool validate = 6;</code>
+       */
+      public Builder setValidate(boolean value) {
+        bitField0_ |= 0x00000020;
+        validate_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional bool validate = 6;</code>
+       */
+      public Builder clearValidate() {
+        bitField0_ = (bitField0_ & ~0x00000020);
+        validate_ = false;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:QuantizedFloatEncoderAlias_t)
+    }
+
+    static {
+      defaultInstance = new QuantizedFloatEncoderAlias_t(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:QuantizedFloatEncoderAlias_t)
   }
 
   private static final skadistats.clarity.protobuf.Descriptors.Descriptor
@@ -5289,6 +6749,11 @@ public final class DemoNetworkBaseTypes {
   private static
     skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_CSVCMsg_GameSessionConfiguration_fieldAccessorTable;
+  private static final skadistats.clarity.protobuf.Descriptors.Descriptor
+    internal_static_QuantizedFloatEncoderAlias_t_descriptor;
+  private static
+    skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_QuantizedFloatEncoderAlias_t_fieldAccessorTable;
 
   public static skadistats.clarity.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -5305,24 +6770,31 @@ public final class DemoNetworkBaseTypes {
       "MsgTransform\022\035\n\010position\030\001 \001(\0132\013.CMsgVec" +
       "tor\022\r\n\005scale\030\002 \001(\002\022$\n\013orientation\030\003 \001(\0132" +
       "\017.CMsgQuaternion\"#\n\nCEntityMsg\022\025\n\rtarget" +
-      "_entity\030\001 \001(\r\"\237\001\n\016CMsgPlayerInfo\022\014\n\004name" +
+      "_entity\030\001 \001(\r\"\312\001\n\016CMsgPlayerInfo\022\014\n\004name" +
       "\030\001 \001(\t\022\014\n\004xuid\030\002 \001(\006\022\016\n\006userid\030\003 \001(\005\022\017\n\007" +
       "steamid\030\004 \001(\006\022\022\n\nfakeplayer\030\005 \001(\010\022\016\n\006ish",
       "ltv\030\006 \001(\010\022\023\n\013customFiles\030\007 \003(\007\022\027\n\017filesD" +
-      "ownloaded\030\010 \001(\005\"\315\003\n CSVCMsg_GameSessionC" +
-      "onfiguration\022\026\n\016is_multiplayer\030\001 \001(\010\022\027\n\017" +
-      "is_loadsavegame\030\002 \001(\010\022\031\n\021is_background_m" +
-      "ap\030\003 \001(\010\022\023\n\013is_headless\030\004 \001(\010\022\030\n\020min_cli" +
-      "ent_limit\030\005 \001(\r\022\030\n\020max_client_limit\030\006 \001(" +
-      "\r\022\023\n\013max_clients\030\007 \001(\r\022\025\n\rtick_interval\030" +
-      "\010 \001(\007\022\020\n\010hostname\030\t \001(\t\022\024\n\014savegamename\030" +
-      "\n \001(\t\022\022\n\ns1_mapname\030\013 \001(\t\022\020\n\010gamemode\030\014 " +
-      "\001(\t\022\031\n\021server_ip_address\030\r \001(\t\022\014\n\004data\030\016",
-      " \001(\014\022\024\n\014is_localonly\030\017 \001(\010\022\027\n\017no_steam_s" +
-      "erver\030\023 \001(\010\022\025\n\ris_transition\030\020 \001(\010\022\025\n\rpr" +
-      "eviouslevel\030\021 \001(\t\022\024\n\014landmarkname\030\022 \001(\tB" +
-      "A\n)skadistats.clarity.wire.shared.demo.p" +
-      "rotoB\024DemoNetworkBaseTypes"
+      "ownloaded\030\010 \001(\005\022\023\n\013clan_member\030\t \001(\010\022\024\n\014" +
+      "clan_officer\030\n \001(\010\"\250\004\n CSVCMsg_GameSessi" +
+      "onConfiguration\022\026\n\016is_multiplayer\030\001 \001(\010\022" +
+      "\027\n\017is_loadsavegame\030\002 \001(\010\022\031\n\021is_backgroun" +
+      "d_map\030\003 \001(\010\022\023\n\013is_headless\030\004 \001(\010\022\030\n\020min_" +
+      "client_limit\030\005 \001(\r\022\030\n\020max_client_limit\030\006" +
+      " \001(\r\022\023\n\013max_clients\030\007 \001(\r\022\025\n\rtick_interv" +
+      "al\030\010 \001(\007\022\020\n\010hostname\030\t \001(\t\022\024\n\014savegamena" +
+      "me\030\n \001(\t\022\022\n\ns1_mapname\030\013 \001(\t\022\020\n\010gamemode",
+      "\030\014 \001(\t\022\031\n\021server_ip_address\030\r \001(\t\022\014\n\004dat" +
+      "a\030\016 \001(\014\022\024\n\014is_localonly\030\017 \001(\010\022\027\n\017no_stea" +
+      "m_server\030\023 \001(\010\022\025\n\ris_transition\030\020 \001(\010\022\025\n" +
+      "\rpreviouslevel\030\021 \001(\t\022\024\n\014landmarkname\030\022 \001" +
+      "(\t\022F\n\037quantized_float_encoder_aliases\030\024 " +
+      "\003(\0132\035.QuantizedFloatEncoderAlias_t\022\021\n\tma" +
+      "x_coord\030\025 \001(\002\"\215\001\n\034QuantizedFloatEncoderA" +
+      "lias_t\022\014\n\004name\030\001 \001(\t\022\021\n\tbit_count\030\002 \001(\005\022" +
+      "\024\n\014encode_flags\030\003 \001(\005\022\021\n\tmin_value\030\004 \001(\002" +
+      "\022\021\n\tmax_value\030\005 \001(\002\022\020\n\010validate\030\006 \001(\010BA\n",
+      ")skadistats.clarity.wire.shared.demo.pro" +
+      "toB\024DemoNetworkBaseTypes"
     };
     skadistats.clarity.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new skadistats.clarity.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -5361,13 +6833,19 @@ public final class DemoNetworkBaseTypes {
     internal_static_CMsgPlayerInfo_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CMsgPlayerInfo_descriptor,
-        new java.lang.String[] { "Name", "Xuid", "Userid", "Steamid", "Fakeplayer", "Ishltv", "CustomFiles", "FilesDownloaded", });
+        new java.lang.String[] { "Name", "Xuid", "Userid", "Steamid", "Fakeplayer", "Ishltv", "CustomFiles", "FilesDownloaded", "ClanMember", "ClanOfficer", });
     internal_static_CSVCMsg_GameSessionConfiguration_descriptor =
       getDescriptor().getMessageTypes().get(4);
     internal_static_CSVCMsg_GameSessionConfiguration_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CSVCMsg_GameSessionConfiguration_descriptor,
-        new java.lang.String[] { "IsMultiplayer", "IsLoadsavegame", "IsBackgroundMap", "IsHeadless", "MinClientLimit", "MaxClientLimit", "MaxClients", "TickInterval", "Hostname", "Savegamename", "S1Mapname", "Gamemode", "ServerIpAddress", "Data", "IsLocalonly", "NoSteamServer", "IsTransition", "Previouslevel", "Landmarkname", });
+        new java.lang.String[] { "IsMultiplayer", "IsLoadsavegame", "IsBackgroundMap", "IsHeadless", "MinClientLimit", "MaxClientLimit", "MaxClients", "TickInterval", "Hostname", "Savegamename", "S1Mapname", "Gamemode", "ServerIpAddress", "Data", "IsLocalonly", "NoSteamServer", "IsTransition", "Previouslevel", "Landmarkname", "QuantizedFloatEncoderAliases", "MaxCoord", });
+    internal_static_QuantizedFloatEncoderAlias_t_descriptor =
+      getDescriptor().getMessageTypes().get(5);
+    internal_static_QuantizedFloatEncoderAlias_t_fieldAccessorTable = new
+      skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_QuantizedFloatEncoderAlias_t_descriptor,
+        new java.lang.String[] { "Name", "BitCount", "EncodeFlags", "MinValue", "MaxValue", "Validate", });
     skadistats.clarity.wire.shared.common.proto.CommonNetworkConnection.getDescriptor();
     skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.getDescriptor();
   }

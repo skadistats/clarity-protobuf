@@ -1241,6 +1241,10 @@ public final class DOTACommonMessages {
      * <code>DOTA_UNIT_ORDER_SET_ITEM_MARK_FOR_SELL = 42;</code>
      */
     DOTA_UNIT_ORDER_SET_ITEM_MARK_FOR_SELL(42, 42),
+    /**
+     * <code>DOTA_UNIT_ORDER_INTERACT_WITH_TARGET = 43;</code>
+     */
+    DOTA_UNIT_ORDER_INTERACT_WITH_TARGET(43, 43),
     ;
 
     /**
@@ -1415,6 +1419,10 @@ public final class DOTACommonMessages {
      * <code>DOTA_UNIT_ORDER_SET_ITEM_MARK_FOR_SELL = 42;</code>
      */
     public static final int DOTA_UNIT_ORDER_SET_ITEM_MARK_FOR_SELL_VALUE = 42;
+    /**
+     * <code>DOTA_UNIT_ORDER_INTERACT_WITH_TARGET = 43;</code>
+     */
+    public static final int DOTA_UNIT_ORDER_INTERACT_WITH_TARGET_VALUE = 43;
 
 
     public final int getNumber() { return value; }
@@ -1464,6 +1472,7 @@ public final class DOTACommonMessages {
         case 40: return DOTA_UNIT_ORDER_CAST_TOGGLE_ALT;
         case 41: return DOTA_UNIT_ORDER_CONSUME_ITEM;
         case 42: return DOTA_UNIT_ORDER_SET_ITEM_MARK_FOR_SELL;
+        case 43: return DOTA_UNIT_ORDER_INTERACT_WITH_TARGET;
         default: return null;
       }
     }
@@ -11181,7 +11190,7 @@ public final class DOTACommonMessages {
       "extline\020\000\022\025\n\021k_EDOTA_SPT_Basic\020\001\022\024\n\020k_ED" +
       "OTA_SPT_Poll\020\002\022\024\n\020k_EDOTA_SPT_Grid\020\003\022\031\n\025",
       "k_EDOTA_SPT_DualImage\020\004\022\025\n\021k_EDOTA_SPT_M" +
-      "ovie\020\005*\205\014\n\017dotaunitorder_t\022\030\n\024DOTA_UNIT_" +
+      "ovie\020\005*\257\014\n\017dotaunitorder_t\022\030\n\024DOTA_UNIT_" +
       "ORDER_NONE\020\000\022$\n DOTA_UNIT_ORDER_MOVE_TO_" +
       "POSITION\020\001\022\"\n\036DOTA_UNIT_ORDER_MOVE_TO_TA" +
       "RGET\020\002\022\037\n\033DOTA_UNIT_ORDER_ATTACK_MOVE\020\003\022" +
@@ -11219,13 +11228,14 @@ public final class DOTACommonMessages {
       "\022!\n\035DOTA_UNIT_ORDER_MOVE_RELATIVE\020\'\022#\n\037D" +
       "OTA_UNIT_ORDER_CAST_TOGGLE_ALT\020(\022 \n\034DOTA" +
       "_UNIT_ORDER_CONSUME_ITEM\020)\022*\n&DOTA_UNIT_" +
-      "ORDER_SET_ITEM_MARK_FOR_SELL\020**\217\001\n\036EDOTA",
-      "VersusScenePlayerBehavior\022$\n VS_PLAYER_B" +
-      "EHAVIOR_PLAY_ACTIVITY\020\001\022!\n\035VS_PLAYER_BEH" +
-      "AVIOR_CHAT_WHEEL\020\002\022$\n VS_PLAYER_BEHAVIOR" +
-      "_PLAYBACK_RATE\020\003B?\n)skadistats.clarity.w" +
-      "ire.dota.common.protoB\022DOTACommonMessage" +
-      "s"
+      "ORDER_SET_ITEM_MARK_FOR_SELL\020*\022(\n$DOTA_U",
+      "NIT_ORDER_INTERACT_WITH_TARGET\020+*\217\001\n\036EDO" +
+      "TAVersusScenePlayerBehavior\022$\n VS_PLAYER" +
+      "_BEHAVIOR_PLAY_ACTIVITY\020\001\022!\n\035VS_PLAYER_B" +
+      "EHAVIOR_CHAT_WHEEL\020\002\022$\n VS_PLAYER_BEHAVI" +
+      "OR_PLAYBACK_RATE\020\003B?\n)skadistats.clarity" +
+      ".wire.dota.common.protoB\022DOTACommonMessa" +
+      "ges"
     };
     skadistats.clarity.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new skadistats.clarity.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {

@@ -1730,6 +1730,14 @@ public final class DeadlockMessageId {
      * <code>k_EUserMsg_HeroReleaseVote = 373;</code>
      */
     k_EUserMsg_HeroReleaseVote(67, 373),
+    /**
+     * <code>k_EUserMsg_ItemAcquired = 374;</code>
+     */
+    k_EUserMsg_ItemAcquired(68, 374),
+    /**
+     * <code>k_EUserMsg_MapTargetingCursor = 375;</code>
+     */
+    k_EUserMsg_MapTargetingCursor(69, 375),
     ;
 
     /**
@@ -2004,6 +2012,14 @@ public final class DeadlockMessageId {
      * <code>k_EUserMsg_HeroReleaseVote = 373;</code>
      */
     public static final int k_EUserMsg_HeroReleaseVote_VALUE = 373;
+    /**
+     * <code>k_EUserMsg_ItemAcquired = 374;</code>
+     */
+    public static final int k_EUserMsg_ItemAcquired_VALUE = 374;
+    /**
+     * <code>k_EUserMsg_MapTargetingCursor = 375;</code>
+     */
+    public static final int k_EUserMsg_MapTargetingCursor_VALUE = 375;
 
 
     public final int getNumber() { return value; }
@@ -2078,6 +2094,8 @@ public final class DeadlockMessageId {
         case 371: return k_EUserMsg_LocalLobby;
         case 372: return k_EUserMsg_SoulBagPickup;
         case 373: return k_EUserMsg_HeroReleaseVote;
+        case 374: return k_EUserMsg_ItemAcquired;
+        case 375: return k_EUserMsg_MapTargetingCursor;
         default: return null;
       }
     }
@@ -2284,7 +2302,7 @@ public final class DeadlockMessageId {
       "seEntityMessages\022\022\n\rEM_PlayJingle\020\210\001\022\025\n\020" +
       "EM_ScreenOverlay\020\211\001\022\027\n\022EM_RemoveAllDecal" +
       "s\020\212\001\022\026\n\021EM_PropagateForce\020\213\001\022\017\n\nEM_DoSpa" +
-      "rk\020\214\001\022\020\n\013EM_FixAngle\020\215\001*\334\021\n\025CitadelUserM" +
+      "rk\020\214\001\022\020\n\013EM_FixAngle\020\215\001*\236\022\n\025CitadelUserM" +
       "essageIds\022\026\n\021k_EUserMsg_Damage\020\254\002\022\027\n\022k_E" +
       "UserMsg_MapPing\020\257\002\022\033\n\026k_EUserMsg_TeamRew" +
       "ards\020\260\002\022\035\n\030k_EUserMsg_AbilityFailed\020\262\002\022\"" +
@@ -2341,10 +2359,12 @@ public final class DeadlockMessageId {
       "yping\020\361\002\022 \n\033k_EUserMsg_ChangeHeroStatus\020" +
       "\362\002\022\032\n\025k_EUserMsg_LocalLobby\020\363\002\022\035\n\030k_EUse" +
       "rMsg_SoulBagPickup\020\364\002\022\037\n\032k_EUserMsg_Hero",
-      "ReleaseVote\020\365\002*E\n\027CitadelEntityMessageId" +
-      "s\022*\n%k_EEntityMsg_BreakablePropSpawnDebr" +
-      "is\020\364\003B;\n&skadistats.clarity.wire.deadloc" +
-      "k.protoB\021DeadlockMessageId"
+      "ReleaseVote\020\365\002\022\034\n\027k_EUserMsg_ItemAcquire" +
+      "d\020\366\002\022\"\n\035k_EUserMsg_MapTargetingCursor\020\367\002" +
+      "*E\n\027CitadelEntityMessageIds\022*\n%k_EEntity" +
+      "Msg_BreakablePropSpawnDebris\020\364\003B;\n&skadi" +
+      "stats.clarity.wire.deadlock.protoB\021Deadl" +
+      "ockMessageId"
     };
     skadistats.clarity.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new skadistats.clarity.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {

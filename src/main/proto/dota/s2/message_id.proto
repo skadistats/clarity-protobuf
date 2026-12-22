@@ -98,6 +98,7 @@ enum EBaseUserMessages {
   UM_SayTextChannel = 119;
   UM_Shake = 120;
   UM_ShakeDir = 121;
+  UM_WaterShake = 122;
   UM_TextMsg = 124;
   UM_ScreenTilt = 125;
   UM_Train = 126;
@@ -138,6 +139,7 @@ enum EBaseUserMessages {
   UM_UsageReport = 168;
   UM_RemoteServerCommand = 169;
   UM_RemoteServerResponse = 170;
+  UM_EntitySpawnGroupChanged = 171;
   UM_MAX_BASE = 200;
 }
 

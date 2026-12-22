@@ -10102,6 +10102,15 @@ public final class CitadelUserMessages {
      * <code>optional uint32 killer_ability_id = 9;</code>
      */
     int getKillerAbilityId();
+
+    /**
+     * <code>optional bool first_blood = 10;</code>
+     */
+    boolean hasFirstBlood();
+    /**
+     * <code>optional bool first_blood = 10;</code>
+     */
+    boolean getFirstBlood();
   }
   /**
    * Protobuf type {@code CCitadelUserMsg_HeroKilled}
@@ -10214,6 +10223,11 @@ public final class CitadelUserMessages {
             case 72: {
               bitField0_ |= 0x00000080;
               killerAbilityId_ = input.readUInt32();
+              break;
+            }
+            case 80: {
+              bitField0_ |= 0x00000100;
+              firstBlood_ = input.readBool();
               break;
             }
           }
@@ -10401,6 +10415,21 @@ public final class CitadelUserMessages {
       return killerAbilityId_;
     }
 
+    public static final int FIRST_BLOOD_FIELD_NUMBER = 10;
+    private boolean firstBlood_;
+    /**
+     * <code>optional bool first_blood = 10;</code>
+     */
+    public boolean hasFirstBlood() {
+      return ((bitField0_ & 0x00000100) == 0x00000100);
+    }
+    /**
+     * <code>optional bool first_blood = 10;</code>
+     */
+    public boolean getFirstBlood() {
+      return firstBlood_;
+    }
+
     private void initFields() {
       entindexVictim_ = -1;
       entindexInflictor_ = -1;
@@ -10411,6 +10440,7 @@ public final class CitadelUserMessages {
       victimTeamNumber_ = 0;
       killfeedGold_ = 0;
       killerAbilityId_ = 0;
+      firstBlood_ = false;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -10451,6 +10481,9 @@ public final class CitadelUserMessages {
       }
       if (((bitField0_ & 0x00000080) == 0x00000080)) {
         output.writeUInt32(9, killerAbilityId_);
+      }
+      if (((bitField0_ & 0x00000100) == 0x00000100)) {
+        output.writeBool(10, firstBlood_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -10501,6 +10534,10 @@ public final class CitadelUserMessages {
       if (((bitField0_ & 0x00000080) == 0x00000080)) {
         size += skadistats.clarity.protobuf.CodedOutputStream
           .computeUInt32Size(9, killerAbilityId_);
+      }
+      if (((bitField0_ & 0x00000100) == 0x00000100)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeBoolSize(10, firstBlood_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -10637,6 +10674,8 @@ public final class CitadelUserMessages {
         bitField0_ = (bitField0_ & ~0x00000080);
         killerAbilityId_ = 0;
         bitField0_ = (bitField0_ & ~0x00000100);
+        firstBlood_ = false;
+        bitField0_ = (bitField0_ & ~0x00000200);
         return this;
       }
 
@@ -10702,6 +10741,10 @@ public final class CitadelUserMessages {
           to_bitField0_ |= 0x00000080;
         }
         result.killerAbilityId_ = killerAbilityId_;
+        if (((from_bitField0_ & 0x00000200) == 0x00000200)) {
+          to_bitField0_ |= 0x00000100;
+        }
+        result.firstBlood_ = firstBlood_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -10751,6 +10794,9 @@ public final class CitadelUserMessages {
         }
         if (other.hasKillerAbilityId()) {
           setKillerAbilityId(other.getKillerAbilityId());
+        }
+        if (other.hasFirstBlood()) {
+          setFirstBlood(other.getFirstBlood());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -11097,6 +11143,38 @@ public final class CitadelUserMessages {
       public Builder clearKillerAbilityId() {
         bitField0_ = (bitField0_ & ~0x00000100);
         killerAbilityId_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private boolean firstBlood_ ;
+      /**
+       * <code>optional bool first_blood = 10;</code>
+       */
+      public boolean hasFirstBlood() {
+        return ((bitField0_ & 0x00000200) == 0x00000200);
+      }
+      /**
+       * <code>optional bool first_blood = 10;</code>
+       */
+      public boolean getFirstBlood() {
+        return firstBlood_;
+      }
+      /**
+       * <code>optional bool first_blood = 10;</code>
+       */
+      public Builder setFirstBlood(boolean value) {
+        bitField0_ |= 0x00000200;
+        firstBlood_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional bool first_blood = 10;</code>
+       */
+      public Builder clearFirstBlood() {
+        bitField0_ = (bitField0_ & ~0x00000200);
+        firstBlood_ = false;
         onChanged();
         return this;
       }
@@ -38623,6 +38701,1268 @@ public final class CitadelUserMessages {
     // @@protoc_insertion_point(class_scope:CCitadelUserMsg_PlayerTyping)
   }
 
+  public interface CCitadelUserMsg_ItemAcquiredOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:CCitadelUserMsg_ItemAcquired)
+      skadistats.clarity.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>optional uint32 player = 1 [default = 16777215];</code>
+     */
+    boolean hasPlayer();
+    /**
+     * <code>optional uint32 player = 1 [default = 16777215];</code>
+     */
+    int getPlayer();
+
+    /**
+     * <code>optional uint32 ability_id = 2;</code>
+     */
+    boolean hasAbilityId();
+    /**
+     * <code>optional uint32 ability_id = 2;</code>
+     */
+    int getAbilityId();
+
+    /**
+     * <code>optional uint32 upgrade_bits = 3;</code>
+     */
+    boolean hasUpgradeBits();
+    /**
+     * <code>optional uint32 upgrade_bits = 3;</code>
+     */
+    int getUpgradeBits();
+
+    /**
+     * <code>optional bool purchased = 4;</code>
+     */
+    boolean hasPurchased();
+    /**
+     * <code>optional bool purchased = 4;</code>
+     */
+    boolean getPurchased();
+  }
+  /**
+   * Protobuf type {@code CCitadelUserMsg_ItemAcquired}
+   */
+  public static final class CCitadelUserMsg_ItemAcquired extends
+      skadistats.clarity.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:CCitadelUserMsg_ItemAcquired)
+      CCitadelUserMsg_ItemAcquiredOrBuilder {
+    // Use CCitadelUserMsg_ItemAcquired.newBuilder() to construct.
+    private CCitadelUserMsg_ItemAcquired(skadistats.clarity.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private CCitadelUserMsg_ItemAcquired(boolean noInit) { this.unknownFields = skadistats.clarity.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final CCitadelUserMsg_ItemAcquired defaultInstance;
+    public static CCitadelUserMsg_ItemAcquired getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public CCitadelUserMsg_ItemAcquired getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final skadistats.clarity.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final skadistats.clarity.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private CCitadelUserMsg_ItemAcquired(
+        skadistats.clarity.protobuf.CodedInputStream input,
+        skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      skadistats.clarity.protobuf.UnknownFieldSet.Builder unknownFields =
+          skadistats.clarity.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              player_ = input.readUInt32();
+              break;
+            }
+            case 16: {
+              bitField0_ |= 0x00000002;
+              abilityId_ = input.readUInt32();
+              break;
+            }
+            case 24: {
+              bitField0_ |= 0x00000004;
+              upgradeBits_ = input.readUInt32();
+              break;
+            }
+            case 32: {
+              bitField0_ |= 0x00000008;
+              purchased_ = input.readBool();
+              break;
+            }
+          }
+        }
+      } catch (skadistats.clarity.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new skadistats.clarity.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final skadistats.clarity.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.internal_static_CCitadelUserMsg_ItemAcquired_descriptor;
+    }
+
+    protected skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.internal_static_CCitadelUserMsg_ItemAcquired_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_ItemAcquired.class, skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_ItemAcquired.Builder.class);
+    }
+
+    public static skadistats.clarity.protobuf.Parser<CCitadelUserMsg_ItemAcquired> PARSER =
+        new skadistats.clarity.protobuf.AbstractParser<CCitadelUserMsg_ItemAcquired>() {
+      public CCitadelUserMsg_ItemAcquired parsePartialFrom(
+          skadistats.clarity.protobuf.CodedInputStream input,
+          skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+        return new CCitadelUserMsg_ItemAcquired(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public skadistats.clarity.protobuf.Parser<CCitadelUserMsg_ItemAcquired> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int PLAYER_FIELD_NUMBER = 1;
+    private int player_;
+    /**
+     * <code>optional uint32 player = 1 [default = 16777215];</code>
+     */
+    public boolean hasPlayer() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>optional uint32 player = 1 [default = 16777215];</code>
+     */
+    public int getPlayer() {
+      return player_;
+    }
+
+    public static final int ABILITY_ID_FIELD_NUMBER = 2;
+    private int abilityId_;
+    /**
+     * <code>optional uint32 ability_id = 2;</code>
+     */
+    public boolean hasAbilityId() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>optional uint32 ability_id = 2;</code>
+     */
+    public int getAbilityId() {
+      return abilityId_;
+    }
+
+    public static final int UPGRADE_BITS_FIELD_NUMBER = 3;
+    private int upgradeBits_;
+    /**
+     * <code>optional uint32 upgrade_bits = 3;</code>
+     */
+    public boolean hasUpgradeBits() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional uint32 upgrade_bits = 3;</code>
+     */
+    public int getUpgradeBits() {
+      return upgradeBits_;
+    }
+
+    public static final int PURCHASED_FIELD_NUMBER = 4;
+    private boolean purchased_;
+    /**
+     * <code>optional bool purchased = 4;</code>
+     */
+    public boolean hasPurchased() {
+      return ((bitField0_ & 0x00000008) == 0x00000008);
+    }
+    /**
+     * <code>optional bool purchased = 4;</code>
+     */
+    public boolean getPurchased() {
+      return purchased_;
+    }
+
+    private void initFields() {
+      player_ = 16777215;
+      abilityId_ = 0;
+      upgradeBits_ = 0;
+      purchased_ = false;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(skadistats.clarity.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeUInt32(1, player_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeUInt32(2, abilityId_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeUInt32(3, upgradeBits_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        output.writeBool(4, purchased_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeUInt32Size(1, player_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeUInt32Size(2, abilityId_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeUInt32Size(3, upgradeBits_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeBoolSize(4, purchased_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_ItemAcquired parseFrom(
+        skadistats.clarity.protobuf.ByteString data)
+        throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_ItemAcquired parseFrom(
+        skadistats.clarity.protobuf.ByteString data,
+        skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_ItemAcquired parseFrom(byte[] data)
+        throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_ItemAcquired parseFrom(
+        byte[] data,
+        skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_ItemAcquired parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_ItemAcquired parseFrom(
+        java.io.InputStream input,
+        skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_ItemAcquired parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_ItemAcquired parseDelimitedFrom(
+        java.io.InputStream input,
+        skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_ItemAcquired parseFrom(
+        skadistats.clarity.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_ItemAcquired parseFrom(
+        skadistats.clarity.protobuf.CodedInputStream input,
+        skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_ItemAcquired prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        skadistats.clarity.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code CCitadelUserMsg_ItemAcquired}
+     */
+    public static final class Builder extends
+        skadistats.clarity.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:CCitadelUserMsg_ItemAcquired)
+        skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_ItemAcquiredOrBuilder {
+      public static final skadistats.clarity.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.internal_static_CCitadelUserMsg_ItemAcquired_descriptor;
+      }
+
+      protected skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.internal_static_CCitadelUserMsg_ItemAcquired_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_ItemAcquired.class, skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_ItemAcquired.Builder.class);
+      }
+
+      // Construct using skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_ItemAcquired.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          skadistats.clarity.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (skadistats.clarity.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        player_ = 16777215;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        abilityId_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        upgradeBits_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000004);
+        purchased_ = false;
+        bitField0_ = (bitField0_ & ~0x00000008);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public skadistats.clarity.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.internal_static_CCitadelUserMsg_ItemAcquired_descriptor;
+      }
+
+      public skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_ItemAcquired getDefaultInstanceForType() {
+        return skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_ItemAcquired.getDefaultInstance();
+      }
+
+      public skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_ItemAcquired build() {
+        skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_ItemAcquired result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_ItemAcquired buildPartial() {
+        skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_ItemAcquired result = new skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_ItemAcquired(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.player_ = player_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.abilityId_ = abilityId_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.upgradeBits_ = upgradeBits_;
+        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+          to_bitField0_ |= 0x00000008;
+        }
+        result.purchased_ = purchased_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(skadistats.clarity.protobuf.Message other) {
+        if (other instanceof skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_ItemAcquired) {
+          return mergeFrom((skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_ItemAcquired)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_ItemAcquired other) {
+        if (other == skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_ItemAcquired.getDefaultInstance()) return this;
+        if (other.hasPlayer()) {
+          setPlayer(other.getPlayer());
+        }
+        if (other.hasAbilityId()) {
+          setAbilityId(other.getAbilityId());
+        }
+        if (other.hasUpgradeBits()) {
+          setUpgradeBits(other.getUpgradeBits());
+        }
+        if (other.hasPurchased()) {
+          setPurchased(other.getPurchased());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      public Builder mergeFrom(
+          skadistats.clarity.protobuf.CodedInputStream input,
+          skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_ItemAcquired parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (skadistats.clarity.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_ItemAcquired) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private int player_ = 16777215;
+      /**
+       * <code>optional uint32 player = 1 [default = 16777215];</code>
+       */
+      public boolean hasPlayer() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>optional uint32 player = 1 [default = 16777215];</code>
+       */
+      public int getPlayer() {
+        return player_;
+      }
+      /**
+       * <code>optional uint32 player = 1 [default = 16777215];</code>
+       */
+      public Builder setPlayer(int value) {
+        bitField0_ |= 0x00000001;
+        player_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional uint32 player = 1 [default = 16777215];</code>
+       */
+      public Builder clearPlayer() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        player_ = 16777215;
+        onChanged();
+        return this;
+      }
+
+      private int abilityId_ ;
+      /**
+       * <code>optional uint32 ability_id = 2;</code>
+       */
+      public boolean hasAbilityId() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>optional uint32 ability_id = 2;</code>
+       */
+      public int getAbilityId() {
+        return abilityId_;
+      }
+      /**
+       * <code>optional uint32 ability_id = 2;</code>
+       */
+      public Builder setAbilityId(int value) {
+        bitField0_ |= 0x00000002;
+        abilityId_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional uint32 ability_id = 2;</code>
+       */
+      public Builder clearAbilityId() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        abilityId_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int upgradeBits_ ;
+      /**
+       * <code>optional uint32 upgrade_bits = 3;</code>
+       */
+      public boolean hasUpgradeBits() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional uint32 upgrade_bits = 3;</code>
+       */
+      public int getUpgradeBits() {
+        return upgradeBits_;
+      }
+      /**
+       * <code>optional uint32 upgrade_bits = 3;</code>
+       */
+      public Builder setUpgradeBits(int value) {
+        bitField0_ |= 0x00000004;
+        upgradeBits_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional uint32 upgrade_bits = 3;</code>
+       */
+      public Builder clearUpgradeBits() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        upgradeBits_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private boolean purchased_ ;
+      /**
+       * <code>optional bool purchased = 4;</code>
+       */
+      public boolean hasPurchased() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      /**
+       * <code>optional bool purchased = 4;</code>
+       */
+      public boolean getPurchased() {
+        return purchased_;
+      }
+      /**
+       * <code>optional bool purchased = 4;</code>
+       */
+      public Builder setPurchased(boolean value) {
+        bitField0_ |= 0x00000008;
+        purchased_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional bool purchased = 4;</code>
+       */
+      public Builder clearPurchased() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        purchased_ = false;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:CCitadelUserMsg_ItemAcquired)
+    }
+
+    static {
+      defaultInstance = new CCitadelUserMsg_ItemAcquired(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:CCitadelUserMsg_ItemAcquired)
+  }
+
+  public interface CCitadelUserMsg_MapTargetingCursorOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:CCitadelUserMsg_MapTargetingCursor)
+      skadistats.clarity.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>optional int32 sender_player_slot = 1 [default = -1];</code>
+     */
+    boolean hasSenderPlayerSlot();
+    /**
+     * <code>optional int32 sender_player_slot = 1 [default = -1];</code>
+     */
+    int getSenderPlayerSlot();
+
+    /**
+     * <code>optional int32 x = 2;</code>
+     */
+    boolean hasX();
+    /**
+     * <code>optional int32 x = 2;</code>
+     */
+    int getX();
+
+    /**
+     * <code>optional int32 y = 3;</code>
+     */
+    boolean hasY();
+    /**
+     * <code>optional int32 y = 3;</code>
+     */
+    int getY();
+
+    /**
+     * <code>optional bool active = 4;</code>
+     */
+    boolean hasActive();
+    /**
+     * <code>optional bool active = 4;</code>
+     */
+    boolean getActive();
+  }
+  /**
+   * Protobuf type {@code CCitadelUserMsg_MapTargetingCursor}
+   */
+  public static final class CCitadelUserMsg_MapTargetingCursor extends
+      skadistats.clarity.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:CCitadelUserMsg_MapTargetingCursor)
+      CCitadelUserMsg_MapTargetingCursorOrBuilder {
+    // Use CCitadelUserMsg_MapTargetingCursor.newBuilder() to construct.
+    private CCitadelUserMsg_MapTargetingCursor(skadistats.clarity.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private CCitadelUserMsg_MapTargetingCursor(boolean noInit) { this.unknownFields = skadistats.clarity.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final CCitadelUserMsg_MapTargetingCursor defaultInstance;
+    public static CCitadelUserMsg_MapTargetingCursor getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public CCitadelUserMsg_MapTargetingCursor getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final skadistats.clarity.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final skadistats.clarity.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private CCitadelUserMsg_MapTargetingCursor(
+        skadistats.clarity.protobuf.CodedInputStream input,
+        skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      skadistats.clarity.protobuf.UnknownFieldSet.Builder unknownFields =
+          skadistats.clarity.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              senderPlayerSlot_ = input.readInt32();
+              break;
+            }
+            case 16: {
+              bitField0_ |= 0x00000002;
+              x_ = input.readInt32();
+              break;
+            }
+            case 24: {
+              bitField0_ |= 0x00000004;
+              y_ = input.readInt32();
+              break;
+            }
+            case 32: {
+              bitField0_ |= 0x00000008;
+              active_ = input.readBool();
+              break;
+            }
+          }
+        }
+      } catch (skadistats.clarity.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new skadistats.clarity.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final skadistats.clarity.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.internal_static_CCitadelUserMsg_MapTargetingCursor_descriptor;
+    }
+
+    protected skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.internal_static_CCitadelUserMsg_MapTargetingCursor_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_MapTargetingCursor.class, skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_MapTargetingCursor.Builder.class);
+    }
+
+    public static skadistats.clarity.protobuf.Parser<CCitadelUserMsg_MapTargetingCursor> PARSER =
+        new skadistats.clarity.protobuf.AbstractParser<CCitadelUserMsg_MapTargetingCursor>() {
+      public CCitadelUserMsg_MapTargetingCursor parsePartialFrom(
+          skadistats.clarity.protobuf.CodedInputStream input,
+          skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+        return new CCitadelUserMsg_MapTargetingCursor(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public skadistats.clarity.protobuf.Parser<CCitadelUserMsg_MapTargetingCursor> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int SENDER_PLAYER_SLOT_FIELD_NUMBER = 1;
+    private int senderPlayerSlot_;
+    /**
+     * <code>optional int32 sender_player_slot = 1 [default = -1];</code>
+     */
+    public boolean hasSenderPlayerSlot() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>optional int32 sender_player_slot = 1 [default = -1];</code>
+     */
+    public int getSenderPlayerSlot() {
+      return senderPlayerSlot_;
+    }
+
+    public static final int X_FIELD_NUMBER = 2;
+    private int x_;
+    /**
+     * <code>optional int32 x = 2;</code>
+     */
+    public boolean hasX() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>optional int32 x = 2;</code>
+     */
+    public int getX() {
+      return x_;
+    }
+
+    public static final int Y_FIELD_NUMBER = 3;
+    private int y_;
+    /**
+     * <code>optional int32 y = 3;</code>
+     */
+    public boolean hasY() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional int32 y = 3;</code>
+     */
+    public int getY() {
+      return y_;
+    }
+
+    public static final int ACTIVE_FIELD_NUMBER = 4;
+    private boolean active_;
+    /**
+     * <code>optional bool active = 4;</code>
+     */
+    public boolean hasActive() {
+      return ((bitField0_ & 0x00000008) == 0x00000008);
+    }
+    /**
+     * <code>optional bool active = 4;</code>
+     */
+    public boolean getActive() {
+      return active_;
+    }
+
+    private void initFields() {
+      senderPlayerSlot_ = -1;
+      x_ = 0;
+      y_ = 0;
+      active_ = false;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(skadistats.clarity.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeInt32(1, senderPlayerSlot_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeInt32(2, x_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeInt32(3, y_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        output.writeBool(4, active_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeInt32Size(1, senderPlayerSlot_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeInt32Size(2, x_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeInt32Size(3, y_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeBoolSize(4, active_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_MapTargetingCursor parseFrom(
+        skadistats.clarity.protobuf.ByteString data)
+        throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_MapTargetingCursor parseFrom(
+        skadistats.clarity.protobuf.ByteString data,
+        skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_MapTargetingCursor parseFrom(byte[] data)
+        throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_MapTargetingCursor parseFrom(
+        byte[] data,
+        skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_MapTargetingCursor parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_MapTargetingCursor parseFrom(
+        java.io.InputStream input,
+        skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_MapTargetingCursor parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_MapTargetingCursor parseDelimitedFrom(
+        java.io.InputStream input,
+        skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_MapTargetingCursor parseFrom(
+        skadistats.clarity.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_MapTargetingCursor parseFrom(
+        skadistats.clarity.protobuf.CodedInputStream input,
+        skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_MapTargetingCursor prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        skadistats.clarity.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code CCitadelUserMsg_MapTargetingCursor}
+     */
+    public static final class Builder extends
+        skadistats.clarity.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:CCitadelUserMsg_MapTargetingCursor)
+        skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_MapTargetingCursorOrBuilder {
+      public static final skadistats.clarity.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.internal_static_CCitadelUserMsg_MapTargetingCursor_descriptor;
+      }
+
+      protected skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.internal_static_CCitadelUserMsg_MapTargetingCursor_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_MapTargetingCursor.class, skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_MapTargetingCursor.Builder.class);
+      }
+
+      // Construct using skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_MapTargetingCursor.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          skadistats.clarity.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (skadistats.clarity.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        senderPlayerSlot_ = -1;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        x_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        y_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000004);
+        active_ = false;
+        bitField0_ = (bitField0_ & ~0x00000008);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public skadistats.clarity.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.internal_static_CCitadelUserMsg_MapTargetingCursor_descriptor;
+      }
+
+      public skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_MapTargetingCursor getDefaultInstanceForType() {
+        return skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_MapTargetingCursor.getDefaultInstance();
+      }
+
+      public skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_MapTargetingCursor build() {
+        skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_MapTargetingCursor result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_MapTargetingCursor buildPartial() {
+        skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_MapTargetingCursor result = new skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_MapTargetingCursor(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.senderPlayerSlot_ = senderPlayerSlot_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.x_ = x_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.y_ = y_;
+        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+          to_bitField0_ |= 0x00000008;
+        }
+        result.active_ = active_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(skadistats.clarity.protobuf.Message other) {
+        if (other instanceof skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_MapTargetingCursor) {
+          return mergeFrom((skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_MapTargetingCursor)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_MapTargetingCursor other) {
+        if (other == skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_MapTargetingCursor.getDefaultInstance()) return this;
+        if (other.hasSenderPlayerSlot()) {
+          setSenderPlayerSlot(other.getSenderPlayerSlot());
+        }
+        if (other.hasX()) {
+          setX(other.getX());
+        }
+        if (other.hasY()) {
+          setY(other.getY());
+        }
+        if (other.hasActive()) {
+          setActive(other.getActive());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      public Builder mergeFrom(
+          skadistats.clarity.protobuf.CodedInputStream input,
+          skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_MapTargetingCursor parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (skadistats.clarity.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.CCitadelUserMsg_MapTargetingCursor) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private int senderPlayerSlot_ = -1;
+      /**
+       * <code>optional int32 sender_player_slot = 1 [default = -1];</code>
+       */
+      public boolean hasSenderPlayerSlot() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>optional int32 sender_player_slot = 1 [default = -1];</code>
+       */
+      public int getSenderPlayerSlot() {
+        return senderPlayerSlot_;
+      }
+      /**
+       * <code>optional int32 sender_player_slot = 1 [default = -1];</code>
+       */
+      public Builder setSenderPlayerSlot(int value) {
+        bitField0_ |= 0x00000001;
+        senderPlayerSlot_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 sender_player_slot = 1 [default = -1];</code>
+       */
+      public Builder clearSenderPlayerSlot() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        senderPlayerSlot_ = -1;
+        onChanged();
+        return this;
+      }
+
+      private int x_ ;
+      /**
+       * <code>optional int32 x = 2;</code>
+       */
+      public boolean hasX() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>optional int32 x = 2;</code>
+       */
+      public int getX() {
+        return x_;
+      }
+      /**
+       * <code>optional int32 x = 2;</code>
+       */
+      public Builder setX(int value) {
+        bitField0_ |= 0x00000002;
+        x_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 x = 2;</code>
+       */
+      public Builder clearX() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        x_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int y_ ;
+      /**
+       * <code>optional int32 y = 3;</code>
+       */
+      public boolean hasY() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional int32 y = 3;</code>
+       */
+      public int getY() {
+        return y_;
+      }
+      /**
+       * <code>optional int32 y = 3;</code>
+       */
+      public Builder setY(int value) {
+        bitField0_ |= 0x00000004;
+        y_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 y = 3;</code>
+       */
+      public Builder clearY() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        y_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private boolean active_ ;
+      /**
+       * <code>optional bool active = 4;</code>
+       */
+      public boolean hasActive() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      /**
+       * <code>optional bool active = 4;</code>
+       */
+      public boolean getActive() {
+        return active_;
+      }
+      /**
+       * <code>optional bool active = 4;</code>
+       */
+      public Builder setActive(boolean value) {
+        bitField0_ |= 0x00000008;
+        active_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional bool active = 4;</code>
+       */
+      public Builder clearActive() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        active_ = false;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:CCitadelUserMsg_MapTargetingCursor)
+    }
+
+    static {
+      defaultInstance = new CCitadelUserMsg_MapTargetingCursor(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:CCitadelUserMsg_MapTargetingCursor)
+  }
+
   private static final skadistats.clarity.protobuf.Descriptors.Descriptor
     internal_static_CCitadelUserMessage_Damage_descriptor;
   private static
@@ -38853,6 +40193,16 @@ public final class CitadelUserMessages {
   private static
     skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_CCitadelUserMsg_PlayerTyping_fieldAccessorTable;
+  private static final skadistats.clarity.protobuf.Descriptors.Descriptor
+    internal_static_CCitadelUserMsg_ItemAcquired_descriptor;
+  private static
+    skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_CCitadelUserMsg_ItemAcquired_fieldAccessorTable;
+  private static final skadistats.clarity.protobuf.Descriptors.Descriptor
+    internal_static_CCitadelUserMsg_MapTargetingCursor_descriptor;
+  private static
+    skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_CCitadelUserMsg_MapTargetingCursor_fieldAccessorTable;
 
   public static skadistats.clarity.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -38921,195 +40271,201 @@ public final class CitadelUserMessages {
       "details\030\001 \001(\014\"\215\001\n\031CCitadelUserMsg_ChatEv" +
       "ent\022J\n\004type\030\001 \001(\0162\024.ECitadelChatMessage:" +
       "&CITADEL_CHAT_MESSAGE_UNPAUSE_COUNTDOWN\022" +
-      "\016\n\006values\030\002 \003(\r\022\024\n\014player_slots\030\003 \003(\005\"\227\002",
+      "\016\n\006values\030\002 \003(\r\022\024\n\014player_slots\030\003 \003(\005\"\254\002",
       "\n\032CCitadelUserMsg_HeroKilled\022\033\n\017entindex" +
       "_victim\030\001 \001(\005:\002-1\022\036\n\022entindex_inflictor\030" +
       "\002 \001(\005:\002-1\022\035\n\021entindex_attacker\030\003 \001(\005:\002-1" +
       "\022\032\n\022entindex_assisters\030\004 \003(\005\022\033\n\017entindex" +
       "_scorer\030\005 \001(\005:\002-1\022\026\n\016respawn_reason\030\006 \001(" +
       "\005\022\032\n\022victim_team_number\030\007 \001(\005\022\025\n\rkillfee" +
-      "d_gold\030\010 \001(\005\022\031\n\021killer_ability_id\030\t \001(\r\"" +
-      "\267\001\n*CCitadelEntityMsg_BreakablePropSpawn" +
-      "Debris\022\037\n\nentity_msg\030\001 \001(\0132\013.CEntityMsg\022" +
-      "\037\n\ndamage_pos\030\002 \001(\0132\013.CMsgVector\022\016\n\006dama",
-      "ge\030\003 \001(\002\022!\n\014damage_force\030\004 \001(\0132\013.CMsgVec" +
-      "tor\022\024\n\014radial_force\030\005 \001(\002\"\375\001\n\"CCitadelUs" +
-      "erMsg_PostProcessingAnim\022\032\n\016entindex_own" +
-      "er\030\001 \001(\005:\002-1\022\030\n\020clear_all_states\030\002 \001(\010\022>" +
-      "\n\005state\030\003 \001(\0162\031.PostProcessingGameStates" +
-      ":\024PostProcState_Killed\022\022\n\nstart_time\030\004 \001" +
-      "(\002\022\024\n\014fade_in_time\030\005 \001(\002\022\021\n\thold_time\030\006 " +
-      "\001(\002\022\025\n\rfade_out_time\030\007 \001(\002\022\r\n\005scale\030\010 \001(" +
-      "\002\"\212\001\n!CCitadelUserMessage_AbilityNotify\022" +
-      "\033\n\017entindex_victim\030\001 \001(\005:\002-1\022\035\n\021entindex",
-      "_attacker\030\002 \001(\005:\002-1\022\022\n\nability_id\030\003 \001(\r\022" +
-      "\025\n\rstatus_impact\030\004 \001(\r\"I\n\034CCitadelUserMe" +
-      "ssage_GameOver\022\024\n\014winning_team\030\001 \001(\005\022\023\n\013" +
-      "just_a_test\030\002 \001(\010\"j\n*CCitadelUserMsg_Par" +
-      "ticipantStartSoundEvent\022&\n\005event\030\001 \002(\0132\027" +
-      ".CMsgSosStartSoundEvent\022\024\n\014player_slots\030" +
-      "\002 \003(\005\"h\n)CCitadelUserMsg_ParticipantStop" +
-      "SoundEvent\022%\n\005event\030\001 \002(\0132\026.CMsgSosStopS" +
-      "oundEvent\022\024\n\014player_slots\030\002 \003(\005\"p\n-CCita" +
-      "delUserMsg_ParticipantStopSoundEventHash",
-      "\022)\n\005event\030\001 \002(\0132\032.CMsgSosStopSoundEventH" +
-      "ash\022\024\n\014player_slots\030\002 \003(\005\"r\n.CCitadelUse" +
-      "rMsg_ParticipantSetSoundEventParams\022*\n\005e" +
-      "vent\030\001 \002(\0132\033.CMsgSosSetSoundEventParams\022" +
-      "\024\n\014player_slots\030\002 \003(\005\"v\n0CCitadelUserMsg" +
-      "_ParticipantSetLibraryStackFields\022,\n\005eve" +
-      "nt\030\001 \002(\0132\035.CMsgSosSetLibraryStackFields\022" +
-      "\024\n\014player_slots\030\002 \003(\005\"\266\002\n\032CCitadelUserMs" +
-      "g_BossKilled\022\026\n\016objective_team\030\001 \001(\005\022\035\n\025" +
-      "objective_mask_change\030\002 \001(\005\022\037\n\rentity_ki",
-      "lled\030\003 \002(\r:\01016777215\022\033\n\023entity_killed_cl" +
-      "ass\030\004 \002(\005\022\037\n\rentity_killer\030\005 \002(\r:\010167772" +
-      "15\022\020\n\010gametime\030\006 \002(\002\022\030\n\020bosses_remaining" +
-      "\030\007 \001(\005\022$\n\017entity_position\030\010 \001(\0132\013.CMsgVe" +
-      "ctor\022\025\n\rkillfeed_gold\030\t \001(\005\022\031\n\021killer_ab" +
-      "ility_id\030\n \001(\r\"m\n\033CCitadelUserMsg_BossDa" +
-      "maged\022\026\n\016objective_team\030\001 \001(\005\022\024\n\014objecti" +
-      "ve_id\030\002 \001(\005\022 \n\016entity_damaged\030\003 \001(\r:\010167" +
-      "77215\" \n\036CCitadelUserMsg_MidBossSpawned\"" +
-      "y\n\033CCitadelUserMsg_RejuvStatus\022\024\n\014killin",
-      "g_team\030\001 \001(\005\022\035\n\013player_pawn\030\002 \001(\r:\01016777" +
-      "215\022\021\n\tuser_team\030\003 \001(\005\022\022\n\nevent_type\030\004 \001" +
-      "(\005\"\221\001\n\032CCitadelUserMsg_KillStreak\022\035\n\013pla" +
-      "yer_pawn\030\001 \001(\r:\01016777215\022\021\n\tnum_kills\030\002 " +
-      "\001(\005\022\026\n\016is_first_blood\030\003 \001(\010\022\024\n\014streak_en" +
-      "ded\030\004 \001(\010\022\023\n\010duration\030\005 \001(\002:\0015\"\222\001\n\027CCita" +
-      "delUserMsg_TeamMsg\022\022\n\nevent_type\030\001 \001(\005\022\023" +
-      "\n\013team_number\030\002 \001(\005\022\022\n\nlane_color\030\003 \001(\005\022" +
-      "#\n\021player_controller\030\004 \001(\r:\01016777215\022\025\n\r" +
-      "killfeed_gold\030\005 \001(\005\"l\n\037CCitadelUserMsg_P",
-      "layerRespawned\022\035\n\013player_pawn\030\001 \001(\r:\010167" +
-      "77215\022\022\n\nfacing_yaw\030\002 \001(\002\022\026\n\016respawn_rea" +
-      "son\030\003 \001(\r\":\n\037CCitadelUserMsg_CallCheater" +
-      "Vote\022\027\n\013player_slot\030\001 \001(\005:\002-1\"R\n CCitade" +
-      "lUserMsg_FlexSlotUnlocked\022\023\n\013team_number" +
-      "\030\001 \001(\005\022\031\n\021flexslot_unlocked\030\002 \001(\005\"v\n,CCi" +
-      "tadelUserMessage_ItemPurchaseNotificatio" +
-      "n\022\022\n\006userid\030\001 \001(\005:\002-1\022\022\n\nability_id\030\002 \001(" +
-      "\r\022\014\n\004sell\030\003 \001(\010\022\020\n\010quickbuy\030\004 \001(\010\"R\n\034CCi" +
-      "tadelUserMsg_SeasonalKill\022\030\n\006killer\030\001 \001(",
-      "\r:\01016777215\022\030\n\006victim\030\002 \001(\r:\01016777215\"C\n" +
-      "\032CCitadelUserMsg_MusicQueue\022\023\n\013music_sta" +
-      "te\030\001 \001(\005\022\020\n\010override\030\002 \001(\010\"H\n\037CCitadelUs" +
-      "erMsg_AG2ParamTrigger\022\020\n\010param_id\030\001 \001(\t\022" +
-      "\023\n\013param_value\030\002 \001(\t\"o\n\037CCitadelUserMsg_" +
-      "EntityPortalled\022\"\n\020entity_portalled\030\001 \001(" +
-      "\r:\01016777215\022(\n\020portal_transform\030\002 \001(\0132\016." +
-      "CMsgTransform\"|\n\"CCitadelUserMsg_StreetB" +
-      "rawlScoring\022\024\n\014scoring_team\030\001 \001(\005\022\023\n\013jus" +
-      "t_a_test\030\002 \001(\010\022\026\n\016sapphire_score\030\003 \001(\005\022\023",
-      "\n\013amber_score\030\004 \001(\005\"\250\002\n#CCitadelUserMsg_" +
-      "HudGameAnnouncement\022\027\n\017title_locstring\030\001" +
-      " \001(\t\022\035\n\025description_locstring\030\002 \001(\t\022\021\n\tc" +
-      "lassname\030\003 \003(\t\022\034\n\024dialog_variable_name\030\004" +
-      " \003(\t\022!\n\031dialog_variable_locstring\030\005 \003(\t\022" +
-      "\031\n\021duration_override\030\006 \001(\002\022\025\n\rsnippet_pa" +
-      "nel\030\007 \001(\t\022 \n\030dialog_variable_int_name\030\010 " +
-      "\003(\t\022!\n\031dialog_variable_int_value\030\t \003(\005\"h" +
-      "\n!CCitadelUserMsg_ItemDraftReaction\022\"\n\tp" +
-      "ing_data\030\001 \001(\0132\017.PingCommonData\022\014\n\004rare\030",
-      "\002 \001(\010\022\021\n\tlegendary\030\003 \001(\010\"t\n(CCitadelUser" +
-      "Message_ImportantAbilityUsed\022\030\n\006player\030\001" +
-      " \001(\r:\01016777215\022\030\n\006caster\030\002 \001(\r:\01016777215" +
-      "\022\024\n\014ability_name\030\003 \001(\t\"7\n\034CCitadelUserMs" +
-      "g_BannedHeroes\022\027\n\017banned_hero_ids\030\001 \003(\r\"" +
-      "\245\002\n CCitadelUserMsg_AbilitiesChanged\022!\n\025" +
-      "purchaser_player_slot\030\001 \001(\005:\002-1\022\022\n\nabili" +
-      "ty_id\030\002 \001(\r\022B\n\006change\030\003 \001(\0162(.CCitadelUs" +
-      "erMsg_AbilitiesChanged.Change:\010EInvalid\"" +
-      "\205\001\n\006Change\022\025\n\010EInvalid\020\377\377\377\377\377\377\377\377\377\001\022\016\n\nEPu",
-      "rchased\020\000\022\r\n\tEUpgraded\020\001\022\t\n\005ESold\020\002\022\034\n\030E" +
-      "SwappedActivatedAbility\020\003\022\016\n\nELeveledUp\020" +
-      "\004\022\014\n\010EFailure\020\005\"\331\n\n CCitadelUserMsg_Came" +
-      "raController\022.\n\006action\030\001 \001(\0162\r.CameraAct" +
-      "ion:\017k_EAction_AddOp\0229\n\toperation\030\002 \001(\0162" +
-      "\020.CameraOperation:\024k_ECameraOp_Maintain\022" +
-      "1\n\005param\030\003 \001(\0162\014.CameraParam:\024k_EParam_C" +
-      "learAllOps\022D\n\nparam_mode\030\014 \001(\0162\020.CameraP" +
-      "aramMode:\036k_EParamMode_AllowInOneContext" +
-      "\022\r\n\005delay\030\004 \001(\002\022\027\n\017relative_values\030\013 \001(\010",
-      "\022\031\n\021context_symbol_id\030\005 \001(\r\022\023\n\010priority\030" +
-      "\r \001(\r:\0011\022\035\n\013target_pawn\030\016 \001(\r:\01016777215\022" +
-      "<\n\010maintain\030\006 \001(\0132*.CCitadelUserMsg_Came" +
-      "raController.Maintain\022<\n\010approach\030\007 \001(\0132" +
-      "*.CCitadelUserMsg_CameraController.Appro" +
-      "ach\0228\n\006spring\030\010 \001(\0132(.CCitadelUserMsg_Ca" +
-      "meraController.Spring\0224\n\004lerp\030\t \001(\0132&.CC" +
-      "itadelUserMsg_CameraController.Lerp\0222\n\003l" +
-      "ag\030\n \001(\0132%.CCitadelUserMsg_CameraControl" +
-      "ler.Lag\032\037\n\010Maintain\022\023\n\010duration\030\001 \001(\002:\0010",
-      "\032\304\001\n\010Approach\022\022\n\005speed\030\001 \001(\002:\003600\022\032\n\rdef" +
-      "ault_speed\030\002 \001(\002:\003600\022\032\n\014acceleration\030\003 " +
-      "\001(\002:\0041000\022\027\n\014min_duration\030\004 \001(\002:\0010\022\026\n\016ap" +
-      "proach_float\030\005 \001(\002\022$\n\017approach_vector\030\006 " +
-      "\001(\0132\013.CMsgVector\022\025\n\rchase_default\030\007 \001(\010\032" +
-      "\216\001\n\006Spring\022\033\n\017spring_strength\030\001 \001(\002:\00210\022" +
-      "\024\n\tmin_speed\030\004 \001(\002:\0010\022\027\n\014max_duration\030\005 " +
-      "\001(\002:\0010\022\024\n\014target_float\030\006 \001(\002\022\"\n\rtarget_v" +
-      "ector\030\007 \001(\0132\013.CMsgVector\032\243\001\n\004Lerp\022\023\n\013sta" +
-      "rt_float\030\001 \001(\002\022!\n\014start_vector\030\002 \001(\0132\013.C",
-      "MsgVector\022\021\n\tend_float\030\003 \001(\002\022\037\n\nend_vect" +
-      "or\030\004 \001(\0132\013.CMsgVector\022\014\n\004bias\030\005 \001(\002\022\014\n\004g" +
-      "ain\030\006 \001(\002\022\023\n\010duration\030\007 \001(\002:\0011\032\232\001\n\003Lag\022\024" +
-      "\n\014min_duration\030\001 \001(\002\022\020\n\010lag_time\030\002 \001(\002\022\021" +
-      "\n\tmax_speed\030\003 \001(\002\022\027\n\017spring_strength\030\004 \001" +
-      "(\002\022?\n1increase_spring_strength_to_keep_t" +
-      "arget_on_screen\030\005 \001(\010:\004true\"\377\001\n\037CCitadel" +
-      "UserMsg_CurrencyChanged\022\022\n\006userid\030\001 \001(\005:" +
-      "\002-1\022\025\n\rcurrency_type\030\002 \001(\005\022\027\n\017currency_s" +
-      "ource\030\003 \001(\005\022\r\n\005delta\030\004 \001(\005\022\024\n\014notificati",
-      "on\030\005 \001(\010\022\030\n\006victim\030\006 \001(\r:\01016777215\022\037\n\nvi" +
-      "ctim_pos\030\007 \001(\0132\013.CMsgVector\022\021\n\tplaysound" +
-      "\030\010 \001(\005\022\022\n\nability_id\030\t \001(\r\022\021\n\tnew_value\030" +
-      "\n \001(\r\"l\n\034CCitadelUserMsg_PlayerTyping\022\027\n" +
-      "\013player_slot\030\001 \001(\005:\002-1\022\021\n\tgame_time\030\002 \001(" +
-      "\002\022\020\n\010all_chat\030\003 \001(\010\022\016\n\006typing\030\004 \001(\010*\262\002\n\025" +
-      "ChatMsgPingMarkerInfo\022(\n$k_EPingMarkerIn" +
-      "fo_ShowMarkerAndSound\020\000\022(\n$k_EPingMarker" +
-      "Info_HideMarkerAndSound\020\001\022(\n$k_EPingMark" +
-      "erInfo_ShowMarkerOnSender\020\002\022$\n k_EPingMa",
-      "rkerInfo_OnlyShowMarker\020\003\022#\n\037k_EPingMark" +
-      "erInfo_OnlyPlaySound\020\004\022!\n\035k_EPingMarkerI" +
-      "nfo_OnlyMiniMap\020\005\022-\n)k_EPingMarkerInfo_N" +
-      "oMarkerYesSoundMiniMap\020\006*\231\004\n\023ECitadelCha" +
-      "tMessage\022*\n&CITADEL_CHAT_MESSAGE_UNPAUSE" +
-      "_COUNTDOWN\020\001\022!\n\035CITADEL_CHAT_MESSAGE_UNP" +
-      "AUSED\020\002\022&\n\"CITADEL_CHAT_MESSAGE_AUTO_UNP" +
-      "AUSED\020\003\022(\n$CITADEL_CHAT_MESSAGE_PAUSE_CO" +
-      "UNTDOWN\020\004\022\037\n\033CITADEL_CHAT_MESSAGE_PAUSED" +
-      "\020\005\022\"\n\036CITADEL_CHAT_MESSAGE_YOUPAUSED\020\006\022\"",
-      "\n\036CITADEL_CHAT_MESSAGE_CANTPAUSE\020\007\022(\n$CI" +
-      "TADEL_CHAT_MESSAGE_CANTUNPAUSETEAM\020\010\022%\n!" +
-      "CITADEL_CHAT_MESSAGE_NOPAUSESLEFT\020\t\022%\n!C" +
-      "ITADEL_CHAT_MESSAGE_CANTPAUSEYET\020\n\022*\n&CI" +
-      "TADEL_CHAT_MESSAGE_PREGAME_COUNTDOWN\020\013\022)" +
-      "\n%CITADEL_CHAT_MESSAGE_NOTEAMPAUSESLEFT\020" +
-      "\014\022)\n%CITADEL_CHAT_MESSAGE_COMMS_RESTRICT" +
-      "ED\020\r*\320\001\n\030PostProcessingGameStates\022\030\n\024Pos" +
-      "tProcState_Killed\020\000\022\027\n\023PostProcState_Bla" +
-      "ck\020\001\022\031\n\025PostProcState_Blinded\020\002\022\037\n\033PostP",
-      "rocState_ShivPossessed\020\003\022\'\n#PostProcStat" +
-      "e_DrifterDarknessCaster\020\004\022\034\n\030PostProcSta" +
-      "te_MatchIntro\020\005*`\n\014CameraAction\022\023\n\017k_EAc" +
-      "tion_AddOp\020\000\022\031\n\025k_EAction_ClearAllOps\020\001\022" +
-      " \n\034k_EAction_ClearOpsForContext\020\002*\210\001\n\017Ca" +
-      "meraOperation\022\030\n\024k_ECameraOp_Maintain\020\002\022" +
-      "\030\n\024k_ECameraOp_Approach\020\003\022\026\n\022k_ECameraOp" +
-      "_Spring\020\004\022\024\n\020k_ECameraOp_Lerp\020\005\022\023\n\017k_ECa" +
-      "meraOp_Lag\020\006*\304\001\n\013CameraParam\022\030\n\024k_EParam" +
-      "_ClearAllOps\020\000\022\"\n\036k_EParam_ClearAllOpsFo",
-      "rContext\020\001\022\025\n\021k_EParam_Distance\020\002\022\020\n\014k_E" +
-      "Param_FOV\020\003\022\033\n\027k_EParam_TargetPosition\020\004" +
-      "\022\027\n\023k_EParam_VertOffset\020\005\022\030\n\024k_EParam_Ho" +
-      "rizOffset\020\006*_\n\017CameraParamMode\022\"\n\036k_EPar" +
-      "amMode_AllowInOneContext\020\000\022(\n$k_EParamMo" +
-      "de_AllowInMultipleContexts\020\001B=\n&skadista" +
-      "ts.clarity.wire.deadlock.protoB\023CitadelU" +
-      "serMessages"
+      "d_gold\030\010 \001(\005\022\031\n\021killer_ability_id\030\t \001(\r\022" +
+      "\023\n\013first_blood\030\n \001(\010\"\267\001\n*CCitadelEntityM" +
+      "sg_BreakablePropSpawnDebris\022\037\n\nentity_ms" +
+      "g\030\001 \001(\0132\013.CEntityMsg\022\037\n\ndamage_pos\030\002 \001(\013",
+      "2\013.CMsgVector\022\016\n\006damage\030\003 \001(\002\022!\n\014damage_" +
+      "force\030\004 \001(\0132\013.CMsgVector\022\024\n\014radial_force" +
+      "\030\005 \001(\002\"\375\001\n\"CCitadelUserMsg_PostProcessin" +
+      "gAnim\022\032\n\016entindex_owner\030\001 \001(\005:\002-1\022\030\n\020cle" +
+      "ar_all_states\030\002 \001(\010\022>\n\005state\030\003 \001(\0162\031.Pos" +
+      "tProcessingGameStates:\024PostProcState_Kil" +
+      "led\022\022\n\nstart_time\030\004 \001(\002\022\024\n\014fade_in_time\030" +
+      "\005 \001(\002\022\021\n\thold_time\030\006 \001(\002\022\025\n\rfade_out_tim" +
+      "e\030\007 \001(\002\022\r\n\005scale\030\010 \001(\002\"\212\001\n!CCitadelUserM" +
+      "essage_AbilityNotify\022\033\n\017entindex_victim\030",
+      "\001 \001(\005:\002-1\022\035\n\021entindex_attacker\030\002 \001(\005:\002-1" +
+      "\022\022\n\nability_id\030\003 \001(\r\022\025\n\rstatus_impact\030\004 " +
+      "\001(\r\"I\n\034CCitadelUserMessage_GameOver\022\024\n\014w" +
+      "inning_team\030\001 \001(\005\022\023\n\013just_a_test\030\002 \001(\010\"j" +
+      "\n*CCitadelUserMsg_ParticipantStartSoundE" +
+      "vent\022&\n\005event\030\001 \002(\0132\027.CMsgSosStartSoundE" +
+      "vent\022\024\n\014player_slots\030\002 \003(\005\"h\n)CCitadelUs" +
+      "erMsg_ParticipantStopSoundEvent\022%\n\005event" +
+      "\030\001 \002(\0132\026.CMsgSosStopSoundEvent\022\024\n\014player" +
+      "_slots\030\002 \003(\005\"p\n-CCitadelUserMsg_Particip",
+      "antStopSoundEventHash\022)\n\005event\030\001 \002(\0132\032.C" +
+      "MsgSosStopSoundEventHash\022\024\n\014player_slots" +
+      "\030\002 \003(\005\"r\n.CCitadelUserMsg_ParticipantSet" +
+      "SoundEventParams\022*\n\005event\030\001 \002(\0132\033.CMsgSo" +
+      "sSetSoundEventParams\022\024\n\014player_slots\030\002 \003" +
+      "(\005\"v\n0CCitadelUserMsg_ParticipantSetLibr" +
+      "aryStackFields\022,\n\005event\030\001 \002(\0132\035.CMsgSosS" +
+      "etLibraryStackFields\022\024\n\014player_slots\030\002 \003" +
+      "(\005\"\266\002\n\032CCitadelUserMsg_BossKilled\022\026\n\016obj" +
+      "ective_team\030\001 \001(\005\022\035\n\025objective_mask_chan",
+      "ge\030\002 \001(\005\022\037\n\rentity_killed\030\003 \002(\r:\0101677721" +
+      "5\022\033\n\023entity_killed_class\030\004 \002(\005\022\037\n\rentity" +
+      "_killer\030\005 \002(\r:\01016777215\022\020\n\010gametime\030\006 \002(" +
+      "\002\022\030\n\020bosses_remaining\030\007 \001(\005\022$\n\017entity_po" +
+      "sition\030\010 \001(\0132\013.CMsgVector\022\025\n\rkillfeed_go" +
+      "ld\030\t \001(\005\022\031\n\021killer_ability_id\030\n \001(\r\"m\n\033C" +
+      "CitadelUserMsg_BossDamaged\022\026\n\016objective_" +
+      "team\030\001 \001(\005\022\024\n\014objective_id\030\002 \001(\005\022 \n\016enti" +
+      "ty_damaged\030\003 \001(\r:\01016777215\" \n\036CCitadelUs" +
+      "erMsg_MidBossSpawned\"y\n\033CCitadelUserMsg_",
+      "RejuvStatus\022\024\n\014killing_team\030\001 \001(\005\022\035\n\013pla" +
+      "yer_pawn\030\002 \001(\r:\01016777215\022\021\n\tuser_team\030\003 " +
+      "\001(\005\022\022\n\nevent_type\030\004 \001(\005\"\221\001\n\032CCitadelUser" +
+      "Msg_KillStreak\022\035\n\013player_pawn\030\001 \001(\r:\010167" +
+      "77215\022\021\n\tnum_kills\030\002 \001(\005\022\026\n\016is_first_blo" +
+      "od\030\003 \001(\010\022\024\n\014streak_ended\030\004 \001(\010\022\023\n\010durati" +
+      "on\030\005 \001(\002:\0015\"\222\001\n\027CCitadelUserMsg_TeamMsg\022" +
+      "\022\n\nevent_type\030\001 \001(\005\022\023\n\013team_number\030\002 \001(\005" +
+      "\022\022\n\nlane_color\030\003 \001(\005\022#\n\021player_controlle" +
+      "r\030\004 \001(\r:\01016777215\022\025\n\rkillfeed_gold\030\005 \001(\005",
+      "\"l\n\037CCitadelUserMsg_PlayerRespawned\022\035\n\013p" +
+      "layer_pawn\030\001 \001(\r:\01016777215\022\022\n\nfacing_yaw" +
+      "\030\002 \001(\002\022\026\n\016respawn_reason\030\003 \001(\r\":\n\037CCitad" +
+      "elUserMsg_CallCheaterVote\022\027\n\013player_slot" +
+      "\030\001 \001(\005:\002-1\"R\n CCitadelUserMsg_FlexSlotUn" +
+      "locked\022\023\n\013team_number\030\001 \001(\005\022\031\n\021flexslot_" +
+      "unlocked\030\002 \001(\005\"v\n,CCitadelUserMessage_It" +
+      "emPurchaseNotification\022\022\n\006userid\030\001 \001(\005:\002" +
+      "-1\022\022\n\nability_id\030\002 \001(\r\022\014\n\004sell\030\003 \001(\010\022\020\n\010" +
+      "quickbuy\030\004 \001(\010\"R\n\034CCitadelUserMsg_Season",
+      "alKill\022\030\n\006killer\030\001 \001(\r:\01016777215\022\030\n\006vict" +
+      "im\030\002 \001(\r:\01016777215\"C\n\032CCitadelUserMsg_Mu" +
+      "sicQueue\022\023\n\013music_state\030\001 \001(\005\022\020\n\010overrid" +
+      "e\030\002 \001(\010\"H\n\037CCitadelUserMsg_AG2ParamTrigg" +
+      "er\022\020\n\010param_id\030\001 \001(\t\022\023\n\013param_value\030\002 \001(" +
+      "\t\"o\n\037CCitadelUserMsg_EntityPortalled\022\"\n\020" +
+      "entity_portalled\030\001 \001(\r:\01016777215\022(\n\020port" +
+      "al_transform\030\002 \001(\0132\016.CMsgTransform\"|\n\"CC" +
+      "itadelUserMsg_StreetBrawlScoring\022\024\n\014scor" +
+      "ing_team\030\001 \001(\005\022\023\n\013just_a_test\030\002 \001(\010\022\026\n\016s",
+      "apphire_score\030\003 \001(\005\022\023\n\013amber_score\030\004 \001(\005" +
+      "\"\250\002\n#CCitadelUserMsg_HudGameAnnouncement" +
+      "\022\027\n\017title_locstring\030\001 \001(\t\022\035\n\025description" +
+      "_locstring\030\002 \001(\t\022\021\n\tclassname\030\003 \003(\t\022\034\n\024d" +
+      "ialog_variable_name\030\004 \003(\t\022!\n\031dialog_vari" +
+      "able_locstring\030\005 \003(\t\022\031\n\021duration_overrid" +
+      "e\030\006 \001(\002\022\025\n\rsnippet_panel\030\007 \001(\t\022 \n\030dialog" +
+      "_variable_int_name\030\010 \003(\t\022!\n\031dialog_varia" +
+      "ble_int_value\030\t \003(\005\"h\n!CCitadelUserMsg_I" +
+      "temDraftReaction\022\"\n\tping_data\030\001 \001(\0132\017.Pi",
+      "ngCommonData\022\014\n\004rare\030\002 \001(\010\022\021\n\tlegendary\030" +
+      "\003 \001(\010\"t\n(CCitadelUserMessage_ImportantAb" +
+      "ilityUsed\022\030\n\006player\030\001 \001(\r:\01016777215\022\030\n\006c" +
+      "aster\030\002 \001(\r:\01016777215\022\024\n\014ability_name\030\003 " +
+      "\001(\t\"7\n\034CCitadelUserMsg_BannedHeroes\022\027\n\017b" +
+      "anned_hero_ids\030\001 \003(\r\"\245\002\n CCitadelUserMsg" +
+      "_AbilitiesChanged\022!\n\025purchaser_player_sl" +
+      "ot\030\001 \001(\005:\002-1\022\022\n\nability_id\030\002 \001(\r\022B\n\006chan" +
+      "ge\030\003 \001(\0162(.CCitadelUserMsg_AbilitiesChan" +
+      "ged.Change:\010EInvalid\"\205\001\n\006Change\022\025\n\010EInva",
+      "lid\020\377\377\377\377\377\377\377\377\377\001\022\016\n\nEPurchased\020\000\022\r\n\tEUpgra" +
+      "ded\020\001\022\t\n\005ESold\020\002\022\034\n\030ESwappedActivatedAbi" +
+      "lity\020\003\022\016\n\nELeveledUp\020\004\022\014\n\010EFailure\020\005\"\331\n\n" +
+      " CCitadelUserMsg_CameraController\022.\n\006act" +
+      "ion\030\001 \001(\0162\r.CameraAction:\017k_EAction_AddO" +
+      "p\0229\n\toperation\030\002 \001(\0162\020.CameraOperation:\024" +
+      "k_ECameraOp_Maintain\0221\n\005param\030\003 \001(\0162\014.Ca" +
+      "meraParam:\024k_EParam_ClearAllOps\022D\n\nparam" +
+      "_mode\030\014 \001(\0162\020.CameraParamMode:\036k_EParamM" +
+      "ode_AllowInOneContext\022\r\n\005delay\030\004 \001(\002\022\027\n\017",
+      "relative_values\030\013 \001(\010\022\031\n\021context_symbol_" +
+      "id\030\005 \001(\r\022\023\n\010priority\030\r \001(\r:\0011\022\035\n\013target_" +
+      "pawn\030\016 \001(\r:\01016777215\022<\n\010maintain\030\006 \001(\0132*" +
+      ".CCitadelUserMsg_CameraController.Mainta" +
+      "in\022<\n\010approach\030\007 \001(\0132*.CCitadelUserMsg_C" +
+      "ameraController.Approach\0228\n\006spring\030\010 \001(\013" +
+      "2(.CCitadelUserMsg_CameraController.Spri" +
+      "ng\0224\n\004lerp\030\t \001(\0132&.CCitadelUserMsg_Camer" +
+      "aController.Lerp\0222\n\003lag\030\n \001(\0132%.CCitadel" +
+      "UserMsg_CameraController.Lag\032\037\n\010Maintain",
+      "\022\023\n\010duration\030\001 \001(\002:\0010\032\304\001\n\010Approach\022\022\n\005sp" +
+      "eed\030\001 \001(\002:\003600\022\032\n\rdefault_speed\030\002 \001(\002:\0036" +
+      "00\022\032\n\014acceleration\030\003 \001(\002:\0041000\022\027\n\014min_du" +
+      "ration\030\004 \001(\002:\0010\022\026\n\016approach_float\030\005 \001(\002\022" +
+      "$\n\017approach_vector\030\006 \001(\0132\013.CMsgVector\022\025\n" +
+      "\rchase_default\030\007 \001(\010\032\216\001\n\006Spring\022\033\n\017sprin" +
+      "g_strength\030\001 \001(\002:\00210\022\024\n\tmin_speed\030\004 \001(\002:" +
+      "\0010\022\027\n\014max_duration\030\005 \001(\002:\0010\022\024\n\014target_fl" +
+      "oat\030\006 \001(\002\022\"\n\rtarget_vector\030\007 \001(\0132\013.CMsgV" +
+      "ector\032\243\001\n\004Lerp\022\023\n\013start_float\030\001 \001(\002\022!\n\014s",
+      "tart_vector\030\002 \001(\0132\013.CMsgVector\022\021\n\tend_fl" +
+      "oat\030\003 \001(\002\022\037\n\nend_vector\030\004 \001(\0132\013.CMsgVect" +
+      "or\022\014\n\004bias\030\005 \001(\002\022\014\n\004gain\030\006 \001(\002\022\023\n\010durati" +
+      "on\030\007 \001(\002:\0011\032\232\001\n\003Lag\022\024\n\014min_duration\030\001 \001(" +
+      "\002\022\020\n\010lag_time\030\002 \001(\002\022\021\n\tmax_speed\030\003 \001(\002\022\027" +
+      "\n\017spring_strength\030\004 \001(\002\022?\n1increase_spri" +
+      "ng_strength_to_keep_target_on_screen\030\005 \001" +
+      "(\010:\004true\"\377\001\n\037CCitadelUserMsg_CurrencyCha" +
+      "nged\022\022\n\006userid\030\001 \001(\005:\002-1\022\025\n\rcurrency_typ" +
+      "e\030\002 \001(\005\022\027\n\017currency_source\030\003 \001(\005\022\r\n\005delt",
+      "a\030\004 \001(\005\022\024\n\014notification\030\005 \001(\010\022\030\n\006victim\030" +
+      "\006 \001(\r:\01016777215\022\037\n\nvictim_pos\030\007 \001(\0132\013.CM" +
+      "sgVector\022\021\n\tplaysound\030\010 \001(\005\022\022\n\nability_i" +
+      "d\030\t \001(\r\022\021\n\tnew_value\030\n \001(\r\"l\n\034CCitadelUs" +
+      "erMsg_PlayerTyping\022\027\n\013player_slot\030\001 \001(\005:" +
+      "\002-1\022\021\n\tgame_time\030\002 \001(\002\022\020\n\010all_chat\030\003 \001(\010" +
+      "\022\016\n\006typing\030\004 \001(\010\"u\n\034CCitadelUserMsg_Item" +
+      "Acquired\022\030\n\006player\030\001 \001(\r:\01016777215\022\022\n\nab" +
+      "ility_id\030\002 \001(\r\022\024\n\014upgrade_bits\030\003 \001(\r\022\021\n\t" +
+      "purchased\030\004 \001(\010\"j\n\"CCitadelUserMsg_MapTa",
+      "rgetingCursor\022\036\n\022sender_player_slot\030\001 \001(" +
+      "\005:\002-1\022\t\n\001x\030\002 \001(\005\022\t\n\001y\030\003 \001(\005\022\016\n\006active\030\004 " +
+      "\001(\010*\262\002\n\025ChatMsgPingMarkerInfo\022(\n$k_EPing" +
+      "MarkerInfo_ShowMarkerAndSound\020\000\022(\n$k_EPi" +
+      "ngMarkerInfo_HideMarkerAndSound\020\001\022(\n$k_E" +
+      "PingMarkerInfo_ShowMarkerOnSender\020\002\022$\n k" +
+      "_EPingMarkerInfo_OnlyShowMarker\020\003\022#\n\037k_E" +
+      "PingMarkerInfo_OnlyPlaySound\020\004\022!\n\035k_EPin" +
+      "gMarkerInfo_OnlyMiniMap\020\005\022-\n)k_EPingMark" +
+      "erInfo_NoMarkerYesSoundMiniMap\020\006*\231\004\n\023ECi",
+      "tadelChatMessage\022*\n&CITADEL_CHAT_MESSAGE" +
+      "_UNPAUSE_COUNTDOWN\020\001\022!\n\035CITADEL_CHAT_MES" +
+      "SAGE_UNPAUSED\020\002\022&\n\"CITADEL_CHAT_MESSAGE_" +
+      "AUTO_UNPAUSED\020\003\022(\n$CITADEL_CHAT_MESSAGE_" +
+      "PAUSE_COUNTDOWN\020\004\022\037\n\033CITADEL_CHAT_MESSAG" +
+      "E_PAUSED\020\005\022\"\n\036CITADEL_CHAT_MESSAGE_YOUPA" +
+      "USED\020\006\022\"\n\036CITADEL_CHAT_MESSAGE_CANTPAUSE" +
+      "\020\007\022(\n$CITADEL_CHAT_MESSAGE_CANTUNPAUSETE" +
+      "AM\020\010\022%\n!CITADEL_CHAT_MESSAGE_NOPAUSESLEF" +
+      "T\020\t\022%\n!CITADEL_CHAT_MESSAGE_CANTPAUSEYET",
+      "\020\n\022*\n&CITADEL_CHAT_MESSAGE_PREGAME_COUNT" +
+      "DOWN\020\013\022)\n%CITADEL_CHAT_MESSAGE_NOTEAMPAU" +
+      "SESLEFT\020\014\022)\n%CITADEL_CHAT_MESSAGE_COMMS_" +
+      "RESTRICTED\020\r*\320\001\n\030PostProcessingGameState" +
+      "s\022\030\n\024PostProcState_Killed\020\000\022\027\n\023PostProcS" +
+      "tate_Black\020\001\022\031\n\025PostProcState_Blinded\020\002\022" +
+      "\037\n\033PostProcState_ShivPossessed\020\003\022\'\n#Post" +
+      "ProcState_DrifterDarknessCaster\020\004\022\034\n\030Pos" +
+      "tProcState_MatchIntro\020\005*`\n\014CameraAction\022" +
+      "\023\n\017k_EAction_AddOp\020\000\022\031\n\025k_EAction_ClearA",
+      "llOps\020\001\022 \n\034k_EAction_ClearOpsForContext\020" +
+      "\002*\210\001\n\017CameraOperation\022\030\n\024k_ECameraOp_Mai" +
+      "ntain\020\002\022\030\n\024k_ECameraOp_Approach\020\003\022\026\n\022k_E" +
+      "CameraOp_Spring\020\004\022\024\n\020k_ECameraOp_Lerp\020\005\022" +
+      "\023\n\017k_ECameraOp_Lag\020\006*\304\001\n\013CameraParam\022\030\n\024" +
+      "k_EParam_ClearAllOps\020\000\022\"\n\036k_EParam_Clear" +
+      "AllOpsForContext\020\001\022\025\n\021k_EParam_Distance\020" +
+      "\002\022\020\n\014k_EParam_FOV\020\003\022\033\n\027k_EParam_TargetPo" +
+      "sition\020\004\022\027\n\023k_EParam_VertOffset\020\005\022\030\n\024k_E" +
+      "Param_HorizOffset\020\006*_\n\017CameraParamMode\022\"",
+      "\n\036k_EParamMode_AllowInOneContext\020\000\022(\n$k_" +
+      "EParamMode_AllowInMultipleContexts\020\001B=\n&" +
+      "skadistats.clarity.wire.deadlock.protoB\023" +
+      "CitadelUserMessages"
     };
     skadistats.clarity.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new skadistats.clarity.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -39180,7 +40536,7 @@ public final class CitadelUserMessages {
     internal_static_CCitadelUserMsg_HeroKilled_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CCitadelUserMsg_HeroKilled_descriptor,
-        new java.lang.String[] { "EntindexVictim", "EntindexInflictor", "EntindexAttacker", "EntindexAssisters", "EntindexScorer", "RespawnReason", "VictimTeamNumber", "KillfeedGold", "KillerAbilityId", });
+        new java.lang.String[] { "EntindexVictim", "EntindexInflictor", "EntindexAttacker", "EntindexAssisters", "EntindexScorer", "RespawnReason", "VictimTeamNumber", "KillfeedGold", "KillerAbilityId", "FirstBlood", });
     internal_static_CCitadelEntityMsg_BreakablePropSpawnDebris_descriptor =
       getDescriptor().getMessageTypes().get(9);
     internal_static_CCitadelEntityMsg_BreakablePropSpawnDebris_fieldAccessorTable = new
@@ -39403,6 +40759,18 @@ public final class CitadelUserMessages {
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CCitadelUserMsg_PlayerTyping_descriptor,
         new java.lang.String[] { "PlayerSlot", "GameTime", "AllChat", "Typing", });
+    internal_static_CCitadelUserMsg_ItemAcquired_descriptor =
+      getDescriptor().getMessageTypes().get(41);
+    internal_static_CCitadelUserMsg_ItemAcquired_fieldAccessorTable = new
+      skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_CCitadelUserMsg_ItemAcquired_descriptor,
+        new java.lang.String[] { "Player", "AbilityId", "UpgradeBits", "Purchased", });
+    internal_static_CCitadelUserMsg_MapTargetingCursor_descriptor =
+      getDescriptor().getMessageTypes().get(42);
+    internal_static_CCitadelUserMsg_MapTargetingCursor_fieldAccessorTable = new
+      skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_CCitadelUserMsg_MapTargetingCursor_descriptor,
+        new java.lang.String[] { "SenderPlayerSlot", "X", "Y", "Active", });
     skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.getDescriptor();
     skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.getDescriptor();
     skadistats.clarity.wire.shared.s2.proto.S2GameEvents.getDescriptor();

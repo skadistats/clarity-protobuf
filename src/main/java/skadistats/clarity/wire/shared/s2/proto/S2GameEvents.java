@@ -73,6 +73,10 @@ public final class S2GameEvents {
      * <code>GE_ClothEffectAnimEvent = 214;</code>
      */
     GE_ClothEffectAnimEvent(14, 214),
+    /**
+     * <code>GE_MoveWorldDecalsEvent = 215;</code>
+     */
+    GE_MoveWorldDecalsEvent(15, 215),
     ;
 
     /**
@@ -135,6 +139,10 @@ public final class S2GameEvents {
      * <code>GE_ClothEffectAnimEvent = 214;</code>
      */
     public static final int GE_ClothEffectAnimEvent_VALUE = 214;
+    /**
+     * <code>GE_MoveWorldDecalsEvent = 215;</code>
+     */
+    public static final int GE_MoveWorldDecalsEvent_VALUE = 215;
 
 
     public final int getNumber() { return value; }
@@ -156,6 +164,7 @@ public final class S2GameEvents {
         case 212: return GE_SosStopSoundEventHash;
         case 213: return GE_ClothStiffenAnimEvent;
         case 214: return GE_ClothEffectAnimEvent;
+        case 215: return GE_MoveWorldDecalsEvent;
         default: return null;
       }
     }
@@ -11447,6 +11456,892 @@ public final class S2GameEvents {
     // @@protoc_insertion_point(class_scope:CMsgSosSetLibraryStackFields)
   }
 
+  public interface CMsgMoveWorldDecalsEventOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:CMsgMoveWorldDecalsEvent)
+      skadistats.clarity.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>optional .CMsgVector mins = 1;</code>
+     */
+    boolean hasMins();
+    /**
+     * <code>optional .CMsgVector mins = 1;</code>
+     */
+    skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector getMins();
+    /**
+     * <code>optional .CMsgVector mins = 1;</code>
+     */
+    skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVectorOrBuilder getMinsOrBuilder();
+
+    /**
+     * <code>optional .CMsgVector maxs = 2;</code>
+     */
+    boolean hasMaxs();
+    /**
+     * <code>optional .CMsgVector maxs = 2;</code>
+     */
+    skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector getMaxs();
+    /**
+     * <code>optional .CMsgVector maxs = 2;</code>
+     */
+    skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVectorOrBuilder getMaxsOrBuilder();
+
+    /**
+     * <code>optional .CMsgVector offset = 3;</code>
+     */
+    boolean hasOffset();
+    /**
+     * <code>optional .CMsgVector offset = 3;</code>
+     */
+    skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector getOffset();
+    /**
+     * <code>optional .CMsgVector offset = 3;</code>
+     */
+    skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVectorOrBuilder getOffsetOrBuilder();
+  }
+  /**
+   * Protobuf type {@code CMsgMoveWorldDecalsEvent}
+   */
+  public static final class CMsgMoveWorldDecalsEvent extends
+      skadistats.clarity.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:CMsgMoveWorldDecalsEvent)
+      CMsgMoveWorldDecalsEventOrBuilder {
+    // Use CMsgMoveWorldDecalsEvent.newBuilder() to construct.
+    private CMsgMoveWorldDecalsEvent(skadistats.clarity.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private CMsgMoveWorldDecalsEvent(boolean noInit) { this.unknownFields = skadistats.clarity.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final CMsgMoveWorldDecalsEvent defaultInstance;
+    public static CMsgMoveWorldDecalsEvent getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public CMsgMoveWorldDecalsEvent getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final skadistats.clarity.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final skadistats.clarity.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private CMsgMoveWorldDecalsEvent(
+        skadistats.clarity.protobuf.CodedInputStream input,
+        skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      skadistats.clarity.protobuf.UnknownFieldSet.Builder unknownFields =
+          skadistats.clarity.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 10: {
+              skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.Builder subBuilder = null;
+              if (((bitField0_ & 0x00000001) == 0x00000001)) {
+                subBuilder = mins_.toBuilder();
+              }
+              mins_ = input.readMessage(skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.PARSER, extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(mins_);
+                mins_ = subBuilder.buildPartial();
+              }
+              bitField0_ |= 0x00000001;
+              break;
+            }
+            case 18: {
+              skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.Builder subBuilder = null;
+              if (((bitField0_ & 0x00000002) == 0x00000002)) {
+                subBuilder = maxs_.toBuilder();
+              }
+              maxs_ = input.readMessage(skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.PARSER, extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(maxs_);
+                maxs_ = subBuilder.buildPartial();
+              }
+              bitField0_ |= 0x00000002;
+              break;
+            }
+            case 26: {
+              skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.Builder subBuilder = null;
+              if (((bitField0_ & 0x00000004) == 0x00000004)) {
+                subBuilder = offset_.toBuilder();
+              }
+              offset_ = input.readMessage(skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.PARSER, extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(offset_);
+                offset_ = subBuilder.buildPartial();
+              }
+              bitField0_ |= 0x00000004;
+              break;
+            }
+          }
+        }
+      } catch (skadistats.clarity.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new skadistats.clarity.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final skadistats.clarity.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return skadistats.clarity.wire.shared.s2.proto.S2GameEvents.internal_static_CMsgMoveWorldDecalsEvent_descriptor;
+    }
+
+    protected skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return skadistats.clarity.wire.shared.s2.proto.S2GameEvents.internal_static_CMsgMoveWorldDecalsEvent_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgMoveWorldDecalsEvent.class, skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgMoveWorldDecalsEvent.Builder.class);
+    }
+
+    public static skadistats.clarity.protobuf.Parser<CMsgMoveWorldDecalsEvent> PARSER =
+        new skadistats.clarity.protobuf.AbstractParser<CMsgMoveWorldDecalsEvent>() {
+      public CMsgMoveWorldDecalsEvent parsePartialFrom(
+          skadistats.clarity.protobuf.CodedInputStream input,
+          skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+        return new CMsgMoveWorldDecalsEvent(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public skadistats.clarity.protobuf.Parser<CMsgMoveWorldDecalsEvent> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int MINS_FIELD_NUMBER = 1;
+    private skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector mins_;
+    /**
+     * <code>optional .CMsgVector mins = 1;</code>
+     */
+    public boolean hasMins() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>optional .CMsgVector mins = 1;</code>
+     */
+    public skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector getMins() {
+      return mins_;
+    }
+    /**
+     * <code>optional .CMsgVector mins = 1;</code>
+     */
+    public skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVectorOrBuilder getMinsOrBuilder() {
+      return mins_;
+    }
+
+    public static final int MAXS_FIELD_NUMBER = 2;
+    private skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector maxs_;
+    /**
+     * <code>optional .CMsgVector maxs = 2;</code>
+     */
+    public boolean hasMaxs() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>optional .CMsgVector maxs = 2;</code>
+     */
+    public skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector getMaxs() {
+      return maxs_;
+    }
+    /**
+     * <code>optional .CMsgVector maxs = 2;</code>
+     */
+    public skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVectorOrBuilder getMaxsOrBuilder() {
+      return maxs_;
+    }
+
+    public static final int OFFSET_FIELD_NUMBER = 3;
+    private skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector offset_;
+    /**
+     * <code>optional .CMsgVector offset = 3;</code>
+     */
+    public boolean hasOffset() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional .CMsgVector offset = 3;</code>
+     */
+    public skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector getOffset() {
+      return offset_;
+    }
+    /**
+     * <code>optional .CMsgVector offset = 3;</code>
+     */
+    public skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVectorOrBuilder getOffsetOrBuilder() {
+      return offset_;
+    }
+
+    private void initFields() {
+      mins_ = skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.getDefaultInstance();
+      maxs_ = skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.getDefaultInstance();
+      offset_ = skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.getDefaultInstance();
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(skadistats.clarity.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeMessage(1, mins_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeMessage(2, maxs_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeMessage(3, offset_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeMessageSize(1, mins_);
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeMessageSize(2, maxs_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeMessageSize(3, offset_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgMoveWorldDecalsEvent parseFrom(
+        skadistats.clarity.protobuf.ByteString data)
+        throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgMoveWorldDecalsEvent parseFrom(
+        skadistats.clarity.protobuf.ByteString data,
+        skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgMoveWorldDecalsEvent parseFrom(byte[] data)
+        throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgMoveWorldDecalsEvent parseFrom(
+        byte[] data,
+        skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgMoveWorldDecalsEvent parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgMoveWorldDecalsEvent parseFrom(
+        java.io.InputStream input,
+        skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgMoveWorldDecalsEvent parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgMoveWorldDecalsEvent parseDelimitedFrom(
+        java.io.InputStream input,
+        skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgMoveWorldDecalsEvent parseFrom(
+        skadistats.clarity.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgMoveWorldDecalsEvent parseFrom(
+        skadistats.clarity.protobuf.CodedInputStream input,
+        skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgMoveWorldDecalsEvent prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        skadistats.clarity.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code CMsgMoveWorldDecalsEvent}
+     */
+    public static final class Builder extends
+        skadistats.clarity.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:CMsgMoveWorldDecalsEvent)
+        skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgMoveWorldDecalsEventOrBuilder {
+      public static final skadistats.clarity.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return skadistats.clarity.wire.shared.s2.proto.S2GameEvents.internal_static_CMsgMoveWorldDecalsEvent_descriptor;
+      }
+
+      protected skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return skadistats.clarity.wire.shared.s2.proto.S2GameEvents.internal_static_CMsgMoveWorldDecalsEvent_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgMoveWorldDecalsEvent.class, skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgMoveWorldDecalsEvent.Builder.class);
+      }
+
+      // Construct using skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgMoveWorldDecalsEvent.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          skadistats.clarity.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (skadistats.clarity.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+          getMinsFieldBuilder();
+          getMaxsFieldBuilder();
+          getOffsetFieldBuilder();
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        if (minsBuilder_ == null) {
+          mins_ = skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.getDefaultInstance();
+        } else {
+          minsBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000001);
+        if (maxsBuilder_ == null) {
+          maxs_ = skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.getDefaultInstance();
+        } else {
+          maxsBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000002);
+        if (offsetBuilder_ == null) {
+          offset_ = skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.getDefaultInstance();
+        } else {
+          offsetBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000004);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public skadistats.clarity.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return skadistats.clarity.wire.shared.s2.proto.S2GameEvents.internal_static_CMsgMoveWorldDecalsEvent_descriptor;
+      }
+
+      public skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgMoveWorldDecalsEvent getDefaultInstanceForType() {
+        return skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgMoveWorldDecalsEvent.getDefaultInstance();
+      }
+
+      public skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgMoveWorldDecalsEvent build() {
+        skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgMoveWorldDecalsEvent result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgMoveWorldDecalsEvent buildPartial() {
+        skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgMoveWorldDecalsEvent result = new skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgMoveWorldDecalsEvent(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        if (minsBuilder_ == null) {
+          result.mins_ = mins_;
+        } else {
+          result.mins_ = minsBuilder_.build();
+        }
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        if (maxsBuilder_ == null) {
+          result.maxs_ = maxs_;
+        } else {
+          result.maxs_ = maxsBuilder_.build();
+        }
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        if (offsetBuilder_ == null) {
+          result.offset_ = offset_;
+        } else {
+          result.offset_ = offsetBuilder_.build();
+        }
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(skadistats.clarity.protobuf.Message other) {
+        if (other instanceof skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgMoveWorldDecalsEvent) {
+          return mergeFrom((skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgMoveWorldDecalsEvent)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgMoveWorldDecalsEvent other) {
+        if (other == skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgMoveWorldDecalsEvent.getDefaultInstance()) return this;
+        if (other.hasMins()) {
+          mergeMins(other.getMins());
+        }
+        if (other.hasMaxs()) {
+          mergeMaxs(other.getMaxs());
+        }
+        if (other.hasOffset()) {
+          mergeOffset(other.getOffset());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      public Builder mergeFrom(
+          skadistats.clarity.protobuf.CodedInputStream input,
+          skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgMoveWorldDecalsEvent parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (skadistats.clarity.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgMoveWorldDecalsEvent) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector mins_ = skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.getDefaultInstance();
+      private skadistats.clarity.protobuf.SingleFieldBuilder<
+          skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector, skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.Builder, skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVectorOrBuilder> minsBuilder_;
+      /**
+       * <code>optional .CMsgVector mins = 1;</code>
+       */
+      public boolean hasMins() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>optional .CMsgVector mins = 1;</code>
+       */
+      public skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector getMins() {
+        if (minsBuilder_ == null) {
+          return mins_;
+        } else {
+          return minsBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>optional .CMsgVector mins = 1;</code>
+       */
+      public Builder setMins(skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector value) {
+        if (minsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          mins_ = value;
+          onChanged();
+        } else {
+          minsBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000001;
+        return this;
+      }
+      /**
+       * <code>optional .CMsgVector mins = 1;</code>
+       */
+      public Builder setMins(
+          skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.Builder builderForValue) {
+        if (minsBuilder_ == null) {
+          mins_ = builderForValue.build();
+          onChanged();
+        } else {
+          minsBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000001;
+        return this;
+      }
+      /**
+       * <code>optional .CMsgVector mins = 1;</code>
+       */
+      public Builder mergeMins(skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector value) {
+        if (minsBuilder_ == null) {
+          if (((bitField0_ & 0x00000001) == 0x00000001) &&
+              mins_ != skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.getDefaultInstance()) {
+            mins_ =
+              skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.newBuilder(mins_).mergeFrom(value).buildPartial();
+          } else {
+            mins_ = value;
+          }
+          onChanged();
+        } else {
+          minsBuilder_.mergeFrom(value);
+        }
+        bitField0_ |= 0x00000001;
+        return this;
+      }
+      /**
+       * <code>optional .CMsgVector mins = 1;</code>
+       */
+      public Builder clearMins() {
+        if (minsBuilder_ == null) {
+          mins_ = skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.getDefaultInstance();
+          onChanged();
+        } else {
+          minsBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000001);
+        return this;
+      }
+      /**
+       * <code>optional .CMsgVector mins = 1;</code>
+       */
+      public skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.Builder getMinsBuilder() {
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return getMinsFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>optional .CMsgVector mins = 1;</code>
+       */
+      public skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVectorOrBuilder getMinsOrBuilder() {
+        if (minsBuilder_ != null) {
+          return minsBuilder_.getMessageOrBuilder();
+        } else {
+          return mins_;
+        }
+      }
+      /**
+       * <code>optional .CMsgVector mins = 1;</code>
+       */
+      private skadistats.clarity.protobuf.SingleFieldBuilder<
+          skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector, skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.Builder, skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVectorOrBuilder> 
+          getMinsFieldBuilder() {
+        if (minsBuilder_ == null) {
+          minsBuilder_ = new skadistats.clarity.protobuf.SingleFieldBuilder<
+              skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector, skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.Builder, skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVectorOrBuilder>(
+                  getMins(),
+                  getParentForChildren(),
+                  isClean());
+          mins_ = null;
+        }
+        return minsBuilder_;
+      }
+
+      private skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector maxs_ = skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.getDefaultInstance();
+      private skadistats.clarity.protobuf.SingleFieldBuilder<
+          skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector, skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.Builder, skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVectorOrBuilder> maxsBuilder_;
+      /**
+       * <code>optional .CMsgVector maxs = 2;</code>
+       */
+      public boolean hasMaxs() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>optional .CMsgVector maxs = 2;</code>
+       */
+      public skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector getMaxs() {
+        if (maxsBuilder_ == null) {
+          return maxs_;
+        } else {
+          return maxsBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>optional .CMsgVector maxs = 2;</code>
+       */
+      public Builder setMaxs(skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector value) {
+        if (maxsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          maxs_ = value;
+          onChanged();
+        } else {
+          maxsBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000002;
+        return this;
+      }
+      /**
+       * <code>optional .CMsgVector maxs = 2;</code>
+       */
+      public Builder setMaxs(
+          skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.Builder builderForValue) {
+        if (maxsBuilder_ == null) {
+          maxs_ = builderForValue.build();
+          onChanged();
+        } else {
+          maxsBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000002;
+        return this;
+      }
+      /**
+       * <code>optional .CMsgVector maxs = 2;</code>
+       */
+      public Builder mergeMaxs(skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector value) {
+        if (maxsBuilder_ == null) {
+          if (((bitField0_ & 0x00000002) == 0x00000002) &&
+              maxs_ != skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.getDefaultInstance()) {
+            maxs_ =
+              skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.newBuilder(maxs_).mergeFrom(value).buildPartial();
+          } else {
+            maxs_ = value;
+          }
+          onChanged();
+        } else {
+          maxsBuilder_.mergeFrom(value);
+        }
+        bitField0_ |= 0x00000002;
+        return this;
+      }
+      /**
+       * <code>optional .CMsgVector maxs = 2;</code>
+       */
+      public Builder clearMaxs() {
+        if (maxsBuilder_ == null) {
+          maxs_ = skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.getDefaultInstance();
+          onChanged();
+        } else {
+          maxsBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000002);
+        return this;
+      }
+      /**
+       * <code>optional .CMsgVector maxs = 2;</code>
+       */
+      public skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.Builder getMaxsBuilder() {
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return getMaxsFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>optional .CMsgVector maxs = 2;</code>
+       */
+      public skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVectorOrBuilder getMaxsOrBuilder() {
+        if (maxsBuilder_ != null) {
+          return maxsBuilder_.getMessageOrBuilder();
+        } else {
+          return maxs_;
+        }
+      }
+      /**
+       * <code>optional .CMsgVector maxs = 2;</code>
+       */
+      private skadistats.clarity.protobuf.SingleFieldBuilder<
+          skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector, skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.Builder, skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVectorOrBuilder> 
+          getMaxsFieldBuilder() {
+        if (maxsBuilder_ == null) {
+          maxsBuilder_ = new skadistats.clarity.protobuf.SingleFieldBuilder<
+              skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector, skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.Builder, skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVectorOrBuilder>(
+                  getMaxs(),
+                  getParentForChildren(),
+                  isClean());
+          maxs_ = null;
+        }
+        return maxsBuilder_;
+      }
+
+      private skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector offset_ = skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.getDefaultInstance();
+      private skadistats.clarity.protobuf.SingleFieldBuilder<
+          skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector, skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.Builder, skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVectorOrBuilder> offsetBuilder_;
+      /**
+       * <code>optional .CMsgVector offset = 3;</code>
+       */
+      public boolean hasOffset() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional .CMsgVector offset = 3;</code>
+       */
+      public skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector getOffset() {
+        if (offsetBuilder_ == null) {
+          return offset_;
+        } else {
+          return offsetBuilder_.getMessage();
+        }
+      }
+      /**
+       * <code>optional .CMsgVector offset = 3;</code>
+       */
+      public Builder setOffset(skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector value) {
+        if (offsetBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          offset_ = value;
+          onChanged();
+        } else {
+          offsetBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000004;
+        return this;
+      }
+      /**
+       * <code>optional .CMsgVector offset = 3;</code>
+       */
+      public Builder setOffset(
+          skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.Builder builderForValue) {
+        if (offsetBuilder_ == null) {
+          offset_ = builderForValue.build();
+          onChanged();
+        } else {
+          offsetBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000004;
+        return this;
+      }
+      /**
+       * <code>optional .CMsgVector offset = 3;</code>
+       */
+      public Builder mergeOffset(skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector value) {
+        if (offsetBuilder_ == null) {
+          if (((bitField0_ & 0x00000004) == 0x00000004) &&
+              offset_ != skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.getDefaultInstance()) {
+            offset_ =
+              skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.newBuilder(offset_).mergeFrom(value).buildPartial();
+          } else {
+            offset_ = value;
+          }
+          onChanged();
+        } else {
+          offsetBuilder_.mergeFrom(value);
+        }
+        bitField0_ |= 0x00000004;
+        return this;
+      }
+      /**
+       * <code>optional .CMsgVector offset = 3;</code>
+       */
+      public Builder clearOffset() {
+        if (offsetBuilder_ == null) {
+          offset_ = skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.getDefaultInstance();
+          onChanged();
+        } else {
+          offsetBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000004);
+        return this;
+      }
+      /**
+       * <code>optional .CMsgVector offset = 3;</code>
+       */
+      public skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.Builder getOffsetBuilder() {
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return getOffsetFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>optional .CMsgVector offset = 3;</code>
+       */
+      public skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVectorOrBuilder getOffsetOrBuilder() {
+        if (offsetBuilder_ != null) {
+          return offsetBuilder_.getMessageOrBuilder();
+        } else {
+          return offset_;
+        }
+      }
+      /**
+       * <code>optional .CMsgVector offset = 3;</code>
+       */
+      private skadistats.clarity.protobuf.SingleFieldBuilder<
+          skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector, skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.Builder, skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVectorOrBuilder> 
+          getOffsetFieldBuilder() {
+        if (offsetBuilder_ == null) {
+          offsetBuilder_ = new skadistats.clarity.protobuf.SingleFieldBuilder<
+              skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector, skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.Builder, skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVectorOrBuilder>(
+                  getOffset(),
+                  getParentForChildren(),
+                  isClean());
+          offset_ = null;
+        }
+        return offsetBuilder_;
+      }
+
+      // @@protoc_insertion_point(builder_scope:CMsgMoveWorldDecalsEvent)
+    }
+
+    static {
+      defaultInstance = new CMsgMoveWorldDecalsEvent(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:CMsgMoveWorldDecalsEvent)
+  }
+
   private static final skadistats.clarity.protobuf.Descriptors.Descriptor
     internal_static_CMsgVDebugGameSessionIDEvent_descriptor;
   private static
@@ -11527,6 +12422,11 @@ public final class S2GameEvents {
   private static
     skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_CMsgSosSetLibraryStackFields_fieldAccessorTable;
+  private static final skadistats.clarity.protobuf.Descriptors.Descriptor
+    internal_static_CMsgMoveWorldDecalsEvent_descriptor;
+  private static
+    skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_CMsgMoveWorldDecalsEvent_fieldAccessorTable;
 
   public static skadistats.clarity.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -11581,21 +12481,24 @@ public final class S2GameEvents {
       "ndEventParams\022\027\n\017soundevent_guid\030\001 \001(\005\022\025" +
       "\n\rpacked_params\030\005 \001(\014\"I\n\034CMsgSosSetLibra" +
       "ryStackFields\022\022\n\nstack_hash\030\001 \001(\007\022\025\n\rpac" +
-      "ked_fields\030\005 \001(\014*\364\003\n\017EBaseGameEvents\022 \n\033" +
-      "GE_VDebugGameSessionIDEvent\020\310\001\022\027\n\022GE_Pla" +
-      "ceDecalEvent\020\311\001\022\035\n\030GE_ClearWorldDecalsEv" +
-      "ent\020\312\001\022\036\n\031GE_ClearEntityDecalsEvent\020\313\001\022+" +
-      "\n&GE_ClearDecalsForSkeletonInstanceEvent",
-      "\020\314\001\022\"\n\035GE_Source1LegacyGameEventList\020\315\001\022" +
-      "!\n\034GE_Source1LegacyListenEvents\020\316\001\022\036\n\031GE" +
-      "_Source1LegacyGameEvent\020\317\001\022\032\n\025GE_SosStar" +
-      "tSoundEvent\020\320\001\022\031\n\024GE_SosStopSoundEvent\020\321" +
-      "\001\022\036\n\031GE_SosSetSoundEventParams\020\322\001\022 \n\033GE_" +
-      "SosSetLibraryStackFields\020\323\001\022\035\n\030GE_SosSto" +
-      "pSoundEventHash\020\324\001\022\035\n\030GE_ClothStiffenAni" +
-      "mEvent\020\325\001\022\034\n\027GE_ClothEffectAnimEvent\020\326\001B" +
-      "7\n\'skadistats.clarity.wire.shared.s2.pro" +
-      "toB\014S2GameEvents"
+      "ked_fields\030\005 \001(\014\"m\n\030CMsgMoveWorldDecalsE" +
+      "vent\022\031\n\004mins\030\001 \001(\0132\013.CMsgVector\022\031\n\004maxs\030" +
+      "\002 \001(\0132\013.CMsgVector\022\033\n\006offset\030\003 \001(\0132\013.CMs" +
+      "gVector*\222\004\n\017EBaseGameEvents\022 \n\033GE_VDebug" +
+      "GameSessionIDEvent\020\310\001\022\027\n\022GE_PlaceDecalEv",
+      "ent\020\311\001\022\035\n\030GE_ClearWorldDecalsEvent\020\312\001\022\036\n" +
+      "\031GE_ClearEntityDecalsEvent\020\313\001\022+\n&GE_Clea" +
+      "rDecalsForSkeletonInstanceEvent\020\314\001\022\"\n\035GE" +
+      "_Source1LegacyGameEventList\020\315\001\022!\n\034GE_Sou" +
+      "rce1LegacyListenEvents\020\316\001\022\036\n\031GE_Source1L" +
+      "egacyGameEvent\020\317\001\022\032\n\025GE_SosStartSoundEve" +
+      "nt\020\320\001\022\031\n\024GE_SosStopSoundEvent\020\321\001\022\036\n\031GE_S" +
+      "osSetSoundEventParams\020\322\001\022 \n\033GE_SosSetLib" +
+      "raryStackFields\020\323\001\022\035\n\030GE_SosStopSoundEve" +
+      "ntHash\020\324\001\022\035\n\030GE_ClothStiffenAnimEvent\020\325\001",
+      "\022\034\n\027GE_ClothEffectAnimEvent\020\326\001\022\034\n\027GE_Mov" +
+      "eWorldDecalsEvent\020\327\001B7\n\'skadistats.clari" +
+      "ty.wire.shared.s2.protoB\014S2GameEvents"
     };
     skadistats.clarity.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new skadistats.clarity.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -11706,6 +12609,12 @@ public final class S2GameEvents {
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CMsgSosSetLibraryStackFields_descriptor,
         new java.lang.String[] { "StackHash", "PackedFields", });
+    internal_static_CMsgMoveWorldDecalsEvent_descriptor =
+      getDescriptor().getMessageTypes().get(13);
+    internal_static_CMsgMoveWorldDecalsEvent_fieldAccessorTable = new
+      skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_CMsgMoveWorldDecalsEvent_descriptor,
+        new java.lang.String[] { "Mins", "Maxs", "Offset", });
     skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.getDescriptor();
   }
 

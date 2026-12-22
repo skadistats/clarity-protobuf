@@ -33201,6 +33201,30 @@ public final class S2UserMessages {
      */
     skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CVDiagnosticOrBuilder getDiagnosticsOrBuilder(
         int index);
+
+    /**
+     * <code>repeated .CUserMessage_DllStatus.CModule modules = 8;</code>
+     */
+    java.util.List<skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule> 
+        getModulesList();
+    /**
+     * <code>repeated .CUserMessage_DllStatus.CModule modules = 8;</code>
+     */
+    skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule getModules(int index);
+    /**
+     * <code>repeated .CUserMessage_DllStatus.CModule modules = 8;</code>
+     */
+    int getModulesCount();
+    /**
+     * <code>repeated .CUserMessage_DllStatus.CModule modules = 8;</code>
+     */
+    java.util.List<? extends skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModuleOrBuilder> 
+        getModulesOrBuilderList();
+    /**
+     * <code>repeated .CUserMessage_DllStatus.CModule modules = 8;</code>
+     */
+    skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModuleOrBuilder getModulesOrBuilder(
+        int index);
   }
   /**
    * Protobuf type {@code CUserMessage_DllStatus}
@@ -33294,6 +33318,14 @@ public final class S2UserMessages {
               diagnostics_.add(input.readMessage(skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CVDiagnostic.PARSER, extensionRegistry));
               break;
             }
+            case 66: {
+              if (!((mutable_bitField0_ & 0x00000080) == 0x00000080)) {
+                modules_ = new java.util.ArrayList<skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule>();
+                mutable_bitField0_ |= 0x00000080;
+              }
+              modules_.add(input.readMessage(skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule.PARSER, extensionRegistry));
+              break;
+            }
           }
         }
       } catch (skadistats.clarity.protobuf.InvalidProtocolBufferException e) {
@@ -33304,6 +33336,9 @@ public final class S2UserMessages {
       } finally {
         if (((mutable_bitField0_ & 0x00000040) == 0x00000040)) {
           diagnostics_ = java.util.Collections.unmodifiableList(diagnostics_);
+        }
+        if (((mutable_bitField0_ & 0x00000080) == 0x00000080)) {
+          modules_ = java.util.Collections.unmodifiableList(modules_);
         }
         this.unknownFields = unknownFields.build();
         makeExtensionsImmutable();
@@ -33334,6 +33369,716 @@ public final class S2UserMessages {
     @java.lang.Override
     public skadistats.clarity.protobuf.Parser<CUserMessage_DllStatus> getParserForType() {
       return PARSER;
+    }
+
+    public interface CModuleOrBuilder extends
+        // @@protoc_insertion_point(interface_extends:CUserMessage_DllStatus.CModule)
+        skadistats.clarity.protobuf.MessageOrBuilder {
+
+      /**
+       * <code>optional uint64 base_addr = 1;</code>
+       */
+      boolean hasBaseAddr();
+      /**
+       * <code>optional uint64 base_addr = 1;</code>
+       */
+      long getBaseAddr();
+
+      /**
+       * <code>optional string name = 2;</code>
+       */
+      boolean hasName();
+      /**
+       * <code>optional string name = 2;</code>
+       */
+      java.lang.String getName();
+      /**
+       * <code>optional string name = 2;</code>
+       */
+      skadistats.clarity.protobuf.ByteString
+          getNameBytes();
+
+      /**
+       * <code>optional uint32 size = 3;</code>
+       */
+      boolean hasSize();
+      /**
+       * <code>optional uint32 size = 3;</code>
+       */
+      int getSize();
+
+      /**
+       * <code>optional uint32 timestamp = 4;</code>
+       */
+      boolean hasTimestamp();
+      /**
+       * <code>optional uint32 timestamp = 4;</code>
+       */
+      int getTimestamp();
+    }
+    /**
+     * Protobuf type {@code CUserMessage_DllStatus.CModule}
+     */
+    public static final class CModule extends
+        skadistats.clarity.protobuf.GeneratedMessage implements
+        // @@protoc_insertion_point(message_implements:CUserMessage_DllStatus.CModule)
+        CModuleOrBuilder {
+      // Use CModule.newBuilder() to construct.
+      private CModule(skadistats.clarity.protobuf.GeneratedMessage.Builder<?> builder) {
+        super(builder);
+        this.unknownFields = builder.getUnknownFields();
+      }
+      private CModule(boolean noInit) { this.unknownFields = skadistats.clarity.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+      private static final CModule defaultInstance;
+      public static CModule getDefaultInstance() {
+        return defaultInstance;
+      }
+
+      public CModule getDefaultInstanceForType() {
+        return defaultInstance;
+      }
+
+      private final skadistats.clarity.protobuf.UnknownFieldSet unknownFields;
+      @java.lang.Override
+      public final skadistats.clarity.protobuf.UnknownFieldSet
+          getUnknownFields() {
+        return this.unknownFields;
+      }
+      private CModule(
+          skadistats.clarity.protobuf.CodedInputStream input,
+          skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+        initFields();
+        int mutable_bitField0_ = 0;
+        skadistats.clarity.protobuf.UnknownFieldSet.Builder unknownFields =
+            skadistats.clarity.protobuf.UnknownFieldSet.newBuilder();
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              default: {
+                if (!parseUnknownField(input, unknownFields,
+                                       extensionRegistry, tag)) {
+                  done = true;
+                }
+                break;
+              }
+              case 8: {
+                bitField0_ |= 0x00000001;
+                baseAddr_ = input.readUInt64();
+                break;
+              }
+              case 18: {
+                skadistats.clarity.protobuf.ByteString bs = input.readBytes();
+                bitField0_ |= 0x00000002;
+                name_ = bs;
+                break;
+              }
+              case 24: {
+                bitField0_ |= 0x00000004;
+                size_ = input.readUInt32();
+                break;
+              }
+              case 32: {
+                bitField0_ |= 0x00000008;
+                timestamp_ = input.readUInt32();
+                break;
+              }
+            }
+          }
+        } catch (skadistats.clarity.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(this);
+        } catch (java.io.IOException e) {
+          throw new skadistats.clarity.protobuf.InvalidProtocolBufferException(
+              e.getMessage()).setUnfinishedMessage(this);
+        } finally {
+          this.unknownFields = unknownFields.build();
+          makeExtensionsImmutable();
+        }
+      }
+      public static final skadistats.clarity.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return skadistats.clarity.wire.shared.s2.proto.S2UserMessages.internal_static_CUserMessage_DllStatus_CModule_descriptor;
+      }
+
+      protected skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return skadistats.clarity.wire.shared.s2.proto.S2UserMessages.internal_static_CUserMessage_DllStatus_CModule_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule.class, skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule.Builder.class);
+      }
+
+      public static skadistats.clarity.protobuf.Parser<CModule> PARSER =
+          new skadistats.clarity.protobuf.AbstractParser<CModule>() {
+        public CModule parsePartialFrom(
+            skadistats.clarity.protobuf.CodedInputStream input,
+            skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+            throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+          return new CModule(input, extensionRegistry);
+        }
+      };
+
+      @java.lang.Override
+      public skadistats.clarity.protobuf.Parser<CModule> getParserForType() {
+        return PARSER;
+      }
+
+      private int bitField0_;
+      public static final int BASE_ADDR_FIELD_NUMBER = 1;
+      private long baseAddr_;
+      /**
+       * <code>optional uint64 base_addr = 1;</code>
+       */
+      public boolean hasBaseAddr() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>optional uint64 base_addr = 1;</code>
+       */
+      public long getBaseAddr() {
+        return baseAddr_;
+      }
+
+      public static final int NAME_FIELD_NUMBER = 2;
+      private java.lang.Object name_;
+      /**
+       * <code>optional string name = 2;</code>
+       */
+      public boolean hasName() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>optional string name = 2;</code>
+       */
+      public java.lang.String getName() {
+        java.lang.Object ref = name_;
+        if (ref instanceof java.lang.String) {
+          return (java.lang.String) ref;
+        } else {
+          skadistats.clarity.protobuf.ByteString bs = 
+              (skadistats.clarity.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            name_ = s;
+          }
+          return s;
+        }
+      }
+      /**
+       * <code>optional string name = 2;</code>
+       */
+      public skadistats.clarity.protobuf.ByteString
+          getNameBytes() {
+        java.lang.Object ref = name_;
+        if (ref instanceof java.lang.String) {
+          skadistats.clarity.protobuf.ByteString b = 
+              skadistats.clarity.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          name_ = b;
+          return b;
+        } else {
+          return (skadistats.clarity.protobuf.ByteString) ref;
+        }
+      }
+
+      public static final int SIZE_FIELD_NUMBER = 3;
+      private int size_;
+      /**
+       * <code>optional uint32 size = 3;</code>
+       */
+      public boolean hasSize() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional uint32 size = 3;</code>
+       */
+      public int getSize() {
+        return size_;
+      }
+
+      public static final int TIMESTAMP_FIELD_NUMBER = 4;
+      private int timestamp_;
+      /**
+       * <code>optional uint32 timestamp = 4;</code>
+       */
+      public boolean hasTimestamp() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      /**
+       * <code>optional uint32 timestamp = 4;</code>
+       */
+      public int getTimestamp() {
+        return timestamp_;
+      }
+
+      private void initFields() {
+        baseAddr_ = 0L;
+        name_ = "";
+        size_ = 0;
+        timestamp_ = 0;
+      }
+      private byte memoizedIsInitialized = -1;
+      public final boolean isInitialized() {
+        byte isInitialized = memoizedIsInitialized;
+        if (isInitialized == 1) return true;
+        if (isInitialized == 0) return false;
+
+        memoizedIsInitialized = 1;
+        return true;
+      }
+
+      public void writeTo(skadistats.clarity.protobuf.CodedOutputStream output)
+                          throws java.io.IOException {
+        getSerializedSize();
+        if (((bitField0_ & 0x00000001) == 0x00000001)) {
+          output.writeUInt64(1, baseAddr_);
+        }
+        if (((bitField0_ & 0x00000002) == 0x00000002)) {
+          output.writeBytes(2, getNameBytes());
+        }
+        if (((bitField0_ & 0x00000004) == 0x00000004)) {
+          output.writeUInt32(3, size_);
+        }
+        if (((bitField0_ & 0x00000008) == 0x00000008)) {
+          output.writeUInt32(4, timestamp_);
+        }
+        getUnknownFields().writeTo(output);
+      }
+
+      private int memoizedSerializedSize = -1;
+      public int getSerializedSize() {
+        int size = memoizedSerializedSize;
+        if (size != -1) return size;
+
+        size = 0;
+        if (((bitField0_ & 0x00000001) == 0x00000001)) {
+          size += skadistats.clarity.protobuf.CodedOutputStream
+            .computeUInt64Size(1, baseAddr_);
+        }
+        if (((bitField0_ & 0x00000002) == 0x00000002)) {
+          size += skadistats.clarity.protobuf.CodedOutputStream
+            .computeBytesSize(2, getNameBytes());
+        }
+        if (((bitField0_ & 0x00000004) == 0x00000004)) {
+          size += skadistats.clarity.protobuf.CodedOutputStream
+            .computeUInt32Size(3, size_);
+        }
+        if (((bitField0_ & 0x00000008) == 0x00000008)) {
+          size += skadistats.clarity.protobuf.CodedOutputStream
+            .computeUInt32Size(4, timestamp_);
+        }
+        size += getUnknownFields().getSerializedSize();
+        memoizedSerializedSize = size;
+        return size;
+      }
+
+      private static final long serialVersionUID = 0L;
+      @java.lang.Override
+      protected java.lang.Object writeReplace()
+          throws java.io.ObjectStreamException {
+        return super.writeReplace();
+      }
+
+      public static skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule parseFrom(
+          skadistats.clarity.protobuf.ByteString data)
+          throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data);
+      }
+      public static skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule parseFrom(
+          skadistats.clarity.protobuf.ByteString data,
+          skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data, extensionRegistry);
+      }
+      public static skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule parseFrom(byte[] data)
+          throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data);
+      }
+      public static skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule parseFrom(
+          byte[] data,
+          skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data, extensionRegistry);
+      }
+      public static skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule parseFrom(java.io.InputStream input)
+          throws java.io.IOException {
+        return PARSER.parseFrom(input);
+      }
+      public static skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule parseFrom(
+          java.io.InputStream input,
+          skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        return PARSER.parseFrom(input, extensionRegistry);
+      }
+      public static skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule parseDelimitedFrom(java.io.InputStream input)
+          throws java.io.IOException {
+        return PARSER.parseDelimitedFrom(input);
+      }
+      public static skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule parseDelimitedFrom(
+          java.io.InputStream input,
+          skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        return PARSER.parseDelimitedFrom(input, extensionRegistry);
+      }
+      public static skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule parseFrom(
+          skadistats.clarity.protobuf.CodedInputStream input)
+          throws java.io.IOException {
+        return PARSER.parseFrom(input);
+      }
+      public static skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule parseFrom(
+          skadistats.clarity.protobuf.CodedInputStream input,
+          skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        return PARSER.parseFrom(input, extensionRegistry);
+      }
+
+      public static Builder newBuilder() { return Builder.create(); }
+      public Builder newBuilderForType() { return newBuilder(); }
+      public static Builder newBuilder(skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule prototype) {
+        return newBuilder().mergeFrom(prototype);
+      }
+      public Builder toBuilder() { return newBuilder(this); }
+
+      @java.lang.Override
+      protected Builder newBuilderForType(
+          skadistats.clarity.protobuf.GeneratedMessage.BuilderParent parent) {
+        Builder builder = new Builder(parent);
+        return builder;
+      }
+      /**
+       * Protobuf type {@code CUserMessage_DllStatus.CModule}
+       */
+      public static final class Builder extends
+          skadistats.clarity.protobuf.GeneratedMessage.Builder<Builder> implements
+          // @@protoc_insertion_point(builder_implements:CUserMessage_DllStatus.CModule)
+          skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModuleOrBuilder {
+        public static final skadistats.clarity.protobuf.Descriptors.Descriptor
+            getDescriptor() {
+          return skadistats.clarity.wire.shared.s2.proto.S2UserMessages.internal_static_CUserMessage_DllStatus_CModule_descriptor;
+        }
+
+        protected skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
+            internalGetFieldAccessorTable() {
+          return skadistats.clarity.wire.shared.s2.proto.S2UserMessages.internal_static_CUserMessage_DllStatus_CModule_fieldAccessorTable
+              .ensureFieldAccessorsInitialized(
+                  skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule.class, skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule.Builder.class);
+        }
+
+        // Construct using skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule.newBuilder()
+        private Builder() {
+          maybeForceBuilderInitialization();
+        }
+
+        private Builder(
+            skadistats.clarity.protobuf.GeneratedMessage.BuilderParent parent) {
+          super(parent);
+          maybeForceBuilderInitialization();
+        }
+        private void maybeForceBuilderInitialization() {
+          if (skadistats.clarity.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+          }
+        }
+        private static Builder create() {
+          return new Builder();
+        }
+
+        public Builder clear() {
+          super.clear();
+          baseAddr_ = 0L;
+          bitField0_ = (bitField0_ & ~0x00000001);
+          name_ = "";
+          bitField0_ = (bitField0_ & ~0x00000002);
+          size_ = 0;
+          bitField0_ = (bitField0_ & ~0x00000004);
+          timestamp_ = 0;
+          bitField0_ = (bitField0_ & ~0x00000008);
+          return this;
+        }
+
+        public Builder clone() {
+          return create().mergeFrom(buildPartial());
+        }
+
+        public skadistats.clarity.protobuf.Descriptors.Descriptor
+            getDescriptorForType() {
+          return skadistats.clarity.wire.shared.s2.proto.S2UserMessages.internal_static_CUserMessage_DllStatus_CModule_descriptor;
+        }
+
+        public skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule getDefaultInstanceForType() {
+          return skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule.getDefaultInstance();
+        }
+
+        public skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule build() {
+          skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule result = buildPartial();
+          if (!result.isInitialized()) {
+            throw newUninitializedMessageException(result);
+          }
+          return result;
+        }
+
+        public skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule buildPartial() {
+          skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule result = new skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule(this);
+          int from_bitField0_ = bitField0_;
+          int to_bitField0_ = 0;
+          if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+            to_bitField0_ |= 0x00000001;
+          }
+          result.baseAddr_ = baseAddr_;
+          if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+            to_bitField0_ |= 0x00000002;
+          }
+          result.name_ = name_;
+          if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+            to_bitField0_ |= 0x00000004;
+          }
+          result.size_ = size_;
+          if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+            to_bitField0_ |= 0x00000008;
+          }
+          result.timestamp_ = timestamp_;
+          result.bitField0_ = to_bitField0_;
+          onBuilt();
+          return result;
+        }
+
+        public Builder mergeFrom(skadistats.clarity.protobuf.Message other) {
+          if (other instanceof skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule) {
+            return mergeFrom((skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule)other);
+          } else {
+            super.mergeFrom(other);
+            return this;
+          }
+        }
+
+        public Builder mergeFrom(skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule other) {
+          if (other == skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule.getDefaultInstance()) return this;
+          if (other.hasBaseAddr()) {
+            setBaseAddr(other.getBaseAddr());
+          }
+          if (other.hasName()) {
+            bitField0_ |= 0x00000002;
+            name_ = other.name_;
+            onChanged();
+          }
+          if (other.hasSize()) {
+            setSize(other.getSize());
+          }
+          if (other.hasTimestamp()) {
+            setTimestamp(other.getTimestamp());
+          }
+          this.mergeUnknownFields(other.getUnknownFields());
+          return this;
+        }
+
+        public final boolean isInitialized() {
+          return true;
+        }
+
+        public Builder mergeFrom(
+            skadistats.clarity.protobuf.CodedInputStream input,
+            skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+            throws java.io.IOException {
+          skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule parsedMessage = null;
+          try {
+            parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          } catch (skadistats.clarity.protobuf.InvalidProtocolBufferException e) {
+            parsedMessage = (skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule) e.getUnfinishedMessage();
+            throw e;
+          } finally {
+            if (parsedMessage != null) {
+              mergeFrom(parsedMessage);
+            }
+          }
+          return this;
+        }
+        private int bitField0_;
+
+        private long baseAddr_ ;
+        /**
+         * <code>optional uint64 base_addr = 1;</code>
+         */
+        public boolean hasBaseAddr() {
+          return ((bitField0_ & 0x00000001) == 0x00000001);
+        }
+        /**
+         * <code>optional uint64 base_addr = 1;</code>
+         */
+        public long getBaseAddr() {
+          return baseAddr_;
+        }
+        /**
+         * <code>optional uint64 base_addr = 1;</code>
+         */
+        public Builder setBaseAddr(long value) {
+          bitField0_ |= 0x00000001;
+          baseAddr_ = value;
+          onChanged();
+          return this;
+        }
+        /**
+         * <code>optional uint64 base_addr = 1;</code>
+         */
+        public Builder clearBaseAddr() {
+          bitField0_ = (bitField0_ & ~0x00000001);
+          baseAddr_ = 0L;
+          onChanged();
+          return this;
+        }
+
+        private java.lang.Object name_ = "";
+        /**
+         * <code>optional string name = 2;</code>
+         */
+        public boolean hasName() {
+          return ((bitField0_ & 0x00000002) == 0x00000002);
+        }
+        /**
+         * <code>optional string name = 2;</code>
+         */
+        public java.lang.String getName() {
+          java.lang.Object ref = name_;
+          if (!(ref instanceof java.lang.String)) {
+            skadistats.clarity.protobuf.ByteString bs =
+                (skadistats.clarity.protobuf.ByteString) ref;
+            java.lang.String s = bs.toStringUtf8();
+            if (bs.isValidUtf8()) {
+              name_ = s;
+            }
+            return s;
+          } else {
+            return (java.lang.String) ref;
+          }
+        }
+        /**
+         * <code>optional string name = 2;</code>
+         */
+        public skadistats.clarity.protobuf.ByteString
+            getNameBytes() {
+          java.lang.Object ref = name_;
+          if (ref instanceof String) {
+            skadistats.clarity.protobuf.ByteString b = 
+                skadistats.clarity.protobuf.ByteString.copyFromUtf8(
+                    (java.lang.String) ref);
+            name_ = b;
+            return b;
+          } else {
+            return (skadistats.clarity.protobuf.ByteString) ref;
+          }
+        }
+        /**
+         * <code>optional string name = 2;</code>
+         */
+        public Builder setName(
+            java.lang.String value) {
+          if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000002;
+          name_ = value;
+          onChanged();
+          return this;
+        }
+        /**
+         * <code>optional string name = 2;</code>
+         */
+        public Builder clearName() {
+          bitField0_ = (bitField0_ & ~0x00000002);
+          name_ = getDefaultInstance().getName();
+          onChanged();
+          return this;
+        }
+        /**
+         * <code>optional string name = 2;</code>
+         */
+        public Builder setNameBytes(
+            skadistats.clarity.protobuf.ByteString value) {
+          if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000002;
+          name_ = value;
+          onChanged();
+          return this;
+        }
+
+        private int size_ ;
+        /**
+         * <code>optional uint32 size = 3;</code>
+         */
+        public boolean hasSize() {
+          return ((bitField0_ & 0x00000004) == 0x00000004);
+        }
+        /**
+         * <code>optional uint32 size = 3;</code>
+         */
+        public int getSize() {
+          return size_;
+        }
+        /**
+         * <code>optional uint32 size = 3;</code>
+         */
+        public Builder setSize(int value) {
+          bitField0_ |= 0x00000004;
+          size_ = value;
+          onChanged();
+          return this;
+        }
+        /**
+         * <code>optional uint32 size = 3;</code>
+         */
+        public Builder clearSize() {
+          bitField0_ = (bitField0_ & ~0x00000004);
+          size_ = 0;
+          onChanged();
+          return this;
+        }
+
+        private int timestamp_ ;
+        /**
+         * <code>optional uint32 timestamp = 4;</code>
+         */
+        public boolean hasTimestamp() {
+          return ((bitField0_ & 0x00000008) == 0x00000008);
+        }
+        /**
+         * <code>optional uint32 timestamp = 4;</code>
+         */
+        public int getTimestamp() {
+          return timestamp_;
+        }
+        /**
+         * <code>optional uint32 timestamp = 4;</code>
+         */
+        public Builder setTimestamp(int value) {
+          bitField0_ |= 0x00000008;
+          timestamp_ = value;
+          onChanged();
+          return this;
+        }
+        /**
+         * <code>optional uint32 timestamp = 4;</code>
+         */
+        public Builder clearTimestamp() {
+          bitField0_ = (bitField0_ & ~0x00000008);
+          timestamp_ = 0;
+          onChanged();
+          return this;
+        }
+
+        // @@protoc_insertion_point(builder_scope:CUserMessage_DllStatus.CModule)
+      }
+
+      static {
+        defaultInstance = new CModule(true);
+        defaultInstance.initFields();
+      }
+
+      // @@protoc_insertion_point(class_scope:CUserMessage_DllStatus.CModule)
     }
 
     public interface CVDiagnosticOrBuilder extends
@@ -34226,6 +34971,41 @@ public final class S2UserMessages {
       return diagnostics_.get(index);
     }
 
+    public static final int MODULES_FIELD_NUMBER = 8;
+    private java.util.List<skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule> modules_;
+    /**
+     * <code>repeated .CUserMessage_DllStatus.CModule modules = 8;</code>
+     */
+    public java.util.List<skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule> getModulesList() {
+      return modules_;
+    }
+    /**
+     * <code>repeated .CUserMessage_DllStatus.CModule modules = 8;</code>
+     */
+    public java.util.List<? extends skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModuleOrBuilder> 
+        getModulesOrBuilderList() {
+      return modules_;
+    }
+    /**
+     * <code>repeated .CUserMessage_DllStatus.CModule modules = 8;</code>
+     */
+    public int getModulesCount() {
+      return modules_.size();
+    }
+    /**
+     * <code>repeated .CUserMessage_DllStatus.CModule modules = 8;</code>
+     */
+    public skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule getModules(int index) {
+      return modules_.get(index);
+    }
+    /**
+     * <code>repeated .CUserMessage_DllStatus.CModule modules = 8;</code>
+     */
+    public skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModuleOrBuilder getModulesOrBuilder(
+        int index) {
+      return modules_.get(index);
+    }
+
     private void initFields() {
       fileReport_ = "";
       commandLine_ = "";
@@ -34234,6 +35014,7 @@ public final class S2UserMessages {
       osversion_ = 0;
       clientTime_ = 0L;
       diagnostics_ = java.util.Collections.emptyList();
+      modules_ = java.util.Collections.emptyList();
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -34268,6 +35049,9 @@ public final class S2UserMessages {
       }
       for (int i = 0; i < diagnostics_.size(); i++) {
         output.writeMessage(7, diagnostics_.get(i));
+      }
+      for (int i = 0; i < modules_.size(); i++) {
+        output.writeMessage(8, modules_.get(i));
       }
       getUnknownFields().writeTo(output);
     }
@@ -34305,6 +35089,10 @@ public final class S2UserMessages {
       for (int i = 0; i < diagnostics_.size(); i++) {
         size += skadistats.clarity.protobuf.CodedOutputStream
           .computeMessageSize(7, diagnostics_.get(i));
+      }
+      for (int i = 0; i < modules_.size(); i++) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeMessageSize(8, modules_.get(i));
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -34416,6 +35204,7 @@ public final class S2UserMessages {
       private void maybeForceBuilderInitialization() {
         if (skadistats.clarity.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
           getDiagnosticsFieldBuilder();
+          getModulesFieldBuilder();
         }
       }
       private static Builder create() {
@@ -34441,6 +35230,12 @@ public final class S2UserMessages {
           bitField0_ = (bitField0_ & ~0x00000040);
         } else {
           diagnosticsBuilder_.clear();
+        }
+        if (modulesBuilder_ == null) {
+          modules_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000080);
+        } else {
+          modulesBuilder_.clear();
         }
         return this;
       }
@@ -34503,6 +35298,15 @@ public final class S2UserMessages {
         } else {
           result.diagnostics_ = diagnosticsBuilder_.build();
         }
+        if (modulesBuilder_ == null) {
+          if (((bitField0_ & 0x00000080) == 0x00000080)) {
+            modules_ = java.util.Collections.unmodifiableList(modules_);
+            bitField0_ = (bitField0_ & ~0x00000080);
+          }
+          result.modules_ = modules_;
+        } else {
+          result.modules_ = modulesBuilder_.build();
+        }
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -34564,6 +35368,32 @@ public final class S2UserMessages {
                    getDiagnosticsFieldBuilder() : null;
             } else {
               diagnosticsBuilder_.addAllMessages(other.diagnostics_);
+            }
+          }
+        }
+        if (modulesBuilder_ == null) {
+          if (!other.modules_.isEmpty()) {
+            if (modules_.isEmpty()) {
+              modules_ = other.modules_;
+              bitField0_ = (bitField0_ & ~0x00000080);
+            } else {
+              ensureModulesIsMutable();
+              modules_.addAll(other.modules_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.modules_.isEmpty()) {
+            if (modulesBuilder_.isEmpty()) {
+              modulesBuilder_.dispose();
+              modulesBuilder_ = null;
+              modules_ = other.modules_;
+              bitField0_ = (bitField0_ & ~0x00000080);
+              modulesBuilder_ = 
+                skadistats.clarity.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getModulesFieldBuilder() : null;
+            } else {
+              modulesBuilder_.addAllMessages(other.modules_);
             }
           }
         }
@@ -35112,6 +35942,246 @@ public final class S2UserMessages {
           diagnostics_ = null;
         }
         return diagnosticsBuilder_;
+      }
+
+      private java.util.List<skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule> modules_ =
+        java.util.Collections.emptyList();
+      private void ensureModulesIsMutable() {
+        if (!((bitField0_ & 0x00000080) == 0x00000080)) {
+          modules_ = new java.util.ArrayList<skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule>(modules_);
+          bitField0_ |= 0x00000080;
+         }
+      }
+
+      private skadistats.clarity.protobuf.RepeatedFieldBuilder<
+          skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule, skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule.Builder, skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModuleOrBuilder> modulesBuilder_;
+
+      /**
+       * <code>repeated .CUserMessage_DllStatus.CModule modules = 8;</code>
+       */
+      public java.util.List<skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule> getModulesList() {
+        if (modulesBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(modules_);
+        } else {
+          return modulesBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .CUserMessage_DllStatus.CModule modules = 8;</code>
+       */
+      public int getModulesCount() {
+        if (modulesBuilder_ == null) {
+          return modules_.size();
+        } else {
+          return modulesBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .CUserMessage_DllStatus.CModule modules = 8;</code>
+       */
+      public skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule getModules(int index) {
+        if (modulesBuilder_ == null) {
+          return modules_.get(index);
+        } else {
+          return modulesBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .CUserMessage_DllStatus.CModule modules = 8;</code>
+       */
+      public Builder setModules(
+          int index, skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule value) {
+        if (modulesBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureModulesIsMutable();
+          modules_.set(index, value);
+          onChanged();
+        } else {
+          modulesBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .CUserMessage_DllStatus.CModule modules = 8;</code>
+       */
+      public Builder setModules(
+          int index, skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule.Builder builderForValue) {
+        if (modulesBuilder_ == null) {
+          ensureModulesIsMutable();
+          modules_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          modulesBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .CUserMessage_DllStatus.CModule modules = 8;</code>
+       */
+      public Builder addModules(skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule value) {
+        if (modulesBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureModulesIsMutable();
+          modules_.add(value);
+          onChanged();
+        } else {
+          modulesBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .CUserMessage_DllStatus.CModule modules = 8;</code>
+       */
+      public Builder addModules(
+          int index, skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule value) {
+        if (modulesBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureModulesIsMutable();
+          modules_.add(index, value);
+          onChanged();
+        } else {
+          modulesBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .CUserMessage_DllStatus.CModule modules = 8;</code>
+       */
+      public Builder addModules(
+          skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule.Builder builderForValue) {
+        if (modulesBuilder_ == null) {
+          ensureModulesIsMutable();
+          modules_.add(builderForValue.build());
+          onChanged();
+        } else {
+          modulesBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .CUserMessage_DllStatus.CModule modules = 8;</code>
+       */
+      public Builder addModules(
+          int index, skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule.Builder builderForValue) {
+        if (modulesBuilder_ == null) {
+          ensureModulesIsMutable();
+          modules_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          modulesBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .CUserMessage_DllStatus.CModule modules = 8;</code>
+       */
+      public Builder addAllModules(
+          java.lang.Iterable<? extends skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule> values) {
+        if (modulesBuilder_ == null) {
+          ensureModulesIsMutable();
+          skadistats.clarity.protobuf.AbstractMessageLite.Builder.addAll(
+              values, modules_);
+          onChanged();
+        } else {
+          modulesBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .CUserMessage_DllStatus.CModule modules = 8;</code>
+       */
+      public Builder clearModules() {
+        if (modulesBuilder_ == null) {
+          modules_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000080);
+          onChanged();
+        } else {
+          modulesBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .CUserMessage_DllStatus.CModule modules = 8;</code>
+       */
+      public Builder removeModules(int index) {
+        if (modulesBuilder_ == null) {
+          ensureModulesIsMutable();
+          modules_.remove(index);
+          onChanged();
+        } else {
+          modulesBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .CUserMessage_DllStatus.CModule modules = 8;</code>
+       */
+      public skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule.Builder getModulesBuilder(
+          int index) {
+        return getModulesFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .CUserMessage_DllStatus.CModule modules = 8;</code>
+       */
+      public skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModuleOrBuilder getModulesOrBuilder(
+          int index) {
+        if (modulesBuilder_ == null) {
+          return modules_.get(index);  } else {
+          return modulesBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .CUserMessage_DllStatus.CModule modules = 8;</code>
+       */
+      public java.util.List<? extends skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModuleOrBuilder> 
+           getModulesOrBuilderList() {
+        if (modulesBuilder_ != null) {
+          return modulesBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(modules_);
+        }
+      }
+      /**
+       * <code>repeated .CUserMessage_DllStatus.CModule modules = 8;</code>
+       */
+      public skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule.Builder addModulesBuilder() {
+        return getModulesFieldBuilder().addBuilder(
+            skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .CUserMessage_DllStatus.CModule modules = 8;</code>
+       */
+      public skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule.Builder addModulesBuilder(
+          int index) {
+        return getModulesFieldBuilder().addBuilder(
+            index, skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .CUserMessage_DllStatus.CModule modules = 8;</code>
+       */
+      public java.util.List<skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule.Builder> 
+           getModulesBuilderList() {
+        return getModulesFieldBuilder().getBuilderList();
+      }
+      private skadistats.clarity.protobuf.RepeatedFieldBuilder<
+          skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule, skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule.Builder, skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModuleOrBuilder> 
+          getModulesFieldBuilder() {
+        if (modulesBuilder_ == null) {
+          modulesBuilder_ = new skadistats.clarity.protobuf.RepeatedFieldBuilder<
+              skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule, skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModule.Builder, skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessage_DllStatus.CModuleOrBuilder>(
+                  modules_,
+                  ((bitField0_ & 0x00000080) == 0x00000080),
+                  getParentForChildren(),
+                  isClean());
+          modules_ = null;
+        }
+        return modulesBuilder_;
       }
 
       // @@protoc_insertion_point(builder_scope:CUserMessage_DllStatus)
@@ -40168,6 +41238,558 @@ public final class S2UserMessages {
     // @@protoc_insertion_point(class_scope:CUserMessage_PlayResponseConditional)
   }
 
+  public interface CUserMessageEntitySpawnGroupChangedOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:CUserMessageEntitySpawnGroupChanged)
+      skadistats.clarity.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>optional uint32 spawn_group_handle = 1;</code>
+     */
+    boolean hasSpawnGroupHandle();
+    /**
+     * <code>optional uint32 spawn_group_handle = 1;</code>
+     */
+    int getSpawnGroupHandle();
+
+    /**
+     * <code>repeated uint32 entity_handles = 2;</code>
+     */
+    java.util.List<java.lang.Integer> getEntityHandlesList();
+    /**
+     * <code>repeated uint32 entity_handles = 2;</code>
+     */
+    int getEntityHandlesCount();
+    /**
+     * <code>repeated uint32 entity_handles = 2;</code>
+     */
+    int getEntityHandles(int index);
+  }
+  /**
+   * Protobuf type {@code CUserMessageEntitySpawnGroupChanged}
+   */
+  public static final class CUserMessageEntitySpawnGroupChanged extends
+      skadistats.clarity.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:CUserMessageEntitySpawnGroupChanged)
+      CUserMessageEntitySpawnGroupChangedOrBuilder {
+    // Use CUserMessageEntitySpawnGroupChanged.newBuilder() to construct.
+    private CUserMessageEntitySpawnGroupChanged(skadistats.clarity.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private CUserMessageEntitySpawnGroupChanged(boolean noInit) { this.unknownFields = skadistats.clarity.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final CUserMessageEntitySpawnGroupChanged defaultInstance;
+    public static CUserMessageEntitySpawnGroupChanged getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public CUserMessageEntitySpawnGroupChanged getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final skadistats.clarity.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final skadistats.clarity.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private CUserMessageEntitySpawnGroupChanged(
+        skadistats.clarity.protobuf.CodedInputStream input,
+        skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      skadistats.clarity.protobuf.UnknownFieldSet.Builder unknownFields =
+          skadistats.clarity.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 8: {
+              bitField0_ |= 0x00000001;
+              spawnGroupHandle_ = input.readUInt32();
+              break;
+            }
+            case 16: {
+              if (!((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
+                entityHandles_ = new java.util.ArrayList<java.lang.Integer>();
+                mutable_bitField0_ |= 0x00000002;
+              }
+              entityHandles_.add(input.readUInt32());
+              break;
+            }
+            case 18: {
+              int length = input.readRawVarint32();
+              int limit = input.pushLimit(length);
+              if (!((mutable_bitField0_ & 0x00000002) == 0x00000002) && input.getBytesUntilLimit() > 0) {
+                entityHandles_ = new java.util.ArrayList<java.lang.Integer>();
+                mutable_bitField0_ |= 0x00000002;
+              }
+              while (input.getBytesUntilLimit() > 0) {
+                entityHandles_.add(input.readUInt32());
+              }
+              input.popLimit(limit);
+              break;
+            }
+          }
+        }
+      } catch (skadistats.clarity.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new skadistats.clarity.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        if (((mutable_bitField0_ & 0x00000002) == 0x00000002)) {
+          entityHandles_ = java.util.Collections.unmodifiableList(entityHandles_);
+        }
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final skadistats.clarity.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return skadistats.clarity.wire.shared.s2.proto.S2UserMessages.internal_static_CUserMessageEntitySpawnGroupChanged_descriptor;
+    }
+
+    protected skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return skadistats.clarity.wire.shared.s2.proto.S2UserMessages.internal_static_CUserMessageEntitySpawnGroupChanged_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessageEntitySpawnGroupChanged.class, skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessageEntitySpawnGroupChanged.Builder.class);
+    }
+
+    public static skadistats.clarity.protobuf.Parser<CUserMessageEntitySpawnGroupChanged> PARSER =
+        new skadistats.clarity.protobuf.AbstractParser<CUserMessageEntitySpawnGroupChanged>() {
+      public CUserMessageEntitySpawnGroupChanged parsePartialFrom(
+          skadistats.clarity.protobuf.CodedInputStream input,
+          skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+        return new CUserMessageEntitySpawnGroupChanged(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public skadistats.clarity.protobuf.Parser<CUserMessageEntitySpawnGroupChanged> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int SPAWN_GROUP_HANDLE_FIELD_NUMBER = 1;
+    private int spawnGroupHandle_;
+    /**
+     * <code>optional uint32 spawn_group_handle = 1;</code>
+     */
+    public boolean hasSpawnGroupHandle() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>optional uint32 spawn_group_handle = 1;</code>
+     */
+    public int getSpawnGroupHandle() {
+      return spawnGroupHandle_;
+    }
+
+    public static final int ENTITY_HANDLES_FIELD_NUMBER = 2;
+    private java.util.List<java.lang.Integer> entityHandles_;
+    /**
+     * <code>repeated uint32 entity_handles = 2;</code>
+     */
+    public java.util.List<java.lang.Integer>
+        getEntityHandlesList() {
+      return entityHandles_;
+    }
+    /**
+     * <code>repeated uint32 entity_handles = 2;</code>
+     */
+    public int getEntityHandlesCount() {
+      return entityHandles_.size();
+    }
+    /**
+     * <code>repeated uint32 entity_handles = 2;</code>
+     */
+    public int getEntityHandles(int index) {
+      return entityHandles_.get(index);
+    }
+
+    private void initFields() {
+      spawnGroupHandle_ = 0;
+      entityHandles_ = java.util.Collections.emptyList();
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(skadistats.clarity.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeUInt32(1, spawnGroupHandle_);
+      }
+      for (int i = 0; i < entityHandles_.size(); i++) {
+        output.writeUInt32(2, entityHandles_.get(i));
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeUInt32Size(1, spawnGroupHandle_);
+      }
+      {
+        int dataSize = 0;
+        for (int i = 0; i < entityHandles_.size(); i++) {
+          dataSize += skadistats.clarity.protobuf.CodedOutputStream
+            .computeUInt32SizeNoTag(entityHandles_.get(i));
+        }
+        size += dataSize;
+        size += 1 * getEntityHandlesList().size();
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessageEntitySpawnGroupChanged parseFrom(
+        skadistats.clarity.protobuf.ByteString data)
+        throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessageEntitySpawnGroupChanged parseFrom(
+        skadistats.clarity.protobuf.ByteString data,
+        skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessageEntitySpawnGroupChanged parseFrom(byte[] data)
+        throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessageEntitySpawnGroupChanged parseFrom(
+        byte[] data,
+        skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessageEntitySpawnGroupChanged parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessageEntitySpawnGroupChanged parseFrom(
+        java.io.InputStream input,
+        skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessageEntitySpawnGroupChanged parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessageEntitySpawnGroupChanged parseDelimitedFrom(
+        java.io.InputStream input,
+        skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessageEntitySpawnGroupChanged parseFrom(
+        skadistats.clarity.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessageEntitySpawnGroupChanged parseFrom(
+        skadistats.clarity.protobuf.CodedInputStream input,
+        skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessageEntitySpawnGroupChanged prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        skadistats.clarity.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code CUserMessageEntitySpawnGroupChanged}
+     */
+    public static final class Builder extends
+        skadistats.clarity.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:CUserMessageEntitySpawnGroupChanged)
+        skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessageEntitySpawnGroupChangedOrBuilder {
+      public static final skadistats.clarity.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return skadistats.clarity.wire.shared.s2.proto.S2UserMessages.internal_static_CUserMessageEntitySpawnGroupChanged_descriptor;
+      }
+
+      protected skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return skadistats.clarity.wire.shared.s2.proto.S2UserMessages.internal_static_CUserMessageEntitySpawnGroupChanged_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessageEntitySpawnGroupChanged.class, skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessageEntitySpawnGroupChanged.Builder.class);
+      }
+
+      // Construct using skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessageEntitySpawnGroupChanged.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          skadistats.clarity.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (skadistats.clarity.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        spawnGroupHandle_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000001);
+        entityHandles_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000002);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public skadistats.clarity.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return skadistats.clarity.wire.shared.s2.proto.S2UserMessages.internal_static_CUserMessageEntitySpawnGroupChanged_descriptor;
+      }
+
+      public skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessageEntitySpawnGroupChanged getDefaultInstanceForType() {
+        return skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessageEntitySpawnGroupChanged.getDefaultInstance();
+      }
+
+      public skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessageEntitySpawnGroupChanged build() {
+        skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessageEntitySpawnGroupChanged result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessageEntitySpawnGroupChanged buildPartial() {
+        skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessageEntitySpawnGroupChanged result = new skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessageEntitySpawnGroupChanged(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.spawnGroupHandle_ = spawnGroupHandle_;
+        if (((bitField0_ & 0x00000002) == 0x00000002)) {
+          entityHandles_ = java.util.Collections.unmodifiableList(entityHandles_);
+          bitField0_ = (bitField0_ & ~0x00000002);
+        }
+        result.entityHandles_ = entityHandles_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(skadistats.clarity.protobuf.Message other) {
+        if (other instanceof skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessageEntitySpawnGroupChanged) {
+          return mergeFrom((skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessageEntitySpawnGroupChanged)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessageEntitySpawnGroupChanged other) {
+        if (other == skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessageEntitySpawnGroupChanged.getDefaultInstance()) return this;
+        if (other.hasSpawnGroupHandle()) {
+          setSpawnGroupHandle(other.getSpawnGroupHandle());
+        }
+        if (!other.entityHandles_.isEmpty()) {
+          if (entityHandles_.isEmpty()) {
+            entityHandles_ = other.entityHandles_;
+            bitField0_ = (bitField0_ & ~0x00000002);
+          } else {
+            ensureEntityHandlesIsMutable();
+            entityHandles_.addAll(other.entityHandles_);
+          }
+          onChanged();
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      public Builder mergeFrom(
+          skadistats.clarity.protobuf.CodedInputStream input,
+          skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessageEntitySpawnGroupChanged parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (skadistats.clarity.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (skadistats.clarity.wire.shared.s2.proto.S2UserMessages.CUserMessageEntitySpawnGroupChanged) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private int spawnGroupHandle_ ;
+      /**
+       * <code>optional uint32 spawn_group_handle = 1;</code>
+       */
+      public boolean hasSpawnGroupHandle() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>optional uint32 spawn_group_handle = 1;</code>
+       */
+      public int getSpawnGroupHandle() {
+        return spawnGroupHandle_;
+      }
+      /**
+       * <code>optional uint32 spawn_group_handle = 1;</code>
+       */
+      public Builder setSpawnGroupHandle(int value) {
+        bitField0_ |= 0x00000001;
+        spawnGroupHandle_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional uint32 spawn_group_handle = 1;</code>
+       */
+      public Builder clearSpawnGroupHandle() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        spawnGroupHandle_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private java.util.List<java.lang.Integer> entityHandles_ = java.util.Collections.emptyList();
+      private void ensureEntityHandlesIsMutable() {
+        if (!((bitField0_ & 0x00000002) == 0x00000002)) {
+          entityHandles_ = new java.util.ArrayList<java.lang.Integer>(entityHandles_);
+          bitField0_ |= 0x00000002;
+         }
+      }
+      /**
+       * <code>repeated uint32 entity_handles = 2;</code>
+       */
+      public java.util.List<java.lang.Integer>
+          getEntityHandlesList() {
+        return java.util.Collections.unmodifiableList(entityHandles_);
+      }
+      /**
+       * <code>repeated uint32 entity_handles = 2;</code>
+       */
+      public int getEntityHandlesCount() {
+        return entityHandles_.size();
+      }
+      /**
+       * <code>repeated uint32 entity_handles = 2;</code>
+       */
+      public int getEntityHandles(int index) {
+        return entityHandles_.get(index);
+      }
+      /**
+       * <code>repeated uint32 entity_handles = 2;</code>
+       */
+      public Builder setEntityHandles(
+          int index, int value) {
+        ensureEntityHandlesIsMutable();
+        entityHandles_.set(index, value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated uint32 entity_handles = 2;</code>
+       */
+      public Builder addEntityHandles(int value) {
+        ensureEntityHandlesIsMutable();
+        entityHandles_.add(value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated uint32 entity_handles = 2;</code>
+       */
+      public Builder addAllEntityHandles(
+          java.lang.Iterable<? extends java.lang.Integer> values) {
+        ensureEntityHandlesIsMutable();
+        skadistats.clarity.protobuf.AbstractMessageLite.Builder.addAll(
+            values, entityHandles_);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated uint32 entity_handles = 2;</code>
+       */
+      public Builder clearEntityHandles() {
+        entityHandles_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000002);
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:CUserMessageEntitySpawnGroupChanged)
+    }
+
+    static {
+      defaultInstance = new CUserMessageEntitySpawnGroupChanged(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:CUserMessageEntitySpawnGroupChanged)
+  }
+
   private static final skadistats.clarity.protobuf.Descriptors.Descriptor
     internal_static_CUserMessageAchievementEvent_descriptor;
   private static
@@ -40434,6 +42056,11 @@ public final class S2UserMessages {
     skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_CUserMessage_DllStatus_fieldAccessorTable;
   private static final skadistats.clarity.protobuf.Descriptors.Descriptor
+    internal_static_CUserMessage_DllStatus_CModule_descriptor;
+  private static
+    skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_CUserMessage_DllStatus_CModule_fieldAccessorTable;
+  private static final skadistats.clarity.protobuf.Descriptors.Descriptor
     internal_static_CUserMessage_DllStatus_CVDiagnostic_descriptor;
   private static
     skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
@@ -40458,6 +42085,11 @@ public final class S2UserMessages {
   private static
     skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_CUserMessage_PlayResponseConditional_fieldAccessorTable;
+  private static final skadistats.clarity.protobuf.Descriptors.Descriptor
+    internal_static_CUserMessageEntitySpawnGroupChanged_descriptor;
+  private static
+    skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_CUserMessageEntitySpawnGroupChanged_fieldAccessorTable;
 
   public static skadistats.clarity.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -40591,44 +42223,50 @@ public final class S2UserMessages {
       "onse.ItemDetail\022\021\n\titemgroup\030\n \001(\005\022\023\n\013to" +
       "tal_count\030\013 \001(\005\022\024\n\014total_count2\030\014 \001(\005\032D\n" +
       "\nItemDetail\022\r\n\005index\030\001 \001(\005\022\014\n\004hash\030\002 \001(\005" +
-      "\022\013\n\003crc\030\003 \001(\005\022\014\n\004name\030\004 \001(\t\"\242\002\n\026CUserMes" +
+      "\022\013\n\003crc\030\003 \001(\005\022\014\n\004name\030\004 \001(\t\"\241\003\n\026CUserMes" +
       "sage_DllStatus\022\023\n\013file_report\030\001 \001(\t\022\024\n\014c" +
       "ommand_line\030\002 \001(\t\022\023\n\013total_files\030\003 \001(\r\022\022" +
       "\n\nprocess_id\030\004 \001(\r\022\021\n\tosversion\030\005 \001(\005\022\023\n" +
       "\013client_time\030\006 \001(\004\0229\n\013diagnostics\030\007 \003(\0132" +
-      "$.CUserMessage_DllStatus.CVDiagnostic\032Q\n",
-      "\014CVDiagnostic\022\n\n\002id\030\001 \001(\r\022\020\n\010extended\030\002 " +
-      "\001(\r\022\r\n\005value\030\003 \001(\004\022\024\n\014string_value\030\004 \001(\t" +
-      "\"R\n\034CUserMessageRequestInventory\022\021\n\tinve" +
-      "ntory\030\001 \001(\005\022\016\n\006offset\030\002 \001(\005\022\017\n\007options\030\003" +
-      " \001(\005\"\367\004\n\037CUserMessage_Inventory_Response" +
-      "\022\013\n\003crc\030\001 \001(\007\022\022\n\nitem_count\030\002 \001(\005\022\021\n\tosv" +
-      "ersion\030\005 \001(\005\022\021\n\tperf_time\030\006 \001(\005\022\030\n\020clien" +
-      "t_timestamp\030\007 \001(\005\022\020\n\010platform\030\010 \001(\005\022E\n\013i" +
-      "nventories\030\t \003(\01320.CUserMessage_Inventor" +
-      "y_Response.InventoryDetail\022F\n\014inventorie",
-      "s2\030\n \003(\01320.CUserMessage_Inventory_Respon" +
-      "se.InventoryDetail\022F\n\014inventories3\030\016 \003(\013" +
-      "20.CUserMessage_Inventory_Response.Inven" +
-      "toryDetail\022\020\n\010inv_type\030\013 \001(\005\022\025\n\rbuild_ve" +
-      "rsion\030\014 \001(\005\022\020\n\010instance\030\r \001(\005\022\022\n\nstart_t" +
-      "ime\030\017 \001(\003\032\272\001\n\017InventoryDetail\022\r\n\005index\030\001" +
-      " \001(\005\022\017\n\007primary\030\002 \001(\003\022\016\n\006offset\030\003 \001(\003\022\r\n" +
-      "\005first\030\004 \001(\003\022\014\n\004base\030\005 \001(\003\022\014\n\004name\030\006 \001(\t" +
-      "\022\021\n\tbase_name\030\007 \001(\t\022\023\n\013base_detail\030\010 \001(\005" +
-      "\022\021\n\tbase_time\030\t \001(\005\022\021\n\tbase_hash\030\n \001(\005\"\257",
-      "\001\n$CUserMessage_PlayResponseConditional\022" +
-      "\025\n\tent_index\030\001 \001(\005:\002-1\022\024\n\014player_slots\030\002" +
-      " \003(\005\022\020\n\010response\030\003 \001(\t\022\037\n\nent_origin\030\004 \001" +
-      "(\0132\013.CMsgVector\022\021\n\tpre_delay\030\005 \001(\002\022\024\n\014mi" +
-      "x_priority\030\006 \001(\005*o\n\teRollType\022\026\n\tROLL_NO" +
-      "NE\020\377\377\377\377\377\377\377\377\377\001\022\016\n\nROLL_STATS\020\000\022\020\n\014ROLL_CR" +
-      "EDITS\020\001\022\027\n\023ROLL_LATE_JOIN_LOGO\020\002\022\017\n\013ROLL" +
-      "_OUTTRO\020\003*t\n\020EHapticPulseType\022\036\n\032VR_HAND" +
-      "_HAPTIC_PULSE_LIGHT\020\000\022\037\n\033VR_HAND_HAPTIC_" +
-      "PULSE_MEDIUM\020\001\022\037\n\033VR_HAND_HAPTIC_PULSE_S",
-      "TRONG\020\002B9\n\'skadistats.clarity.wire.share" +
-      "d.s2.protoB\016S2UserMessages"
+      "$.CUserMessage_DllStatus.CVDiagnostic\0220\n",
+      "\007modules\030\010 \003(\0132\037.CUserMessage_DllStatus." +
+      "CModule\032K\n\007CModule\022\021\n\tbase_addr\030\001 \001(\004\022\014\n" +
+      "\004name\030\002 \001(\t\022\014\n\004size\030\003 \001(\r\022\021\n\ttimestamp\030\004" +
+      " \001(\r\032Q\n\014CVDiagnostic\022\n\n\002id\030\001 \001(\r\022\020\n\010exte" +
+      "nded\030\002 \001(\r\022\r\n\005value\030\003 \001(\004\022\024\n\014string_valu" +
+      "e\030\004 \001(\t\"R\n\034CUserMessageRequestInventory\022" +
+      "\021\n\tinventory\030\001 \001(\005\022\016\n\006offset\030\002 \001(\005\022\017\n\007op" +
+      "tions\030\003 \001(\005\"\367\004\n\037CUserMessage_Inventory_R" +
+      "esponse\022\013\n\003crc\030\001 \001(\007\022\022\n\nitem_count\030\002 \001(\005" +
+      "\022\021\n\tosversion\030\005 \001(\005\022\021\n\tperf_time\030\006 \001(\005\022\030",
+      "\n\020client_timestamp\030\007 \001(\005\022\020\n\010platform\030\010 \001" +
+      "(\005\022E\n\013inventories\030\t \003(\01320.CUserMessage_I" +
+      "nventory_Response.InventoryDetail\022F\n\014inv" +
+      "entories2\030\n \003(\01320.CUserMessage_Inventory" +
+      "_Response.InventoryDetail\022F\n\014inventories" +
+      "3\030\016 \003(\01320.CUserMessage_Inventory_Respons" +
+      "e.InventoryDetail\022\020\n\010inv_type\030\013 \001(\005\022\025\n\rb" +
+      "uild_version\030\014 \001(\005\022\020\n\010instance\030\r \001(\005\022\022\n\n" +
+      "start_time\030\017 \001(\003\032\272\001\n\017InventoryDetail\022\r\n\005" +
+      "index\030\001 \001(\005\022\017\n\007primary\030\002 \001(\003\022\016\n\006offset\030\003",
+      " \001(\003\022\r\n\005first\030\004 \001(\003\022\014\n\004base\030\005 \001(\003\022\014\n\004nam" +
+      "e\030\006 \001(\t\022\021\n\tbase_name\030\007 \001(\t\022\023\n\013base_detai" +
+      "l\030\010 \001(\005\022\021\n\tbase_time\030\t \001(\005\022\021\n\tbase_hash\030" +
+      "\n \001(\005\"\257\001\n$CUserMessage_PlayResponseCondi" +
+      "tional\022\025\n\tent_index\030\001 \001(\005:\002-1\022\024\n\014player_" +
+      "slots\030\002 \003(\005\022\020\n\010response\030\003 \001(\t\022\037\n\nent_ori" +
+      "gin\030\004 \001(\0132\013.CMsgVector\022\021\n\tpre_delay\030\005 \001(" +
+      "\002\022\024\n\014mix_priority\030\006 \001(\005\"Y\n#CUserMessageE" +
+      "ntitySpawnGroupChanged\022\032\n\022spawn_group_ha" +
+      "ndle\030\001 \001(\r\022\026\n\016entity_handles\030\002 \003(\r*o\n\teR",
+      "ollType\022\026\n\tROLL_NONE\020\377\377\377\377\377\377\377\377\377\001\022\016\n\nROLL_" +
+      "STATS\020\000\022\020\n\014ROLL_CREDITS\020\001\022\027\n\023ROLL_LATE_J" +
+      "OIN_LOGO\020\002\022\017\n\013ROLL_OUTTRO\020\003*t\n\020EHapticPu" +
+      "lseType\022\036\n\032VR_HAND_HAPTIC_PULSE_LIGHT\020\000\022" +
+      "\037\n\033VR_HAND_HAPTIC_PULSE_MEDIUM\020\001\022\037\n\033VR_H" +
+      "AND_HAPTIC_PULSE_STRONG\020\002B9\n\'skadistats." +
+      "clarity.wire.shared.s2.protoB\016S2UserMess" +
+      "ages"
     };
     skadistats.clarity.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new skadistats.clarity.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -40961,9 +42599,15 @@ public final class S2UserMessages {
     internal_static_CUserMessage_DllStatus_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMessage_DllStatus_descriptor,
-        new java.lang.String[] { "FileReport", "CommandLine", "TotalFiles", "ProcessId", "Osversion", "ClientTime", "Diagnostics", });
-    internal_static_CUserMessage_DllStatus_CVDiagnostic_descriptor =
+        new java.lang.String[] { "FileReport", "CommandLine", "TotalFiles", "ProcessId", "Osversion", "ClientTime", "Diagnostics", "Modules", });
+    internal_static_CUserMessage_DllStatus_CModule_descriptor =
       internal_static_CUserMessage_DllStatus_descriptor.getNestedTypes().get(0);
+    internal_static_CUserMessage_DllStatus_CModule_fieldAccessorTable = new
+      skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_CUserMessage_DllStatus_CModule_descriptor,
+        new java.lang.String[] { "BaseAddr", "Name", "Size", "Timestamp", });
+    internal_static_CUserMessage_DllStatus_CVDiagnostic_descriptor =
+      internal_static_CUserMessage_DllStatus_descriptor.getNestedTypes().get(1);
     internal_static_CUserMessage_DllStatus_CVDiagnostic_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMessage_DllStatus_CVDiagnostic_descriptor,
@@ -40992,6 +42636,12 @@ public final class S2UserMessages {
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CUserMessage_PlayResponseConditional_descriptor,
         new java.lang.String[] { "EntIndex", "PlayerSlots", "Response", "EntOrigin", "PreDelay", "MixPriority", });
+    internal_static_CUserMessageEntitySpawnGroupChanged_descriptor =
+      getDescriptor().getMessageTypes().get(53);
+    internal_static_CUserMessageEntitySpawnGroupChanged_fieldAccessorTable = new
+      skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_CUserMessageEntitySpawnGroupChanged_descriptor,
+        new java.lang.String[] { "SpawnGroupHandle", "EntityHandles", });
     skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.getDescriptor();
     skadistats.clarity.wire.shared.demo.proto.DemoNetworkBaseTypes.getDescriptor();
   }

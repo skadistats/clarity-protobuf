@@ -2539,6 +2539,30 @@ public final class DOTAS2MatchMetadata {
        */
       skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommon.CMsgTrackedStatOrBuilder getTeamTrackedStatsOrBuilder(
           int index);
+
+      /**
+       * <code>repeated .CDOTAMatchMetadata.Team.KillInfo kills = 12;</code>
+       */
+      java.util.List<skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo> 
+          getKillsList();
+      /**
+       * <code>repeated .CDOTAMatchMetadata.Team.KillInfo kills = 12;</code>
+       */
+      skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo getKills(int index);
+      /**
+       * <code>repeated .CDOTAMatchMetadata.Team.KillInfo kills = 12;</code>
+       */
+      int getKillsCount();
+      /**
+       * <code>repeated .CDOTAMatchMetadata.Team.KillInfo kills = 12;</code>
+       */
+      java.util.List<? extends skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfoOrBuilder> 
+          getKillsOrBuilderList();
+      /**
+       * <code>repeated .CDOTAMatchMetadata.Team.KillInfo kills = 12;</code>
+       */
+      skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfoOrBuilder getKillsOrBuilder(
+          int index);
     }
     /**
      * Protobuf type {@code CDOTAMatchMetadata.Team}
@@ -2691,6 +2715,14 @@ public final class DOTAS2MatchMetadata {
                 teamTrackedStats_.add(input.readMessage(skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommon.CMsgTrackedStat.PARSER, extensionRegistry));
                 break;
               }
+              case 98: {
+                if (!((mutable_bitField0_ & 0x00000200) == 0x00000200)) {
+                  kills_ = new java.util.ArrayList<skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo>();
+                  mutable_bitField0_ |= 0x00000200;
+                }
+                kills_.add(input.readMessage(skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo.PARSER, extensionRegistry));
+                break;
+              }
             }
           }
         } catch (skadistats.clarity.protobuf.InvalidProtocolBufferException e) {
@@ -2713,6 +2745,9 @@ public final class DOTAS2MatchMetadata {
           }
           if (((mutable_bitField0_ & 0x00000100) == 0x00000100)) {
             teamTrackedStats_ = java.util.Collections.unmodifiableList(teamTrackedStats_);
+          }
+          if (((mutable_bitField0_ & 0x00000200) == 0x00000200)) {
+            kills_ = java.util.Collections.unmodifiableList(kills_);
           }
           this.unknownFields = unknownFields.build();
           makeExtensionsImmutable();
@@ -2743,6 +2778,910 @@ public final class DOTAS2MatchMetadata {
       @java.lang.Override
       public skadistats.clarity.protobuf.Parser<Team> getParserForType() {
         return PARSER;
+      }
+
+      public interface KillInfoOrBuilder extends
+          // @@protoc_insertion_point(interface_extends:CDOTAMatchMetadata.Team.KillInfo)
+          skadistats.clarity.protobuf.MessageOrBuilder {
+
+        /**
+         * <code>optional .CDOTAMatchMetadata.Team.KillInfo.KillType kill_type = 1 [default = KILL_TYPE_PLAYER];</code>
+         */
+        boolean hasKillType();
+        /**
+         * <code>optional .CDOTAMatchMetadata.Team.KillInfo.KillType kill_type = 1 [default = KILL_TYPE_PLAYER];</code>
+         */
+        skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo.KillType getKillType();
+
+        /**
+         * <code>optional uint32 victim_player_slot = 2;</code>
+         */
+        boolean hasVictimPlayerSlot();
+        /**
+         * <code>optional uint32 victim_player_slot = 2;</code>
+         */
+        int getVictimPlayerSlot();
+
+        /**
+         * <code>repeated uint32 killer_player_slot = 3;</code>
+         */
+        java.util.List<java.lang.Integer> getKillerPlayerSlotList();
+        /**
+         * <code>repeated uint32 killer_player_slot = 3;</code>
+         */
+        int getKillerPlayerSlotCount();
+        /**
+         * <code>repeated uint32 killer_player_slot = 3;</code>
+         */
+        int getKillerPlayerSlot(int index);
+
+        /**
+         * <code>optional int32 time = 4;</code>
+         */
+        boolean hasTime();
+        /**
+         * <code>optional int32 time = 4;</code>
+         */
+        int getTime();
+
+        /**
+         * <code>optional int32 bounty = 5;</code>
+         */
+        boolean hasBounty();
+        /**
+         * <code>optional int32 bounty = 5;</code>
+         */
+        int getBounty();
+      }
+      /**
+       * Protobuf type {@code CDOTAMatchMetadata.Team.KillInfo}
+       */
+      public static final class KillInfo extends
+          skadistats.clarity.protobuf.GeneratedMessage implements
+          // @@protoc_insertion_point(message_implements:CDOTAMatchMetadata.Team.KillInfo)
+          KillInfoOrBuilder {
+        // Use KillInfo.newBuilder() to construct.
+        private KillInfo(skadistats.clarity.protobuf.GeneratedMessage.Builder<?> builder) {
+          super(builder);
+          this.unknownFields = builder.getUnknownFields();
+        }
+        private KillInfo(boolean noInit) { this.unknownFields = skadistats.clarity.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+        private static final KillInfo defaultInstance;
+        public static KillInfo getDefaultInstance() {
+          return defaultInstance;
+        }
+
+        public KillInfo getDefaultInstanceForType() {
+          return defaultInstance;
+        }
+
+        private final skadistats.clarity.protobuf.UnknownFieldSet unknownFields;
+        @java.lang.Override
+        public final skadistats.clarity.protobuf.UnknownFieldSet
+            getUnknownFields() {
+          return this.unknownFields;
+        }
+        private KillInfo(
+            skadistats.clarity.protobuf.CodedInputStream input,
+            skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+            throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+          initFields();
+          int mutable_bitField0_ = 0;
+          skadistats.clarity.protobuf.UnknownFieldSet.Builder unknownFields =
+              skadistats.clarity.protobuf.UnknownFieldSet.newBuilder();
+          try {
+            boolean done = false;
+            while (!done) {
+              int tag = input.readTag();
+              switch (tag) {
+                case 0:
+                  done = true;
+                  break;
+                default: {
+                  if (!parseUnknownField(input, unknownFields,
+                                         extensionRegistry, tag)) {
+                    done = true;
+                  }
+                  break;
+                }
+                case 8: {
+                  int rawValue = input.readEnum();
+                  skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo.KillType value = skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo.KillType.valueOf(rawValue);
+                  if (value == null) {
+                    unknownFields.mergeVarintField(1, rawValue);
+                  } else {
+                    bitField0_ |= 0x00000001;
+                    killType_ = value;
+                  }
+                  break;
+                }
+                case 16: {
+                  bitField0_ |= 0x00000002;
+                  victimPlayerSlot_ = input.readUInt32();
+                  break;
+                }
+                case 24: {
+                  if (!((mutable_bitField0_ & 0x00000004) == 0x00000004)) {
+                    killerPlayerSlot_ = new java.util.ArrayList<java.lang.Integer>();
+                    mutable_bitField0_ |= 0x00000004;
+                  }
+                  killerPlayerSlot_.add(input.readUInt32());
+                  break;
+                }
+                case 26: {
+                  int length = input.readRawVarint32();
+                  int limit = input.pushLimit(length);
+                  if (!((mutable_bitField0_ & 0x00000004) == 0x00000004) && input.getBytesUntilLimit() > 0) {
+                    killerPlayerSlot_ = new java.util.ArrayList<java.lang.Integer>();
+                    mutable_bitField0_ |= 0x00000004;
+                  }
+                  while (input.getBytesUntilLimit() > 0) {
+                    killerPlayerSlot_.add(input.readUInt32());
+                  }
+                  input.popLimit(limit);
+                  break;
+                }
+                case 32: {
+                  bitField0_ |= 0x00000004;
+                  time_ = input.readInt32();
+                  break;
+                }
+                case 40: {
+                  bitField0_ |= 0x00000008;
+                  bounty_ = input.readInt32();
+                  break;
+                }
+              }
+            }
+          } catch (skadistats.clarity.protobuf.InvalidProtocolBufferException e) {
+            throw e.setUnfinishedMessage(this);
+          } catch (java.io.IOException e) {
+            throw new skadistats.clarity.protobuf.InvalidProtocolBufferException(
+                e.getMessage()).setUnfinishedMessage(this);
+          } finally {
+            if (((mutable_bitField0_ & 0x00000004) == 0x00000004)) {
+              killerPlayerSlot_ = java.util.Collections.unmodifiableList(killerPlayerSlot_);
+            }
+            this.unknownFields = unknownFields.build();
+            makeExtensionsImmutable();
+          }
+        }
+        public static final skadistats.clarity.protobuf.Descriptors.Descriptor
+            getDescriptor() {
+          return skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.internal_static_CDOTAMatchMetadata_Team_KillInfo_descriptor;
+        }
+
+        protected skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
+            internalGetFieldAccessorTable() {
+          return skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.internal_static_CDOTAMatchMetadata_Team_KillInfo_fieldAccessorTable
+              .ensureFieldAccessorsInitialized(
+                  skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo.class, skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo.Builder.class);
+        }
+
+        public static skadistats.clarity.protobuf.Parser<KillInfo> PARSER =
+            new skadistats.clarity.protobuf.AbstractParser<KillInfo>() {
+          public KillInfo parsePartialFrom(
+              skadistats.clarity.protobuf.CodedInputStream input,
+              skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+            return new KillInfo(input, extensionRegistry);
+          }
+        };
+
+        @java.lang.Override
+        public skadistats.clarity.protobuf.Parser<KillInfo> getParserForType() {
+          return PARSER;
+        }
+
+        /**
+         * Protobuf enum {@code CDOTAMatchMetadata.Team.KillInfo.KillType}
+         */
+        public enum KillType
+            implements skadistats.clarity.protobuf.ProtocolMessageEnum {
+          /**
+           * <code>KILL_TYPE_PLAYER = 0;</code>
+           */
+          KILL_TYPE_PLAYER(0, 0),
+          /**
+           * <code>KILL_TYPE_TOWER = 1;</code>
+           */
+          KILL_TYPE_TOWER(1, 1),
+          /**
+           * <code>KILL_TYPE_BARRACKS = 2;</code>
+           */
+          KILL_TYPE_BARRACKS(2, 2),
+          /**
+           * <code>KILL_TYPE_ROSHAN = 3;</code>
+           */
+          KILL_TYPE_ROSHAN(3, 3),
+          /**
+           * <code>KILL_TYPE_MINIBOSS = 4;</code>
+           */
+          KILL_TYPE_MINIBOSS(4, 4),
+          ;
+
+          /**
+           * <code>KILL_TYPE_PLAYER = 0;</code>
+           */
+          public static final int KILL_TYPE_PLAYER_VALUE = 0;
+          /**
+           * <code>KILL_TYPE_TOWER = 1;</code>
+           */
+          public static final int KILL_TYPE_TOWER_VALUE = 1;
+          /**
+           * <code>KILL_TYPE_BARRACKS = 2;</code>
+           */
+          public static final int KILL_TYPE_BARRACKS_VALUE = 2;
+          /**
+           * <code>KILL_TYPE_ROSHAN = 3;</code>
+           */
+          public static final int KILL_TYPE_ROSHAN_VALUE = 3;
+          /**
+           * <code>KILL_TYPE_MINIBOSS = 4;</code>
+           */
+          public static final int KILL_TYPE_MINIBOSS_VALUE = 4;
+
+
+          public final int getNumber() { return value; }
+
+          public static KillType valueOf(int value) {
+            switch (value) {
+              case 0: return KILL_TYPE_PLAYER;
+              case 1: return KILL_TYPE_TOWER;
+              case 2: return KILL_TYPE_BARRACKS;
+              case 3: return KILL_TYPE_ROSHAN;
+              case 4: return KILL_TYPE_MINIBOSS;
+              default: return null;
+            }
+          }
+
+          public static skadistats.clarity.protobuf.Internal.EnumLiteMap<KillType>
+              internalGetValueMap() {
+            return internalValueMap;
+          }
+          private static skadistats.clarity.protobuf.Internal.EnumLiteMap<KillType>
+              internalValueMap =
+                new skadistats.clarity.protobuf.Internal.EnumLiteMap<KillType>() {
+                  public KillType findValueByNumber(int number) {
+                    return KillType.valueOf(number);
+                  }
+                };
+
+          public final skadistats.clarity.protobuf.Descriptors.EnumValueDescriptor
+              getValueDescriptor() {
+            return getDescriptor().getValues().get(index);
+          }
+          public final skadistats.clarity.protobuf.Descriptors.EnumDescriptor
+              getDescriptorForType() {
+            return getDescriptor();
+          }
+          public static final skadistats.clarity.protobuf.Descriptors.EnumDescriptor
+              getDescriptor() {
+            return skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo.getDescriptor().getEnumTypes().get(0);
+          }
+
+          private static final KillType[] VALUES = values();
+
+          public static KillType valueOf(
+              skadistats.clarity.protobuf.Descriptors.EnumValueDescriptor desc) {
+            if (desc.getType() != getDescriptor()) {
+              throw new java.lang.IllegalArgumentException(
+                "EnumValueDescriptor is not for this type.");
+            }
+            return VALUES[desc.getIndex()];
+          }
+
+          private final int index;
+          private final int value;
+
+          private KillType(int index, int value) {
+            this.index = index;
+            this.value = value;
+          }
+
+          // @@protoc_insertion_point(enum_scope:CDOTAMatchMetadata.Team.KillInfo.KillType)
+        }
+
+        private int bitField0_;
+        public static final int KILL_TYPE_FIELD_NUMBER = 1;
+        private skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo.KillType killType_;
+        /**
+         * <code>optional .CDOTAMatchMetadata.Team.KillInfo.KillType kill_type = 1 [default = KILL_TYPE_PLAYER];</code>
+         */
+        public boolean hasKillType() {
+          return ((bitField0_ & 0x00000001) == 0x00000001);
+        }
+        /**
+         * <code>optional .CDOTAMatchMetadata.Team.KillInfo.KillType kill_type = 1 [default = KILL_TYPE_PLAYER];</code>
+         */
+        public skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo.KillType getKillType() {
+          return killType_;
+        }
+
+        public static final int VICTIM_PLAYER_SLOT_FIELD_NUMBER = 2;
+        private int victimPlayerSlot_;
+        /**
+         * <code>optional uint32 victim_player_slot = 2;</code>
+         */
+        public boolean hasVictimPlayerSlot() {
+          return ((bitField0_ & 0x00000002) == 0x00000002);
+        }
+        /**
+         * <code>optional uint32 victim_player_slot = 2;</code>
+         */
+        public int getVictimPlayerSlot() {
+          return victimPlayerSlot_;
+        }
+
+        public static final int KILLER_PLAYER_SLOT_FIELD_NUMBER = 3;
+        private java.util.List<java.lang.Integer> killerPlayerSlot_;
+        /**
+         * <code>repeated uint32 killer_player_slot = 3;</code>
+         */
+        public java.util.List<java.lang.Integer>
+            getKillerPlayerSlotList() {
+          return killerPlayerSlot_;
+        }
+        /**
+         * <code>repeated uint32 killer_player_slot = 3;</code>
+         */
+        public int getKillerPlayerSlotCount() {
+          return killerPlayerSlot_.size();
+        }
+        /**
+         * <code>repeated uint32 killer_player_slot = 3;</code>
+         */
+        public int getKillerPlayerSlot(int index) {
+          return killerPlayerSlot_.get(index);
+        }
+
+        public static final int TIME_FIELD_NUMBER = 4;
+        private int time_;
+        /**
+         * <code>optional int32 time = 4;</code>
+         */
+        public boolean hasTime() {
+          return ((bitField0_ & 0x00000004) == 0x00000004);
+        }
+        /**
+         * <code>optional int32 time = 4;</code>
+         */
+        public int getTime() {
+          return time_;
+        }
+
+        public static final int BOUNTY_FIELD_NUMBER = 5;
+        private int bounty_;
+        /**
+         * <code>optional int32 bounty = 5;</code>
+         */
+        public boolean hasBounty() {
+          return ((bitField0_ & 0x00000008) == 0x00000008);
+        }
+        /**
+         * <code>optional int32 bounty = 5;</code>
+         */
+        public int getBounty() {
+          return bounty_;
+        }
+
+        private void initFields() {
+          killType_ = skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo.KillType.KILL_TYPE_PLAYER;
+          victimPlayerSlot_ = 0;
+          killerPlayerSlot_ = java.util.Collections.emptyList();
+          time_ = 0;
+          bounty_ = 0;
+        }
+        private byte memoizedIsInitialized = -1;
+        public final boolean isInitialized() {
+          byte isInitialized = memoizedIsInitialized;
+          if (isInitialized == 1) return true;
+          if (isInitialized == 0) return false;
+
+          memoizedIsInitialized = 1;
+          return true;
+        }
+
+        public void writeTo(skadistats.clarity.protobuf.CodedOutputStream output)
+                            throws java.io.IOException {
+          getSerializedSize();
+          if (((bitField0_ & 0x00000001) == 0x00000001)) {
+            output.writeEnum(1, killType_.getNumber());
+          }
+          if (((bitField0_ & 0x00000002) == 0x00000002)) {
+            output.writeUInt32(2, victimPlayerSlot_);
+          }
+          for (int i = 0; i < killerPlayerSlot_.size(); i++) {
+            output.writeUInt32(3, killerPlayerSlot_.get(i));
+          }
+          if (((bitField0_ & 0x00000004) == 0x00000004)) {
+            output.writeInt32(4, time_);
+          }
+          if (((bitField0_ & 0x00000008) == 0x00000008)) {
+            output.writeInt32(5, bounty_);
+          }
+          getUnknownFields().writeTo(output);
+        }
+
+        private int memoizedSerializedSize = -1;
+        public int getSerializedSize() {
+          int size = memoizedSerializedSize;
+          if (size != -1) return size;
+
+          size = 0;
+          if (((bitField0_ & 0x00000001) == 0x00000001)) {
+            size += skadistats.clarity.protobuf.CodedOutputStream
+              .computeEnumSize(1, killType_.getNumber());
+          }
+          if (((bitField0_ & 0x00000002) == 0x00000002)) {
+            size += skadistats.clarity.protobuf.CodedOutputStream
+              .computeUInt32Size(2, victimPlayerSlot_);
+          }
+          {
+            int dataSize = 0;
+            for (int i = 0; i < killerPlayerSlot_.size(); i++) {
+              dataSize += skadistats.clarity.protobuf.CodedOutputStream
+                .computeUInt32SizeNoTag(killerPlayerSlot_.get(i));
+            }
+            size += dataSize;
+            size += 1 * getKillerPlayerSlotList().size();
+          }
+          if (((bitField0_ & 0x00000004) == 0x00000004)) {
+            size += skadistats.clarity.protobuf.CodedOutputStream
+              .computeInt32Size(4, time_);
+          }
+          if (((bitField0_ & 0x00000008) == 0x00000008)) {
+            size += skadistats.clarity.protobuf.CodedOutputStream
+              .computeInt32Size(5, bounty_);
+          }
+          size += getUnknownFields().getSerializedSize();
+          memoizedSerializedSize = size;
+          return size;
+        }
+
+        private static final long serialVersionUID = 0L;
+        @java.lang.Override
+        protected java.lang.Object writeReplace()
+            throws java.io.ObjectStreamException {
+          return super.writeReplace();
+        }
+
+        public static skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo parseFrom(
+            skadistats.clarity.protobuf.ByteString data)
+            throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+          return PARSER.parseFrom(data);
+        }
+        public static skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo parseFrom(
+            skadistats.clarity.protobuf.ByteString data,
+            skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+            throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+          return PARSER.parseFrom(data, extensionRegistry);
+        }
+        public static skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo parseFrom(byte[] data)
+            throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+          return PARSER.parseFrom(data);
+        }
+        public static skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo parseFrom(
+            byte[] data,
+            skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+            throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+          return PARSER.parseFrom(data, extensionRegistry);
+        }
+        public static skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo parseFrom(java.io.InputStream input)
+            throws java.io.IOException {
+          return PARSER.parseFrom(input);
+        }
+        public static skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo parseFrom(
+            java.io.InputStream input,
+            skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+            throws java.io.IOException {
+          return PARSER.parseFrom(input, extensionRegistry);
+        }
+        public static skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo parseDelimitedFrom(java.io.InputStream input)
+            throws java.io.IOException {
+          return PARSER.parseDelimitedFrom(input);
+        }
+        public static skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo parseDelimitedFrom(
+            java.io.InputStream input,
+            skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+            throws java.io.IOException {
+          return PARSER.parseDelimitedFrom(input, extensionRegistry);
+        }
+        public static skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo parseFrom(
+            skadistats.clarity.protobuf.CodedInputStream input)
+            throws java.io.IOException {
+          return PARSER.parseFrom(input);
+        }
+        public static skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo parseFrom(
+            skadistats.clarity.protobuf.CodedInputStream input,
+            skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+            throws java.io.IOException {
+          return PARSER.parseFrom(input, extensionRegistry);
+        }
+
+        public static Builder newBuilder() { return Builder.create(); }
+        public Builder newBuilderForType() { return newBuilder(); }
+        public static Builder newBuilder(skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo prototype) {
+          return newBuilder().mergeFrom(prototype);
+        }
+        public Builder toBuilder() { return newBuilder(this); }
+
+        @java.lang.Override
+        protected Builder newBuilderForType(
+            skadistats.clarity.protobuf.GeneratedMessage.BuilderParent parent) {
+          Builder builder = new Builder(parent);
+          return builder;
+        }
+        /**
+         * Protobuf type {@code CDOTAMatchMetadata.Team.KillInfo}
+         */
+        public static final class Builder extends
+            skadistats.clarity.protobuf.GeneratedMessage.Builder<Builder> implements
+            // @@protoc_insertion_point(builder_implements:CDOTAMatchMetadata.Team.KillInfo)
+            skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfoOrBuilder {
+          public static final skadistats.clarity.protobuf.Descriptors.Descriptor
+              getDescriptor() {
+            return skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.internal_static_CDOTAMatchMetadata_Team_KillInfo_descriptor;
+          }
+
+          protected skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
+              internalGetFieldAccessorTable() {
+            return skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.internal_static_CDOTAMatchMetadata_Team_KillInfo_fieldAccessorTable
+                .ensureFieldAccessorsInitialized(
+                    skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo.class, skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo.Builder.class);
+          }
+
+          // Construct using skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo.newBuilder()
+          private Builder() {
+            maybeForceBuilderInitialization();
+          }
+
+          private Builder(
+              skadistats.clarity.protobuf.GeneratedMessage.BuilderParent parent) {
+            super(parent);
+            maybeForceBuilderInitialization();
+          }
+          private void maybeForceBuilderInitialization() {
+            if (skadistats.clarity.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+            }
+          }
+          private static Builder create() {
+            return new Builder();
+          }
+
+          public Builder clear() {
+            super.clear();
+            killType_ = skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo.KillType.KILL_TYPE_PLAYER;
+            bitField0_ = (bitField0_ & ~0x00000001);
+            victimPlayerSlot_ = 0;
+            bitField0_ = (bitField0_ & ~0x00000002);
+            killerPlayerSlot_ = java.util.Collections.emptyList();
+            bitField0_ = (bitField0_ & ~0x00000004);
+            time_ = 0;
+            bitField0_ = (bitField0_ & ~0x00000008);
+            bounty_ = 0;
+            bitField0_ = (bitField0_ & ~0x00000010);
+            return this;
+          }
+
+          public Builder clone() {
+            return create().mergeFrom(buildPartial());
+          }
+
+          public skadistats.clarity.protobuf.Descriptors.Descriptor
+              getDescriptorForType() {
+            return skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.internal_static_CDOTAMatchMetadata_Team_KillInfo_descriptor;
+          }
+
+          public skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo getDefaultInstanceForType() {
+            return skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo.getDefaultInstance();
+          }
+
+          public skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo build() {
+            skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo result = buildPartial();
+            if (!result.isInitialized()) {
+              throw newUninitializedMessageException(result);
+            }
+            return result;
+          }
+
+          public skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo buildPartial() {
+            skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo result = new skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo(this);
+            int from_bitField0_ = bitField0_;
+            int to_bitField0_ = 0;
+            if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+              to_bitField0_ |= 0x00000001;
+            }
+            result.killType_ = killType_;
+            if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+              to_bitField0_ |= 0x00000002;
+            }
+            result.victimPlayerSlot_ = victimPlayerSlot_;
+            if (((bitField0_ & 0x00000004) == 0x00000004)) {
+              killerPlayerSlot_ = java.util.Collections.unmodifiableList(killerPlayerSlot_);
+              bitField0_ = (bitField0_ & ~0x00000004);
+            }
+            result.killerPlayerSlot_ = killerPlayerSlot_;
+            if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+              to_bitField0_ |= 0x00000004;
+            }
+            result.time_ = time_;
+            if (((from_bitField0_ & 0x00000010) == 0x00000010)) {
+              to_bitField0_ |= 0x00000008;
+            }
+            result.bounty_ = bounty_;
+            result.bitField0_ = to_bitField0_;
+            onBuilt();
+            return result;
+          }
+
+          public Builder mergeFrom(skadistats.clarity.protobuf.Message other) {
+            if (other instanceof skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo) {
+              return mergeFrom((skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo)other);
+            } else {
+              super.mergeFrom(other);
+              return this;
+            }
+          }
+
+          public Builder mergeFrom(skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo other) {
+            if (other == skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo.getDefaultInstance()) return this;
+            if (other.hasKillType()) {
+              setKillType(other.getKillType());
+            }
+            if (other.hasVictimPlayerSlot()) {
+              setVictimPlayerSlot(other.getVictimPlayerSlot());
+            }
+            if (!other.killerPlayerSlot_.isEmpty()) {
+              if (killerPlayerSlot_.isEmpty()) {
+                killerPlayerSlot_ = other.killerPlayerSlot_;
+                bitField0_ = (bitField0_ & ~0x00000004);
+              } else {
+                ensureKillerPlayerSlotIsMutable();
+                killerPlayerSlot_.addAll(other.killerPlayerSlot_);
+              }
+              onChanged();
+            }
+            if (other.hasTime()) {
+              setTime(other.getTime());
+            }
+            if (other.hasBounty()) {
+              setBounty(other.getBounty());
+            }
+            this.mergeUnknownFields(other.getUnknownFields());
+            return this;
+          }
+
+          public final boolean isInitialized() {
+            return true;
+          }
+
+          public Builder mergeFrom(
+              skadistats.clarity.protobuf.CodedInputStream input,
+              skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws java.io.IOException {
+            skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo parsedMessage = null;
+            try {
+              parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+            } catch (skadistats.clarity.protobuf.InvalidProtocolBufferException e) {
+              parsedMessage = (skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo) e.getUnfinishedMessage();
+              throw e;
+            } finally {
+              if (parsedMessage != null) {
+                mergeFrom(parsedMessage);
+              }
+            }
+            return this;
+          }
+          private int bitField0_;
+
+          private skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo.KillType killType_ = skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo.KillType.KILL_TYPE_PLAYER;
+          /**
+           * <code>optional .CDOTAMatchMetadata.Team.KillInfo.KillType kill_type = 1 [default = KILL_TYPE_PLAYER];</code>
+           */
+          public boolean hasKillType() {
+            return ((bitField0_ & 0x00000001) == 0x00000001);
+          }
+          /**
+           * <code>optional .CDOTAMatchMetadata.Team.KillInfo.KillType kill_type = 1 [default = KILL_TYPE_PLAYER];</code>
+           */
+          public skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo.KillType getKillType() {
+            return killType_;
+          }
+          /**
+           * <code>optional .CDOTAMatchMetadata.Team.KillInfo.KillType kill_type = 1 [default = KILL_TYPE_PLAYER];</code>
+           */
+          public Builder setKillType(skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo.KillType value) {
+            if (value == null) {
+              throw new NullPointerException();
+            }
+            bitField0_ |= 0x00000001;
+            killType_ = value;
+            onChanged();
+            return this;
+          }
+          /**
+           * <code>optional .CDOTAMatchMetadata.Team.KillInfo.KillType kill_type = 1 [default = KILL_TYPE_PLAYER];</code>
+           */
+          public Builder clearKillType() {
+            bitField0_ = (bitField0_ & ~0x00000001);
+            killType_ = skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo.KillType.KILL_TYPE_PLAYER;
+            onChanged();
+            return this;
+          }
+
+          private int victimPlayerSlot_ ;
+          /**
+           * <code>optional uint32 victim_player_slot = 2;</code>
+           */
+          public boolean hasVictimPlayerSlot() {
+            return ((bitField0_ & 0x00000002) == 0x00000002);
+          }
+          /**
+           * <code>optional uint32 victim_player_slot = 2;</code>
+           */
+          public int getVictimPlayerSlot() {
+            return victimPlayerSlot_;
+          }
+          /**
+           * <code>optional uint32 victim_player_slot = 2;</code>
+           */
+          public Builder setVictimPlayerSlot(int value) {
+            bitField0_ |= 0x00000002;
+            victimPlayerSlot_ = value;
+            onChanged();
+            return this;
+          }
+          /**
+           * <code>optional uint32 victim_player_slot = 2;</code>
+           */
+          public Builder clearVictimPlayerSlot() {
+            bitField0_ = (bitField0_ & ~0x00000002);
+            victimPlayerSlot_ = 0;
+            onChanged();
+            return this;
+          }
+
+          private java.util.List<java.lang.Integer> killerPlayerSlot_ = java.util.Collections.emptyList();
+          private void ensureKillerPlayerSlotIsMutable() {
+            if (!((bitField0_ & 0x00000004) == 0x00000004)) {
+              killerPlayerSlot_ = new java.util.ArrayList<java.lang.Integer>(killerPlayerSlot_);
+              bitField0_ |= 0x00000004;
+             }
+          }
+          /**
+           * <code>repeated uint32 killer_player_slot = 3;</code>
+           */
+          public java.util.List<java.lang.Integer>
+              getKillerPlayerSlotList() {
+            return java.util.Collections.unmodifiableList(killerPlayerSlot_);
+          }
+          /**
+           * <code>repeated uint32 killer_player_slot = 3;</code>
+           */
+          public int getKillerPlayerSlotCount() {
+            return killerPlayerSlot_.size();
+          }
+          /**
+           * <code>repeated uint32 killer_player_slot = 3;</code>
+           */
+          public int getKillerPlayerSlot(int index) {
+            return killerPlayerSlot_.get(index);
+          }
+          /**
+           * <code>repeated uint32 killer_player_slot = 3;</code>
+           */
+          public Builder setKillerPlayerSlot(
+              int index, int value) {
+            ensureKillerPlayerSlotIsMutable();
+            killerPlayerSlot_.set(index, value);
+            onChanged();
+            return this;
+          }
+          /**
+           * <code>repeated uint32 killer_player_slot = 3;</code>
+           */
+          public Builder addKillerPlayerSlot(int value) {
+            ensureKillerPlayerSlotIsMutable();
+            killerPlayerSlot_.add(value);
+            onChanged();
+            return this;
+          }
+          /**
+           * <code>repeated uint32 killer_player_slot = 3;</code>
+           */
+          public Builder addAllKillerPlayerSlot(
+              java.lang.Iterable<? extends java.lang.Integer> values) {
+            ensureKillerPlayerSlotIsMutable();
+            skadistats.clarity.protobuf.AbstractMessageLite.Builder.addAll(
+                values, killerPlayerSlot_);
+            onChanged();
+            return this;
+          }
+          /**
+           * <code>repeated uint32 killer_player_slot = 3;</code>
+           */
+          public Builder clearKillerPlayerSlot() {
+            killerPlayerSlot_ = java.util.Collections.emptyList();
+            bitField0_ = (bitField0_ & ~0x00000004);
+            onChanged();
+            return this;
+          }
+
+          private int time_ ;
+          /**
+           * <code>optional int32 time = 4;</code>
+           */
+          public boolean hasTime() {
+            return ((bitField0_ & 0x00000008) == 0x00000008);
+          }
+          /**
+           * <code>optional int32 time = 4;</code>
+           */
+          public int getTime() {
+            return time_;
+          }
+          /**
+           * <code>optional int32 time = 4;</code>
+           */
+          public Builder setTime(int value) {
+            bitField0_ |= 0x00000008;
+            time_ = value;
+            onChanged();
+            return this;
+          }
+          /**
+           * <code>optional int32 time = 4;</code>
+           */
+          public Builder clearTime() {
+            bitField0_ = (bitField0_ & ~0x00000008);
+            time_ = 0;
+            onChanged();
+            return this;
+          }
+
+          private int bounty_ ;
+          /**
+           * <code>optional int32 bounty = 5;</code>
+           */
+          public boolean hasBounty() {
+            return ((bitField0_ & 0x00000010) == 0x00000010);
+          }
+          /**
+           * <code>optional int32 bounty = 5;</code>
+           */
+          public int getBounty() {
+            return bounty_;
+          }
+          /**
+           * <code>optional int32 bounty = 5;</code>
+           */
+          public Builder setBounty(int value) {
+            bitField0_ |= 0x00000010;
+            bounty_ = value;
+            onChanged();
+            return this;
+          }
+          /**
+           * <code>optional int32 bounty = 5;</code>
+           */
+          public Builder clearBounty() {
+            bitField0_ = (bitField0_ & ~0x00000010);
+            bounty_ = 0;
+            onChanged();
+            return this;
+          }
+
+          // @@protoc_insertion_point(builder_scope:CDOTAMatchMetadata.Team.KillInfo)
+        }
+
+        static {
+          defaultInstance = new KillInfo(true);
+          defaultInstance.initFields();
+        }
+
+        // @@protoc_insertion_point(class_scope:CDOTAMatchMetadata.Team.KillInfo)
       }
 
       public interface PlayerKillOrBuilder extends
@@ -3778,6 +4717,42 @@ public final class DOTAS2MatchMetadata {
          * <code>optional int32 neutral_item_id = 8 [default = -1];</code>
          */
         int getNeutralItemId();
+
+        /**
+         * <code>optional int32 neutral_enhancement_id = 9 [default = -1];</code>
+         */
+        boolean hasNeutralEnhancementId();
+        /**
+         * <code>optional int32 neutral_enhancement_id = 9 [default = -1];</code>
+         */
+        int getNeutralEnhancementId();
+
+        /**
+         * <code>optional uint32 last_hits = 10;</code>
+         */
+        boolean hasLastHits();
+        /**
+         * <code>optional uint32 last_hits = 10;</code>
+         */
+        int getLastHits();
+
+        /**
+         * <code>optional uint32 denies = 11;</code>
+         */
+        boolean hasDenies();
+        /**
+         * <code>optional uint32 denies = 11;</code>
+         */
+        int getDenies();
+
+        /**
+         * <code>optional uint32 flags = 12;</code>
+         */
+        boolean hasFlags();
+        /**
+         * <code>optional uint32 flags = 12;</code>
+         */
+        int getFlags();
       }
       /**
        * Protobuf type {@code CDOTAMatchMetadata.Team.InventorySnapshot}
@@ -3901,6 +4876,26 @@ public final class DOTAS2MatchMetadata {
                 case 64: {
                   bitField0_ |= 0x00000020;
                   neutralItemId_ = input.readInt32();
+                  break;
+                }
+                case 72: {
+                  bitField0_ |= 0x00000040;
+                  neutralEnhancementId_ = input.readInt32();
+                  break;
+                }
+                case 80: {
+                  bitField0_ |= 0x00000080;
+                  lastHits_ = input.readUInt32();
+                  break;
+                }
+                case 88: {
+                  bitField0_ |= 0x00000100;
+                  denies_ = input.readUInt32();
+                  break;
+                }
+                case 96: {
+                  bitField0_ |= 0x00000200;
+                  flags_ = input.readUInt32();
                   break;
                 }
               }
@@ -4083,6 +5078,66 @@ public final class DOTAS2MatchMetadata {
           return neutralItemId_;
         }
 
+        public static final int NEUTRAL_ENHANCEMENT_ID_FIELD_NUMBER = 9;
+        private int neutralEnhancementId_;
+        /**
+         * <code>optional int32 neutral_enhancement_id = 9 [default = -1];</code>
+         */
+        public boolean hasNeutralEnhancementId() {
+          return ((bitField0_ & 0x00000040) == 0x00000040);
+        }
+        /**
+         * <code>optional int32 neutral_enhancement_id = 9 [default = -1];</code>
+         */
+        public int getNeutralEnhancementId() {
+          return neutralEnhancementId_;
+        }
+
+        public static final int LAST_HITS_FIELD_NUMBER = 10;
+        private int lastHits_;
+        /**
+         * <code>optional uint32 last_hits = 10;</code>
+         */
+        public boolean hasLastHits() {
+          return ((bitField0_ & 0x00000080) == 0x00000080);
+        }
+        /**
+         * <code>optional uint32 last_hits = 10;</code>
+         */
+        public int getLastHits() {
+          return lastHits_;
+        }
+
+        public static final int DENIES_FIELD_NUMBER = 11;
+        private int denies_;
+        /**
+         * <code>optional uint32 denies = 11;</code>
+         */
+        public boolean hasDenies() {
+          return ((bitField0_ & 0x00000100) == 0x00000100);
+        }
+        /**
+         * <code>optional uint32 denies = 11;</code>
+         */
+        public int getDenies() {
+          return denies_;
+        }
+
+        public static final int FLAGS_FIELD_NUMBER = 12;
+        private int flags_;
+        /**
+         * <code>optional uint32 flags = 12;</code>
+         */
+        public boolean hasFlags() {
+          return ((bitField0_ & 0x00000200) == 0x00000200);
+        }
+        /**
+         * <code>optional uint32 flags = 12;</code>
+         */
+        public int getFlags() {
+          return flags_;
+        }
+
         private void initFields() {
           itemId_ = java.util.Collections.emptyList();
           gameTime_ = 0;
@@ -4092,6 +5147,10 @@ public final class DOTAS2MatchMetadata {
           level_ = 0;
           backpackItemId_ = java.util.Collections.emptyList();
           neutralItemId_ = -1;
+          neutralEnhancementId_ = -1;
+          lastHits_ = 0;
+          denies_ = 0;
+          flags_ = 0;
         }
         private byte memoizedIsInitialized = -1;
         public final boolean isInitialized() {
@@ -4129,6 +5188,18 @@ public final class DOTAS2MatchMetadata {
           }
           if (((bitField0_ & 0x00000020) == 0x00000020)) {
             output.writeInt32(8, neutralItemId_);
+          }
+          if (((bitField0_ & 0x00000040) == 0x00000040)) {
+            output.writeInt32(9, neutralEnhancementId_);
+          }
+          if (((bitField0_ & 0x00000080) == 0x00000080)) {
+            output.writeUInt32(10, lastHits_);
+          }
+          if (((bitField0_ & 0x00000100) == 0x00000100)) {
+            output.writeUInt32(11, denies_);
+          }
+          if (((bitField0_ & 0x00000200) == 0x00000200)) {
+            output.writeUInt32(12, flags_);
           }
           getUnknownFields().writeTo(output);
         }
@@ -4180,6 +5251,22 @@ public final class DOTAS2MatchMetadata {
           if (((bitField0_ & 0x00000020) == 0x00000020)) {
             size += skadistats.clarity.protobuf.CodedOutputStream
               .computeInt32Size(8, neutralItemId_);
+          }
+          if (((bitField0_ & 0x00000040) == 0x00000040)) {
+            size += skadistats.clarity.protobuf.CodedOutputStream
+              .computeInt32Size(9, neutralEnhancementId_);
+          }
+          if (((bitField0_ & 0x00000080) == 0x00000080)) {
+            size += skadistats.clarity.protobuf.CodedOutputStream
+              .computeUInt32Size(10, lastHits_);
+          }
+          if (((bitField0_ & 0x00000100) == 0x00000100)) {
+            size += skadistats.clarity.protobuf.CodedOutputStream
+              .computeUInt32Size(11, denies_);
+          }
+          if (((bitField0_ & 0x00000200) == 0x00000200)) {
+            size += skadistats.clarity.protobuf.CodedOutputStream
+              .computeUInt32Size(12, flags_);
           }
           size += getUnknownFields().getSerializedSize();
           memoizedSerializedSize = size;
@@ -4314,6 +5401,14 @@ public final class DOTAS2MatchMetadata {
             bitField0_ = (bitField0_ & ~0x00000040);
             neutralItemId_ = -1;
             bitField0_ = (bitField0_ & ~0x00000080);
+            neutralEnhancementId_ = -1;
+            bitField0_ = (bitField0_ & ~0x00000100);
+            lastHits_ = 0;
+            bitField0_ = (bitField0_ & ~0x00000200);
+            denies_ = 0;
+            bitField0_ = (bitField0_ & ~0x00000400);
+            flags_ = 0;
+            bitField0_ = (bitField0_ & ~0x00000800);
             return this;
           }
 
@@ -4376,6 +5471,22 @@ public final class DOTAS2MatchMetadata {
               to_bitField0_ |= 0x00000020;
             }
             result.neutralItemId_ = neutralItemId_;
+            if (((from_bitField0_ & 0x00000100) == 0x00000100)) {
+              to_bitField0_ |= 0x00000040;
+            }
+            result.neutralEnhancementId_ = neutralEnhancementId_;
+            if (((from_bitField0_ & 0x00000200) == 0x00000200)) {
+              to_bitField0_ |= 0x00000080;
+            }
+            result.lastHits_ = lastHits_;
+            if (((from_bitField0_ & 0x00000400) == 0x00000400)) {
+              to_bitField0_ |= 0x00000100;
+            }
+            result.denies_ = denies_;
+            if (((from_bitField0_ & 0x00000800) == 0x00000800)) {
+              to_bitField0_ |= 0x00000200;
+            }
+            result.flags_ = flags_;
             result.bitField0_ = to_bitField0_;
             onBuilt();
             return result;
@@ -4429,6 +5540,18 @@ public final class DOTAS2MatchMetadata {
             }
             if (other.hasNeutralItemId()) {
               setNeutralItemId(other.getNeutralItemId());
+            }
+            if (other.hasNeutralEnhancementId()) {
+              setNeutralEnhancementId(other.getNeutralEnhancementId());
+            }
+            if (other.hasLastHits()) {
+              setLastHits(other.getLastHits());
+            }
+            if (other.hasDenies()) {
+              setDenies(other.getDenies());
+            }
+            if (other.hasFlags()) {
+              setFlags(other.getFlags());
             }
             this.mergeUnknownFields(other.getUnknownFields());
             return this;
@@ -4777,6 +5900,134 @@ public final class DOTAS2MatchMetadata {
           public Builder clearNeutralItemId() {
             bitField0_ = (bitField0_ & ~0x00000080);
             neutralItemId_ = -1;
+            onChanged();
+            return this;
+          }
+
+          private int neutralEnhancementId_ = -1;
+          /**
+           * <code>optional int32 neutral_enhancement_id = 9 [default = -1];</code>
+           */
+          public boolean hasNeutralEnhancementId() {
+            return ((bitField0_ & 0x00000100) == 0x00000100);
+          }
+          /**
+           * <code>optional int32 neutral_enhancement_id = 9 [default = -1];</code>
+           */
+          public int getNeutralEnhancementId() {
+            return neutralEnhancementId_;
+          }
+          /**
+           * <code>optional int32 neutral_enhancement_id = 9 [default = -1];</code>
+           */
+          public Builder setNeutralEnhancementId(int value) {
+            bitField0_ |= 0x00000100;
+            neutralEnhancementId_ = value;
+            onChanged();
+            return this;
+          }
+          /**
+           * <code>optional int32 neutral_enhancement_id = 9 [default = -1];</code>
+           */
+          public Builder clearNeutralEnhancementId() {
+            bitField0_ = (bitField0_ & ~0x00000100);
+            neutralEnhancementId_ = -1;
+            onChanged();
+            return this;
+          }
+
+          private int lastHits_ ;
+          /**
+           * <code>optional uint32 last_hits = 10;</code>
+           */
+          public boolean hasLastHits() {
+            return ((bitField0_ & 0x00000200) == 0x00000200);
+          }
+          /**
+           * <code>optional uint32 last_hits = 10;</code>
+           */
+          public int getLastHits() {
+            return lastHits_;
+          }
+          /**
+           * <code>optional uint32 last_hits = 10;</code>
+           */
+          public Builder setLastHits(int value) {
+            bitField0_ |= 0x00000200;
+            lastHits_ = value;
+            onChanged();
+            return this;
+          }
+          /**
+           * <code>optional uint32 last_hits = 10;</code>
+           */
+          public Builder clearLastHits() {
+            bitField0_ = (bitField0_ & ~0x00000200);
+            lastHits_ = 0;
+            onChanged();
+            return this;
+          }
+
+          private int denies_ ;
+          /**
+           * <code>optional uint32 denies = 11;</code>
+           */
+          public boolean hasDenies() {
+            return ((bitField0_ & 0x00000400) == 0x00000400);
+          }
+          /**
+           * <code>optional uint32 denies = 11;</code>
+           */
+          public int getDenies() {
+            return denies_;
+          }
+          /**
+           * <code>optional uint32 denies = 11;</code>
+           */
+          public Builder setDenies(int value) {
+            bitField0_ |= 0x00000400;
+            denies_ = value;
+            onChanged();
+            return this;
+          }
+          /**
+           * <code>optional uint32 denies = 11;</code>
+           */
+          public Builder clearDenies() {
+            bitField0_ = (bitField0_ & ~0x00000400);
+            denies_ = 0;
+            onChanged();
+            return this;
+          }
+
+          private int flags_ ;
+          /**
+           * <code>optional uint32 flags = 12;</code>
+           */
+          public boolean hasFlags() {
+            return ((bitField0_ & 0x00000800) == 0x00000800);
+          }
+          /**
+           * <code>optional uint32 flags = 12;</code>
+           */
+          public int getFlags() {
+            return flags_;
+          }
+          /**
+           * <code>optional uint32 flags = 12;</code>
+           */
+          public Builder setFlags(int value) {
+            bitField0_ |= 0x00000800;
+            flags_ = value;
+            onChanged();
+            return this;
+          }
+          /**
+           * <code>optional uint32 flags = 12;</code>
+           */
+          public Builder clearFlags() {
+            bitField0_ = (bitField0_ & ~0x00000800);
+            flags_ = 0;
             onChanged();
             return this;
           }
@@ -14865,6 +16116,98 @@ public final class DOTAS2MatchMetadata {
          * <code>optional .CDOTAMatchMetadata.Team.Player.OverworldRewards overworld_rewards = 59;</code>
          */
         skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.OverworldRewardsOrBuilder getOverworldRewardsOrBuilder();
+
+        /**
+         * <code>repeated .CMsgCraftworksQuestReward craftworks_quest_rewards = 60;</code>
+         */
+        java.util.List<skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonCraftworks.CMsgCraftworksQuestReward> 
+            getCraftworksQuestRewardsList();
+        /**
+         * <code>repeated .CMsgCraftworksQuestReward craftworks_quest_rewards = 60;</code>
+         */
+        skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonCraftworks.CMsgCraftworksQuestReward getCraftworksQuestRewards(int index);
+        /**
+         * <code>repeated .CMsgCraftworksQuestReward craftworks_quest_rewards = 60;</code>
+         */
+        int getCraftworksQuestRewardsCount();
+        /**
+         * <code>repeated .CMsgCraftworksQuestReward craftworks_quest_rewards = 60;</code>
+         */
+        java.util.List<? extends skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonCraftworks.CMsgCraftworksQuestRewardOrBuilder> 
+            getCraftworksQuestRewardsOrBuilderList();
+        /**
+         * <code>repeated .CMsgCraftworksQuestReward craftworks_quest_rewards = 60;</code>
+         */
+        skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonCraftworks.CMsgCraftworksQuestRewardOrBuilder getCraftworksQuestRewardsOrBuilder(
+            int index);
+
+        /**
+         * <code>optional int32 ad_facet_hero_id = 61;</code>
+         */
+        boolean hasAdFacetHeroId();
+        /**
+         * <code>optional int32 ad_facet_hero_id = 61;</code>
+         */
+        int getAdFacetHeroId();
+
+        /**
+         * <code>optional .CMsgMonsterHunterMatchRewards.Player monster_hunter_rewards = 62;</code>
+         */
+        boolean hasMonsterHunterRewards();
+        /**
+         * <code>optional .CMsgMonsterHunterMatchRewards.Player monster_hunter_rewards = 62;</code>
+         */
+        skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonMonsterHunter.CMsgMonsterHunterMatchRewards.Player getMonsterHunterRewards();
+        /**
+         * <code>optional .CMsgMonsterHunterMatchRewards.Player monster_hunter_rewards = 62;</code>
+         */
+        skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonMonsterHunter.CMsgMonsterHunterMatchRewards.PlayerOrBuilder getMonsterHunterRewardsOrBuilder();
+
+        /**
+         * <code>optional uint32 wisdom_shrines_taken = 63;</code>
+         */
+        boolean hasWisdomShrinesTaken();
+        /**
+         * <code>optional uint32 wisdom_shrines_taken = 63;</code>
+         */
+        int getWisdomShrinesTaken();
+
+        /**
+         * <code>repeated .CDOTAMatchMetadata.Team.Player.NeutralItem neutral_items = 64;</code>
+         */
+        java.util.List<skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem> 
+            getNeutralItemsList();
+        /**
+         * <code>repeated .CDOTAMatchMetadata.Team.Player.NeutralItem neutral_items = 64;</code>
+         */
+        skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem getNeutralItems(int index);
+        /**
+         * <code>repeated .CDOTAMatchMetadata.Team.Player.NeutralItem neutral_items = 64;</code>
+         */
+        int getNeutralItemsCount();
+        /**
+         * <code>repeated .CDOTAMatchMetadata.Team.Player.NeutralItem neutral_items = 64;</code>
+         */
+        java.util.List<? extends skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItemOrBuilder> 
+            getNeutralItemsOrBuilderList();
+        /**
+         * <code>repeated .CDOTAMatchMetadata.Team.Player.NeutralItem neutral_items = 64;</code>
+         */
+        skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItemOrBuilder getNeutralItemsOrBuilder(
+            int index);
+
+        /**
+         * <code>optional .CMsgDarkCarnivalRewards.Player dark_carnival_rewards = 65;</code>
+         */
+        boolean hasDarkCarnivalRewards();
+        /**
+         * <code>optional .CMsgDarkCarnivalRewards.Player dark_carnival_rewards = 65;</code>
+         */
+        skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommon.CMsgDarkCarnivalRewards.Player getDarkCarnivalRewards();
+        /**
+         * <code>optional .CMsgDarkCarnivalRewards.Player dark_carnival_rewards = 65;</code>
+         */
+        skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommon.CMsgDarkCarnivalRewards.PlayerOrBuilder getDarkCarnivalRewardsOrBuilder();
       }
       /**
        * Protobuf type {@code CDOTAMatchMetadata.Team.Player}
@@ -15327,6 +16670,58 @@ public final class DOTAS2MatchMetadata {
                   bitField1_ |= 0x00000040;
                   break;
                 }
+                case 482: {
+                  if (!((mutable_bitField1_ & 0x00400000) == 0x00400000)) {
+                    craftworksQuestRewards_ = new java.util.ArrayList<skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonCraftworks.CMsgCraftworksQuestReward>();
+                    mutable_bitField1_ |= 0x00400000;
+                  }
+                  craftworksQuestRewards_.add(input.readMessage(skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonCraftworks.CMsgCraftworksQuestReward.PARSER, extensionRegistry));
+                  break;
+                }
+                case 488: {
+                  bitField1_ |= 0x00000080;
+                  adFacetHeroId_ = input.readInt32();
+                  break;
+                }
+                case 498: {
+                  skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonMonsterHunter.CMsgMonsterHunterMatchRewards.Player.Builder subBuilder = null;
+                  if (((bitField1_ & 0x00000100) == 0x00000100)) {
+                    subBuilder = monsterHunterRewards_.toBuilder();
+                  }
+                  monsterHunterRewards_ = input.readMessage(skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonMonsterHunter.CMsgMonsterHunterMatchRewards.Player.PARSER, extensionRegistry);
+                  if (subBuilder != null) {
+                    subBuilder.mergeFrom(monsterHunterRewards_);
+                    monsterHunterRewards_ = subBuilder.buildPartial();
+                  }
+                  bitField1_ |= 0x00000100;
+                  break;
+                }
+                case 504: {
+                  bitField1_ |= 0x00000200;
+                  wisdomShrinesTaken_ = input.readUInt32();
+                  break;
+                }
+                case 514: {
+                  if (!((mutable_bitField1_ & 0x04000000) == 0x04000000)) {
+                    neutralItems_ = new java.util.ArrayList<skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem>();
+                    mutable_bitField1_ |= 0x04000000;
+                  }
+                  neutralItems_.add(input.readMessage(skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem.PARSER, extensionRegistry));
+                  break;
+                }
+                case 522: {
+                  skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommon.CMsgDarkCarnivalRewards.Player.Builder subBuilder = null;
+                  if (((bitField1_ & 0x00000400) == 0x00000400)) {
+                    subBuilder = darkCarnivalRewards_.toBuilder();
+                  }
+                  darkCarnivalRewards_ = input.readMessage(skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommon.CMsgDarkCarnivalRewards.Player.PARSER, extensionRegistry);
+                  if (subBuilder != null) {
+                    subBuilder.mergeFrom(darkCarnivalRewards_);
+                    darkCarnivalRewards_ = subBuilder.buildPartial();
+                  }
+                  bitField1_ |= 0x00000400;
+                  break;
+                }
               }
             }
           } catch (skadistats.clarity.protobuf.InvalidProtocolBufferException e) {
@@ -15380,6 +16775,12 @@ public final class DOTAS2MatchMetadata {
             if (((mutable_bitField1_ & 0x00100000) == 0x00100000)) {
               playerTrackedStats_ = java.util.Collections.unmodifiableList(playerTrackedStats_);
             }
+            if (((mutable_bitField1_ & 0x00400000) == 0x00400000)) {
+              craftworksQuestRewards_ = java.util.Collections.unmodifiableList(craftworksQuestRewards_);
+            }
+            if (((mutable_bitField1_ & 0x04000000) == 0x04000000)) {
+              neutralItems_ = java.util.Collections.unmodifiableList(neutralItems_);
+            }
             this.unknownFields = unknownFields.build();
             makeExtensionsImmutable();
           }
@@ -15409,6 +16810,559 @@ public final class DOTAS2MatchMetadata {
         @java.lang.Override
         public skadistats.clarity.protobuf.Parser<Player> getParserForType() {
           return PARSER;
+        }
+
+        public interface NeutralItemOrBuilder extends
+            // @@protoc_insertion_point(interface_extends:CDOTAMatchMetadata.Team.Player.NeutralItem)
+            skadistats.clarity.protobuf.MessageOrBuilder {
+
+          /**
+           * <code>optional int32 trinket_id = 1 [default = -1];</code>
+           */
+          boolean hasTrinketId();
+          /**
+           * <code>optional int32 trinket_id = 1 [default = -1];</code>
+           */
+          int getTrinketId();
+
+          /**
+           * <code>optional int32 enchantment_id = 2 [default = -1];</code>
+           */
+          boolean hasEnchantmentId();
+          /**
+           * <code>optional int32 enchantment_id = 2 [default = -1];</code>
+           */
+          int getEnchantmentId();
+
+          /**
+           * <code>optional int32 tier = 3;</code>
+           */
+          boolean hasTier();
+          /**
+           * <code>optional int32 tier = 3;</code>
+           */
+          int getTier();
+        }
+        /**
+         * Protobuf type {@code CDOTAMatchMetadata.Team.Player.NeutralItem}
+         */
+        public static final class NeutralItem extends
+            skadistats.clarity.protobuf.GeneratedMessage implements
+            // @@protoc_insertion_point(message_implements:CDOTAMatchMetadata.Team.Player.NeutralItem)
+            NeutralItemOrBuilder {
+          // Use NeutralItem.newBuilder() to construct.
+          private NeutralItem(skadistats.clarity.protobuf.GeneratedMessage.Builder<?> builder) {
+            super(builder);
+            this.unknownFields = builder.getUnknownFields();
+          }
+          private NeutralItem(boolean noInit) { this.unknownFields = skadistats.clarity.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+          private static final NeutralItem defaultInstance;
+          public static NeutralItem getDefaultInstance() {
+            return defaultInstance;
+          }
+
+          public NeutralItem getDefaultInstanceForType() {
+            return defaultInstance;
+          }
+
+          private final skadistats.clarity.protobuf.UnknownFieldSet unknownFields;
+          @java.lang.Override
+          public final skadistats.clarity.protobuf.UnknownFieldSet
+              getUnknownFields() {
+            return this.unknownFields;
+          }
+          private NeutralItem(
+              skadistats.clarity.protobuf.CodedInputStream input,
+              skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+            initFields();
+            int mutable_bitField0_ = 0;
+            skadistats.clarity.protobuf.UnknownFieldSet.Builder unknownFields =
+                skadistats.clarity.protobuf.UnknownFieldSet.newBuilder();
+            try {
+              boolean done = false;
+              while (!done) {
+                int tag = input.readTag();
+                switch (tag) {
+                  case 0:
+                    done = true;
+                    break;
+                  default: {
+                    if (!parseUnknownField(input, unknownFields,
+                                           extensionRegistry, tag)) {
+                      done = true;
+                    }
+                    break;
+                  }
+                  case 8: {
+                    bitField0_ |= 0x00000001;
+                    trinketId_ = input.readInt32();
+                    break;
+                  }
+                  case 16: {
+                    bitField0_ |= 0x00000002;
+                    enchantmentId_ = input.readInt32();
+                    break;
+                  }
+                  case 24: {
+                    bitField0_ |= 0x00000004;
+                    tier_ = input.readInt32();
+                    break;
+                  }
+                }
+              }
+            } catch (skadistats.clarity.protobuf.InvalidProtocolBufferException e) {
+              throw e.setUnfinishedMessage(this);
+            } catch (java.io.IOException e) {
+              throw new skadistats.clarity.protobuf.InvalidProtocolBufferException(
+                  e.getMessage()).setUnfinishedMessage(this);
+            } finally {
+              this.unknownFields = unknownFields.build();
+              makeExtensionsImmutable();
+            }
+          }
+          public static final skadistats.clarity.protobuf.Descriptors.Descriptor
+              getDescriptor() {
+            return skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.internal_static_CDOTAMatchMetadata_Team_Player_NeutralItem_descriptor;
+          }
+
+          protected skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
+              internalGetFieldAccessorTable() {
+            return skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.internal_static_CDOTAMatchMetadata_Team_Player_NeutralItem_fieldAccessorTable
+                .ensureFieldAccessorsInitialized(
+                    skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem.class, skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem.Builder.class);
+          }
+
+          public static skadistats.clarity.protobuf.Parser<NeutralItem> PARSER =
+              new skadistats.clarity.protobuf.AbstractParser<NeutralItem>() {
+            public NeutralItem parsePartialFrom(
+                skadistats.clarity.protobuf.CodedInputStream input,
+                skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+                throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+              return new NeutralItem(input, extensionRegistry);
+            }
+          };
+
+          @java.lang.Override
+          public skadistats.clarity.protobuf.Parser<NeutralItem> getParserForType() {
+            return PARSER;
+          }
+
+          private int bitField0_;
+          public static final int TRINKET_ID_FIELD_NUMBER = 1;
+          private int trinketId_;
+          /**
+           * <code>optional int32 trinket_id = 1 [default = -1];</code>
+           */
+          public boolean hasTrinketId() {
+            return ((bitField0_ & 0x00000001) == 0x00000001);
+          }
+          /**
+           * <code>optional int32 trinket_id = 1 [default = -1];</code>
+           */
+          public int getTrinketId() {
+            return trinketId_;
+          }
+
+          public static final int ENCHANTMENT_ID_FIELD_NUMBER = 2;
+          private int enchantmentId_;
+          /**
+           * <code>optional int32 enchantment_id = 2 [default = -1];</code>
+           */
+          public boolean hasEnchantmentId() {
+            return ((bitField0_ & 0x00000002) == 0x00000002);
+          }
+          /**
+           * <code>optional int32 enchantment_id = 2 [default = -1];</code>
+           */
+          public int getEnchantmentId() {
+            return enchantmentId_;
+          }
+
+          public static final int TIER_FIELD_NUMBER = 3;
+          private int tier_;
+          /**
+           * <code>optional int32 tier = 3;</code>
+           */
+          public boolean hasTier() {
+            return ((bitField0_ & 0x00000004) == 0x00000004);
+          }
+          /**
+           * <code>optional int32 tier = 3;</code>
+           */
+          public int getTier() {
+            return tier_;
+          }
+
+          private void initFields() {
+            trinketId_ = -1;
+            enchantmentId_ = -1;
+            tier_ = 0;
+          }
+          private byte memoizedIsInitialized = -1;
+          public final boolean isInitialized() {
+            byte isInitialized = memoizedIsInitialized;
+            if (isInitialized == 1) return true;
+            if (isInitialized == 0) return false;
+
+            memoizedIsInitialized = 1;
+            return true;
+          }
+
+          public void writeTo(skadistats.clarity.protobuf.CodedOutputStream output)
+                              throws java.io.IOException {
+            getSerializedSize();
+            if (((bitField0_ & 0x00000001) == 0x00000001)) {
+              output.writeInt32(1, trinketId_);
+            }
+            if (((bitField0_ & 0x00000002) == 0x00000002)) {
+              output.writeInt32(2, enchantmentId_);
+            }
+            if (((bitField0_ & 0x00000004) == 0x00000004)) {
+              output.writeInt32(3, tier_);
+            }
+            getUnknownFields().writeTo(output);
+          }
+
+          private int memoizedSerializedSize = -1;
+          public int getSerializedSize() {
+            int size = memoizedSerializedSize;
+            if (size != -1) return size;
+
+            size = 0;
+            if (((bitField0_ & 0x00000001) == 0x00000001)) {
+              size += skadistats.clarity.protobuf.CodedOutputStream
+                .computeInt32Size(1, trinketId_);
+            }
+            if (((bitField0_ & 0x00000002) == 0x00000002)) {
+              size += skadistats.clarity.protobuf.CodedOutputStream
+                .computeInt32Size(2, enchantmentId_);
+            }
+            if (((bitField0_ & 0x00000004) == 0x00000004)) {
+              size += skadistats.clarity.protobuf.CodedOutputStream
+                .computeInt32Size(3, tier_);
+            }
+            size += getUnknownFields().getSerializedSize();
+            memoizedSerializedSize = size;
+            return size;
+          }
+
+          private static final long serialVersionUID = 0L;
+          @java.lang.Override
+          protected java.lang.Object writeReplace()
+              throws java.io.ObjectStreamException {
+            return super.writeReplace();
+          }
+
+          public static skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem parseFrom(
+              skadistats.clarity.protobuf.ByteString data)
+              throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+            return PARSER.parseFrom(data);
+          }
+          public static skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem parseFrom(
+              skadistats.clarity.protobuf.ByteString data,
+              skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+            return PARSER.parseFrom(data, extensionRegistry);
+          }
+          public static skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem parseFrom(byte[] data)
+              throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+            return PARSER.parseFrom(data);
+          }
+          public static skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem parseFrom(
+              byte[] data,
+              skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+            return PARSER.parseFrom(data, extensionRegistry);
+          }
+          public static skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem parseFrom(java.io.InputStream input)
+              throws java.io.IOException {
+            return PARSER.parseFrom(input);
+          }
+          public static skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem parseFrom(
+              java.io.InputStream input,
+              skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws java.io.IOException {
+            return PARSER.parseFrom(input, extensionRegistry);
+          }
+          public static skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem parseDelimitedFrom(java.io.InputStream input)
+              throws java.io.IOException {
+            return PARSER.parseDelimitedFrom(input);
+          }
+          public static skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem parseDelimitedFrom(
+              java.io.InputStream input,
+              skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws java.io.IOException {
+            return PARSER.parseDelimitedFrom(input, extensionRegistry);
+          }
+          public static skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem parseFrom(
+              skadistats.clarity.protobuf.CodedInputStream input)
+              throws java.io.IOException {
+            return PARSER.parseFrom(input);
+          }
+          public static skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem parseFrom(
+              skadistats.clarity.protobuf.CodedInputStream input,
+              skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws java.io.IOException {
+            return PARSER.parseFrom(input, extensionRegistry);
+          }
+
+          public static Builder newBuilder() { return Builder.create(); }
+          public Builder newBuilderForType() { return newBuilder(); }
+          public static Builder newBuilder(skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem prototype) {
+            return newBuilder().mergeFrom(prototype);
+          }
+          public Builder toBuilder() { return newBuilder(this); }
+
+          @java.lang.Override
+          protected Builder newBuilderForType(
+              skadistats.clarity.protobuf.GeneratedMessage.BuilderParent parent) {
+            Builder builder = new Builder(parent);
+            return builder;
+          }
+          /**
+           * Protobuf type {@code CDOTAMatchMetadata.Team.Player.NeutralItem}
+           */
+          public static final class Builder extends
+              skadistats.clarity.protobuf.GeneratedMessage.Builder<Builder> implements
+              // @@protoc_insertion_point(builder_implements:CDOTAMatchMetadata.Team.Player.NeutralItem)
+              skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItemOrBuilder {
+            public static final skadistats.clarity.protobuf.Descriptors.Descriptor
+                getDescriptor() {
+              return skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.internal_static_CDOTAMatchMetadata_Team_Player_NeutralItem_descriptor;
+            }
+
+            protected skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
+                internalGetFieldAccessorTable() {
+              return skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.internal_static_CDOTAMatchMetadata_Team_Player_NeutralItem_fieldAccessorTable
+                  .ensureFieldAccessorsInitialized(
+                      skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem.class, skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem.Builder.class);
+            }
+
+            // Construct using skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem.newBuilder()
+            private Builder() {
+              maybeForceBuilderInitialization();
+            }
+
+            private Builder(
+                skadistats.clarity.protobuf.GeneratedMessage.BuilderParent parent) {
+              super(parent);
+              maybeForceBuilderInitialization();
+            }
+            private void maybeForceBuilderInitialization() {
+              if (skadistats.clarity.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+              }
+            }
+            private static Builder create() {
+              return new Builder();
+            }
+
+            public Builder clear() {
+              super.clear();
+              trinketId_ = -1;
+              bitField0_ = (bitField0_ & ~0x00000001);
+              enchantmentId_ = -1;
+              bitField0_ = (bitField0_ & ~0x00000002);
+              tier_ = 0;
+              bitField0_ = (bitField0_ & ~0x00000004);
+              return this;
+            }
+
+            public Builder clone() {
+              return create().mergeFrom(buildPartial());
+            }
+
+            public skadistats.clarity.protobuf.Descriptors.Descriptor
+                getDescriptorForType() {
+              return skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.internal_static_CDOTAMatchMetadata_Team_Player_NeutralItem_descriptor;
+            }
+
+            public skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem getDefaultInstanceForType() {
+              return skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem.getDefaultInstance();
+            }
+
+            public skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem build() {
+              skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem result = buildPartial();
+              if (!result.isInitialized()) {
+                throw newUninitializedMessageException(result);
+              }
+              return result;
+            }
+
+            public skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem buildPartial() {
+              skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem result = new skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem(this);
+              int from_bitField0_ = bitField0_;
+              int to_bitField0_ = 0;
+              if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+                to_bitField0_ |= 0x00000001;
+              }
+              result.trinketId_ = trinketId_;
+              if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+                to_bitField0_ |= 0x00000002;
+              }
+              result.enchantmentId_ = enchantmentId_;
+              if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+                to_bitField0_ |= 0x00000004;
+              }
+              result.tier_ = tier_;
+              result.bitField0_ = to_bitField0_;
+              onBuilt();
+              return result;
+            }
+
+            public Builder mergeFrom(skadistats.clarity.protobuf.Message other) {
+              if (other instanceof skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem) {
+                return mergeFrom((skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem)other);
+              } else {
+                super.mergeFrom(other);
+                return this;
+              }
+            }
+
+            public Builder mergeFrom(skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem other) {
+              if (other == skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem.getDefaultInstance()) return this;
+              if (other.hasTrinketId()) {
+                setTrinketId(other.getTrinketId());
+              }
+              if (other.hasEnchantmentId()) {
+                setEnchantmentId(other.getEnchantmentId());
+              }
+              if (other.hasTier()) {
+                setTier(other.getTier());
+              }
+              this.mergeUnknownFields(other.getUnknownFields());
+              return this;
+            }
+
+            public final boolean isInitialized() {
+              return true;
+            }
+
+            public Builder mergeFrom(
+                skadistats.clarity.protobuf.CodedInputStream input,
+                skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+                throws java.io.IOException {
+              skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem parsedMessage = null;
+              try {
+                parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+              } catch (skadistats.clarity.protobuf.InvalidProtocolBufferException e) {
+                parsedMessage = (skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem) e.getUnfinishedMessage();
+                throw e;
+              } finally {
+                if (parsedMessage != null) {
+                  mergeFrom(parsedMessage);
+                }
+              }
+              return this;
+            }
+            private int bitField0_;
+
+            private int trinketId_ = -1;
+            /**
+             * <code>optional int32 trinket_id = 1 [default = -1];</code>
+             */
+            public boolean hasTrinketId() {
+              return ((bitField0_ & 0x00000001) == 0x00000001);
+            }
+            /**
+             * <code>optional int32 trinket_id = 1 [default = -1];</code>
+             */
+            public int getTrinketId() {
+              return trinketId_;
+            }
+            /**
+             * <code>optional int32 trinket_id = 1 [default = -1];</code>
+             */
+            public Builder setTrinketId(int value) {
+              bitField0_ |= 0x00000001;
+              trinketId_ = value;
+              onChanged();
+              return this;
+            }
+            /**
+             * <code>optional int32 trinket_id = 1 [default = -1];</code>
+             */
+            public Builder clearTrinketId() {
+              bitField0_ = (bitField0_ & ~0x00000001);
+              trinketId_ = -1;
+              onChanged();
+              return this;
+            }
+
+            private int enchantmentId_ = -1;
+            /**
+             * <code>optional int32 enchantment_id = 2 [default = -1];</code>
+             */
+            public boolean hasEnchantmentId() {
+              return ((bitField0_ & 0x00000002) == 0x00000002);
+            }
+            /**
+             * <code>optional int32 enchantment_id = 2 [default = -1];</code>
+             */
+            public int getEnchantmentId() {
+              return enchantmentId_;
+            }
+            /**
+             * <code>optional int32 enchantment_id = 2 [default = -1];</code>
+             */
+            public Builder setEnchantmentId(int value) {
+              bitField0_ |= 0x00000002;
+              enchantmentId_ = value;
+              onChanged();
+              return this;
+            }
+            /**
+             * <code>optional int32 enchantment_id = 2 [default = -1];</code>
+             */
+            public Builder clearEnchantmentId() {
+              bitField0_ = (bitField0_ & ~0x00000002);
+              enchantmentId_ = -1;
+              onChanged();
+              return this;
+            }
+
+            private int tier_ ;
+            /**
+             * <code>optional int32 tier = 3;</code>
+             */
+            public boolean hasTier() {
+              return ((bitField0_ & 0x00000004) == 0x00000004);
+            }
+            /**
+             * <code>optional int32 tier = 3;</code>
+             */
+            public int getTier() {
+              return tier_;
+            }
+            /**
+             * <code>optional int32 tier = 3;</code>
+             */
+            public Builder setTier(int value) {
+              bitField0_ |= 0x00000004;
+              tier_ = value;
+              onChanged();
+              return this;
+            }
+            /**
+             * <code>optional int32 tier = 3;</code>
+             */
+            public Builder clearTier() {
+              bitField0_ = (bitField0_ & ~0x00000004);
+              tier_ = 0;
+              onChanged();
+              return this;
+            }
+
+            // @@protoc_insertion_point(builder_scope:CDOTAMatchMetadata.Team.Player.NeutralItem)
+          }
+
+          static {
+            defaultInstance = new NeutralItem(true);
+            defaultInstance.initFields();
+          }
+
+          // @@protoc_insertion_point(class_scope:CDOTAMatchMetadata.Team.Player.NeutralItem)
         }
 
         public interface ContractProgressOrBuilder extends
@@ -17921,6 +19875,148 @@ public final class DOTAS2MatchMetadata {
           return overworldRewards_;
         }
 
+        public static final int CRAFTWORKS_QUEST_REWARDS_FIELD_NUMBER = 60;
+        private java.util.List<skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonCraftworks.CMsgCraftworksQuestReward> craftworksQuestRewards_;
+        /**
+         * <code>repeated .CMsgCraftworksQuestReward craftworks_quest_rewards = 60;</code>
+         */
+        public java.util.List<skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonCraftworks.CMsgCraftworksQuestReward> getCraftworksQuestRewardsList() {
+          return craftworksQuestRewards_;
+        }
+        /**
+         * <code>repeated .CMsgCraftworksQuestReward craftworks_quest_rewards = 60;</code>
+         */
+        public java.util.List<? extends skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonCraftworks.CMsgCraftworksQuestRewardOrBuilder> 
+            getCraftworksQuestRewardsOrBuilderList() {
+          return craftworksQuestRewards_;
+        }
+        /**
+         * <code>repeated .CMsgCraftworksQuestReward craftworks_quest_rewards = 60;</code>
+         */
+        public int getCraftworksQuestRewardsCount() {
+          return craftworksQuestRewards_.size();
+        }
+        /**
+         * <code>repeated .CMsgCraftworksQuestReward craftworks_quest_rewards = 60;</code>
+         */
+        public skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonCraftworks.CMsgCraftworksQuestReward getCraftworksQuestRewards(int index) {
+          return craftworksQuestRewards_.get(index);
+        }
+        /**
+         * <code>repeated .CMsgCraftworksQuestReward craftworks_quest_rewards = 60;</code>
+         */
+        public skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonCraftworks.CMsgCraftworksQuestRewardOrBuilder getCraftworksQuestRewardsOrBuilder(
+            int index) {
+          return craftworksQuestRewards_.get(index);
+        }
+
+        public static final int AD_FACET_HERO_ID_FIELD_NUMBER = 61;
+        private int adFacetHeroId_;
+        /**
+         * <code>optional int32 ad_facet_hero_id = 61;</code>
+         */
+        public boolean hasAdFacetHeroId() {
+          return ((bitField1_ & 0x00000080) == 0x00000080);
+        }
+        /**
+         * <code>optional int32 ad_facet_hero_id = 61;</code>
+         */
+        public int getAdFacetHeroId() {
+          return adFacetHeroId_;
+        }
+
+        public static final int MONSTER_HUNTER_REWARDS_FIELD_NUMBER = 62;
+        private skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonMonsterHunter.CMsgMonsterHunterMatchRewards.Player monsterHunterRewards_;
+        /**
+         * <code>optional .CMsgMonsterHunterMatchRewards.Player monster_hunter_rewards = 62;</code>
+         */
+        public boolean hasMonsterHunterRewards() {
+          return ((bitField1_ & 0x00000100) == 0x00000100);
+        }
+        /**
+         * <code>optional .CMsgMonsterHunterMatchRewards.Player monster_hunter_rewards = 62;</code>
+         */
+        public skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonMonsterHunter.CMsgMonsterHunterMatchRewards.Player getMonsterHunterRewards() {
+          return monsterHunterRewards_;
+        }
+        /**
+         * <code>optional .CMsgMonsterHunterMatchRewards.Player monster_hunter_rewards = 62;</code>
+         */
+        public skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonMonsterHunter.CMsgMonsterHunterMatchRewards.PlayerOrBuilder getMonsterHunterRewardsOrBuilder() {
+          return monsterHunterRewards_;
+        }
+
+        public static final int WISDOM_SHRINES_TAKEN_FIELD_NUMBER = 63;
+        private int wisdomShrinesTaken_;
+        /**
+         * <code>optional uint32 wisdom_shrines_taken = 63;</code>
+         */
+        public boolean hasWisdomShrinesTaken() {
+          return ((bitField1_ & 0x00000200) == 0x00000200);
+        }
+        /**
+         * <code>optional uint32 wisdom_shrines_taken = 63;</code>
+         */
+        public int getWisdomShrinesTaken() {
+          return wisdomShrinesTaken_;
+        }
+
+        public static final int NEUTRAL_ITEMS_FIELD_NUMBER = 64;
+        private java.util.List<skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem> neutralItems_;
+        /**
+         * <code>repeated .CDOTAMatchMetadata.Team.Player.NeutralItem neutral_items = 64;</code>
+         */
+        public java.util.List<skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem> getNeutralItemsList() {
+          return neutralItems_;
+        }
+        /**
+         * <code>repeated .CDOTAMatchMetadata.Team.Player.NeutralItem neutral_items = 64;</code>
+         */
+        public java.util.List<? extends skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItemOrBuilder> 
+            getNeutralItemsOrBuilderList() {
+          return neutralItems_;
+        }
+        /**
+         * <code>repeated .CDOTAMatchMetadata.Team.Player.NeutralItem neutral_items = 64;</code>
+         */
+        public int getNeutralItemsCount() {
+          return neutralItems_.size();
+        }
+        /**
+         * <code>repeated .CDOTAMatchMetadata.Team.Player.NeutralItem neutral_items = 64;</code>
+         */
+        public skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem getNeutralItems(int index) {
+          return neutralItems_.get(index);
+        }
+        /**
+         * <code>repeated .CDOTAMatchMetadata.Team.Player.NeutralItem neutral_items = 64;</code>
+         */
+        public skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItemOrBuilder getNeutralItemsOrBuilder(
+            int index) {
+          return neutralItems_.get(index);
+        }
+
+        public static final int DARK_CARNIVAL_REWARDS_FIELD_NUMBER = 65;
+        private skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommon.CMsgDarkCarnivalRewards.Player darkCarnivalRewards_;
+        /**
+         * <code>optional .CMsgDarkCarnivalRewards.Player dark_carnival_rewards = 65;</code>
+         */
+        public boolean hasDarkCarnivalRewards() {
+          return ((bitField1_ & 0x00000400) == 0x00000400);
+        }
+        /**
+         * <code>optional .CMsgDarkCarnivalRewards.Player dark_carnival_rewards = 65;</code>
+         */
+        public skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommon.CMsgDarkCarnivalRewards.Player getDarkCarnivalRewards() {
+          return darkCarnivalRewards_;
+        }
+        /**
+         * <code>optional .CMsgDarkCarnivalRewards.Player dark_carnival_rewards = 65;</code>
+         */
+        public skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommon.CMsgDarkCarnivalRewards.PlayerOrBuilder getDarkCarnivalRewardsOrBuilder() {
+          return darkCarnivalRewards_;
+        }
+
         private void initFields() {
           abilityUpgrades_ = java.util.Collections.emptyList();
           playerSlot_ = 0;
@@ -17976,6 +20072,12 @@ public final class DOTAS2MatchMetadata {
           gamePlayerId_ = -1;
           playerTrackedStats_ = java.util.Collections.emptyList();
           overworldRewards_ = skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.OverworldRewards.getDefaultInstance();
+          craftworksQuestRewards_ = java.util.Collections.emptyList();
+          adFacetHeroId_ = 0;
+          monsterHunterRewards_ = skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonMonsterHunter.CMsgMonsterHunterMatchRewards.Player.getDefaultInstance();
+          wisdomShrinesTaken_ = 0;
+          neutralItems_ = java.util.Collections.emptyList();
+          darkCarnivalRewards_ = skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommon.CMsgDarkCarnivalRewards.Player.getDefaultInstance();
         }
         private byte memoizedIsInitialized = -1;
         public final boolean isInitialized() {
@@ -18151,6 +20253,24 @@ public final class DOTAS2MatchMetadata {
           }
           if (((bitField1_ & 0x00000040) == 0x00000040)) {
             output.writeMessage(59, overworldRewards_);
+          }
+          for (int i = 0; i < craftworksQuestRewards_.size(); i++) {
+            output.writeMessage(60, craftworksQuestRewards_.get(i));
+          }
+          if (((bitField1_ & 0x00000080) == 0x00000080)) {
+            output.writeInt32(61, adFacetHeroId_);
+          }
+          if (((bitField1_ & 0x00000100) == 0x00000100)) {
+            output.writeMessage(62, monsterHunterRewards_);
+          }
+          if (((bitField1_ & 0x00000200) == 0x00000200)) {
+            output.writeUInt32(63, wisdomShrinesTaken_);
+          }
+          for (int i = 0; i < neutralItems_.size(); i++) {
+            output.writeMessage(64, neutralItems_.get(i));
+          }
+          if (((bitField1_ & 0x00000400) == 0x00000400)) {
+            output.writeMessage(65, darkCarnivalRewards_);
           }
           getUnknownFields().writeTo(output);
         }
@@ -18396,6 +20516,30 @@ public final class DOTAS2MatchMetadata {
             size += skadistats.clarity.protobuf.CodedOutputStream
               .computeMessageSize(59, overworldRewards_);
           }
+          for (int i = 0; i < craftworksQuestRewards_.size(); i++) {
+            size += skadistats.clarity.protobuf.CodedOutputStream
+              .computeMessageSize(60, craftworksQuestRewards_.get(i));
+          }
+          if (((bitField1_ & 0x00000080) == 0x00000080)) {
+            size += skadistats.clarity.protobuf.CodedOutputStream
+              .computeInt32Size(61, adFacetHeroId_);
+          }
+          if (((bitField1_ & 0x00000100) == 0x00000100)) {
+            size += skadistats.clarity.protobuf.CodedOutputStream
+              .computeMessageSize(62, monsterHunterRewards_);
+          }
+          if (((bitField1_ & 0x00000200) == 0x00000200)) {
+            size += skadistats.clarity.protobuf.CodedOutputStream
+              .computeUInt32Size(63, wisdomShrinesTaken_);
+          }
+          for (int i = 0; i < neutralItems_.size(); i++) {
+            size += skadistats.clarity.protobuf.CodedOutputStream
+              .computeMessageSize(64, neutralItems_.get(i));
+          }
+          if (((bitField1_ & 0x00000400) == 0x00000400)) {
+            size += skadistats.clarity.protobuf.CodedOutputStream
+              .computeMessageSize(65, darkCarnivalRewards_);
+          }
           size += getUnknownFields().getSerializedSize();
           memoizedSerializedSize = size;
           return size;
@@ -18517,6 +20661,10 @@ public final class DOTAS2MatchMetadata {
               getEquippedEconItemsFieldBuilder();
               getPlayerTrackedStatsFieldBuilder();
               getOverworldRewardsFieldBuilder();
+              getCraftworksQuestRewardsFieldBuilder();
+              getMonsterHunterRewardsFieldBuilder();
+              getNeutralItemsFieldBuilder();
+              getDarkCarnivalRewardsFieldBuilder();
             }
           }
           private static Builder create() {
@@ -18681,6 +20829,34 @@ public final class DOTAS2MatchMetadata {
               overworldRewardsBuilder_.clear();
             }
             bitField1_ = (bitField1_ & ~0x00200000);
+            if (craftworksQuestRewardsBuilder_ == null) {
+              craftworksQuestRewards_ = java.util.Collections.emptyList();
+              bitField1_ = (bitField1_ & ~0x00400000);
+            } else {
+              craftworksQuestRewardsBuilder_.clear();
+            }
+            adFacetHeroId_ = 0;
+            bitField1_ = (bitField1_ & ~0x00800000);
+            if (monsterHunterRewardsBuilder_ == null) {
+              monsterHunterRewards_ = skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonMonsterHunter.CMsgMonsterHunterMatchRewards.Player.getDefaultInstance();
+            } else {
+              monsterHunterRewardsBuilder_.clear();
+            }
+            bitField1_ = (bitField1_ & ~0x01000000);
+            wisdomShrinesTaken_ = 0;
+            bitField1_ = (bitField1_ & ~0x02000000);
+            if (neutralItemsBuilder_ == null) {
+              neutralItems_ = java.util.Collections.emptyList();
+              bitField1_ = (bitField1_ & ~0x04000000);
+            } else {
+              neutralItemsBuilder_.clear();
+            }
+            if (darkCarnivalRewardsBuilder_ == null) {
+              darkCarnivalRewards_ = skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommon.CMsgDarkCarnivalRewards.Player.getDefaultInstance();
+            } else {
+              darkCarnivalRewardsBuilder_.clear();
+            }
+            bitField1_ = (bitField1_ & ~0x08000000);
             return this;
           }
 
@@ -18989,6 +21165,48 @@ public final class DOTAS2MatchMetadata {
               result.overworldRewards_ = overworldRewards_;
             } else {
               result.overworldRewards_ = overworldRewardsBuilder_.build();
+            }
+            if (craftworksQuestRewardsBuilder_ == null) {
+              if (((bitField1_ & 0x00400000) == 0x00400000)) {
+                craftworksQuestRewards_ = java.util.Collections.unmodifiableList(craftworksQuestRewards_);
+                bitField1_ = (bitField1_ & ~0x00400000);
+              }
+              result.craftworksQuestRewards_ = craftworksQuestRewards_;
+            } else {
+              result.craftworksQuestRewards_ = craftworksQuestRewardsBuilder_.build();
+            }
+            if (((from_bitField1_ & 0x00800000) == 0x00800000)) {
+              to_bitField1_ |= 0x00000080;
+            }
+            result.adFacetHeroId_ = adFacetHeroId_;
+            if (((from_bitField1_ & 0x01000000) == 0x01000000)) {
+              to_bitField1_ |= 0x00000100;
+            }
+            if (monsterHunterRewardsBuilder_ == null) {
+              result.monsterHunterRewards_ = monsterHunterRewards_;
+            } else {
+              result.monsterHunterRewards_ = monsterHunterRewardsBuilder_.build();
+            }
+            if (((from_bitField1_ & 0x02000000) == 0x02000000)) {
+              to_bitField1_ |= 0x00000200;
+            }
+            result.wisdomShrinesTaken_ = wisdomShrinesTaken_;
+            if (neutralItemsBuilder_ == null) {
+              if (((bitField1_ & 0x04000000) == 0x04000000)) {
+                neutralItems_ = java.util.Collections.unmodifiableList(neutralItems_);
+                bitField1_ = (bitField1_ & ~0x04000000);
+              }
+              result.neutralItems_ = neutralItems_;
+            } else {
+              result.neutralItems_ = neutralItemsBuilder_.build();
+            }
+            if (((from_bitField1_ & 0x08000000) == 0x08000000)) {
+              to_bitField1_ |= 0x00000400;
+            }
+            if (darkCarnivalRewardsBuilder_ == null) {
+              result.darkCarnivalRewards_ = darkCarnivalRewards_;
+            } else {
+              result.darkCarnivalRewards_ = darkCarnivalRewardsBuilder_.build();
             }
             result.bitField0_ = to_bitField0_;
             result.bitField1_ = to_bitField1_;
@@ -19433,6 +21651,70 @@ public final class DOTAS2MatchMetadata {
             }
             if (other.hasOverworldRewards()) {
               mergeOverworldRewards(other.getOverworldRewards());
+            }
+            if (craftworksQuestRewardsBuilder_ == null) {
+              if (!other.craftworksQuestRewards_.isEmpty()) {
+                if (craftworksQuestRewards_.isEmpty()) {
+                  craftworksQuestRewards_ = other.craftworksQuestRewards_;
+                  bitField1_ = (bitField1_ & ~0x00400000);
+                } else {
+                  ensureCraftworksQuestRewardsIsMutable();
+                  craftworksQuestRewards_.addAll(other.craftworksQuestRewards_);
+                }
+                onChanged();
+              }
+            } else {
+              if (!other.craftworksQuestRewards_.isEmpty()) {
+                if (craftworksQuestRewardsBuilder_.isEmpty()) {
+                  craftworksQuestRewardsBuilder_.dispose();
+                  craftworksQuestRewardsBuilder_ = null;
+                  craftworksQuestRewards_ = other.craftworksQuestRewards_;
+                  bitField1_ = (bitField1_ & ~0x00400000);
+                  craftworksQuestRewardsBuilder_ = 
+                    skadistats.clarity.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                       getCraftworksQuestRewardsFieldBuilder() : null;
+                } else {
+                  craftworksQuestRewardsBuilder_.addAllMessages(other.craftworksQuestRewards_);
+                }
+              }
+            }
+            if (other.hasAdFacetHeroId()) {
+              setAdFacetHeroId(other.getAdFacetHeroId());
+            }
+            if (other.hasMonsterHunterRewards()) {
+              mergeMonsterHunterRewards(other.getMonsterHunterRewards());
+            }
+            if (other.hasWisdomShrinesTaken()) {
+              setWisdomShrinesTaken(other.getWisdomShrinesTaken());
+            }
+            if (neutralItemsBuilder_ == null) {
+              if (!other.neutralItems_.isEmpty()) {
+                if (neutralItems_.isEmpty()) {
+                  neutralItems_ = other.neutralItems_;
+                  bitField1_ = (bitField1_ & ~0x04000000);
+                } else {
+                  ensureNeutralItemsIsMutable();
+                  neutralItems_.addAll(other.neutralItems_);
+                }
+                onChanged();
+              }
+            } else {
+              if (!other.neutralItems_.isEmpty()) {
+                if (neutralItemsBuilder_.isEmpty()) {
+                  neutralItemsBuilder_.dispose();
+                  neutralItemsBuilder_ = null;
+                  neutralItems_ = other.neutralItems_;
+                  bitField1_ = (bitField1_ & ~0x04000000);
+                  neutralItemsBuilder_ = 
+                    skadistats.clarity.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                       getNeutralItemsFieldBuilder() : null;
+                } else {
+                  neutralItemsBuilder_.addAllMessages(other.neutralItems_);
+                }
+              }
+            }
+            if (other.hasDarkCarnivalRewards()) {
+              mergeDarkCarnivalRewards(other.getDarkCarnivalRewards());
             }
             this.mergeUnknownFields(other.getUnknownFields());
             return this;
@@ -23614,6 +25896,782 @@ public final class DOTAS2MatchMetadata {
             return overworldRewardsBuilder_;
           }
 
+          private java.util.List<skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonCraftworks.CMsgCraftworksQuestReward> craftworksQuestRewards_ =
+            java.util.Collections.emptyList();
+          private void ensureCraftworksQuestRewardsIsMutable() {
+            if (!((bitField1_ & 0x00400000) == 0x00400000)) {
+              craftworksQuestRewards_ = new java.util.ArrayList<skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonCraftworks.CMsgCraftworksQuestReward>(craftworksQuestRewards_);
+              bitField1_ |= 0x00400000;
+             }
+          }
+
+          private skadistats.clarity.protobuf.RepeatedFieldBuilder<
+              skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonCraftworks.CMsgCraftworksQuestReward, skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonCraftworks.CMsgCraftworksQuestReward.Builder, skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonCraftworks.CMsgCraftworksQuestRewardOrBuilder> craftworksQuestRewardsBuilder_;
+
+          /**
+           * <code>repeated .CMsgCraftworksQuestReward craftworks_quest_rewards = 60;</code>
+           */
+          public java.util.List<skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonCraftworks.CMsgCraftworksQuestReward> getCraftworksQuestRewardsList() {
+            if (craftworksQuestRewardsBuilder_ == null) {
+              return java.util.Collections.unmodifiableList(craftworksQuestRewards_);
+            } else {
+              return craftworksQuestRewardsBuilder_.getMessageList();
+            }
+          }
+          /**
+           * <code>repeated .CMsgCraftworksQuestReward craftworks_quest_rewards = 60;</code>
+           */
+          public int getCraftworksQuestRewardsCount() {
+            if (craftworksQuestRewardsBuilder_ == null) {
+              return craftworksQuestRewards_.size();
+            } else {
+              return craftworksQuestRewardsBuilder_.getCount();
+            }
+          }
+          /**
+           * <code>repeated .CMsgCraftworksQuestReward craftworks_quest_rewards = 60;</code>
+           */
+          public skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonCraftworks.CMsgCraftworksQuestReward getCraftworksQuestRewards(int index) {
+            if (craftworksQuestRewardsBuilder_ == null) {
+              return craftworksQuestRewards_.get(index);
+            } else {
+              return craftworksQuestRewardsBuilder_.getMessage(index);
+            }
+          }
+          /**
+           * <code>repeated .CMsgCraftworksQuestReward craftworks_quest_rewards = 60;</code>
+           */
+          public Builder setCraftworksQuestRewards(
+              int index, skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonCraftworks.CMsgCraftworksQuestReward value) {
+            if (craftworksQuestRewardsBuilder_ == null) {
+              if (value == null) {
+                throw new NullPointerException();
+              }
+              ensureCraftworksQuestRewardsIsMutable();
+              craftworksQuestRewards_.set(index, value);
+              onChanged();
+            } else {
+              craftworksQuestRewardsBuilder_.setMessage(index, value);
+            }
+            return this;
+          }
+          /**
+           * <code>repeated .CMsgCraftworksQuestReward craftworks_quest_rewards = 60;</code>
+           */
+          public Builder setCraftworksQuestRewards(
+              int index, skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonCraftworks.CMsgCraftworksQuestReward.Builder builderForValue) {
+            if (craftworksQuestRewardsBuilder_ == null) {
+              ensureCraftworksQuestRewardsIsMutable();
+              craftworksQuestRewards_.set(index, builderForValue.build());
+              onChanged();
+            } else {
+              craftworksQuestRewardsBuilder_.setMessage(index, builderForValue.build());
+            }
+            return this;
+          }
+          /**
+           * <code>repeated .CMsgCraftworksQuestReward craftworks_quest_rewards = 60;</code>
+           */
+          public Builder addCraftworksQuestRewards(skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonCraftworks.CMsgCraftworksQuestReward value) {
+            if (craftworksQuestRewardsBuilder_ == null) {
+              if (value == null) {
+                throw new NullPointerException();
+              }
+              ensureCraftworksQuestRewardsIsMutable();
+              craftworksQuestRewards_.add(value);
+              onChanged();
+            } else {
+              craftworksQuestRewardsBuilder_.addMessage(value);
+            }
+            return this;
+          }
+          /**
+           * <code>repeated .CMsgCraftworksQuestReward craftworks_quest_rewards = 60;</code>
+           */
+          public Builder addCraftworksQuestRewards(
+              int index, skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonCraftworks.CMsgCraftworksQuestReward value) {
+            if (craftworksQuestRewardsBuilder_ == null) {
+              if (value == null) {
+                throw new NullPointerException();
+              }
+              ensureCraftworksQuestRewardsIsMutable();
+              craftworksQuestRewards_.add(index, value);
+              onChanged();
+            } else {
+              craftworksQuestRewardsBuilder_.addMessage(index, value);
+            }
+            return this;
+          }
+          /**
+           * <code>repeated .CMsgCraftworksQuestReward craftworks_quest_rewards = 60;</code>
+           */
+          public Builder addCraftworksQuestRewards(
+              skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonCraftworks.CMsgCraftworksQuestReward.Builder builderForValue) {
+            if (craftworksQuestRewardsBuilder_ == null) {
+              ensureCraftworksQuestRewardsIsMutable();
+              craftworksQuestRewards_.add(builderForValue.build());
+              onChanged();
+            } else {
+              craftworksQuestRewardsBuilder_.addMessage(builderForValue.build());
+            }
+            return this;
+          }
+          /**
+           * <code>repeated .CMsgCraftworksQuestReward craftworks_quest_rewards = 60;</code>
+           */
+          public Builder addCraftworksQuestRewards(
+              int index, skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonCraftworks.CMsgCraftworksQuestReward.Builder builderForValue) {
+            if (craftworksQuestRewardsBuilder_ == null) {
+              ensureCraftworksQuestRewardsIsMutable();
+              craftworksQuestRewards_.add(index, builderForValue.build());
+              onChanged();
+            } else {
+              craftworksQuestRewardsBuilder_.addMessage(index, builderForValue.build());
+            }
+            return this;
+          }
+          /**
+           * <code>repeated .CMsgCraftworksQuestReward craftworks_quest_rewards = 60;</code>
+           */
+          public Builder addAllCraftworksQuestRewards(
+              java.lang.Iterable<? extends skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonCraftworks.CMsgCraftworksQuestReward> values) {
+            if (craftworksQuestRewardsBuilder_ == null) {
+              ensureCraftworksQuestRewardsIsMutable();
+              skadistats.clarity.protobuf.AbstractMessageLite.Builder.addAll(
+                  values, craftworksQuestRewards_);
+              onChanged();
+            } else {
+              craftworksQuestRewardsBuilder_.addAllMessages(values);
+            }
+            return this;
+          }
+          /**
+           * <code>repeated .CMsgCraftworksQuestReward craftworks_quest_rewards = 60;</code>
+           */
+          public Builder clearCraftworksQuestRewards() {
+            if (craftworksQuestRewardsBuilder_ == null) {
+              craftworksQuestRewards_ = java.util.Collections.emptyList();
+              bitField1_ = (bitField1_ & ~0x00400000);
+              onChanged();
+            } else {
+              craftworksQuestRewardsBuilder_.clear();
+            }
+            return this;
+          }
+          /**
+           * <code>repeated .CMsgCraftworksQuestReward craftworks_quest_rewards = 60;</code>
+           */
+          public Builder removeCraftworksQuestRewards(int index) {
+            if (craftworksQuestRewardsBuilder_ == null) {
+              ensureCraftworksQuestRewardsIsMutable();
+              craftworksQuestRewards_.remove(index);
+              onChanged();
+            } else {
+              craftworksQuestRewardsBuilder_.remove(index);
+            }
+            return this;
+          }
+          /**
+           * <code>repeated .CMsgCraftworksQuestReward craftworks_quest_rewards = 60;</code>
+           */
+          public skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonCraftworks.CMsgCraftworksQuestReward.Builder getCraftworksQuestRewardsBuilder(
+              int index) {
+            return getCraftworksQuestRewardsFieldBuilder().getBuilder(index);
+          }
+          /**
+           * <code>repeated .CMsgCraftworksQuestReward craftworks_quest_rewards = 60;</code>
+           */
+          public skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonCraftworks.CMsgCraftworksQuestRewardOrBuilder getCraftworksQuestRewardsOrBuilder(
+              int index) {
+            if (craftworksQuestRewardsBuilder_ == null) {
+              return craftworksQuestRewards_.get(index);  } else {
+              return craftworksQuestRewardsBuilder_.getMessageOrBuilder(index);
+            }
+          }
+          /**
+           * <code>repeated .CMsgCraftworksQuestReward craftworks_quest_rewards = 60;</code>
+           */
+          public java.util.List<? extends skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonCraftworks.CMsgCraftworksQuestRewardOrBuilder> 
+               getCraftworksQuestRewardsOrBuilderList() {
+            if (craftworksQuestRewardsBuilder_ != null) {
+              return craftworksQuestRewardsBuilder_.getMessageOrBuilderList();
+            } else {
+              return java.util.Collections.unmodifiableList(craftworksQuestRewards_);
+            }
+          }
+          /**
+           * <code>repeated .CMsgCraftworksQuestReward craftworks_quest_rewards = 60;</code>
+           */
+          public skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonCraftworks.CMsgCraftworksQuestReward.Builder addCraftworksQuestRewardsBuilder() {
+            return getCraftworksQuestRewardsFieldBuilder().addBuilder(
+                skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonCraftworks.CMsgCraftworksQuestReward.getDefaultInstance());
+          }
+          /**
+           * <code>repeated .CMsgCraftworksQuestReward craftworks_quest_rewards = 60;</code>
+           */
+          public skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonCraftworks.CMsgCraftworksQuestReward.Builder addCraftworksQuestRewardsBuilder(
+              int index) {
+            return getCraftworksQuestRewardsFieldBuilder().addBuilder(
+                index, skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonCraftworks.CMsgCraftworksQuestReward.getDefaultInstance());
+          }
+          /**
+           * <code>repeated .CMsgCraftworksQuestReward craftworks_quest_rewards = 60;</code>
+           */
+          public java.util.List<skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonCraftworks.CMsgCraftworksQuestReward.Builder> 
+               getCraftworksQuestRewardsBuilderList() {
+            return getCraftworksQuestRewardsFieldBuilder().getBuilderList();
+          }
+          private skadistats.clarity.protobuf.RepeatedFieldBuilder<
+              skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonCraftworks.CMsgCraftworksQuestReward, skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonCraftworks.CMsgCraftworksQuestReward.Builder, skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonCraftworks.CMsgCraftworksQuestRewardOrBuilder> 
+              getCraftworksQuestRewardsFieldBuilder() {
+            if (craftworksQuestRewardsBuilder_ == null) {
+              craftworksQuestRewardsBuilder_ = new skadistats.clarity.protobuf.RepeatedFieldBuilder<
+                  skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonCraftworks.CMsgCraftworksQuestReward, skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonCraftworks.CMsgCraftworksQuestReward.Builder, skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonCraftworks.CMsgCraftworksQuestRewardOrBuilder>(
+                      craftworksQuestRewards_,
+                      ((bitField1_ & 0x00400000) == 0x00400000),
+                      getParentForChildren(),
+                      isClean());
+              craftworksQuestRewards_ = null;
+            }
+            return craftworksQuestRewardsBuilder_;
+          }
+
+          private int adFacetHeroId_ ;
+          /**
+           * <code>optional int32 ad_facet_hero_id = 61;</code>
+           */
+          public boolean hasAdFacetHeroId() {
+            return ((bitField1_ & 0x00800000) == 0x00800000);
+          }
+          /**
+           * <code>optional int32 ad_facet_hero_id = 61;</code>
+           */
+          public int getAdFacetHeroId() {
+            return adFacetHeroId_;
+          }
+          /**
+           * <code>optional int32 ad_facet_hero_id = 61;</code>
+           */
+          public Builder setAdFacetHeroId(int value) {
+            bitField1_ |= 0x00800000;
+            adFacetHeroId_ = value;
+            onChanged();
+            return this;
+          }
+          /**
+           * <code>optional int32 ad_facet_hero_id = 61;</code>
+           */
+          public Builder clearAdFacetHeroId() {
+            bitField1_ = (bitField1_ & ~0x00800000);
+            adFacetHeroId_ = 0;
+            onChanged();
+            return this;
+          }
+
+          private skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonMonsterHunter.CMsgMonsterHunterMatchRewards.Player monsterHunterRewards_ = skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonMonsterHunter.CMsgMonsterHunterMatchRewards.Player.getDefaultInstance();
+          private skadistats.clarity.protobuf.SingleFieldBuilder<
+              skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonMonsterHunter.CMsgMonsterHunterMatchRewards.Player, skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonMonsterHunter.CMsgMonsterHunterMatchRewards.Player.Builder, skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonMonsterHunter.CMsgMonsterHunterMatchRewards.PlayerOrBuilder> monsterHunterRewardsBuilder_;
+          /**
+           * <code>optional .CMsgMonsterHunterMatchRewards.Player monster_hunter_rewards = 62;</code>
+           */
+          public boolean hasMonsterHunterRewards() {
+            return ((bitField1_ & 0x01000000) == 0x01000000);
+          }
+          /**
+           * <code>optional .CMsgMonsterHunterMatchRewards.Player monster_hunter_rewards = 62;</code>
+           */
+          public skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonMonsterHunter.CMsgMonsterHunterMatchRewards.Player getMonsterHunterRewards() {
+            if (monsterHunterRewardsBuilder_ == null) {
+              return monsterHunterRewards_;
+            } else {
+              return monsterHunterRewardsBuilder_.getMessage();
+            }
+          }
+          /**
+           * <code>optional .CMsgMonsterHunterMatchRewards.Player monster_hunter_rewards = 62;</code>
+           */
+          public Builder setMonsterHunterRewards(skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonMonsterHunter.CMsgMonsterHunterMatchRewards.Player value) {
+            if (monsterHunterRewardsBuilder_ == null) {
+              if (value == null) {
+                throw new NullPointerException();
+              }
+              monsterHunterRewards_ = value;
+              onChanged();
+            } else {
+              monsterHunterRewardsBuilder_.setMessage(value);
+            }
+            bitField1_ |= 0x01000000;
+            return this;
+          }
+          /**
+           * <code>optional .CMsgMonsterHunterMatchRewards.Player monster_hunter_rewards = 62;</code>
+           */
+          public Builder setMonsterHunterRewards(
+              skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonMonsterHunter.CMsgMonsterHunterMatchRewards.Player.Builder builderForValue) {
+            if (monsterHunterRewardsBuilder_ == null) {
+              monsterHunterRewards_ = builderForValue.build();
+              onChanged();
+            } else {
+              monsterHunterRewardsBuilder_.setMessage(builderForValue.build());
+            }
+            bitField1_ |= 0x01000000;
+            return this;
+          }
+          /**
+           * <code>optional .CMsgMonsterHunterMatchRewards.Player monster_hunter_rewards = 62;</code>
+           */
+          public Builder mergeMonsterHunterRewards(skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonMonsterHunter.CMsgMonsterHunterMatchRewards.Player value) {
+            if (monsterHunterRewardsBuilder_ == null) {
+              if (((bitField1_ & 0x01000000) == 0x01000000) &&
+                  monsterHunterRewards_ != skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonMonsterHunter.CMsgMonsterHunterMatchRewards.Player.getDefaultInstance()) {
+                monsterHunterRewards_ =
+                  skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonMonsterHunter.CMsgMonsterHunterMatchRewards.Player.newBuilder(monsterHunterRewards_).mergeFrom(value).buildPartial();
+              } else {
+                monsterHunterRewards_ = value;
+              }
+              onChanged();
+            } else {
+              monsterHunterRewardsBuilder_.mergeFrom(value);
+            }
+            bitField1_ |= 0x01000000;
+            return this;
+          }
+          /**
+           * <code>optional .CMsgMonsterHunterMatchRewards.Player monster_hunter_rewards = 62;</code>
+           */
+          public Builder clearMonsterHunterRewards() {
+            if (monsterHunterRewardsBuilder_ == null) {
+              monsterHunterRewards_ = skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonMonsterHunter.CMsgMonsterHunterMatchRewards.Player.getDefaultInstance();
+              onChanged();
+            } else {
+              monsterHunterRewardsBuilder_.clear();
+            }
+            bitField1_ = (bitField1_ & ~0x01000000);
+            return this;
+          }
+          /**
+           * <code>optional .CMsgMonsterHunterMatchRewards.Player monster_hunter_rewards = 62;</code>
+           */
+          public skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonMonsterHunter.CMsgMonsterHunterMatchRewards.Player.Builder getMonsterHunterRewardsBuilder() {
+            bitField1_ |= 0x01000000;
+            onChanged();
+            return getMonsterHunterRewardsFieldBuilder().getBuilder();
+          }
+          /**
+           * <code>optional .CMsgMonsterHunterMatchRewards.Player monster_hunter_rewards = 62;</code>
+           */
+          public skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonMonsterHunter.CMsgMonsterHunterMatchRewards.PlayerOrBuilder getMonsterHunterRewardsOrBuilder() {
+            if (monsterHunterRewardsBuilder_ != null) {
+              return monsterHunterRewardsBuilder_.getMessageOrBuilder();
+            } else {
+              return monsterHunterRewards_;
+            }
+          }
+          /**
+           * <code>optional .CMsgMonsterHunterMatchRewards.Player monster_hunter_rewards = 62;</code>
+           */
+          private skadistats.clarity.protobuf.SingleFieldBuilder<
+              skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonMonsterHunter.CMsgMonsterHunterMatchRewards.Player, skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonMonsterHunter.CMsgMonsterHunterMatchRewards.Player.Builder, skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonMonsterHunter.CMsgMonsterHunterMatchRewards.PlayerOrBuilder> 
+              getMonsterHunterRewardsFieldBuilder() {
+            if (monsterHunterRewardsBuilder_ == null) {
+              monsterHunterRewardsBuilder_ = new skadistats.clarity.protobuf.SingleFieldBuilder<
+                  skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonMonsterHunter.CMsgMonsterHunterMatchRewards.Player, skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonMonsterHunter.CMsgMonsterHunterMatchRewards.Player.Builder, skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonMonsterHunter.CMsgMonsterHunterMatchRewards.PlayerOrBuilder>(
+                      getMonsterHunterRewards(),
+                      getParentForChildren(),
+                      isClean());
+              monsterHunterRewards_ = null;
+            }
+            return monsterHunterRewardsBuilder_;
+          }
+
+          private int wisdomShrinesTaken_ ;
+          /**
+           * <code>optional uint32 wisdom_shrines_taken = 63;</code>
+           */
+          public boolean hasWisdomShrinesTaken() {
+            return ((bitField1_ & 0x02000000) == 0x02000000);
+          }
+          /**
+           * <code>optional uint32 wisdom_shrines_taken = 63;</code>
+           */
+          public int getWisdomShrinesTaken() {
+            return wisdomShrinesTaken_;
+          }
+          /**
+           * <code>optional uint32 wisdom_shrines_taken = 63;</code>
+           */
+          public Builder setWisdomShrinesTaken(int value) {
+            bitField1_ |= 0x02000000;
+            wisdomShrinesTaken_ = value;
+            onChanged();
+            return this;
+          }
+          /**
+           * <code>optional uint32 wisdom_shrines_taken = 63;</code>
+           */
+          public Builder clearWisdomShrinesTaken() {
+            bitField1_ = (bitField1_ & ~0x02000000);
+            wisdomShrinesTaken_ = 0;
+            onChanged();
+            return this;
+          }
+
+          private java.util.List<skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem> neutralItems_ =
+            java.util.Collections.emptyList();
+          private void ensureNeutralItemsIsMutable() {
+            if (!((bitField1_ & 0x04000000) == 0x04000000)) {
+              neutralItems_ = new java.util.ArrayList<skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem>(neutralItems_);
+              bitField1_ |= 0x04000000;
+             }
+          }
+
+          private skadistats.clarity.protobuf.RepeatedFieldBuilder<
+              skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem, skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem.Builder, skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItemOrBuilder> neutralItemsBuilder_;
+
+          /**
+           * <code>repeated .CDOTAMatchMetadata.Team.Player.NeutralItem neutral_items = 64;</code>
+           */
+          public java.util.List<skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem> getNeutralItemsList() {
+            if (neutralItemsBuilder_ == null) {
+              return java.util.Collections.unmodifiableList(neutralItems_);
+            } else {
+              return neutralItemsBuilder_.getMessageList();
+            }
+          }
+          /**
+           * <code>repeated .CDOTAMatchMetadata.Team.Player.NeutralItem neutral_items = 64;</code>
+           */
+          public int getNeutralItemsCount() {
+            if (neutralItemsBuilder_ == null) {
+              return neutralItems_.size();
+            } else {
+              return neutralItemsBuilder_.getCount();
+            }
+          }
+          /**
+           * <code>repeated .CDOTAMatchMetadata.Team.Player.NeutralItem neutral_items = 64;</code>
+           */
+          public skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem getNeutralItems(int index) {
+            if (neutralItemsBuilder_ == null) {
+              return neutralItems_.get(index);
+            } else {
+              return neutralItemsBuilder_.getMessage(index);
+            }
+          }
+          /**
+           * <code>repeated .CDOTAMatchMetadata.Team.Player.NeutralItem neutral_items = 64;</code>
+           */
+          public Builder setNeutralItems(
+              int index, skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem value) {
+            if (neutralItemsBuilder_ == null) {
+              if (value == null) {
+                throw new NullPointerException();
+              }
+              ensureNeutralItemsIsMutable();
+              neutralItems_.set(index, value);
+              onChanged();
+            } else {
+              neutralItemsBuilder_.setMessage(index, value);
+            }
+            return this;
+          }
+          /**
+           * <code>repeated .CDOTAMatchMetadata.Team.Player.NeutralItem neutral_items = 64;</code>
+           */
+          public Builder setNeutralItems(
+              int index, skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem.Builder builderForValue) {
+            if (neutralItemsBuilder_ == null) {
+              ensureNeutralItemsIsMutable();
+              neutralItems_.set(index, builderForValue.build());
+              onChanged();
+            } else {
+              neutralItemsBuilder_.setMessage(index, builderForValue.build());
+            }
+            return this;
+          }
+          /**
+           * <code>repeated .CDOTAMatchMetadata.Team.Player.NeutralItem neutral_items = 64;</code>
+           */
+          public Builder addNeutralItems(skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem value) {
+            if (neutralItemsBuilder_ == null) {
+              if (value == null) {
+                throw new NullPointerException();
+              }
+              ensureNeutralItemsIsMutable();
+              neutralItems_.add(value);
+              onChanged();
+            } else {
+              neutralItemsBuilder_.addMessage(value);
+            }
+            return this;
+          }
+          /**
+           * <code>repeated .CDOTAMatchMetadata.Team.Player.NeutralItem neutral_items = 64;</code>
+           */
+          public Builder addNeutralItems(
+              int index, skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem value) {
+            if (neutralItemsBuilder_ == null) {
+              if (value == null) {
+                throw new NullPointerException();
+              }
+              ensureNeutralItemsIsMutable();
+              neutralItems_.add(index, value);
+              onChanged();
+            } else {
+              neutralItemsBuilder_.addMessage(index, value);
+            }
+            return this;
+          }
+          /**
+           * <code>repeated .CDOTAMatchMetadata.Team.Player.NeutralItem neutral_items = 64;</code>
+           */
+          public Builder addNeutralItems(
+              skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem.Builder builderForValue) {
+            if (neutralItemsBuilder_ == null) {
+              ensureNeutralItemsIsMutable();
+              neutralItems_.add(builderForValue.build());
+              onChanged();
+            } else {
+              neutralItemsBuilder_.addMessage(builderForValue.build());
+            }
+            return this;
+          }
+          /**
+           * <code>repeated .CDOTAMatchMetadata.Team.Player.NeutralItem neutral_items = 64;</code>
+           */
+          public Builder addNeutralItems(
+              int index, skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem.Builder builderForValue) {
+            if (neutralItemsBuilder_ == null) {
+              ensureNeutralItemsIsMutable();
+              neutralItems_.add(index, builderForValue.build());
+              onChanged();
+            } else {
+              neutralItemsBuilder_.addMessage(index, builderForValue.build());
+            }
+            return this;
+          }
+          /**
+           * <code>repeated .CDOTAMatchMetadata.Team.Player.NeutralItem neutral_items = 64;</code>
+           */
+          public Builder addAllNeutralItems(
+              java.lang.Iterable<? extends skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem> values) {
+            if (neutralItemsBuilder_ == null) {
+              ensureNeutralItemsIsMutable();
+              skadistats.clarity.protobuf.AbstractMessageLite.Builder.addAll(
+                  values, neutralItems_);
+              onChanged();
+            } else {
+              neutralItemsBuilder_.addAllMessages(values);
+            }
+            return this;
+          }
+          /**
+           * <code>repeated .CDOTAMatchMetadata.Team.Player.NeutralItem neutral_items = 64;</code>
+           */
+          public Builder clearNeutralItems() {
+            if (neutralItemsBuilder_ == null) {
+              neutralItems_ = java.util.Collections.emptyList();
+              bitField1_ = (bitField1_ & ~0x04000000);
+              onChanged();
+            } else {
+              neutralItemsBuilder_.clear();
+            }
+            return this;
+          }
+          /**
+           * <code>repeated .CDOTAMatchMetadata.Team.Player.NeutralItem neutral_items = 64;</code>
+           */
+          public Builder removeNeutralItems(int index) {
+            if (neutralItemsBuilder_ == null) {
+              ensureNeutralItemsIsMutable();
+              neutralItems_.remove(index);
+              onChanged();
+            } else {
+              neutralItemsBuilder_.remove(index);
+            }
+            return this;
+          }
+          /**
+           * <code>repeated .CDOTAMatchMetadata.Team.Player.NeutralItem neutral_items = 64;</code>
+           */
+          public skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem.Builder getNeutralItemsBuilder(
+              int index) {
+            return getNeutralItemsFieldBuilder().getBuilder(index);
+          }
+          /**
+           * <code>repeated .CDOTAMatchMetadata.Team.Player.NeutralItem neutral_items = 64;</code>
+           */
+          public skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItemOrBuilder getNeutralItemsOrBuilder(
+              int index) {
+            if (neutralItemsBuilder_ == null) {
+              return neutralItems_.get(index);  } else {
+              return neutralItemsBuilder_.getMessageOrBuilder(index);
+            }
+          }
+          /**
+           * <code>repeated .CDOTAMatchMetadata.Team.Player.NeutralItem neutral_items = 64;</code>
+           */
+          public java.util.List<? extends skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItemOrBuilder> 
+               getNeutralItemsOrBuilderList() {
+            if (neutralItemsBuilder_ != null) {
+              return neutralItemsBuilder_.getMessageOrBuilderList();
+            } else {
+              return java.util.Collections.unmodifiableList(neutralItems_);
+            }
+          }
+          /**
+           * <code>repeated .CDOTAMatchMetadata.Team.Player.NeutralItem neutral_items = 64;</code>
+           */
+          public skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem.Builder addNeutralItemsBuilder() {
+            return getNeutralItemsFieldBuilder().addBuilder(
+                skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem.getDefaultInstance());
+          }
+          /**
+           * <code>repeated .CDOTAMatchMetadata.Team.Player.NeutralItem neutral_items = 64;</code>
+           */
+          public skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem.Builder addNeutralItemsBuilder(
+              int index) {
+            return getNeutralItemsFieldBuilder().addBuilder(
+                index, skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem.getDefaultInstance());
+          }
+          /**
+           * <code>repeated .CDOTAMatchMetadata.Team.Player.NeutralItem neutral_items = 64;</code>
+           */
+          public java.util.List<skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem.Builder> 
+               getNeutralItemsBuilderList() {
+            return getNeutralItemsFieldBuilder().getBuilderList();
+          }
+          private skadistats.clarity.protobuf.RepeatedFieldBuilder<
+              skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem, skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem.Builder, skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItemOrBuilder> 
+              getNeutralItemsFieldBuilder() {
+            if (neutralItemsBuilder_ == null) {
+              neutralItemsBuilder_ = new skadistats.clarity.protobuf.RepeatedFieldBuilder<
+                  skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem, skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItem.Builder, skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.Player.NeutralItemOrBuilder>(
+                      neutralItems_,
+                      ((bitField1_ & 0x04000000) == 0x04000000),
+                      getParentForChildren(),
+                      isClean());
+              neutralItems_ = null;
+            }
+            return neutralItemsBuilder_;
+          }
+
+          private skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommon.CMsgDarkCarnivalRewards.Player darkCarnivalRewards_ = skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommon.CMsgDarkCarnivalRewards.Player.getDefaultInstance();
+          private skadistats.clarity.protobuf.SingleFieldBuilder<
+              skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommon.CMsgDarkCarnivalRewards.Player, skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommon.CMsgDarkCarnivalRewards.Player.Builder, skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommon.CMsgDarkCarnivalRewards.PlayerOrBuilder> darkCarnivalRewardsBuilder_;
+          /**
+           * <code>optional .CMsgDarkCarnivalRewards.Player dark_carnival_rewards = 65;</code>
+           */
+          public boolean hasDarkCarnivalRewards() {
+            return ((bitField1_ & 0x08000000) == 0x08000000);
+          }
+          /**
+           * <code>optional .CMsgDarkCarnivalRewards.Player dark_carnival_rewards = 65;</code>
+           */
+          public skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommon.CMsgDarkCarnivalRewards.Player getDarkCarnivalRewards() {
+            if (darkCarnivalRewardsBuilder_ == null) {
+              return darkCarnivalRewards_;
+            } else {
+              return darkCarnivalRewardsBuilder_.getMessage();
+            }
+          }
+          /**
+           * <code>optional .CMsgDarkCarnivalRewards.Player dark_carnival_rewards = 65;</code>
+           */
+          public Builder setDarkCarnivalRewards(skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommon.CMsgDarkCarnivalRewards.Player value) {
+            if (darkCarnivalRewardsBuilder_ == null) {
+              if (value == null) {
+                throw new NullPointerException();
+              }
+              darkCarnivalRewards_ = value;
+              onChanged();
+            } else {
+              darkCarnivalRewardsBuilder_.setMessage(value);
+            }
+            bitField1_ |= 0x08000000;
+            return this;
+          }
+          /**
+           * <code>optional .CMsgDarkCarnivalRewards.Player dark_carnival_rewards = 65;</code>
+           */
+          public Builder setDarkCarnivalRewards(
+              skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommon.CMsgDarkCarnivalRewards.Player.Builder builderForValue) {
+            if (darkCarnivalRewardsBuilder_ == null) {
+              darkCarnivalRewards_ = builderForValue.build();
+              onChanged();
+            } else {
+              darkCarnivalRewardsBuilder_.setMessage(builderForValue.build());
+            }
+            bitField1_ |= 0x08000000;
+            return this;
+          }
+          /**
+           * <code>optional .CMsgDarkCarnivalRewards.Player dark_carnival_rewards = 65;</code>
+           */
+          public Builder mergeDarkCarnivalRewards(skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommon.CMsgDarkCarnivalRewards.Player value) {
+            if (darkCarnivalRewardsBuilder_ == null) {
+              if (((bitField1_ & 0x08000000) == 0x08000000) &&
+                  darkCarnivalRewards_ != skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommon.CMsgDarkCarnivalRewards.Player.getDefaultInstance()) {
+                darkCarnivalRewards_ =
+                  skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommon.CMsgDarkCarnivalRewards.Player.newBuilder(darkCarnivalRewards_).mergeFrom(value).buildPartial();
+              } else {
+                darkCarnivalRewards_ = value;
+              }
+              onChanged();
+            } else {
+              darkCarnivalRewardsBuilder_.mergeFrom(value);
+            }
+            bitField1_ |= 0x08000000;
+            return this;
+          }
+          /**
+           * <code>optional .CMsgDarkCarnivalRewards.Player dark_carnival_rewards = 65;</code>
+           */
+          public Builder clearDarkCarnivalRewards() {
+            if (darkCarnivalRewardsBuilder_ == null) {
+              darkCarnivalRewards_ = skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommon.CMsgDarkCarnivalRewards.Player.getDefaultInstance();
+              onChanged();
+            } else {
+              darkCarnivalRewardsBuilder_.clear();
+            }
+            bitField1_ = (bitField1_ & ~0x08000000);
+            return this;
+          }
+          /**
+           * <code>optional .CMsgDarkCarnivalRewards.Player dark_carnival_rewards = 65;</code>
+           */
+          public skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommon.CMsgDarkCarnivalRewards.Player.Builder getDarkCarnivalRewardsBuilder() {
+            bitField1_ |= 0x08000000;
+            onChanged();
+            return getDarkCarnivalRewardsFieldBuilder().getBuilder();
+          }
+          /**
+           * <code>optional .CMsgDarkCarnivalRewards.Player dark_carnival_rewards = 65;</code>
+           */
+          public skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommon.CMsgDarkCarnivalRewards.PlayerOrBuilder getDarkCarnivalRewardsOrBuilder() {
+            if (darkCarnivalRewardsBuilder_ != null) {
+              return darkCarnivalRewardsBuilder_.getMessageOrBuilder();
+            } else {
+              return darkCarnivalRewards_;
+            }
+          }
+          /**
+           * <code>optional .CMsgDarkCarnivalRewards.Player dark_carnival_rewards = 65;</code>
+           */
+          private skadistats.clarity.protobuf.SingleFieldBuilder<
+              skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommon.CMsgDarkCarnivalRewards.Player, skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommon.CMsgDarkCarnivalRewards.Player.Builder, skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommon.CMsgDarkCarnivalRewards.PlayerOrBuilder> 
+              getDarkCarnivalRewardsFieldBuilder() {
+            if (darkCarnivalRewardsBuilder_ == null) {
+              darkCarnivalRewardsBuilder_ = new skadistats.clarity.protobuf.SingleFieldBuilder<
+                  skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommon.CMsgDarkCarnivalRewards.Player, skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommon.CMsgDarkCarnivalRewards.Player.Builder, skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommon.CMsgDarkCarnivalRewards.PlayerOrBuilder>(
+                      getDarkCarnivalRewards(),
+                      getParentForChildren(),
+                      isClean());
+              darkCarnivalRewards_ = null;
+            }
+            return darkCarnivalRewardsBuilder_;
+          }
+
           // @@protoc_insertion_point(builder_scope:CDOTAMatchMetadata.Team.Player)
         }
 
@@ -23822,6 +26880,41 @@ public final class DOTAS2MatchMetadata {
         return teamTrackedStats_.get(index);
       }
 
+      public static final int KILLS_FIELD_NUMBER = 12;
+      private java.util.List<skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo> kills_;
+      /**
+       * <code>repeated .CDOTAMatchMetadata.Team.KillInfo kills = 12;</code>
+       */
+      public java.util.List<skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo> getKillsList() {
+        return kills_;
+      }
+      /**
+       * <code>repeated .CDOTAMatchMetadata.Team.KillInfo kills = 12;</code>
+       */
+      public java.util.List<? extends skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfoOrBuilder> 
+          getKillsOrBuilderList() {
+        return kills_;
+      }
+      /**
+       * <code>repeated .CDOTAMatchMetadata.Team.KillInfo kills = 12;</code>
+       */
+      public int getKillsCount() {
+        return kills_.size();
+      }
+      /**
+       * <code>repeated .CDOTAMatchMetadata.Team.KillInfo kills = 12;</code>
+       */
+      public skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo getKills(int index) {
+        return kills_.get(index);
+      }
+      /**
+       * <code>repeated .CDOTAMatchMetadata.Team.KillInfo kills = 12;</code>
+       */
+      public skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfoOrBuilder getKillsOrBuilder(
+          int index) {
+        return kills_.get(index);
+      }
+
       private void initFields() {
         dotaTeam_ = 0;
         players_ = java.util.Collections.emptyList();
@@ -23832,6 +26925,7 @@ public final class DOTAS2MatchMetadata {
         cmCaptainPlayerId_ = -1;
         cmPenalty_ = 0;
         teamTrackedStats_ = java.util.Collections.emptyList();
+        kills_ = java.util.Collections.emptyList();
       }
       private byte memoizedIsInitialized = -1;
       public final boolean isInitialized() {
@@ -23872,6 +26966,9 @@ public final class DOTAS2MatchMetadata {
         }
         for (int i = 0; i < teamTrackedStats_.size(); i++) {
           output.writeMessage(11, teamTrackedStats_.get(i));
+        }
+        for (int i = 0; i < kills_.size(); i++) {
+          output.writeMessage(12, kills_.get(i));
         }
         getUnknownFields().writeTo(output);
       }
@@ -23923,6 +27020,10 @@ public final class DOTAS2MatchMetadata {
         for (int i = 0; i < teamTrackedStats_.size(); i++) {
           size += skadistats.clarity.protobuf.CodedOutputStream
             .computeMessageSize(11, teamTrackedStats_.get(i));
+        }
+        for (int i = 0; i < kills_.size(); i++) {
+          size += skadistats.clarity.protobuf.CodedOutputStream
+            .computeMessageSize(12, kills_.get(i));
         }
         size += getUnknownFields().getSerializedSize();
         memoizedSerializedSize = size;
@@ -24035,6 +27136,7 @@ public final class DOTAS2MatchMetadata {
           if (skadistats.clarity.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
             getPlayersFieldBuilder();
             getTeamTrackedStatsFieldBuilder();
+            getKillsFieldBuilder();
           }
         }
         private static Builder create() {
@@ -24068,6 +27170,12 @@ public final class DOTAS2MatchMetadata {
             bitField0_ = (bitField0_ & ~0x00000100);
           } else {
             teamTrackedStatsBuilder_.clear();
+          }
+          if (killsBuilder_ == null) {
+            kills_ = java.util.Collections.emptyList();
+            bitField0_ = (bitField0_ & ~0x00000200);
+          } else {
+            killsBuilder_.clear();
           }
           return this;
         }
@@ -24145,6 +27253,15 @@ public final class DOTAS2MatchMetadata {
             result.teamTrackedStats_ = teamTrackedStats_;
           } else {
             result.teamTrackedStats_ = teamTrackedStatsBuilder_.build();
+          }
+          if (killsBuilder_ == null) {
+            if (((bitField0_ & 0x00000200) == 0x00000200)) {
+              kills_ = java.util.Collections.unmodifiableList(kills_);
+              bitField0_ = (bitField0_ & ~0x00000200);
+            }
+            result.kills_ = kills_;
+          } else {
+            result.kills_ = killsBuilder_.build();
           }
           result.bitField0_ = to_bitField0_;
           onBuilt();
@@ -24253,6 +27370,32 @@ public final class DOTAS2MatchMetadata {
                      getTeamTrackedStatsFieldBuilder() : null;
               } else {
                 teamTrackedStatsBuilder_.addAllMessages(other.teamTrackedStats_);
+              }
+            }
+          }
+          if (killsBuilder_ == null) {
+            if (!other.kills_.isEmpty()) {
+              if (kills_.isEmpty()) {
+                kills_ = other.kills_;
+                bitField0_ = (bitField0_ & ~0x00000200);
+              } else {
+                ensureKillsIsMutable();
+                kills_.addAll(other.kills_);
+              }
+              onChanged();
+            }
+          } else {
+            if (!other.kills_.isEmpty()) {
+              if (killsBuilder_.isEmpty()) {
+                killsBuilder_.dispose();
+                killsBuilder_ = null;
+                kills_ = other.kills_;
+                bitField0_ = (bitField0_ & ~0x00000200);
+                killsBuilder_ = 
+                  skadistats.clarity.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                     getKillsFieldBuilder() : null;
+              } else {
+                killsBuilder_.addAllMessages(other.kills_);
               }
             }
           }
@@ -25087,6 +28230,246 @@ public final class DOTAS2MatchMetadata {
             teamTrackedStats_ = null;
           }
           return teamTrackedStatsBuilder_;
+        }
+
+        private java.util.List<skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo> kills_ =
+          java.util.Collections.emptyList();
+        private void ensureKillsIsMutable() {
+          if (!((bitField0_ & 0x00000200) == 0x00000200)) {
+            kills_ = new java.util.ArrayList<skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo>(kills_);
+            bitField0_ |= 0x00000200;
+           }
+        }
+
+        private skadistats.clarity.protobuf.RepeatedFieldBuilder<
+            skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo, skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo.Builder, skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfoOrBuilder> killsBuilder_;
+
+        /**
+         * <code>repeated .CDOTAMatchMetadata.Team.KillInfo kills = 12;</code>
+         */
+        public java.util.List<skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo> getKillsList() {
+          if (killsBuilder_ == null) {
+            return java.util.Collections.unmodifiableList(kills_);
+          } else {
+            return killsBuilder_.getMessageList();
+          }
+        }
+        /**
+         * <code>repeated .CDOTAMatchMetadata.Team.KillInfo kills = 12;</code>
+         */
+        public int getKillsCount() {
+          if (killsBuilder_ == null) {
+            return kills_.size();
+          } else {
+            return killsBuilder_.getCount();
+          }
+        }
+        /**
+         * <code>repeated .CDOTAMatchMetadata.Team.KillInfo kills = 12;</code>
+         */
+        public skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo getKills(int index) {
+          if (killsBuilder_ == null) {
+            return kills_.get(index);
+          } else {
+            return killsBuilder_.getMessage(index);
+          }
+        }
+        /**
+         * <code>repeated .CDOTAMatchMetadata.Team.KillInfo kills = 12;</code>
+         */
+        public Builder setKills(
+            int index, skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo value) {
+          if (killsBuilder_ == null) {
+            if (value == null) {
+              throw new NullPointerException();
+            }
+            ensureKillsIsMutable();
+            kills_.set(index, value);
+            onChanged();
+          } else {
+            killsBuilder_.setMessage(index, value);
+          }
+          return this;
+        }
+        /**
+         * <code>repeated .CDOTAMatchMetadata.Team.KillInfo kills = 12;</code>
+         */
+        public Builder setKills(
+            int index, skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo.Builder builderForValue) {
+          if (killsBuilder_ == null) {
+            ensureKillsIsMutable();
+            kills_.set(index, builderForValue.build());
+            onChanged();
+          } else {
+            killsBuilder_.setMessage(index, builderForValue.build());
+          }
+          return this;
+        }
+        /**
+         * <code>repeated .CDOTAMatchMetadata.Team.KillInfo kills = 12;</code>
+         */
+        public Builder addKills(skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo value) {
+          if (killsBuilder_ == null) {
+            if (value == null) {
+              throw new NullPointerException();
+            }
+            ensureKillsIsMutable();
+            kills_.add(value);
+            onChanged();
+          } else {
+            killsBuilder_.addMessage(value);
+          }
+          return this;
+        }
+        /**
+         * <code>repeated .CDOTAMatchMetadata.Team.KillInfo kills = 12;</code>
+         */
+        public Builder addKills(
+            int index, skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo value) {
+          if (killsBuilder_ == null) {
+            if (value == null) {
+              throw new NullPointerException();
+            }
+            ensureKillsIsMutable();
+            kills_.add(index, value);
+            onChanged();
+          } else {
+            killsBuilder_.addMessage(index, value);
+          }
+          return this;
+        }
+        /**
+         * <code>repeated .CDOTAMatchMetadata.Team.KillInfo kills = 12;</code>
+         */
+        public Builder addKills(
+            skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo.Builder builderForValue) {
+          if (killsBuilder_ == null) {
+            ensureKillsIsMutable();
+            kills_.add(builderForValue.build());
+            onChanged();
+          } else {
+            killsBuilder_.addMessage(builderForValue.build());
+          }
+          return this;
+        }
+        /**
+         * <code>repeated .CDOTAMatchMetadata.Team.KillInfo kills = 12;</code>
+         */
+        public Builder addKills(
+            int index, skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo.Builder builderForValue) {
+          if (killsBuilder_ == null) {
+            ensureKillsIsMutable();
+            kills_.add(index, builderForValue.build());
+            onChanged();
+          } else {
+            killsBuilder_.addMessage(index, builderForValue.build());
+          }
+          return this;
+        }
+        /**
+         * <code>repeated .CDOTAMatchMetadata.Team.KillInfo kills = 12;</code>
+         */
+        public Builder addAllKills(
+            java.lang.Iterable<? extends skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo> values) {
+          if (killsBuilder_ == null) {
+            ensureKillsIsMutable();
+            skadistats.clarity.protobuf.AbstractMessageLite.Builder.addAll(
+                values, kills_);
+            onChanged();
+          } else {
+            killsBuilder_.addAllMessages(values);
+          }
+          return this;
+        }
+        /**
+         * <code>repeated .CDOTAMatchMetadata.Team.KillInfo kills = 12;</code>
+         */
+        public Builder clearKills() {
+          if (killsBuilder_ == null) {
+            kills_ = java.util.Collections.emptyList();
+            bitField0_ = (bitField0_ & ~0x00000200);
+            onChanged();
+          } else {
+            killsBuilder_.clear();
+          }
+          return this;
+        }
+        /**
+         * <code>repeated .CDOTAMatchMetadata.Team.KillInfo kills = 12;</code>
+         */
+        public Builder removeKills(int index) {
+          if (killsBuilder_ == null) {
+            ensureKillsIsMutable();
+            kills_.remove(index);
+            onChanged();
+          } else {
+            killsBuilder_.remove(index);
+          }
+          return this;
+        }
+        /**
+         * <code>repeated .CDOTAMatchMetadata.Team.KillInfo kills = 12;</code>
+         */
+        public skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo.Builder getKillsBuilder(
+            int index) {
+          return getKillsFieldBuilder().getBuilder(index);
+        }
+        /**
+         * <code>repeated .CDOTAMatchMetadata.Team.KillInfo kills = 12;</code>
+         */
+        public skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfoOrBuilder getKillsOrBuilder(
+            int index) {
+          if (killsBuilder_ == null) {
+            return kills_.get(index);  } else {
+            return killsBuilder_.getMessageOrBuilder(index);
+          }
+        }
+        /**
+         * <code>repeated .CDOTAMatchMetadata.Team.KillInfo kills = 12;</code>
+         */
+        public java.util.List<? extends skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfoOrBuilder> 
+             getKillsOrBuilderList() {
+          if (killsBuilder_ != null) {
+            return killsBuilder_.getMessageOrBuilderList();
+          } else {
+            return java.util.Collections.unmodifiableList(kills_);
+          }
+        }
+        /**
+         * <code>repeated .CDOTAMatchMetadata.Team.KillInfo kills = 12;</code>
+         */
+        public skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo.Builder addKillsBuilder() {
+          return getKillsFieldBuilder().addBuilder(
+              skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo.getDefaultInstance());
+        }
+        /**
+         * <code>repeated .CDOTAMatchMetadata.Team.KillInfo kills = 12;</code>
+         */
+        public skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo.Builder addKillsBuilder(
+            int index) {
+          return getKillsFieldBuilder().addBuilder(
+              index, skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo.getDefaultInstance());
+        }
+        /**
+         * <code>repeated .CDOTAMatchMetadata.Team.KillInfo kills = 12;</code>
+         */
+        public java.util.List<skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo.Builder> 
+             getKillsBuilderList() {
+          return getKillsFieldBuilder().getBuilderList();
+        }
+        private skadistats.clarity.protobuf.RepeatedFieldBuilder<
+            skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo, skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo.Builder, skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfoOrBuilder> 
+            getKillsFieldBuilder() {
+          if (killsBuilder_ == null) {
+            killsBuilder_ = new skadistats.clarity.protobuf.RepeatedFieldBuilder<
+                skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo, skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfo.Builder, skadistats.clarity.wire.dota.s2.proto.DOTAS2MatchMetadata.CDOTAMatchMetadata.Team.KillInfoOrBuilder>(
+                    kills_,
+                    ((bitField0_ & 0x00000200) == 0x00000200),
+                    getParentForChildren(),
+                    isClean());
+            kills_ = null;
+          }
+          return killsBuilder_;
         }
 
         // @@protoc_insertion_point(builder_scope:CDOTAMatchMetadata.Team)
@@ -35116,6 +38499,15 @@ public final class DOTAS2MatchMetadata {
              * <code>optional bool is_hidden = 3;</code>
              */
             boolean getIsHidden();
+
+            /**
+             * <code>optional int32 instance_count = 4;</code>
+             */
+            boolean hasInstanceCount();
+            /**
+             * <code>optional int32 instance_count = 4;</code>
+             */
+            int getInstanceCount();
           }
           /**
            * Protobuf type {@code CDOTAMatchPrivateMetadata.Team.Player.BuffRecord.ByHeroTarget}
@@ -35182,6 +38574,11 @@ public final class DOTAS2MatchMetadata {
                     case 24: {
                       bitField0_ |= 0x00000004;
                       isHidden_ = input.readBool();
+                      break;
+                    }
+                    case 32: {
+                      bitField0_ |= 0x00000008;
+                      instanceCount_ = input.readInt32();
                       break;
                     }
                   }
@@ -35269,10 +38666,26 @@ public final class DOTAS2MatchMetadata {
               return isHidden_;
             }
 
+            public static final int INSTANCE_COUNT_FIELD_NUMBER = 4;
+            private int instanceCount_;
+            /**
+             * <code>optional int32 instance_count = 4;</code>
+             */
+            public boolean hasInstanceCount() {
+              return ((bitField0_ & 0x00000008) == 0x00000008);
+            }
+            /**
+             * <code>optional int32 instance_count = 4;</code>
+             */
+            public int getInstanceCount() {
+              return instanceCount_;
+            }
+
             private void initFields() {
               heroId_ = 0;
               elapsedDuration_ = 0F;
               isHidden_ = false;
+              instanceCount_ = 0;
             }
             private byte memoizedIsInitialized = -1;
             public final boolean isInitialized() {
@@ -35296,6 +38709,9 @@ public final class DOTAS2MatchMetadata {
               if (((bitField0_ & 0x00000004) == 0x00000004)) {
                 output.writeBool(3, isHidden_);
               }
+              if (((bitField0_ & 0x00000008) == 0x00000008)) {
+                output.writeInt32(4, instanceCount_);
+              }
               getUnknownFields().writeTo(output);
             }
 
@@ -35316,6 +38732,10 @@ public final class DOTAS2MatchMetadata {
               if (((bitField0_ & 0x00000004) == 0x00000004)) {
                 size += skadistats.clarity.protobuf.CodedOutputStream
                   .computeBoolSize(3, isHidden_);
+              }
+              if (((bitField0_ & 0x00000008) == 0x00000008)) {
+                size += skadistats.clarity.protobuf.CodedOutputStream
+                  .computeInt32Size(4, instanceCount_);
               }
               size += getUnknownFields().getSerializedSize();
               memoizedSerializedSize = size;
@@ -35440,6 +38860,8 @@ public final class DOTAS2MatchMetadata {
                 bitField0_ = (bitField0_ & ~0x00000002);
                 isHidden_ = false;
                 bitField0_ = (bitField0_ & ~0x00000004);
+                instanceCount_ = 0;
+                bitField0_ = (bitField0_ & ~0x00000008);
                 return this;
               }
 
@@ -35480,6 +38902,10 @@ public final class DOTAS2MatchMetadata {
                   to_bitField0_ |= 0x00000004;
                 }
                 result.isHidden_ = isHidden_;
+                if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+                  to_bitField0_ |= 0x00000008;
+                }
+                result.instanceCount_ = instanceCount_;
                 result.bitField0_ = to_bitField0_;
                 onBuilt();
                 return result;
@@ -35504,6 +38930,9 @@ public final class DOTAS2MatchMetadata {
                 }
                 if (other.hasIsHidden()) {
                   setIsHidden(other.getIsHidden());
+                }
+                if (other.hasInstanceCount()) {
+                  setInstanceCount(other.getInstanceCount());
                 }
                 this.mergeUnknownFields(other.getUnknownFields());
                 return this;
@@ -35624,6 +39053,38 @@ public final class DOTAS2MatchMetadata {
               public Builder clearIsHidden() {
                 bitField0_ = (bitField0_ & ~0x00000004);
                 isHidden_ = false;
+                onChanged();
+                return this;
+              }
+
+              private int instanceCount_ ;
+              /**
+               * <code>optional int32 instance_count = 4;</code>
+               */
+              public boolean hasInstanceCount() {
+                return ((bitField0_ & 0x00000008) == 0x00000008);
+              }
+              /**
+               * <code>optional int32 instance_count = 4;</code>
+               */
+              public int getInstanceCount() {
+                return instanceCount_;
+              }
+              /**
+               * <code>optional int32 instance_count = 4;</code>
+               */
+              public Builder setInstanceCount(int value) {
+                bitField0_ |= 0x00000008;
+                instanceCount_ = value;
+                onChanged();
+                return this;
+              }
+              /**
+               * <code>optional int32 instance_count = 4;</code>
+               */
+              public Builder clearInstanceCount() {
+                bitField0_ = (bitField0_ & ~0x00000008);
+                instanceCount_ = 0;
                 onChanged();
                 return this;
               }
@@ -36464,6 +39925,24 @@ public final class DOTAS2MatchMetadata {
            * <code>optional uint32 other = 8;</code>
            */
           int getOther();
+
+          /**
+           * <code>optional uint32 summons = 9;</code>
+           */
+          boolean hasSummons();
+          /**
+           * <code>optional uint32 summons = 9;</code>
+           */
+          int getSummons();
+
+          /**
+           * <code>optional uint32 midas = 10;</code>
+           */
+          boolean hasMidas();
+          /**
+           * <code>optional uint32 midas = 10;</code>
+           */
+          int getMidas();
         }
         /**
          * Protobuf type {@code CDOTAMatchPrivateMetadata.Team.Player.GoldReceived}
@@ -36555,6 +40034,16 @@ public final class DOTAS2MatchMetadata {
                   case 64: {
                     bitField0_ |= 0x00000080;
                     other_ = input.readUInt32();
+                    break;
+                  }
+                  case 72: {
+                    bitField0_ |= 0x00000100;
+                    summons_ = input.readUInt32();
+                    break;
+                  }
+                  case 80: {
+                    bitField0_ |= 0x00000200;
+                    midas_ = input.readUInt32();
                     break;
                   }
                 }
@@ -36717,6 +40206,36 @@ public final class DOTAS2MatchMetadata {
             return other_;
           }
 
+          public static final int SUMMONS_FIELD_NUMBER = 9;
+          private int summons_;
+          /**
+           * <code>optional uint32 summons = 9;</code>
+           */
+          public boolean hasSummons() {
+            return ((bitField0_ & 0x00000100) == 0x00000100);
+          }
+          /**
+           * <code>optional uint32 summons = 9;</code>
+           */
+          public int getSummons() {
+            return summons_;
+          }
+
+          public static final int MIDAS_FIELD_NUMBER = 10;
+          private int midas_;
+          /**
+           * <code>optional uint32 midas = 10;</code>
+           */
+          public boolean hasMidas() {
+            return ((bitField0_ & 0x00000200) == 0x00000200);
+          }
+          /**
+           * <code>optional uint32 midas = 10;</code>
+           */
+          public int getMidas() {
+            return midas_;
+          }
+
           private void initFields() {
             creep_ = 0;
             heroes_ = 0;
@@ -36726,6 +40245,8 @@ public final class DOTAS2MatchMetadata {
             abilities_ = 0;
             wards_ = 0;
             other_ = 0;
+            summons_ = 0;
+            midas_ = 0;
           }
           private byte memoizedIsInitialized = -1;
           public final boolean isInitialized() {
@@ -36763,6 +40284,12 @@ public final class DOTAS2MatchMetadata {
             }
             if (((bitField0_ & 0x00000080) == 0x00000080)) {
               output.writeUInt32(8, other_);
+            }
+            if (((bitField0_ & 0x00000100) == 0x00000100)) {
+              output.writeUInt32(9, summons_);
+            }
+            if (((bitField0_ & 0x00000200) == 0x00000200)) {
+              output.writeUInt32(10, midas_);
             }
             getUnknownFields().writeTo(output);
           }
@@ -36804,6 +40331,14 @@ public final class DOTAS2MatchMetadata {
             if (((bitField0_ & 0x00000080) == 0x00000080)) {
               size += skadistats.clarity.protobuf.CodedOutputStream
                 .computeUInt32Size(8, other_);
+            }
+            if (((bitField0_ & 0x00000100) == 0x00000100)) {
+              size += skadistats.clarity.protobuf.CodedOutputStream
+                .computeUInt32Size(9, summons_);
+            }
+            if (((bitField0_ & 0x00000200) == 0x00000200)) {
+              size += skadistats.clarity.protobuf.CodedOutputStream
+                .computeUInt32Size(10, midas_);
             }
             size += getUnknownFields().getSerializedSize();
             memoizedSerializedSize = size;
@@ -36938,6 +40473,10 @@ public final class DOTAS2MatchMetadata {
               bitField0_ = (bitField0_ & ~0x00000040);
               other_ = 0;
               bitField0_ = (bitField0_ & ~0x00000080);
+              summons_ = 0;
+              bitField0_ = (bitField0_ & ~0x00000100);
+              midas_ = 0;
+              bitField0_ = (bitField0_ & ~0x00000200);
               return this;
             }
 
@@ -36998,6 +40537,14 @@ public final class DOTAS2MatchMetadata {
                 to_bitField0_ |= 0x00000080;
               }
               result.other_ = other_;
+              if (((from_bitField0_ & 0x00000100) == 0x00000100)) {
+                to_bitField0_ |= 0x00000100;
+              }
+              result.summons_ = summons_;
+              if (((from_bitField0_ & 0x00000200) == 0x00000200)) {
+                to_bitField0_ |= 0x00000200;
+              }
+              result.midas_ = midas_;
               result.bitField0_ = to_bitField0_;
               onBuilt();
               return result;
@@ -37037,6 +40584,12 @@ public final class DOTAS2MatchMetadata {
               }
               if (other.hasOther()) {
                 setOther(other.getOther());
+              }
+              if (other.hasSummons()) {
+                setSummons(other.getSummons());
+              }
+              if (other.hasMidas()) {
+                setMidas(other.getMidas());
               }
               this.mergeUnknownFields(other.getUnknownFields());
               return this;
@@ -37321,6 +40874,70 @@ public final class DOTAS2MatchMetadata {
               return this;
             }
 
+            private int summons_ ;
+            /**
+             * <code>optional uint32 summons = 9;</code>
+             */
+            public boolean hasSummons() {
+              return ((bitField0_ & 0x00000100) == 0x00000100);
+            }
+            /**
+             * <code>optional uint32 summons = 9;</code>
+             */
+            public int getSummons() {
+              return summons_;
+            }
+            /**
+             * <code>optional uint32 summons = 9;</code>
+             */
+            public Builder setSummons(int value) {
+              bitField0_ |= 0x00000100;
+              summons_ = value;
+              onChanged();
+              return this;
+            }
+            /**
+             * <code>optional uint32 summons = 9;</code>
+             */
+            public Builder clearSummons() {
+              bitField0_ = (bitField0_ & ~0x00000100);
+              summons_ = 0;
+              onChanged();
+              return this;
+            }
+
+            private int midas_ ;
+            /**
+             * <code>optional uint32 midas = 10;</code>
+             */
+            public boolean hasMidas() {
+              return ((bitField0_ & 0x00000200) == 0x00000200);
+            }
+            /**
+             * <code>optional uint32 midas = 10;</code>
+             */
+            public int getMidas() {
+              return midas_;
+            }
+            /**
+             * <code>optional uint32 midas = 10;</code>
+             */
+            public Builder setMidas(int value) {
+              bitField0_ |= 0x00000200;
+              midas_ = value;
+              onChanged();
+              return this;
+            }
+            /**
+             * <code>optional uint32 midas = 10;</code>
+             */
+            public Builder clearMidas() {
+              bitField0_ = (bitField0_ & ~0x00000200);
+              midas_ = 0;
+              onChanged();
+              return this;
+            }
+
             // @@protoc_insertion_point(builder_scope:CDOTAMatchPrivateMetadata.Team.Player.GoldReceived)
           }
 
@@ -37398,6 +41015,15 @@ public final class DOTAS2MatchMetadata {
            * <code>optional uint32 abilities = 7;</code>
            */
           int getAbilities();
+
+          /**
+           * <code>optional uint32 summons = 8;</code>
+           */
+          boolean hasSummons();
+          /**
+           * <code>optional uint32 summons = 8;</code>
+           */
+          int getSummons();
         }
         /**
          * Protobuf type {@code CDOTAMatchPrivateMetadata.Team.Player.XPReceived}
@@ -37484,6 +41110,11 @@ public final class DOTAS2MatchMetadata {
                   case 56: {
                     bitField0_ |= 0x00000040;
                     abilities_ = input.readUInt32();
+                    break;
+                  }
+                  case 64: {
+                    bitField0_ |= 0x00000080;
+                    summons_ = input.readUInt32();
                     break;
                   }
                 }
@@ -37631,6 +41262,21 @@ public final class DOTAS2MatchMetadata {
             return abilities_;
           }
 
+          public static final int SUMMONS_FIELD_NUMBER = 8;
+          private int summons_;
+          /**
+           * <code>optional uint32 summons = 8;</code>
+           */
+          public boolean hasSummons() {
+            return ((bitField0_ & 0x00000080) == 0x00000080);
+          }
+          /**
+           * <code>optional uint32 summons = 8;</code>
+           */
+          public int getSummons() {
+            return summons_;
+          }
+
           private void initFields() {
             creep_ = 0;
             heroes_ = 0;
@@ -37639,6 +41285,7 @@ public final class DOTAS2MatchMetadata {
             outpost_ = 0;
             other_ = 0;
             abilities_ = 0;
+            summons_ = 0;
           }
           private byte memoizedIsInitialized = -1;
           public final boolean isInitialized() {
@@ -37673,6 +41320,9 @@ public final class DOTAS2MatchMetadata {
             }
             if (((bitField0_ & 0x00000040) == 0x00000040)) {
               output.writeUInt32(7, abilities_);
+            }
+            if (((bitField0_ & 0x00000080) == 0x00000080)) {
+              output.writeUInt32(8, summons_);
             }
             getUnknownFields().writeTo(output);
           }
@@ -37710,6 +41360,10 @@ public final class DOTAS2MatchMetadata {
             if (((bitField0_ & 0x00000040) == 0x00000040)) {
               size += skadistats.clarity.protobuf.CodedOutputStream
                 .computeUInt32Size(7, abilities_);
+            }
+            if (((bitField0_ & 0x00000080) == 0x00000080)) {
+              size += skadistats.clarity.protobuf.CodedOutputStream
+                .computeUInt32Size(8, summons_);
             }
             size += getUnknownFields().getSerializedSize();
             memoizedSerializedSize = size;
@@ -37842,6 +41496,8 @@ public final class DOTAS2MatchMetadata {
               bitField0_ = (bitField0_ & ~0x00000020);
               abilities_ = 0;
               bitField0_ = (bitField0_ & ~0x00000040);
+              summons_ = 0;
+              bitField0_ = (bitField0_ & ~0x00000080);
               return this;
             }
 
@@ -37898,6 +41554,10 @@ public final class DOTAS2MatchMetadata {
                 to_bitField0_ |= 0x00000040;
               }
               result.abilities_ = abilities_;
+              if (((from_bitField0_ & 0x00000080) == 0x00000080)) {
+                to_bitField0_ |= 0x00000080;
+              }
+              result.summons_ = summons_;
               result.bitField0_ = to_bitField0_;
               onBuilt();
               return result;
@@ -37934,6 +41594,9 @@ public final class DOTAS2MatchMetadata {
               }
               if (other.hasAbilities()) {
                 setAbilities(other.getAbilities());
+              }
+              if (other.hasSummons()) {
+                setSummons(other.getSummons());
               }
               this.mergeUnknownFields(other.getUnknownFields());
               return this;
@@ -38182,6 +41845,38 @@ public final class DOTAS2MatchMetadata {
             public Builder clearAbilities() {
               bitField0_ = (bitField0_ & ~0x00000040);
               abilities_ = 0;
+              onChanged();
+              return this;
+            }
+
+            private int summons_ ;
+            /**
+             * <code>optional uint32 summons = 8;</code>
+             */
+            public boolean hasSummons() {
+              return ((bitField0_ & 0x00000080) == 0x00000080);
+            }
+            /**
+             * <code>optional uint32 summons = 8;</code>
+             */
+            public int getSummons() {
+              return summons_;
+            }
+            /**
+             * <code>optional uint32 summons = 8;</code>
+             */
+            public Builder setSummons(int value) {
+              bitField0_ |= 0x00000080;
+              summons_ = value;
+              onChanged();
+              return this;
+            }
+            /**
+             * <code>optional uint32 summons = 8;</code>
+             */
+            public Builder clearSummons() {
+              bitField0_ = (bitField0_ & ~0x00000080);
+              summons_ = 0;
               onChanged();
               return this;
             }
@@ -42419,6 +46114,15 @@ public final class DOTAS2MatchMetadata {
          * <code>optional uint32 type = 7;</code>
          */
         int getType();
+
+        /**
+         * <code>optional uint32 attacker_unit_index = 8;</code>
+         */
+        boolean hasAttackerUnitIndex();
+        /**
+         * <code>optional uint32 attacker_unit_index = 8;</code>
+         */
+        int getAttackerUnitIndex();
       }
       /**
        * Protobuf type {@code CDOTAMatchPrivateMetadata.ContributionsCombatSegment.DamageContributionRecord}
@@ -42505,6 +46209,11 @@ public final class DOTAS2MatchMetadata {
                 case 56: {
                   bitField0_ |= 0x00000040;
                   type_ = input.readUInt32();
+                  break;
+                }
+                case 64: {
+                  bitField0_ |= 0x00000080;
+                  attackerUnitIndex_ = input.readUInt32();
                   break;
                 }
               }
@@ -42652,6 +46361,21 @@ public final class DOTAS2MatchMetadata {
           return type_;
         }
 
+        public static final int ATTACKER_UNIT_INDEX_FIELD_NUMBER = 8;
+        private int attackerUnitIndex_;
+        /**
+         * <code>optional uint32 attacker_unit_index = 8;</code>
+         */
+        public boolean hasAttackerUnitIndex() {
+          return ((bitField0_ & 0x00000080) == 0x00000080);
+        }
+        /**
+         * <code>optional uint32 attacker_unit_index = 8;</code>
+         */
+        public int getAttackerUnitIndex() {
+          return attackerUnitIndex_;
+        }
+
         private void initFields() {
           attackerAbilityId_ = -1;
           attackerHeroId_ = 0;
@@ -42660,6 +46384,7 @@ public final class DOTAS2MatchMetadata {
           contributorHeroId_ = 0;
           value_ = 0;
           type_ = 0;
+          attackerUnitIndex_ = 0;
         }
         private byte memoizedIsInitialized = -1;
         public final boolean isInitialized() {
@@ -42694,6 +46419,9 @@ public final class DOTAS2MatchMetadata {
           }
           if (((bitField0_ & 0x00000040) == 0x00000040)) {
             output.writeUInt32(7, type_);
+          }
+          if (((bitField0_ & 0x00000080) == 0x00000080)) {
+            output.writeUInt32(8, attackerUnitIndex_);
           }
           getUnknownFields().writeTo(output);
         }
@@ -42731,6 +46459,10 @@ public final class DOTAS2MatchMetadata {
           if (((bitField0_ & 0x00000040) == 0x00000040)) {
             size += skadistats.clarity.protobuf.CodedOutputStream
               .computeUInt32Size(7, type_);
+          }
+          if (((bitField0_ & 0x00000080) == 0x00000080)) {
+            size += skadistats.clarity.protobuf.CodedOutputStream
+              .computeUInt32Size(8, attackerUnitIndex_);
           }
           size += getUnknownFields().getSerializedSize();
           memoizedSerializedSize = size;
@@ -42863,6 +46595,8 @@ public final class DOTAS2MatchMetadata {
             bitField0_ = (bitField0_ & ~0x00000020);
             type_ = 0;
             bitField0_ = (bitField0_ & ~0x00000040);
+            attackerUnitIndex_ = 0;
+            bitField0_ = (bitField0_ & ~0x00000080);
             return this;
           }
 
@@ -42919,6 +46653,10 @@ public final class DOTAS2MatchMetadata {
               to_bitField0_ |= 0x00000040;
             }
             result.type_ = type_;
+            if (((from_bitField0_ & 0x00000080) == 0x00000080)) {
+              to_bitField0_ |= 0x00000080;
+            }
+            result.attackerUnitIndex_ = attackerUnitIndex_;
             result.bitField0_ = to_bitField0_;
             onBuilt();
             return result;
@@ -42955,6 +46693,9 @@ public final class DOTAS2MatchMetadata {
             }
             if (other.hasType()) {
               setType(other.getType());
+            }
+            if (other.hasAttackerUnitIndex()) {
+              setAttackerUnitIndex(other.getAttackerUnitIndex());
             }
             this.mergeUnknownFields(other.getUnknownFields());
             return this;
@@ -43207,6 +46948,38 @@ public final class DOTAS2MatchMetadata {
             return this;
           }
 
+          private int attackerUnitIndex_ ;
+          /**
+           * <code>optional uint32 attacker_unit_index = 8;</code>
+           */
+          public boolean hasAttackerUnitIndex() {
+            return ((bitField0_ & 0x00000080) == 0x00000080);
+          }
+          /**
+           * <code>optional uint32 attacker_unit_index = 8;</code>
+           */
+          public int getAttackerUnitIndex() {
+            return attackerUnitIndex_;
+          }
+          /**
+           * <code>optional uint32 attacker_unit_index = 8;</code>
+           */
+          public Builder setAttackerUnitIndex(int value) {
+            bitField0_ |= 0x00000080;
+            attackerUnitIndex_ = value;
+            onChanged();
+            return this;
+          }
+          /**
+           * <code>optional uint32 attacker_unit_index = 8;</code>
+           */
+          public Builder clearAttackerUnitIndex() {
+            bitField0_ = (bitField0_ & ~0x00000080);
+            attackerUnitIndex_ = 0;
+            onChanged();
+            return this;
+          }
+
           // @@protoc_insertion_point(builder_scope:CDOTAMatchPrivateMetadata.ContributionsCombatSegment.DamageContributionRecord)
         }
 
@@ -43284,6 +47057,15 @@ public final class DOTAS2MatchMetadata {
          * <code>optional uint32 type = 7;</code>
          */
         int getType();
+
+        /**
+         * <code>optional uint32 attacker_unit_index = 8;</code>
+         */
+        boolean hasAttackerUnitIndex();
+        /**
+         * <code>optional uint32 attacker_unit_index = 8;</code>
+         */
+        int getAttackerUnitIndex();
       }
       /**
        * Protobuf type {@code CDOTAMatchPrivateMetadata.ContributionsCombatSegment.DamageMitigationRecord}
@@ -43370,6 +47152,11 @@ public final class DOTAS2MatchMetadata {
                 case 56: {
                   bitField0_ |= 0x00000040;
                   type_ = input.readUInt32();
+                  break;
+                }
+                case 64: {
+                  bitField0_ |= 0x00000080;
+                  attackerUnitIndex_ = input.readUInt32();
                   break;
                 }
               }
@@ -43517,6 +47304,21 @@ public final class DOTAS2MatchMetadata {
           return type_;
         }
 
+        public static final int ATTACKER_UNIT_INDEX_FIELD_NUMBER = 8;
+        private int attackerUnitIndex_;
+        /**
+         * <code>optional uint32 attacker_unit_index = 8;</code>
+         */
+        public boolean hasAttackerUnitIndex() {
+          return ((bitField0_ & 0x00000080) == 0x00000080);
+        }
+        /**
+         * <code>optional uint32 attacker_unit_index = 8;</code>
+         */
+        public int getAttackerUnitIndex() {
+          return attackerUnitIndex_;
+        }
+
         private void initFields() {
           attackerAbilityId_ = -1;
           attackerHeroId_ = 0;
@@ -43525,6 +47327,7 @@ public final class DOTAS2MatchMetadata {
           contributorHeroId_ = 0;
           value_ = 0;
           type_ = 0;
+          attackerUnitIndex_ = 0;
         }
         private byte memoizedIsInitialized = -1;
         public final boolean isInitialized() {
@@ -43559,6 +47362,9 @@ public final class DOTAS2MatchMetadata {
           }
           if (((bitField0_ & 0x00000040) == 0x00000040)) {
             output.writeUInt32(7, type_);
+          }
+          if (((bitField0_ & 0x00000080) == 0x00000080)) {
+            output.writeUInt32(8, attackerUnitIndex_);
           }
           getUnknownFields().writeTo(output);
         }
@@ -43596,6 +47402,10 @@ public final class DOTAS2MatchMetadata {
           if (((bitField0_ & 0x00000040) == 0x00000040)) {
             size += skadistats.clarity.protobuf.CodedOutputStream
               .computeUInt32Size(7, type_);
+          }
+          if (((bitField0_ & 0x00000080) == 0x00000080)) {
+            size += skadistats.clarity.protobuf.CodedOutputStream
+              .computeUInt32Size(8, attackerUnitIndex_);
           }
           size += getUnknownFields().getSerializedSize();
           memoizedSerializedSize = size;
@@ -43728,6 +47538,8 @@ public final class DOTAS2MatchMetadata {
             bitField0_ = (bitField0_ & ~0x00000020);
             type_ = 0;
             bitField0_ = (bitField0_ & ~0x00000040);
+            attackerUnitIndex_ = 0;
+            bitField0_ = (bitField0_ & ~0x00000080);
             return this;
           }
 
@@ -43784,6 +47596,10 @@ public final class DOTAS2MatchMetadata {
               to_bitField0_ |= 0x00000040;
             }
             result.type_ = type_;
+            if (((from_bitField0_ & 0x00000080) == 0x00000080)) {
+              to_bitField0_ |= 0x00000080;
+            }
+            result.attackerUnitIndex_ = attackerUnitIndex_;
             result.bitField0_ = to_bitField0_;
             onBuilt();
             return result;
@@ -43820,6 +47636,9 @@ public final class DOTAS2MatchMetadata {
             }
             if (other.hasType()) {
               setType(other.getType());
+            }
+            if (other.hasAttackerUnitIndex()) {
+              setAttackerUnitIndex(other.getAttackerUnitIndex());
             }
             this.mergeUnknownFields(other.getUnknownFields());
             return this;
@@ -44072,6 +47891,38 @@ public final class DOTAS2MatchMetadata {
             return this;
           }
 
+          private int attackerUnitIndex_ ;
+          /**
+           * <code>optional uint32 attacker_unit_index = 8;</code>
+           */
+          public boolean hasAttackerUnitIndex() {
+            return ((bitField0_ & 0x00000080) == 0x00000080);
+          }
+          /**
+           * <code>optional uint32 attacker_unit_index = 8;</code>
+           */
+          public int getAttackerUnitIndex() {
+            return attackerUnitIndex_;
+          }
+          /**
+           * <code>optional uint32 attacker_unit_index = 8;</code>
+           */
+          public Builder setAttackerUnitIndex(int value) {
+            bitField0_ |= 0x00000080;
+            attackerUnitIndex_ = value;
+            onChanged();
+            return this;
+          }
+          /**
+           * <code>optional uint32 attacker_unit_index = 8;</code>
+           */
+          public Builder clearAttackerUnitIndex() {
+            bitField0_ = (bitField0_ & ~0x00000080);
+            attackerUnitIndex_ = 0;
+            onChanged();
+            return this;
+          }
+
           // @@protoc_insertion_point(builder_scope:CDOTAMatchPrivateMetadata.ContributionsCombatSegment.DamageMitigationRecord)
         }
 
@@ -44149,6 +48000,15 @@ public final class DOTAS2MatchMetadata {
          * <code>optional uint32 type = 7;</code>
          */
         int getType();
+
+        /**
+         * <code>optional uint32 attacker_unit_index = 8;</code>
+         */
+        boolean hasAttackerUnitIndex();
+        /**
+         * <code>optional uint32 attacker_unit_index = 8;</code>
+         */
+        int getAttackerUnitIndex();
       }
       /**
        * Protobuf type {@code CDOTAMatchPrivateMetadata.ContributionsCombatSegment.HealingContributionRecord}
@@ -44235,6 +48095,11 @@ public final class DOTAS2MatchMetadata {
                 case 56: {
                   bitField0_ |= 0x00000040;
                   type_ = input.readUInt32();
+                  break;
+                }
+                case 64: {
+                  bitField0_ |= 0x00000080;
+                  attackerUnitIndex_ = input.readUInt32();
                   break;
                 }
               }
@@ -44382,6 +48247,21 @@ public final class DOTAS2MatchMetadata {
           return type_;
         }
 
+        public static final int ATTACKER_UNIT_INDEX_FIELD_NUMBER = 8;
+        private int attackerUnitIndex_;
+        /**
+         * <code>optional uint32 attacker_unit_index = 8;</code>
+         */
+        public boolean hasAttackerUnitIndex() {
+          return ((bitField0_ & 0x00000080) == 0x00000080);
+        }
+        /**
+         * <code>optional uint32 attacker_unit_index = 8;</code>
+         */
+        public int getAttackerUnitIndex() {
+          return attackerUnitIndex_;
+        }
+
         private void initFields() {
           attackerAbilityId_ = -1;
           attackerHeroId_ = 0;
@@ -44390,6 +48270,7 @@ public final class DOTAS2MatchMetadata {
           contributorHeroId_ = 0;
           value_ = 0;
           type_ = 0;
+          attackerUnitIndex_ = 0;
         }
         private byte memoizedIsInitialized = -1;
         public final boolean isInitialized() {
@@ -44424,6 +48305,9 @@ public final class DOTAS2MatchMetadata {
           }
           if (((bitField0_ & 0x00000040) == 0x00000040)) {
             output.writeUInt32(7, type_);
+          }
+          if (((bitField0_ & 0x00000080) == 0x00000080)) {
+            output.writeUInt32(8, attackerUnitIndex_);
           }
           getUnknownFields().writeTo(output);
         }
@@ -44461,6 +48345,10 @@ public final class DOTAS2MatchMetadata {
           if (((bitField0_ & 0x00000040) == 0x00000040)) {
             size += skadistats.clarity.protobuf.CodedOutputStream
               .computeUInt32Size(7, type_);
+          }
+          if (((bitField0_ & 0x00000080) == 0x00000080)) {
+            size += skadistats.clarity.protobuf.CodedOutputStream
+              .computeUInt32Size(8, attackerUnitIndex_);
           }
           size += getUnknownFields().getSerializedSize();
           memoizedSerializedSize = size;
@@ -44593,6 +48481,8 @@ public final class DOTAS2MatchMetadata {
             bitField0_ = (bitField0_ & ~0x00000020);
             type_ = 0;
             bitField0_ = (bitField0_ & ~0x00000040);
+            attackerUnitIndex_ = 0;
+            bitField0_ = (bitField0_ & ~0x00000080);
             return this;
           }
 
@@ -44649,6 +48539,10 @@ public final class DOTAS2MatchMetadata {
               to_bitField0_ |= 0x00000040;
             }
             result.type_ = type_;
+            if (((from_bitField0_ & 0x00000080) == 0x00000080)) {
+              to_bitField0_ |= 0x00000080;
+            }
+            result.attackerUnitIndex_ = attackerUnitIndex_;
             result.bitField0_ = to_bitField0_;
             onBuilt();
             return result;
@@ -44685,6 +48579,9 @@ public final class DOTAS2MatchMetadata {
             }
             if (other.hasType()) {
               setType(other.getType());
+            }
+            if (other.hasAttackerUnitIndex()) {
+              setAttackerUnitIndex(other.getAttackerUnitIndex());
             }
             this.mergeUnknownFields(other.getUnknownFields());
             return this;
@@ -44937,6 +48834,38 @@ public final class DOTAS2MatchMetadata {
             return this;
           }
 
+          private int attackerUnitIndex_ ;
+          /**
+           * <code>optional uint32 attacker_unit_index = 8;</code>
+           */
+          public boolean hasAttackerUnitIndex() {
+            return ((bitField0_ & 0x00000080) == 0x00000080);
+          }
+          /**
+           * <code>optional uint32 attacker_unit_index = 8;</code>
+           */
+          public int getAttackerUnitIndex() {
+            return attackerUnitIndex_;
+          }
+          /**
+           * <code>optional uint32 attacker_unit_index = 8;</code>
+           */
+          public Builder setAttackerUnitIndex(int value) {
+            bitField0_ |= 0x00000080;
+            attackerUnitIndex_ = value;
+            onChanged();
+            return this;
+          }
+          /**
+           * <code>optional uint32 attacker_unit_index = 8;</code>
+           */
+          public Builder clearAttackerUnitIndex() {
+            bitField0_ = (bitField0_ & ~0x00000080);
+            attackerUnitIndex_ = 0;
+            onChanged();
+            return this;
+          }
+
           // @@protoc_insertion_point(builder_scope:CDOTAMatchPrivateMetadata.ContributionsCombatSegment.HealingContributionRecord)
         }
 
@@ -45014,6 +48943,15 @@ public final class DOTAS2MatchMetadata {
          * <code>optional uint32 type = 7;</code>
          */
         int getType();
+
+        /**
+         * <code>optional uint32 attacker_unit_index = 8;</code>
+         */
+        boolean hasAttackerUnitIndex();
+        /**
+         * <code>optional uint32 attacker_unit_index = 8;</code>
+         */
+        int getAttackerUnitIndex();
       }
       /**
        * Protobuf type {@code CDOTAMatchPrivateMetadata.ContributionsCombatSegment.HealingReductionRecord}
@@ -45100,6 +49038,11 @@ public final class DOTAS2MatchMetadata {
                 case 56: {
                   bitField0_ |= 0x00000040;
                   type_ = input.readUInt32();
+                  break;
+                }
+                case 64: {
+                  bitField0_ |= 0x00000080;
+                  attackerUnitIndex_ = input.readUInt32();
                   break;
                 }
               }
@@ -45247,6 +49190,21 @@ public final class DOTAS2MatchMetadata {
           return type_;
         }
 
+        public static final int ATTACKER_UNIT_INDEX_FIELD_NUMBER = 8;
+        private int attackerUnitIndex_;
+        /**
+         * <code>optional uint32 attacker_unit_index = 8;</code>
+         */
+        public boolean hasAttackerUnitIndex() {
+          return ((bitField0_ & 0x00000080) == 0x00000080);
+        }
+        /**
+         * <code>optional uint32 attacker_unit_index = 8;</code>
+         */
+        public int getAttackerUnitIndex() {
+          return attackerUnitIndex_;
+        }
+
         private void initFields() {
           attackerAbilityId_ = -1;
           attackerHeroId_ = 0;
@@ -45255,6 +49213,7 @@ public final class DOTAS2MatchMetadata {
           contributorHeroId_ = 0;
           value_ = 0;
           type_ = 0;
+          attackerUnitIndex_ = 0;
         }
         private byte memoizedIsInitialized = -1;
         public final boolean isInitialized() {
@@ -45289,6 +49248,9 @@ public final class DOTAS2MatchMetadata {
           }
           if (((bitField0_ & 0x00000040) == 0x00000040)) {
             output.writeUInt32(7, type_);
+          }
+          if (((bitField0_ & 0x00000080) == 0x00000080)) {
+            output.writeUInt32(8, attackerUnitIndex_);
           }
           getUnknownFields().writeTo(output);
         }
@@ -45326,6 +49288,10 @@ public final class DOTAS2MatchMetadata {
           if (((bitField0_ & 0x00000040) == 0x00000040)) {
             size += skadistats.clarity.protobuf.CodedOutputStream
               .computeUInt32Size(7, type_);
+          }
+          if (((bitField0_ & 0x00000080) == 0x00000080)) {
+            size += skadistats.clarity.protobuf.CodedOutputStream
+              .computeUInt32Size(8, attackerUnitIndex_);
           }
           size += getUnknownFields().getSerializedSize();
           memoizedSerializedSize = size;
@@ -45458,6 +49424,8 @@ public final class DOTAS2MatchMetadata {
             bitField0_ = (bitField0_ & ~0x00000020);
             type_ = 0;
             bitField0_ = (bitField0_ & ~0x00000040);
+            attackerUnitIndex_ = 0;
+            bitField0_ = (bitField0_ & ~0x00000080);
             return this;
           }
 
@@ -45514,6 +49482,10 @@ public final class DOTAS2MatchMetadata {
               to_bitField0_ |= 0x00000040;
             }
             result.type_ = type_;
+            if (((from_bitField0_ & 0x00000080) == 0x00000080)) {
+              to_bitField0_ |= 0x00000080;
+            }
+            result.attackerUnitIndex_ = attackerUnitIndex_;
             result.bitField0_ = to_bitField0_;
             onBuilt();
             return result;
@@ -45550,6 +49522,9 @@ public final class DOTAS2MatchMetadata {
             }
             if (other.hasType()) {
               setType(other.getType());
+            }
+            if (other.hasAttackerUnitIndex()) {
+              setAttackerUnitIndex(other.getAttackerUnitIndex());
             }
             this.mergeUnknownFields(other.getUnknownFields());
             return this;
@@ -45798,6 +49773,38 @@ public final class DOTAS2MatchMetadata {
           public Builder clearType() {
             bitField0_ = (bitField0_ & ~0x00000040);
             type_ = 0;
+            onChanged();
+            return this;
+          }
+
+          private int attackerUnitIndex_ ;
+          /**
+           * <code>optional uint32 attacker_unit_index = 8;</code>
+           */
+          public boolean hasAttackerUnitIndex() {
+            return ((bitField0_ & 0x00000080) == 0x00000080);
+          }
+          /**
+           * <code>optional uint32 attacker_unit_index = 8;</code>
+           */
+          public int getAttackerUnitIndex() {
+            return attackerUnitIndex_;
+          }
+          /**
+           * <code>optional uint32 attacker_unit_index = 8;</code>
+           */
+          public Builder setAttackerUnitIndex(int value) {
+            bitField0_ |= 0x00000080;
+            attackerUnitIndex_ = value;
+            onChanged();
+            return this;
+          }
+          /**
+           * <code>optional uint32 attacker_unit_index = 8;</code>
+           */
+          public Builder clearAttackerUnitIndex() {
+            bitField0_ = (bitField0_ & ~0x00000080);
+            attackerUnitIndex_ = 0;
             onChanged();
             return this;
           }
@@ -50797,6 +54804,11 @@ public final class DOTAS2MatchMetadata {
     skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_CDOTAMatchMetadata_Team_fieldAccessorTable;
   private static final skadistats.clarity.protobuf.Descriptors.Descriptor
+    internal_static_CDOTAMatchMetadata_Team_KillInfo_descriptor;
+  private static
+    skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_CDOTAMatchMetadata_Team_KillInfo_fieldAccessorTable;
+  private static final skadistats.clarity.protobuf.Descriptors.Descriptor
     internal_static_CDOTAMatchMetadata_Team_PlayerKill_descriptor;
   private static
     skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
@@ -50866,6 +54878,11 @@ public final class DOTAS2MatchMetadata {
   private static
     skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_CDOTAMatchMetadata_Team_Player_fieldAccessorTable;
+  private static final skadistats.clarity.protobuf.Descriptors.Descriptor
+    internal_static_CDOTAMatchMetadata_Team_Player_NeutralItem_descriptor;
+  private static
+    skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_CDOTAMatchMetadata_Team_Player_NeutralItem_fieldAccessorTable;
   private static final skadistats.clarity.protobuf.Descriptors.Descriptor
     internal_static_CDOTAMatchMetadata_Team_Player_ContractProgress_descriptor;
   private static
@@ -51009,262 +55026,289 @@ public final class DOTAS2MatchMetadata {
       "sages.proto\032\025base_gcmessages.proto\032\034dota" +
       "_gcmessages_common.proto\032-dota_gcmessage" +
       "s_common_match_management.proto\032&dota_gc" +
-      "messages_common_overworld.proto\032\027dota_sh" +
-      "ared_enums.proto\"|\n\026CDOTAMatchMetadataFi" +
-      "le\022\017\n\007version\030\001 \002(\005\022\020\n\010match_id\030\002 \002(\004\022%\n" +
-      "\010metadata\030\003 \001(\0132\023.CDOTAMatchMetadata\022\030\n\020" +
-      "private_metadata\030\005 \001(\014\"\340-\n\022CDOTAMatchMet" +
-      "adata\022\'\n\005teams\030\001 \003(\0132\030.CDOTAMatchMetadat",
-      "a.Team\022\020\n\010lobby_id\030\003 \001(\006\022\031\n\021report_until" +
-      "_time\030\004 \001(\006\022\037\n\027event_game_custom_table\030\005" +
-      " \001(\014\022\030\n\020primary_event_id\030\006 \001(\r\0225\n\021matchm" +
-      "aking_stats\030\010 \001(\0132\032.CMsgMatchMatchmaking" +
-      "Stats\022\033\n\010mvp_data\030\t \001(\0132\t.CMvpData\022L\n\030gu" +
-      "ild_challenge_progress\030\n \003(\0132*.CDOTAMatc" +
-      "hMetadata.GuildChallengeProgress\022\036\n\026cust" +
-      "om_post_game_table\030\013 \001(\014\022+\n\nmatch_tips\030\014" +
-      " \003(\0132\027.CDOTAMatchMetadata.Tip\022-\n\023match_t" +
-      "racked_stats\030\r \003(\0132\020.CMsgTrackedStat\022$\n\034",
-      "primary_event_id_for_display\030\016 \001(\r\032\233\001\n\010E" +
-      "conItem\022\021\n\tdef_index\030\001 \001(\r\022\022\n\007quality\030\002 " +
-      "\001(\r:\0014\022(\n\tattribute\030\003 \003(\0132\025.CSOEconItemA" +
-      "ttribute\022\020\n\005style\030\004 \001(\r:\0010\022,\n\016equipped_s" +
-      "tate\030\005 \003(\0132\024.CSOEconItemEquipped\032\303$\n\004Tea" +
-      "m\022\021\n\tdota_team\030\001 \001(\r\0220\n\007players\030\002 \003(\0132\037." +
-      "CDOTAMatchMetadata.Team.Player\022\030\n\020graph_" +
-      "experience\030\003 \003(\002\022\031\n\021graph_gold_earned\030\004 " +
-      "\003(\002\022\027\n\017graph_net_worth\030\005 \003(\002\022\025\n\rcm_first" +
-      "_pick\030\006 \001(\010\022 \n\024cm_captain_player_id\030\007 \001(",
-      "\005:\002-1\022\022\n\ncm_penalty\030\n \001(\r\022,\n\022team_tracke" +
-      "d_stats\030\013 \003(\0132\020.CMsgTrackedStat\0320\n\nPlaye" +
-      "rKill\022\023\n\013victim_slot\030\001 \001(\r\022\r\n\005count\030\002 \001(" +
-      "\r\032:\n\014ItemPurchase\022\023\n\007item_id\030\001 \001(\005:\002-1\022\025" +
-      "\n\rpurchase_time\030\002 \001(\005\032\255\001\n\021InventorySnaps" +
-      "hot\022\017\n\007item_id\030\001 \003(\005\022\021\n\tgame_time\030\002 \001(\005\022" +
-      "\r\n\005kills\030\003 \001(\r\022\016\n\006deaths\030\004 \001(\r\022\017\n\007assist" +
-      "s\030\005 \001(\r\022\r\n\005level\030\006 \001(\r\022\030\n\020backpack_item_" +
-      "id\030\007 \003(\005\022\033\n\017neutral_item_id\030\010 \001(\005:\002-1\0326\n" +
-      "\021AutoStyleCriteria\022\022\n\nname_token\030\001 \001(\r\022\r",
-      "\n\005value\030\002 \001(\002\032\306\001\n\022StrangeGemProgress\022\027\n\017" +
-      "kill_eater_type\030\001 \001(\r\022\032\n\022gem_item_def_in" +
-      "dex\030\002 \001(\r\022\030\n\020required_hero_id\030\003 \001(\005\022\026\n\016s" +
-      "tarting_value\030\004 \001(\r\022\024\n\014ending_value\030\005 \001(" +
-      "\r\022\034\n\024owner_item_def_index\030\006 \001(\r\022\025\n\rowner" +
-      "_item_id\030\007 \001(\004\032h\n\021VictoryPrediction\022\017\n\007i" +
-      "tem_id\030\001 \001(\004\022\026\n\016item_def_index\030\002 \001(\r\022\026\n\016" +
-      "starting_value\030\003 \001(\r\022\022\n\nis_victory\030\004 \001(\010" +
-      "\032Z\n\014SubChallenge\022\017\n\007slot_id\030\001 \001(\r\022\023\n\013sta" +
-      "rt_value\030\002 \001(\r\022\021\n\tend_value\030\003 \001(\r\022\021\n\tcom",
-      "pleted\030\004 \001(\010\032U\n\025CavernChallengeResult\022\036\n" +
-      "\021completed_path_id\030\001 \001(\r:\003255\022\034\n\017claimed" +
-      "_room_id\030\002 \001(\r:\003255\032k\n\013ActionGrant\022\021\n\tac" +
-      "tion_id\030\001 \001(\r\022\020\n\010quantity\030\002 \001(\r\022\r\n\005audit" +
-      "\030\003 \001(\r\022\024\n\014requires_win\030\004 \001(\010\022\022\n\naudit_da" +
-      "ta\030\005 \001(\004\032,\n\nCandyGrant\022\016\n\006points\030\001 \001(\r\022\016" +
-      "\n\006reason\030\002 \001(\r\032T\n\024PeriodicResourceData\022\034" +
-      "\n\024periodic_resource_id\030\001 \001(\r\022\021\n\tremainin" +
-      "g\030\002 \001(\r\022\013\n\003max\030\003 \001(\r\032\225\010\n\tEventData\022\020\n\010ev" +
-      "ent_id\030\001 \001(\r\022\024\n\014event_points\030\002 \001(\r\022\035\n\025ch",
-      "allenge_instance_id\030\003 \001(\r\022\032\n\022challenge_q" +
-      "uest_id\030\004 \001(\r\022$\n\034challenge_quest_challen" +
-      "ge_id\030\005 \001(\r\022\033\n\023challenge_completed\030\006 \001(\010" +
-      "\022 \n\030challenge_rank_completed\030\007 \001(\r\022+\n#ch" +
-      "allenge_rank_previously_completed\030\010 \001(\r\022" +
-      "\023\n\013event_owned\030\t \001(\010\022K\n\034sub_challenges_w" +
-      "ith_progress\030\n \003(\0132%.CDOTAMatchMetadata." +
-      "Team.SubChallenge\022\026\n\016wager_winnings\030\013 \001(" +
-      "\r\022\037\n\027cavern_challenge_active\030\014 \001(\010\022!\n\031ca" +
-      "vern_challenge_winnings\030\r \001(\r\022\026\n\016amount_",
-      "wagered\030\016 \001(\r\022\"\n\032periodic_point_adjustme" +
-      "nts\030\020 \001(\r\022T\n\034cavern_challenge_map_result" +
-      "s\030\021 \003(\0132..CDOTAMatchMetadata.Team.Cavern" +
-      "ChallengeResult\022,\n$cavern_challenge_plus" +
-      "_shard_winnings\030\022 \001(\r\022=\n\017actions_granted" +
-      "\030\023 \003(\0132$.CDOTAMatchMetadata.Team.ActionG" +
-      "rant\022%\n\030cavern_crawl_map_variant\030\024 \001(\r:\003" +
-      "255\022\034\n\024team_wager_bonus_pct\030\025 \001(\r\022\030\n\020wag" +
-      "er_streak_pct\030\026 \001(\r\022A\n\024candy_points_gran" +
-      "ted\030\027 \003(\0132#.CDOTAMatchMetadata.Team.Cand",
-      "yGrant\022\030\n\020active_season_id\030\030 \001(\r\022 \n\030cave" +
-      "rn_crawl_half_credit\030\031 \001(\010\022I\n\022periodic_r" +
-      "esources\030\032 \003(\0132-.CDOTAMatchMetadata.Team" +
-      ".PeriodicResourceData\022-\n\024extra_event_mes" +
-      "sages\030\033 \003(\0132\017.CExtraMsgBlock\032U\n\030Featured" +
-      "GamemodeProgress\022\023\n\013start_value\030\001 \001(\r\022\021\n" +
-      "\tend_value\030\002 \001(\r\022\021\n\tmax_value\030\003 \001(\r\032\220\021\n\006" +
-      "Player\022\030\n\020ability_upgrades\030\002 \003(\005\022\023\n\013play" +
-      "er_slot\030\003 \001(\r\0222\n\005kills\030\005 \003(\0132#.CDOTAMatc" +
-      "hMetadata.Team.PlayerKill\0224\n\005items\030\006 \003(\013",
-      "2%.CDOTAMatchMetadata.Team.ItemPurchase\022" +
-      "\025\n\ravg_kills_x16\030\007 \001(\r\022\026\n\016avg_deaths_x16" +
-      "\030\010 \001(\r\022\027\n\017avg_assists_x16\030\t \001(\r\022\023\n\013avg_g" +
-      "pm_x16\030\n \001(\r\022\023\n\013avg_xpm_x16\030\013 \001(\r\022\026\n\016bes" +
-      "t_kills_x16\030\014 \001(\r\022\030\n\020best_assists_x16\030\r " +
-      "\001(\r\022\024\n\014best_gpm_x16\030\016 \001(\r\022\024\n\014best_xpm_x1" +
-      "6\030\017 \001(\r\022\022\n\nwin_streak\030\020 \001(\r\022\027\n\017best_win_" +
-      "streak\030\021 \001(\r\022\023\n\013fight_score\030\022 \001(\002\022\022\n\nfar" +
-      "m_score\030\023 \001(\002\022\025\n\rsupport_score\030\024 \001(\002\022\022\n\n" +
-      "push_score\030\025 \001(\002\022\026\n\016level_up_times\030\026 \003(\r",
-      "\022\027\n\017graph_net_worth\030\027 \003(\002\022F\n\022inventory_s" +
-      "napshot\030\030 \003(\0132*.CDOTAMatchMetadata.Team." +
-      "InventorySnapshot\022\034\n\024avg_stats_calibrate" +
-      "d\030\031 \001(\010\022G\n\023auto_style_criteria\030\032 \003(\0132*.C" +
-      "DOTAMatchMetadata.Team.AutoStyleCriteria" +
-      "\0226\n\nevent_data\030\035 \003(\0132\".CDOTAMatchMetadat" +
-      "a.Team.EventData\022I\n\024strange_gem_progress" +
-      "\030\036 \003(\0132+.CDOTAMatchMetadata.Team.Strange" +
-      "GemProgress\022\017\n\007hero_xp\030\037 \001(\r\022\025\n\rcamps_st" +
-      "acked\030  \001(\r\022F\n\022victory_prediction\030! \003(\0132",
-      "*.CDOTAMatchMetadata.Team.VictoryPredict" +
-      "ion\022\034\n\024lane_selection_flags\030\" \001(\r\022\020\n\010ram" +
-      "pages\030# \001(\r\022\024\n\014triple_kills\030$ \001(\r\022\026\n\016aeg" +
-      "is_snatched\030% \001(\r\022\031\n\021rapiers_purchased\030&" +
-      " \001(\r\022\027\n\017couriers_killed\030\' \001(\r\022\026\n\016net_wor" +
-      "th_rank\030( \001(\r\022\032\n\022support_gold_spent\030) \001(" +
-      "\r\022\035\n\025observer_wards_placed\030* \001(\r\022\033\n\023sent" +
-      "ry_wards_placed\030+ \001(\r\022\026\n\016wards_dewarded\030" +
-      ", \001(\r\022\025\n\rstun_duration\030- \001(\002\022I\n\023rank_mmr" +
-      "_boost_type\030. \001(\0162\022.EDOTAMMRBoostType:\030k",
-      "_EDOTAMMRBoostType_None\022K\n\021contract_prog" +
-      "ress\0300 \003(\01320.CDOTAMatchMetadata.Team.Pla" +
-      "yer.ContractProgress\022\021\n\tguild_ids\0301 \003(\r\022" +
-      "\031\n\021graph_hero_damage\0302 \003(\002\022:\n\013team_numbe" +
-      "r\0303 \001(\0162\r.DOTA_GC_TEAM:\026DOTA_GC_TEAM_GOO" +
-      "D_GUYS\022\021\n\tteam_slot\0304 \001(\r\022U\n\032featured_ga" +
-      "memode_progress\0305 \001(\01321.CDOTAMatchMetada" +
-      "ta.Team.FeaturedGamemodeProgress\022#\n\033feat" +
-      "ured_hero_sticker_index\0306 \001(\r\022%\n\035feature" +
-      "d_hero_sticker_quality\0307 \001(\r\0229\n\023equipped",
-      "_econ_items\0308 \003(\0132\034.CDOTAMatchMetadata.E" +
-      "conItem\022\032\n\016game_player_id\0309 \001(\005:\002-1\022.\n\024p" +
-      "layer_tracked_stats\030: \003(\0132\020.CMsgTrackedS" +
-      "tat\022K\n\021overworld_rewards\030; \001(\01320.CDOTAMa" +
-      "tchMetadata.Team.Player.OverworldRewards" +
-      "\032\264\001\n\020ContractProgress\022\020\n\010guild_id\030\001 \001(\r\022" +
-      "\020\n\010event_id\030\002 \001(\r\022\035\n\025challenge_instance_" +
-      "id\030\003 \001(\r\022\033\n\023challenge_parameter\030\004 \001(\r\022\026\n" +
-      "\016contract_stars\030\005 \001(\r\022\025\n\rcontract_slot\030\006" +
-      " \001(\r\022\021\n\tcompleted\030\007 \001(\010\032U\n\020OverworldRewa",
-      "rds\022\024\n\014overworld_id\030\001 \001(\r\022+\n\006tokens\030\002 \001(" +
-      "\0132\033.CMsgOverworldTokenQuantity\032\223\003\n\026Guild" +
-      "ChallengeProgress\022\020\n\010guild_id\030\001 \001(\r\022(\n\010e" +
-      "vent_id\030\002 \001(\0162\007.EEvent:\rEVENT_ID_NONE\022\035\n" +
-      "\025challenge_instance_id\030\003 \001(\r\022\033\n\023challeng" +
-      "e_parameter\030\004 \001(\r\022\033\n\023challenge_timestamp" +
-      "\030\005 \001(\r\022#\n\033challenge_progress_at_start\030\006 " +
-      "\001(\r\022&\n\036challenge_progress_accumulated\030\007 " +
-      "\001(\r\022Z\n\023individual_progress\030\010 \003(\0132=.CDOTA" +
-      "MatchMetadata.GuildChallengeProgress.Ind",
-      "ividualProgress\032;\n\022IndividualProgress\022\020\n" +
-      "\010progress\030\002 \001(\r\022\023\n\013player_slot\030\003 \001(\r\032{\n\003" +
-      "Tip\022\032\n\022source_player_slot\030\001 \001(\r\022\032\n\022targe" +
-      "t_player_slot\030\002 \001(\r\022\022\n\ntip_amount\030\003 \001(\r\022" +
-      "(\n\010event_id\030\004 \001(\0162\007.EEvent:\rEVENT_ID_NON" +
-      "E\"\377\037\n\031CDOTAMatchPrivateMetadata\022.\n\005teams" +
-      "\030\001 \003(\0132\037.CDOTAMatchPrivateMetadata.Team\022" +
-      "\035\n\025graph_win_probability\030\002 \003(\002\022;\n\014string" +
-      "_names\030\003 \003(\0132%.CDOTAMatchPrivateMetadata" +
-      ".StringName\022L\n\rcontributions\030\004 \003(\01325.CDO",
-      "TAMatchPrivateMetadata.ContributionsComb" +
-      "atSegment\022\037\n\027contribution_unit_names\030\005 \003" +
-      "(\t\032&\n\nStringName\022\n\n\002id\030\001 \001(\r\022\014\n\004name\030\002 \001" +
-      "(\t\032\377\017\n\004Team\022\021\n\tdota_team\030\001 \001(\r\0227\n\007player" +
-      "s\030\002 \003(\0132&.CDOTAMatchPrivateMetadata.Team" +
-      ".Player\022;\n\tbuildings\030\003 \003(\0132(.CDOTAMatchP" +
-      "rivateMetadata.Team.Building\032\206\016\n\006Player\022" +
-      "\023\n\013player_slot\030\002 \001(\r\022\027\n\017position_stream\030" +
-      "\003 \001(\014\022M\n\017combat_segments\030\004 \003(\01324.CDOTAMa" +
-      "tchPrivateMetadata.Team.Player.CombatSeg",
-      "ment\022\031\n\021damage_unit_names\030\005 \003(\t\022G\n\014buff_" +
-      "records\030\006 \003(\01321.CDOTAMatchPrivateMetadat" +
-      "a.Team.Player.BuffRecord\022\023\n\013graph_kills\030" +
-      "\007 \003(\002\022\024\n\014graph_deaths\030\010 \003(\002\022\025\n\rgraph_ass" +
-      "ists\030\t \003(\002\022\026\n\016graph_lasthits\030\n \003(\002\022\024\n\014gr" +
-      "aph_denies\030\013 \003(\002\022J\n\rgold_received\030\014 \001(\0132" +
-      "3.CDOTAMatchPrivateMetadata.Team.Player." +
-      "GoldReceived\022F\n\013xp_received\030\r \001(\01321.CDOT" +
-      "AMatchPrivateMetadata.Team.Player.XPRece" +
-      "ived\022:\n\013team_number\030\016 \001(\0162\r.DOTA_GC_TEAM",
-      ":\026DOTA_GC_TEAM_GOOD_GUYS\022\021\n\tteam_slot\030\017 " +
-      "\001(\r\032\261\005\n\rCombatSegment\022\021\n\tgame_time\030\001 \001(\005" +
-      "\022_\n\021damage_by_ability\030\002 \003(\0132D.CDOTAMatch" +
-      "PrivateMetadata.Team.Player.CombatSegmen" +
-      "t.DamageByAbility\022a\n\022healing_by_ability\030" +
-      "\003 \003(\0132E.CDOTAMatchPrivateMetadata.Team.P" +
-      "layer.CombatSegment.HealingByAbility\032\341\001\n" +
-      "\017DamageByAbility\022\031\n\021source_unit_index\030\003 " +
-      "\001(\r\022\026\n\nability_id\030\001 \001(\005:\002-1\022j\n\017by_hero_t" +
-      "argets\030\002 \003(\0132Q.CDOTAMatchPrivateMetadata",
-      ".Team.Player.CombatSegment.DamageByAbili" +
-      "ty.ByHeroTarget\032/\n\014ByHeroTarget\022\017\n\007hero_" +
-      "id\030\001 \001(\005\022\016\n\006damage\030\002 \001(\r\032\344\001\n\020HealingByAb" +
-      "ility\022\031\n\021source_unit_index\030\003 \001(\r\022\026\n\nabil" +
-      "ity_id\030\001 \001(\005:\002-1\022k\n\017by_hero_targets\030\002 \003(" +
-      "\0132R.CDOTAMatchPrivateMetadata.Team.Playe" +
-      "r.CombatSegment.HealingByAbility.ByHeroT" +
-      "arget\0320\n\014ByHeroTarget\022\017\n\007hero_id\030\001 \001(\005\022\017" +
-      "\n\007healing\030\002 \001(\r\032\354\001\n\nBuffRecord\022\033\n\017buff_a" +
-      "bility_id\030\001 \001(\005:\002-1\022\032\n\022buff_modifier_nam",
-      "e\030\003 \001(\t\022W\n\017by_hero_targets\030\002 \003(\0132>.CDOTA" +
-      "MatchPrivateMetadata.Team.Player.BuffRec" +
-      "ord.ByHeroTarget\032L\n\014ByHeroTarget\022\017\n\007hero" +
-      "_id\030\001 \001(\005\022\030\n\020elapsed_duration\030\002 \001(\002\022\021\n\ti" +
-      "s_hidden\030\003 \001(\010\032\230\001\n\014GoldReceived\022\r\n\005creep" +
-      "\030\001 \001(\r\022\016\n\006heroes\030\002 \001(\r\022\024\n\014bounty_runes\030\003" +
-      " \001(\r\022\017\n\007passive\030\004 \001(\r\022\021\n\tbuildings\030\005 \001(\r" +
-      "\022\021\n\tabilities\030\006 \001(\r\022\r\n\005wards\030\007 \001(\r\022\r\n\005ot" +
-      "her\030\010 \001(\r\032\211\001\n\nXPReceived\022\r\n\005creep\030\001 \001(\r\022" +
-      "\016\n\006heroes\030\002 \001(\r\022\016\n\006roshan\030\003 \001(\r\022\031\n\021tome_",
-      "of_knowledge\030\004 \001(\r\022\017\n\007outpost\030\005 \001(\r\022\r\n\005o" +
-      "ther\030\006 \001(\r\022\021\n\tabilities\030\007 \001(\r\032e\n\010Buildin" +
-      "g\022\021\n\tunit_name\030\001 \001(\t\022\030\n\020position_quant_x" +
-      "\030\002 \001(\r\022\030\n\020position_quant_y\030\003 \001(\r\022\022\n\ndeat" +
-      "h_time\030\004 \001(\002\032\274\r\n\032ContributionsCombatSegm" +
-      "ent\022\021\n\tgame_time\030\001 \001(\005\022l\n\024damage_contrib" +
-      "utions\030\002 \003(\0132N.CDOTAMatchPrivateMetadata" +
-      ".ContributionsCombatSegment.DamageContri" +
-      "butionRecord\022h\n\022damage_mitigations\030\003 \003(\013" +
-      "2L.CDOTAMatchPrivateMetadata.Contributio",
-      "nsCombatSegment.DamageMitigationRecord\022n" +
-      "\n\025healing_contributions\030\004 \003(\0132O.CDOTAMat" +
-      "chPrivateMetadata.ContributionsCombatSeg" +
-      "ment.HealingContributionRecord\022h\n\022healin" +
-      "g_reductions\030\005 \003(\0132L.CDOTAMatchPrivateMe" +
-      "tadata.ContributionsCombatSegment.Healin" +
-      "gReductionRecord\022X\n\rkilling_blows\030\006 \003(\0132" +
-      "A.CDOTAMatchPrivateMetadata.Contribution" +
-      "sCombatSegment.KillingBlow\022M\n\007dispels\030\007 " +
-      "\003(\0132<.CDOTAMatchPrivateMetadata.Contribu",
-      "tionsCombatSegment.Dispel\032\313\001\n\030DamageCont" +
-      "ributionRecord\022\037\n\023attacker_ability_id\030\001 " +
-      "\001(\005:\002-1\022\030\n\020attacker_hero_id\030\002 \001(\005\022\026\n\016tar" +
-      "get_hero_id\030\003 \001(\005\022\"\n\026contributor_ability" +
-      "_id\030\004 \001(\005:\002-1\022\033\n\023contributor_hero_id\030\005 \001" +
-      "(\005\022\r\n\005value\030\006 \001(\r\022\014\n\004type\030\007 \001(\r\032\311\001\n\026Dama" +
-      "geMitigationRecord\022\037\n\023attacker_ability_i" +
-      "d\030\001 \001(\005:\002-1\022\030\n\020attacker_hero_id\030\002 \001(\005\022\026\n" +
-      "\016target_hero_id\030\003 \001(\005\022\"\n\026contributor_abi" +
-      "lity_id\030\004 \001(\005:\002-1\022\033\n\023contributor_hero_id",
-      "\030\005 \001(\005\022\r\n\005value\030\006 \001(\r\022\014\n\004type\030\007 \001(\r\032\314\001\n\031" +
-      "HealingContributionRecord\022\037\n\023attacker_ab" +
-      "ility_id\030\001 \001(\005:\002-1\022\030\n\020attacker_hero_id\030\002" +
-      " \001(\005\022\026\n\016target_hero_id\030\003 \001(\005\022\"\n\026contribu" +
-      "tor_ability_id\030\004 \001(\005:\002-1\022\033\n\023contributor_" +
-      "hero_id\030\005 \001(\005\022\r\n\005value\030\006 \001(\r\022\014\n\004type\030\007 \001" +
-      "(\r\032\311\001\n\026HealingReductionRecord\022\037\n\023attacke" +
-      "r_ability_id\030\001 \001(\005:\002-1\022\030\n\020attacker_hero_" +
-      "id\030\002 \001(\005\022\026\n\016target_hero_id\030\003 \001(\005\022\"\n\026cont" +
-      "ributor_ability_id\030\004 \001(\005:\002-1\022\033\n\023contribu",
-      "tor_hero_id\030\005 \001(\005\022\r\n\005value\030\006 \001(\r\022\014\n\004type" +
-      "\030\007 \001(\r\032a\n\013KillingBlow\022\030\n\020attacker_hero_i" +
-      "d\030\001 \001(\005\022\026\n\016target_hero_id\030\002 \001(\005\022 \n\024infli" +
-      "ctor_ability_id\030\003 \001(\005:\002-1\032\227\001\n\006Dispel\022\030\n\020" +
-      "attacker_hero_id\030\001 \001(\005\022\026\n\016target_hero_id" +
-      "\030\002 \001(\005\022 \n\024inflictor_ability_id\030\003 \001(\005:\002-1" +
-      "\022\037\n\023modifier_ability_id\030\004 \001(\005:\002-1\022\030\n\020dur" +
-      "ation_reduced\030\005 \001(\002B<\n%skadistats.clarit" +
-      "y.wire.dota.s2.protoB\023DOTAS2MatchMetadat" +
-      "a"
+      "messages_common_overworld.proto\032\'dota_gc" +
+      "messages_common_craftworks.proto\032+dota_g" +
+      "cmessages_common_monster_hunter.proto\032\027d" +
+      "ota_shared_enums.proto\"|\n\026CDOTAMatchMeta" +
+      "dataFile\022\017\n\007version\030\001 \002(\005\022\020\n\010match_id\030\002 " +
+      "\002(\004\022%\n\010metadata\030\003 \001(\0132\023.CDOTAMatchMetada",
+      "ta\022\030\n\020private_metadata\030\005 \001(\014\"\2534\n\022CDOTAMa" +
+      "tchMetadata\022\'\n\005teams\030\001 \003(\0132\030.CDOTAMatchM" +
+      "etadata.Team\022\020\n\010lobby_id\030\003 \001(\006\022\031\n\021report" +
+      "_until_time\030\004 \001(\006\022\037\n\027event_game_custom_t" +
+      "able\030\005 \001(\014\022\030\n\020primary_event_id\030\006 \001(\r\0225\n\021" +
+      "matchmaking_stats\030\010 \001(\0132\032.CMsgMatchMatch" +
+      "makingStats\022\033\n\010mvp_data\030\t \001(\0132\t.CMvpData" +
+      "\022L\n\030guild_challenge_progress\030\n \003(\0132*.CDO" +
+      "TAMatchMetadata.GuildChallengeProgress\022\036" +
+      "\n\026custom_post_game_table\030\013 \001(\014\022+\n\nmatch_",
+      "tips\030\014 \003(\0132\027.CDOTAMatchMetadata.Tip\022-\n\023m" +
+      "atch_tracked_stats\030\r \003(\0132\020.CMsgTrackedSt" +
+      "at\022$\n\034primary_event_id_for_display\030\016 \001(\r" +
+      "\032\233\001\n\010EconItem\022\021\n\tdef_index\030\001 \001(\r\022\022\n\007qual" +
+      "ity\030\002 \001(\r:\0014\022(\n\tattribute\030\003 \003(\0132\025.CSOEco" +
+      "nItemAttribute\022\020\n\005style\030\004 \001(\r:\0010\022,\n\016equi" +
+      "pped_state\030\005 \003(\0132\024.CSOEconItemEquipped\032\216" +
+      "+\n\004Team\022\021\n\tdota_team\030\001 \001(\r\0220\n\007players\030\002 " +
+      "\003(\0132\037.CDOTAMatchMetadata.Team.Player\022\030\n\020" +
+      "graph_experience\030\003 \003(\002\022\031\n\021graph_gold_ear",
+      "ned\030\004 \003(\002\022\027\n\017graph_net_worth\030\005 \003(\002\022\025\n\rcm" +
+      "_first_pick\030\006 \001(\010\022 \n\024cm_captain_player_i" +
+      "d\030\007 \001(\005:\002-1\022\022\n\ncm_penalty\030\n \001(\r\022,\n\022team_" +
+      "tracked_stats\030\013 \003(\0132\020.CMsgTrackedStat\0220\n" +
+      "\005kills\030\014 \003(\0132!.CDOTAMatchMetadata.Team.K" +
+      "illInfo\032\256\002\n\010KillInfo\022O\n\tkill_type\030\001 \001(\0162" +
+      "*.CDOTAMatchMetadata.Team.KillInfo.KillT" +
+      "ype:\020KILL_TYPE_PLAYER\022\032\n\022victim_player_s" +
+      "lot\030\002 \001(\r\022\032\n\022killer_player_slot\030\003 \003(\r\022\014\n" +
+      "\004time\030\004 \001(\005\022\016\n\006bounty\030\005 \001(\005\"{\n\010KillType\022",
+      "\024\n\020KILL_TYPE_PLAYER\020\000\022\023\n\017KILL_TYPE_TOWER" +
+      "\020\001\022\026\n\022KILL_TYPE_BARRACKS\020\002\022\024\n\020KILL_TYPE_" +
+      "ROSHAN\020\003\022\026\n\022KILL_TYPE_MINIBOSS\020\004\0320\n\nPlay" +
+      "erKill\022\023\n\013victim_slot\030\001 \001(\r\022\r\n\005count\030\002 \001" +
+      "(\r\032:\n\014ItemPurchase\022\023\n\007item_id\030\001 \001(\005:\002-1\022" +
+      "\025\n\rpurchase_time\030\002 \001(\005\032\203\002\n\021InventorySnap" +
+      "shot\022\017\n\007item_id\030\001 \003(\005\022\021\n\tgame_time\030\002 \001(\005" +
+      "\022\r\n\005kills\030\003 \001(\r\022\016\n\006deaths\030\004 \001(\r\022\017\n\007assis" +
+      "ts\030\005 \001(\r\022\r\n\005level\030\006 \001(\r\022\030\n\020backpack_item" +
+      "_id\030\007 \003(\005\022\033\n\017neutral_item_id\030\010 \001(\005:\002-1\022\"",
+      "\n\026neutral_enhancement_id\030\t \001(\005:\002-1\022\021\n\tla" +
+      "st_hits\030\n \001(\r\022\016\n\006denies\030\013 \001(\r\022\r\n\005flags\030\014" +
+      " \001(\r\0326\n\021AutoStyleCriteria\022\022\n\nname_token\030" +
+      "\001 \001(\r\022\r\n\005value\030\002 \001(\002\032\306\001\n\022StrangeGemProgr" +
+      "ess\022\027\n\017kill_eater_type\030\001 \001(\r\022\032\n\022gem_item" +
+      "_def_index\030\002 \001(\r\022\030\n\020required_hero_id\030\003 \001" +
+      "(\005\022\026\n\016starting_value\030\004 \001(\r\022\024\n\014ending_val" +
+      "ue\030\005 \001(\r\022\034\n\024owner_item_def_index\030\006 \001(\r\022\025" +
+      "\n\rowner_item_id\030\007 \001(\004\032h\n\021VictoryPredicti" +
+      "on\022\017\n\007item_id\030\001 \001(\004\022\026\n\016item_def_index\030\002 ",
+      "\001(\r\022\026\n\016starting_value\030\003 \001(\r\022\022\n\nis_victor" +
+      "y\030\004 \001(\010\032Z\n\014SubChallenge\022\017\n\007slot_id\030\001 \001(\r" +
+      "\022\023\n\013start_value\030\002 \001(\r\022\021\n\tend_value\030\003 \001(\r" +
+      "\022\021\n\tcompleted\030\004 \001(\010\032U\n\025CavernChallengeRe" +
+      "sult\022\036\n\021completed_path_id\030\001 \001(\r:\003255\022\034\n\017" +
+      "claimed_room_id\030\002 \001(\r:\003255\032k\n\013ActionGran" +
+      "t\022\021\n\taction_id\030\001 \001(\r\022\020\n\010quantity\030\002 \001(\r\022\r" +
+      "\n\005audit\030\003 \001(\r\022\024\n\014requires_win\030\004 \001(\010\022\022\n\na" +
+      "udit_data\030\005 \001(\004\032,\n\nCandyGrant\022\016\n\006points\030" +
+      "\001 \001(\r\022\016\n\006reason\030\002 \001(\r\032T\n\024PeriodicResourc",
+      "eData\022\034\n\024periodic_resource_id\030\001 \001(\r\022\021\n\tr" +
+      "emaining\030\002 \001(\r\022\013\n\003max\030\003 \001(\r\032\225\010\n\tEventDat" +
+      "a\022\020\n\010event_id\030\001 \001(\r\022\024\n\014event_points\030\002 \001(" +
+      "\r\022\035\n\025challenge_instance_id\030\003 \001(\r\022\032\n\022chal" +
+      "lenge_quest_id\030\004 \001(\r\022$\n\034challenge_quest_" +
+      "challenge_id\030\005 \001(\r\022\033\n\023challenge_complete" +
+      "d\030\006 \001(\010\022 \n\030challenge_rank_completed\030\007 \001(" +
+      "\r\022+\n#challenge_rank_previously_completed" +
+      "\030\010 \001(\r\022\023\n\013event_owned\030\t \001(\010\022K\n\034sub_chall" +
+      "enges_with_progress\030\n \003(\0132%.CDOTAMatchMe",
+      "tadata.Team.SubChallenge\022\026\n\016wager_winnin" +
+      "gs\030\013 \001(\r\022\037\n\027cavern_challenge_active\030\014 \001(" +
+      "\010\022!\n\031cavern_challenge_winnings\030\r \001(\r\022\026\n\016" +
+      "amount_wagered\030\016 \001(\r\022\"\n\032periodic_point_a" +
+      "djustments\030\020 \001(\r\022T\n\034cavern_challenge_map" +
+      "_results\030\021 \003(\0132..CDOTAMatchMetadata.Team" +
+      ".CavernChallengeResult\022,\n$cavern_challen" +
+      "ge_plus_shard_winnings\030\022 \001(\r\022=\n\017actions_" +
+      "granted\030\023 \003(\0132$.CDOTAMatchMetadata.Team." +
+      "ActionGrant\022%\n\030cavern_crawl_map_variant\030",
+      "\024 \001(\r:\003255\022\034\n\024team_wager_bonus_pct\030\025 \001(\r" +
+      "\022\030\n\020wager_streak_pct\030\026 \001(\r\022A\n\024candy_poin" +
+      "ts_granted\030\027 \003(\0132#.CDOTAMatchMetadata.Te" +
+      "am.CandyGrant\022\030\n\020active_season_id\030\030 \001(\r\022" +
+      " \n\030cavern_crawl_half_credit\030\031 \001(\010\022I\n\022per" +
+      "iodic_resources\030\032 \003(\0132-.CDOTAMatchMetada" +
+      "ta.Team.PeriodicResourceData\022-\n\024extra_ev" +
+      "ent_messages\030\033 \003(\0132\017.CExtraMsgBlock\032U\n\030F" +
+      "eaturedGamemodeProgress\022\023\n\013start_value\030\001" +
+      " \001(\r\022\021\n\tend_value\030\002 \001(\r\022\021\n\tmax_value\030\003 \001",
+      "(\r\032\242\024\n\006Player\022\030\n\020ability_upgrades\030\002 \003(\005\022" +
+      "\023\n\013player_slot\030\003 \001(\r\0222\n\005kills\030\005 \003(\0132#.CD" +
+      "OTAMatchMetadata.Team.PlayerKill\0224\n\005item" +
+      "s\030\006 \003(\0132%.CDOTAMatchMetadata.Team.ItemPu" +
+      "rchase\022\025\n\ravg_kills_x16\030\007 \001(\r\022\026\n\016avg_dea" +
+      "ths_x16\030\010 \001(\r\022\027\n\017avg_assists_x16\030\t \001(\r\022\023" +
+      "\n\013avg_gpm_x16\030\n \001(\r\022\023\n\013avg_xpm_x16\030\013 \001(\r" +
+      "\022\026\n\016best_kills_x16\030\014 \001(\r\022\030\n\020best_assists" +
+      "_x16\030\r \001(\r\022\024\n\014best_gpm_x16\030\016 \001(\r\022\024\n\014best" +
+      "_xpm_x16\030\017 \001(\r\022\022\n\nwin_streak\030\020 \001(\r\022\027\n\017be",
+      "st_win_streak\030\021 \001(\r\022\023\n\013fight_score\030\022 \001(\002" +
+      "\022\022\n\nfarm_score\030\023 \001(\002\022\025\n\rsupport_score\030\024 " +
+      "\001(\002\022\022\n\npush_score\030\025 \001(\002\022\026\n\016level_up_time" +
+      "s\030\026 \003(\r\022\027\n\017graph_net_worth\030\027 \003(\002\022F\n\022inve" +
+      "ntory_snapshot\030\030 \003(\0132*.CDOTAMatchMetadat" +
+      "a.Team.InventorySnapshot\022\034\n\024avg_stats_ca" +
+      "librated\030\031 \001(\010\022G\n\023auto_style_criteria\030\032 " +
+      "\003(\0132*.CDOTAMatchMetadata.Team.AutoStyleC" +
+      "riteria\0226\n\nevent_data\030\035 \003(\0132\".CDOTAMatch" +
+      "Metadata.Team.EventData\022I\n\024strange_gem_p",
+      "rogress\030\036 \003(\0132+.CDOTAMatchMetadata.Team." +
+      "StrangeGemProgress\022\017\n\007hero_xp\030\037 \001(\r\022\025\n\rc" +
+      "amps_stacked\030  \001(\r\022F\n\022victory_prediction" +
+      "\030! \003(\0132*.CDOTAMatchMetadata.Team.Victory" +
+      "Prediction\022\034\n\024lane_selection_flags\030\" \001(\r" +
+      "\022\020\n\010rampages\030# \001(\r\022\024\n\014triple_kills\030$ \001(\r" +
+      "\022\026\n\016aegis_snatched\030% \001(\r\022\031\n\021rapiers_purc" +
+      "hased\030& \001(\r\022\027\n\017couriers_killed\030\' \001(\r\022\026\n\016" +
+      "net_worth_rank\030( \001(\r\022\032\n\022support_gold_spe" +
+      "nt\030) \001(\r\022\035\n\025observer_wards_placed\030* \001(\r\022",
+      "\033\n\023sentry_wards_placed\030+ \001(\r\022\026\n\016wards_de" +
+      "warded\030, \001(\r\022\025\n\rstun_duration\030- \001(\002\022I\n\023r" +
+      "ank_mmr_boost_type\030. \001(\0162\022.EDOTAMMRBoost" +
+      "Type:\030k_EDOTAMMRBoostType_None\022K\n\021contra" +
+      "ct_progress\0300 \003(\01320.CDOTAMatchMetadata.T" +
+      "eam.Player.ContractProgress\022\021\n\tguild_ids" +
+      "\0301 \003(\r\022\031\n\021graph_hero_damage\0302 \003(\002\022:\n\013tea" +
+      "m_number\0303 \001(\0162\r.DOTA_GC_TEAM:\026DOTA_GC_T" +
+      "EAM_GOOD_GUYS\022\021\n\tteam_slot\0304 \001(\r\022U\n\032feat" +
+      "ured_gamemode_progress\0305 \001(\01321.CDOTAMatc",
+      "hMetadata.Team.FeaturedGamemodeProgress\022" +
+      "#\n\033featured_hero_sticker_index\0306 \001(\r\022%\n\035" +
+      "featured_hero_sticker_quality\0307 \001(\r\0229\n\023e" +
+      "quipped_econ_items\0308 \003(\0132\034.CDOTAMatchMet" +
+      "adata.EconItem\022\032\n\016game_player_id\0309 \001(\005:\002" +
+      "-1\022.\n\024player_tracked_stats\030: \003(\0132\020.CMsgT" +
+      "rackedStat\022K\n\021overworld_rewards\030; \001(\01320." +
+      "CDOTAMatchMetadata.Team.Player.Overworld" +
+      "Rewards\022<\n\030craftworks_quest_rewards\030< \003(" +
+      "\0132\032.CMsgCraftworksQuestReward\022\030\n\020ad_face",
+      "t_hero_id\030= \001(\005\022E\n\026monster_hunter_reward" +
+      "s\030> \001(\0132%.CMsgMonsterHunterMatchRewards." +
+      "Player\022\034\n\024wisdom_shrines_taken\030? \001(\r\022B\n\r" +
+      "neutral_items\030@ \003(\0132+.CDOTAMatchMetadata" +
+      ".Team.Player.NeutralItem\022>\n\025dark_carniva" +
+      "l_rewards\030A \001(\0132\037.CMsgDarkCarnivalReward" +
+      "s.Player\032O\n\013NeutralItem\022\026\n\ntrinket_id\030\001 " +
+      "\001(\005:\002-1\022\032\n\016enchantment_id\030\002 \001(\005:\002-1\022\014\n\004t" +
+      "ier\030\003 \001(\005\032\264\001\n\020ContractProgress\022\020\n\010guild_" +
+      "id\030\001 \001(\r\022\020\n\010event_id\030\002 \001(\r\022\035\n\025challenge_",
+      "instance_id\030\003 \001(\r\022\033\n\023challenge_parameter" +
+      "\030\004 \001(\r\022\026\n\016contract_stars\030\005 \001(\r\022\025\n\rcontra" +
+      "ct_slot\030\006 \001(\r\022\021\n\tcompleted\030\007 \001(\010\032U\n\020Over" +
+      "worldRewards\022\024\n\014overworld_id\030\001 \001(\r\022+\n\006to" +
+      "kens\030\002 \001(\0132\033.CMsgOverworldTokenQuantity\032" +
+      "\223\003\n\026GuildChallengeProgress\022\020\n\010guild_id\030\001" +
+      " \001(\r\022(\n\010event_id\030\002 \001(\0162\007.EEvent:\rEVENT_I" +
+      "D_NONE\022\035\n\025challenge_instance_id\030\003 \001(\r\022\033\n" +
+      "\023challenge_parameter\030\004 \001(\r\022\033\n\023challenge_" +
+      "timestamp\030\005 \001(\r\022#\n\033challenge_progress_at",
+      "_start\030\006 \001(\r\022&\n\036challenge_progress_accum" +
+      "ulated\030\007 \001(\r\022Z\n\023individual_progress\030\010 \003(" +
+      "\0132=.CDOTAMatchMetadata.GuildChallengePro" +
+      "gress.IndividualProgress\032;\n\022IndividualPr" +
+      "ogress\022\020\n\010progress\030\002 \001(\r\022\023\n\013player_slot\030" +
+      "\003 \001(\r\032{\n\003Tip\022\032\n\022source_player_slot\030\001 \001(\r" +
+      "\022\032\n\022target_player_slot\030\002 \001(\r\022\022\n\ntip_amou" +
+      "nt\030\003 \001(\r\022(\n\010event_id\030\004 \001(\0162\007.EEvent:\rEVE" +
+      "NT_ID_NONE\"\274!\n\031CDOTAMatchPrivateMetadata" +
+      "\022.\n\005teams\030\001 \003(\0132\037.CDOTAMatchPrivateMetad",
+      "ata.Team\022\035\n\025graph_win_probability\030\002 \003(\002\022" +
+      ";\n\014string_names\030\003 \003(\0132%.CDOTAMatchPrivat" +
+      "eMetadata.StringName\022L\n\rcontributions\030\004 " +
+      "\003(\01325.CDOTAMatchPrivateMetadata.Contribu" +
+      "tionsCombatSegment\022\037\n\027contribution_unit_" +
+      "names\030\005 \003(\t\032&\n\nStringName\022\n\n\002id\030\001 \001(\r\022\014\n" +
+      "\004name\030\002 \001(\t\032\310\020\n\004Team\022\021\n\tdota_team\030\001 \001(\r\022" +
+      "7\n\007players\030\002 \003(\0132&.CDOTAMatchPrivateMeta" +
+      "data.Team.Player\022;\n\tbuildings\030\003 \003(\0132(.CD" +
+      "OTAMatchPrivateMetadata.Team.Building\032\317\016",
+      "\n\006Player\022\023\n\013player_slot\030\002 \001(\r\022\027\n\017positio" +
+      "n_stream\030\003 \001(\014\022M\n\017combat_segments\030\004 \003(\0132" +
+      "4.CDOTAMatchPrivateMetadata.Team.Player." +
+      "CombatSegment\022\031\n\021damage_unit_names\030\005 \003(\t" +
+      "\022G\n\014buff_records\030\006 \003(\01321.CDOTAMatchPriva" +
+      "teMetadata.Team.Player.BuffRecord\022\023\n\013gra" +
+      "ph_kills\030\007 \003(\002\022\024\n\014graph_deaths\030\010 \003(\002\022\025\n\r" +
+      "graph_assists\030\t \003(\002\022\026\n\016graph_lasthits\030\n " +
+      "\003(\002\022\024\n\014graph_denies\030\013 \003(\002\022J\n\rgold_receiv" +
+      "ed\030\014 \001(\01323.CDOTAMatchPrivateMetadata.Tea",
+      "m.Player.GoldReceived\022F\n\013xp_received\030\r \001" +
+      "(\01321.CDOTAMatchPrivateMetadata.Team.Play" +
+      "er.XPReceived\022:\n\013team_number\030\016 \001(\0162\r.DOT" +
+      "A_GC_TEAM:\026DOTA_GC_TEAM_GOOD_GUYS\022\021\n\ttea" +
+      "m_slot\030\017 \001(\r\032\261\005\n\rCombatSegment\022\021\n\tgame_t" +
+      "ime\030\001 \001(\005\022_\n\021damage_by_ability\030\002 \003(\0132D.C" +
+      "DOTAMatchPrivateMetadata.Team.Player.Com" +
+      "batSegment.DamageByAbility\022a\n\022healing_by" +
+      "_ability\030\003 \003(\0132E.CDOTAMatchPrivateMetada" +
+      "ta.Team.Player.CombatSegment.HealingByAb",
+      "ility\032\341\001\n\017DamageByAbility\022\031\n\021source_unit" +
+      "_index\030\003 \001(\r\022\026\n\nability_id\030\001 \001(\005:\002-1\022j\n\017" +
+      "by_hero_targets\030\002 \003(\0132Q.CDOTAMatchPrivat" +
+      "eMetadata.Team.Player.CombatSegment.Dama" +
+      "geByAbility.ByHeroTarget\032/\n\014ByHeroTarget" +
+      "\022\017\n\007hero_id\030\001 \001(\005\022\016\n\006damage\030\002 \001(\r\032\344\001\n\020He" +
+      "alingByAbility\022\031\n\021source_unit_index\030\003 \001(" +
+      "\r\022\026\n\nability_id\030\001 \001(\005:\002-1\022k\n\017by_hero_tar" +
+      "gets\030\002 \003(\0132R.CDOTAMatchPrivateMetadata.T" +
+      "eam.Player.CombatSegment.HealingByAbilit",
+      "y.ByHeroTarget\0320\n\014ByHeroTarget\022\017\n\007hero_i" +
+      "d\030\001 \001(\005\022\017\n\007healing\030\002 \001(\r\032\204\002\n\nBuffRecord\022" +
+      "\033\n\017buff_ability_id\030\001 \001(\005:\002-1\022\032\n\022buff_mod" +
+      "ifier_name\030\003 \001(\t\022W\n\017by_hero_targets\030\002 \003(" +
+      "\0132>.CDOTAMatchPrivateMetadata.Team.Playe" +
+      "r.BuffRecord.ByHeroTarget\032d\n\014ByHeroTarge" +
+      "t\022\017\n\007hero_id\030\001 \001(\005\022\030\n\020elapsed_duration\030\002" +
+      " \001(\002\022\021\n\tis_hidden\030\003 \001(\010\022\026\n\016instance_coun" +
+      "t\030\004 \001(\005\032\270\001\n\014GoldReceived\022\r\n\005creep\030\001 \001(\r\022" +
+      "\016\n\006heroes\030\002 \001(\r\022\024\n\014bounty_runes\030\003 \001(\r\022\017\n",
+      "\007passive\030\004 \001(\r\022\021\n\tbuildings\030\005 \001(\r\022\021\n\tabi" +
+      "lities\030\006 \001(\r\022\r\n\005wards\030\007 \001(\r\022\r\n\005other\030\010 \001" +
+      "(\r\022\017\n\007summons\030\t \001(\r\022\r\n\005midas\030\n \001(\r\032\232\001\n\nX" +
+      "PReceived\022\r\n\005creep\030\001 \001(\r\022\016\n\006heroes\030\002 \001(\r" +
+      "\022\016\n\006roshan\030\003 \001(\r\022\031\n\021tome_of_knowledge\030\004 " +
+      "\001(\r\022\017\n\007outpost\030\005 \001(\r\022\r\n\005other\030\006 \001(\r\022\021\n\ta" +
+      "bilities\030\007 \001(\r\022\017\n\007summons\030\010 \001(\r\032e\n\010Build" +
+      "ing\022\021\n\tunit_name\030\001 \001(\t\022\030\n\020position_quant" +
+      "_x\030\002 \001(\r\022\030\n\020position_quant_y\030\003 \001(\r\022\022\n\nde" +
+      "ath_time\030\004 \001(\002\032\260\016\n\032ContributionsCombatSe",
+      "gment\022\021\n\tgame_time\030\001 \001(\005\022l\n\024damage_contr" +
+      "ibutions\030\002 \003(\0132N.CDOTAMatchPrivateMetada" +
+      "ta.ContributionsCombatSegment.DamageCont" +
+      "ributionRecord\022h\n\022damage_mitigations\030\003 \003" +
+      "(\0132L.CDOTAMatchPrivateMetadata.Contribut" +
+      "ionsCombatSegment.DamageMitigationRecord" +
+      "\022n\n\025healing_contributions\030\004 \003(\0132O.CDOTAM" +
+      "atchPrivateMetadata.ContributionsCombatS" +
+      "egment.HealingContributionRecord\022h\n\022heal" +
+      "ing_reductions\030\005 \003(\0132L.CDOTAMatchPrivate",
+      "Metadata.ContributionsCombatSegment.Heal" +
+      "ingReductionRecord\022X\n\rkilling_blows\030\006 \003(" +
+      "\0132A.CDOTAMatchPrivateMetadata.Contributi" +
+      "onsCombatSegment.KillingBlow\022M\n\007dispels\030" +
+      "\007 \003(\0132<.CDOTAMatchPrivateMetadata.Contri" +
+      "butionsCombatSegment.Dispel\032\350\001\n\030DamageCo" +
+      "ntributionRecord\022\037\n\023attacker_ability_id\030" +
+      "\001 \001(\005:\002-1\022\030\n\020attacker_hero_id\030\002 \001(\005\022\026\n\016t" +
+      "arget_hero_id\030\003 \001(\005\022\"\n\026contributor_abili" +
+      "ty_id\030\004 \001(\005:\002-1\022\033\n\023contributor_hero_id\030\005",
+      " \001(\005\022\r\n\005value\030\006 \001(\r\022\014\n\004type\030\007 \001(\r\022\033\n\023att" +
+      "acker_unit_index\030\010 \001(\r\032\346\001\n\026DamageMitigat" +
+      "ionRecord\022\037\n\023attacker_ability_id\030\001 \001(\005:\002" +
+      "-1\022\030\n\020attacker_hero_id\030\002 \001(\005\022\026\n\016target_h" +
+      "ero_id\030\003 \001(\005\022\"\n\026contributor_ability_id\030\004" +
+      " \001(\005:\002-1\022\033\n\023contributor_hero_id\030\005 \001(\005\022\r\n" +
+      "\005value\030\006 \001(\r\022\014\n\004type\030\007 \001(\r\022\033\n\023attacker_u" +
+      "nit_index\030\010 \001(\r\032\351\001\n\031HealingContributionR" +
+      "ecord\022\037\n\023attacker_ability_id\030\001 \001(\005:\002-1\022\030" +
+      "\n\020attacker_hero_id\030\002 \001(\005\022\026\n\016target_hero_",
+      "id\030\003 \001(\005\022\"\n\026contributor_ability_id\030\004 \001(\005" +
+      ":\002-1\022\033\n\023contributor_hero_id\030\005 \001(\005\022\r\n\005val" +
+      "ue\030\006 \001(\r\022\014\n\004type\030\007 \001(\r\022\033\n\023attacker_unit_" +
+      "index\030\010 \001(\r\032\346\001\n\026HealingReductionRecord\022\037" +
+      "\n\023attacker_ability_id\030\001 \001(\005:\002-1\022\030\n\020attac" +
+      "ker_hero_id\030\002 \001(\005\022\026\n\016target_hero_id\030\003 \001(" +
+      "\005\022\"\n\026contributor_ability_id\030\004 \001(\005:\002-1\022\033\n" +
+      "\023contributor_hero_id\030\005 \001(\005\022\r\n\005value\030\006 \001(" +
+      "\r\022\014\n\004type\030\007 \001(\r\022\033\n\023attacker_unit_index\030\010" +
+      " \001(\r\032a\n\013KillingBlow\022\030\n\020attacker_hero_id\030",
+      "\001 \001(\005\022\026\n\016target_hero_id\030\002 \001(\005\022 \n\024inflict" +
+      "or_ability_id\030\003 \001(\005:\002-1\032\227\001\n\006Dispel\022\030\n\020at" +
+      "tacker_hero_id\030\001 \001(\005\022\026\n\016target_hero_id\030\002" +
+      " \001(\005\022 \n\024inflictor_ability_id\030\003 \001(\005:\002-1\022\037" +
+      "\n\023modifier_ability_id\030\004 \001(\005:\002-1\022\030\n\020durat" +
+      "ion_reduced\030\005 \001(\002B<\n%skadistats.clarity." +
+      "wire.dota.s2.protoB\023DOTAS2MatchMetadata"
     };
     skadistats.clarity.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new skadistats.clarity.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -51282,6 +55326,8 @@ public final class DOTAS2MatchMetadata {
           skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommon.getDescriptor(),
           skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonMatchManagement.getDescriptor(),
           skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonOverworld.getDescriptor(),
+          skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonCraftworks.getDescriptor(),
+          skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonMonsterHunter.getDescriptor(),
           skadistats.clarity.wire.dota.s2.proto.DOTAS2SharedEnums.getDescriptor(),
         }, assigner);
     internal_static_CDOTAMatchMetadataFile_descriptor =
@@ -51307,99 +55353,111 @@ public final class DOTAS2MatchMetadata {
     internal_static_CDOTAMatchMetadata_Team_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CDOTAMatchMetadata_Team_descriptor,
-        new java.lang.String[] { "DotaTeam", "Players", "GraphExperience", "GraphGoldEarned", "GraphNetWorth", "CmFirstPick", "CmCaptainPlayerId", "CmPenalty", "TeamTrackedStats", });
-    internal_static_CDOTAMatchMetadata_Team_PlayerKill_descriptor =
+        new java.lang.String[] { "DotaTeam", "Players", "GraphExperience", "GraphGoldEarned", "GraphNetWorth", "CmFirstPick", "CmCaptainPlayerId", "CmPenalty", "TeamTrackedStats", "Kills", });
+    internal_static_CDOTAMatchMetadata_Team_KillInfo_descriptor =
       internal_static_CDOTAMatchMetadata_Team_descriptor.getNestedTypes().get(0);
+    internal_static_CDOTAMatchMetadata_Team_KillInfo_fieldAccessorTable = new
+      skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_CDOTAMatchMetadata_Team_KillInfo_descriptor,
+        new java.lang.String[] { "KillType", "VictimPlayerSlot", "KillerPlayerSlot", "Time", "Bounty", });
+    internal_static_CDOTAMatchMetadata_Team_PlayerKill_descriptor =
+      internal_static_CDOTAMatchMetadata_Team_descriptor.getNestedTypes().get(1);
     internal_static_CDOTAMatchMetadata_Team_PlayerKill_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CDOTAMatchMetadata_Team_PlayerKill_descriptor,
         new java.lang.String[] { "VictimSlot", "Count", });
     internal_static_CDOTAMatchMetadata_Team_ItemPurchase_descriptor =
-      internal_static_CDOTAMatchMetadata_Team_descriptor.getNestedTypes().get(1);
+      internal_static_CDOTAMatchMetadata_Team_descriptor.getNestedTypes().get(2);
     internal_static_CDOTAMatchMetadata_Team_ItemPurchase_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CDOTAMatchMetadata_Team_ItemPurchase_descriptor,
         new java.lang.String[] { "ItemId", "PurchaseTime", });
     internal_static_CDOTAMatchMetadata_Team_InventorySnapshot_descriptor =
-      internal_static_CDOTAMatchMetadata_Team_descriptor.getNestedTypes().get(2);
+      internal_static_CDOTAMatchMetadata_Team_descriptor.getNestedTypes().get(3);
     internal_static_CDOTAMatchMetadata_Team_InventorySnapshot_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CDOTAMatchMetadata_Team_InventorySnapshot_descriptor,
-        new java.lang.String[] { "ItemId", "GameTime", "Kills", "Deaths", "Assists", "Level", "BackpackItemId", "NeutralItemId", });
+        new java.lang.String[] { "ItemId", "GameTime", "Kills", "Deaths", "Assists", "Level", "BackpackItemId", "NeutralItemId", "NeutralEnhancementId", "LastHits", "Denies", "Flags", });
     internal_static_CDOTAMatchMetadata_Team_AutoStyleCriteria_descriptor =
-      internal_static_CDOTAMatchMetadata_Team_descriptor.getNestedTypes().get(3);
+      internal_static_CDOTAMatchMetadata_Team_descriptor.getNestedTypes().get(4);
     internal_static_CDOTAMatchMetadata_Team_AutoStyleCriteria_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CDOTAMatchMetadata_Team_AutoStyleCriteria_descriptor,
         new java.lang.String[] { "NameToken", "Value", });
     internal_static_CDOTAMatchMetadata_Team_StrangeGemProgress_descriptor =
-      internal_static_CDOTAMatchMetadata_Team_descriptor.getNestedTypes().get(4);
+      internal_static_CDOTAMatchMetadata_Team_descriptor.getNestedTypes().get(5);
     internal_static_CDOTAMatchMetadata_Team_StrangeGemProgress_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CDOTAMatchMetadata_Team_StrangeGemProgress_descriptor,
         new java.lang.String[] { "KillEaterType", "GemItemDefIndex", "RequiredHeroId", "StartingValue", "EndingValue", "OwnerItemDefIndex", "OwnerItemId", });
     internal_static_CDOTAMatchMetadata_Team_VictoryPrediction_descriptor =
-      internal_static_CDOTAMatchMetadata_Team_descriptor.getNestedTypes().get(5);
+      internal_static_CDOTAMatchMetadata_Team_descriptor.getNestedTypes().get(6);
     internal_static_CDOTAMatchMetadata_Team_VictoryPrediction_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CDOTAMatchMetadata_Team_VictoryPrediction_descriptor,
         new java.lang.String[] { "ItemId", "ItemDefIndex", "StartingValue", "IsVictory", });
     internal_static_CDOTAMatchMetadata_Team_SubChallenge_descriptor =
-      internal_static_CDOTAMatchMetadata_Team_descriptor.getNestedTypes().get(6);
+      internal_static_CDOTAMatchMetadata_Team_descriptor.getNestedTypes().get(7);
     internal_static_CDOTAMatchMetadata_Team_SubChallenge_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CDOTAMatchMetadata_Team_SubChallenge_descriptor,
         new java.lang.String[] { "SlotId", "StartValue", "EndValue", "Completed", });
     internal_static_CDOTAMatchMetadata_Team_CavernChallengeResult_descriptor =
-      internal_static_CDOTAMatchMetadata_Team_descriptor.getNestedTypes().get(7);
+      internal_static_CDOTAMatchMetadata_Team_descriptor.getNestedTypes().get(8);
     internal_static_CDOTAMatchMetadata_Team_CavernChallengeResult_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CDOTAMatchMetadata_Team_CavernChallengeResult_descriptor,
         new java.lang.String[] { "CompletedPathId", "ClaimedRoomId", });
     internal_static_CDOTAMatchMetadata_Team_ActionGrant_descriptor =
-      internal_static_CDOTAMatchMetadata_Team_descriptor.getNestedTypes().get(8);
+      internal_static_CDOTAMatchMetadata_Team_descriptor.getNestedTypes().get(9);
     internal_static_CDOTAMatchMetadata_Team_ActionGrant_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CDOTAMatchMetadata_Team_ActionGrant_descriptor,
         new java.lang.String[] { "ActionId", "Quantity", "Audit", "RequiresWin", "AuditData", });
     internal_static_CDOTAMatchMetadata_Team_CandyGrant_descriptor =
-      internal_static_CDOTAMatchMetadata_Team_descriptor.getNestedTypes().get(9);
+      internal_static_CDOTAMatchMetadata_Team_descriptor.getNestedTypes().get(10);
     internal_static_CDOTAMatchMetadata_Team_CandyGrant_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CDOTAMatchMetadata_Team_CandyGrant_descriptor,
         new java.lang.String[] { "Points", "Reason", });
     internal_static_CDOTAMatchMetadata_Team_PeriodicResourceData_descriptor =
-      internal_static_CDOTAMatchMetadata_Team_descriptor.getNestedTypes().get(10);
+      internal_static_CDOTAMatchMetadata_Team_descriptor.getNestedTypes().get(11);
     internal_static_CDOTAMatchMetadata_Team_PeriodicResourceData_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CDOTAMatchMetadata_Team_PeriodicResourceData_descriptor,
         new java.lang.String[] { "PeriodicResourceId", "Remaining", "Max", });
     internal_static_CDOTAMatchMetadata_Team_EventData_descriptor =
-      internal_static_CDOTAMatchMetadata_Team_descriptor.getNestedTypes().get(11);
+      internal_static_CDOTAMatchMetadata_Team_descriptor.getNestedTypes().get(12);
     internal_static_CDOTAMatchMetadata_Team_EventData_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CDOTAMatchMetadata_Team_EventData_descriptor,
         new java.lang.String[] { "EventId", "EventPoints", "ChallengeInstanceId", "ChallengeQuestId", "ChallengeQuestChallengeId", "ChallengeCompleted", "ChallengeRankCompleted", "ChallengeRankPreviouslyCompleted", "EventOwned", "SubChallengesWithProgress", "WagerWinnings", "CavernChallengeActive", "CavernChallengeWinnings", "AmountWagered", "PeriodicPointAdjustments", "CavernChallengeMapResults", "CavernChallengePlusShardWinnings", "ActionsGranted", "CavernCrawlMapVariant", "TeamWagerBonusPct", "WagerStreakPct", "CandyPointsGranted", "ActiveSeasonId", "CavernCrawlHalfCredit", "PeriodicResources", "ExtraEventMessages", });
     internal_static_CDOTAMatchMetadata_Team_FeaturedGamemodeProgress_descriptor =
-      internal_static_CDOTAMatchMetadata_Team_descriptor.getNestedTypes().get(12);
+      internal_static_CDOTAMatchMetadata_Team_descriptor.getNestedTypes().get(13);
     internal_static_CDOTAMatchMetadata_Team_FeaturedGamemodeProgress_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CDOTAMatchMetadata_Team_FeaturedGamemodeProgress_descriptor,
         new java.lang.String[] { "StartValue", "EndValue", "MaxValue", });
     internal_static_CDOTAMatchMetadata_Team_Player_descriptor =
-      internal_static_CDOTAMatchMetadata_Team_descriptor.getNestedTypes().get(13);
+      internal_static_CDOTAMatchMetadata_Team_descriptor.getNestedTypes().get(14);
     internal_static_CDOTAMatchMetadata_Team_Player_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CDOTAMatchMetadata_Team_Player_descriptor,
-        new java.lang.String[] { "AbilityUpgrades", "PlayerSlot", "Kills", "Items", "AvgKillsX16", "AvgDeathsX16", "AvgAssistsX16", "AvgGpmX16", "AvgXpmX16", "BestKillsX16", "BestAssistsX16", "BestGpmX16", "BestXpmX16", "WinStreak", "BestWinStreak", "FightScore", "FarmScore", "SupportScore", "PushScore", "LevelUpTimes", "GraphNetWorth", "InventorySnapshot", "AvgStatsCalibrated", "AutoStyleCriteria", "EventData", "StrangeGemProgress", "HeroXp", "CampsStacked", "VictoryPrediction", "LaneSelectionFlags", "Rampages", "TripleKills", "AegisSnatched", "RapiersPurchased", "CouriersKilled", "NetWorthRank", "SupportGoldSpent", "ObserverWardsPlaced", "SentryWardsPlaced", "WardsDewarded", "StunDuration", "RankMmrBoostType", "ContractProgress", "GuildIds", "GraphHeroDamage", "TeamNumber", "TeamSlot", "FeaturedGamemodeProgress", "FeaturedHeroStickerIndex", "FeaturedHeroStickerQuality", "EquippedEconItems", "GamePlayerId", "PlayerTrackedStats", "OverworldRewards", });
-    internal_static_CDOTAMatchMetadata_Team_Player_ContractProgress_descriptor =
+        new java.lang.String[] { "AbilityUpgrades", "PlayerSlot", "Kills", "Items", "AvgKillsX16", "AvgDeathsX16", "AvgAssistsX16", "AvgGpmX16", "AvgXpmX16", "BestKillsX16", "BestAssistsX16", "BestGpmX16", "BestXpmX16", "WinStreak", "BestWinStreak", "FightScore", "FarmScore", "SupportScore", "PushScore", "LevelUpTimes", "GraphNetWorth", "InventorySnapshot", "AvgStatsCalibrated", "AutoStyleCriteria", "EventData", "StrangeGemProgress", "HeroXp", "CampsStacked", "VictoryPrediction", "LaneSelectionFlags", "Rampages", "TripleKills", "AegisSnatched", "RapiersPurchased", "CouriersKilled", "NetWorthRank", "SupportGoldSpent", "ObserverWardsPlaced", "SentryWardsPlaced", "WardsDewarded", "StunDuration", "RankMmrBoostType", "ContractProgress", "GuildIds", "GraphHeroDamage", "TeamNumber", "TeamSlot", "FeaturedGamemodeProgress", "FeaturedHeroStickerIndex", "FeaturedHeroStickerQuality", "EquippedEconItems", "GamePlayerId", "PlayerTrackedStats", "OverworldRewards", "CraftworksQuestRewards", "AdFacetHeroId", "MonsterHunterRewards", "WisdomShrinesTaken", "NeutralItems", "DarkCarnivalRewards", });
+    internal_static_CDOTAMatchMetadata_Team_Player_NeutralItem_descriptor =
       internal_static_CDOTAMatchMetadata_Team_Player_descriptor.getNestedTypes().get(0);
+    internal_static_CDOTAMatchMetadata_Team_Player_NeutralItem_fieldAccessorTable = new
+      skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_CDOTAMatchMetadata_Team_Player_NeutralItem_descriptor,
+        new java.lang.String[] { "TrinketId", "EnchantmentId", "Tier", });
+    internal_static_CDOTAMatchMetadata_Team_Player_ContractProgress_descriptor =
+      internal_static_CDOTAMatchMetadata_Team_Player_descriptor.getNestedTypes().get(1);
     internal_static_CDOTAMatchMetadata_Team_Player_ContractProgress_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CDOTAMatchMetadata_Team_Player_ContractProgress_descriptor,
         new java.lang.String[] { "GuildId", "EventId", "ChallengeInstanceId", "ChallengeParameter", "ContractStars", "ContractSlot", "Completed", });
     internal_static_CDOTAMatchMetadata_Team_Player_OverworldRewards_descriptor =
-      internal_static_CDOTAMatchMetadata_Team_Player_descriptor.getNestedTypes().get(1);
+      internal_static_CDOTAMatchMetadata_Team_Player_descriptor.getNestedTypes().get(2);
     internal_static_CDOTAMatchMetadata_Team_Player_OverworldRewards_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CDOTAMatchMetadata_Team_Player_OverworldRewards_descriptor,
@@ -51487,19 +55545,19 @@ public final class DOTAS2MatchMetadata {
     internal_static_CDOTAMatchPrivateMetadata_Team_Player_BuffRecord_ByHeroTarget_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CDOTAMatchPrivateMetadata_Team_Player_BuffRecord_ByHeroTarget_descriptor,
-        new java.lang.String[] { "HeroId", "ElapsedDuration", "IsHidden", });
+        new java.lang.String[] { "HeroId", "ElapsedDuration", "IsHidden", "InstanceCount", });
     internal_static_CDOTAMatchPrivateMetadata_Team_Player_GoldReceived_descriptor =
       internal_static_CDOTAMatchPrivateMetadata_Team_Player_descriptor.getNestedTypes().get(2);
     internal_static_CDOTAMatchPrivateMetadata_Team_Player_GoldReceived_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CDOTAMatchPrivateMetadata_Team_Player_GoldReceived_descriptor,
-        new java.lang.String[] { "Creep", "Heroes", "BountyRunes", "Passive", "Buildings", "Abilities", "Wards", "Other", });
+        new java.lang.String[] { "Creep", "Heroes", "BountyRunes", "Passive", "Buildings", "Abilities", "Wards", "Other", "Summons", "Midas", });
     internal_static_CDOTAMatchPrivateMetadata_Team_Player_XPReceived_descriptor =
       internal_static_CDOTAMatchPrivateMetadata_Team_Player_descriptor.getNestedTypes().get(3);
     internal_static_CDOTAMatchPrivateMetadata_Team_Player_XPReceived_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CDOTAMatchPrivateMetadata_Team_Player_XPReceived_descriptor,
-        new java.lang.String[] { "Creep", "Heroes", "Roshan", "TomeOfKnowledge", "Outpost", "Other", "Abilities", });
+        new java.lang.String[] { "Creep", "Heroes", "Roshan", "TomeOfKnowledge", "Outpost", "Other", "Abilities", "Summons", });
     internal_static_CDOTAMatchPrivateMetadata_Team_Building_descriptor =
       internal_static_CDOTAMatchPrivateMetadata_Team_descriptor.getNestedTypes().get(1);
     internal_static_CDOTAMatchPrivateMetadata_Team_Building_fieldAccessorTable = new
@@ -51517,25 +55575,25 @@ public final class DOTAS2MatchMetadata {
     internal_static_CDOTAMatchPrivateMetadata_ContributionsCombatSegment_DamageContributionRecord_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CDOTAMatchPrivateMetadata_ContributionsCombatSegment_DamageContributionRecord_descriptor,
-        new java.lang.String[] { "AttackerAbilityId", "AttackerHeroId", "TargetHeroId", "ContributorAbilityId", "ContributorHeroId", "Value", "Type", });
+        new java.lang.String[] { "AttackerAbilityId", "AttackerHeroId", "TargetHeroId", "ContributorAbilityId", "ContributorHeroId", "Value", "Type", "AttackerUnitIndex", });
     internal_static_CDOTAMatchPrivateMetadata_ContributionsCombatSegment_DamageMitigationRecord_descriptor =
       internal_static_CDOTAMatchPrivateMetadata_ContributionsCombatSegment_descriptor.getNestedTypes().get(1);
     internal_static_CDOTAMatchPrivateMetadata_ContributionsCombatSegment_DamageMitigationRecord_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CDOTAMatchPrivateMetadata_ContributionsCombatSegment_DamageMitigationRecord_descriptor,
-        new java.lang.String[] { "AttackerAbilityId", "AttackerHeroId", "TargetHeroId", "ContributorAbilityId", "ContributorHeroId", "Value", "Type", });
+        new java.lang.String[] { "AttackerAbilityId", "AttackerHeroId", "TargetHeroId", "ContributorAbilityId", "ContributorHeroId", "Value", "Type", "AttackerUnitIndex", });
     internal_static_CDOTAMatchPrivateMetadata_ContributionsCombatSegment_HealingContributionRecord_descriptor =
       internal_static_CDOTAMatchPrivateMetadata_ContributionsCombatSegment_descriptor.getNestedTypes().get(2);
     internal_static_CDOTAMatchPrivateMetadata_ContributionsCombatSegment_HealingContributionRecord_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CDOTAMatchPrivateMetadata_ContributionsCombatSegment_HealingContributionRecord_descriptor,
-        new java.lang.String[] { "AttackerAbilityId", "AttackerHeroId", "TargetHeroId", "ContributorAbilityId", "ContributorHeroId", "Value", "Type", });
+        new java.lang.String[] { "AttackerAbilityId", "AttackerHeroId", "TargetHeroId", "ContributorAbilityId", "ContributorHeroId", "Value", "Type", "AttackerUnitIndex", });
     internal_static_CDOTAMatchPrivateMetadata_ContributionsCombatSegment_HealingReductionRecord_descriptor =
       internal_static_CDOTAMatchPrivateMetadata_ContributionsCombatSegment_descriptor.getNestedTypes().get(3);
     internal_static_CDOTAMatchPrivateMetadata_ContributionsCombatSegment_HealingReductionRecord_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CDOTAMatchPrivateMetadata_ContributionsCombatSegment_HealingReductionRecord_descriptor,
-        new java.lang.String[] { "AttackerAbilityId", "AttackerHeroId", "TargetHeroId", "ContributorAbilityId", "ContributorHeroId", "Value", "Type", });
+        new java.lang.String[] { "AttackerAbilityId", "AttackerHeroId", "TargetHeroId", "ContributorAbilityId", "ContributorHeroId", "Value", "Type", "AttackerUnitIndex", });
     internal_static_CDOTAMatchPrivateMetadata_ContributionsCombatSegment_KillingBlow_descriptor =
       internal_static_CDOTAMatchPrivateMetadata_ContributionsCombatSegment_descriptor.getNestedTypes().get(4);
     internal_static_CDOTAMatchPrivateMetadata_ContributionsCombatSegment_KillingBlow_fieldAccessorTable = new
@@ -51553,6 +55611,8 @@ public final class DOTAS2MatchMetadata {
     skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommon.getDescriptor();
     skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonMatchManagement.getDescriptor();
     skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonOverworld.getDescriptor();
+    skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonCraftworks.getDescriptor();
+    skadistats.clarity.wire.dota.s2.proto.DOTAS2GcMessagesCommonMonsterHunter.getDescriptor();
     skadistats.clarity.wire.dota.s2.proto.DOTAS2SharedEnums.getDescriptor();
   }
 

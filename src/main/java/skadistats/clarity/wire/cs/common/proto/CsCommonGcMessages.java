@@ -3837,6 +3837,89 @@ public final class CsCommonGcMessages {
     int getTvControl();
 
     /**
+     * <code>optional uint64 rank_window_stats = 8;</code>
+     */
+    boolean hasRankWindowStats();
+    /**
+     * <code>optional uint64 rank_window_stats = 8;</code>
+     */
+    long getRankWindowStats();
+
+    /**
+     * <code>optional string leaderboard_name = 9;</code>
+     */
+    boolean hasLeaderboardName();
+    /**
+     * <code>optional string leaderboard_name = 9;</code>
+     */
+    java.lang.String getLeaderboardName();
+    /**
+     * <code>optional string leaderboard_name = 9;</code>
+     */
+    skadistats.clarity.protobuf.ByteString
+        getLeaderboardNameBytes();
+
+    /**
+     * <code>optional uint32 rank_if_win = 10;</code>
+     */
+    boolean hasRankIfWin();
+    /**
+     * <code>optional uint32 rank_if_win = 10;</code>
+     */
+    int getRankIfWin();
+
+    /**
+     * <code>optional uint32 rank_if_lose = 11;</code>
+     */
+    boolean hasRankIfLose();
+    /**
+     * <code>optional uint32 rank_if_lose = 11;</code>
+     */
+    int getRankIfLose();
+
+    /**
+     * <code>optional uint32 rank_if_tie = 12;</code>
+     */
+    boolean hasRankIfTie();
+    /**
+     * <code>optional uint32 rank_if_tie = 12;</code>
+     */
+    int getRankIfTie();
+
+    /**
+     * <code>repeated .PlayerRankingInfo.PerMapRank per_map_rank = 13;</code>
+     */
+    java.util.List<skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank> 
+        getPerMapRankList();
+    /**
+     * <code>repeated .PlayerRankingInfo.PerMapRank per_map_rank = 13;</code>
+     */
+    skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank getPerMapRank(int index);
+    /**
+     * <code>repeated .PlayerRankingInfo.PerMapRank per_map_rank = 13;</code>
+     */
+    int getPerMapRankCount();
+    /**
+     * <code>repeated .PlayerRankingInfo.PerMapRank per_map_rank = 13;</code>
+     */
+    java.util.List<? extends skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRankOrBuilder> 
+        getPerMapRankOrBuilderList();
+    /**
+     * <code>repeated .PlayerRankingInfo.PerMapRank per_map_rank = 13;</code>
+     */
+    skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRankOrBuilder getPerMapRankOrBuilder(
+        int index);
+
+    /**
+     * <code>optional uint32 leaderboard_name_status = 14;</code>
+     */
+    boolean hasLeaderboardNameStatus();
+    /**
+     * <code>optional uint32 leaderboard_name_status = 14;</code>
+     */
+    int getLeaderboardNameStatus();
+
+    /**
      * <code>optional uint32 highest_rank = 15;</code>
      */
     boolean hasHighestRank();
@@ -3940,13 +4023,52 @@ public final class CsCommonGcMessages {
               tvControl_ = input.readUInt32();
               break;
             }
-            case 120: {
+            case 64: {
               bitField0_ |= 0x00000040;
+              rankWindowStats_ = input.readUInt64();
+              break;
+            }
+            case 74: {
+              skadistats.clarity.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000080;
+              leaderboardName_ = bs;
+              break;
+            }
+            case 80: {
+              bitField0_ |= 0x00000100;
+              rankIfWin_ = input.readUInt32();
+              break;
+            }
+            case 88: {
+              bitField0_ |= 0x00000200;
+              rankIfLose_ = input.readUInt32();
+              break;
+            }
+            case 96: {
+              bitField0_ |= 0x00000400;
+              rankIfTie_ = input.readUInt32();
+              break;
+            }
+            case 106: {
+              if (!((mutable_bitField0_ & 0x00000800) == 0x00000800)) {
+                perMapRank_ = new java.util.ArrayList<skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank>();
+                mutable_bitField0_ |= 0x00000800;
+              }
+              perMapRank_.add(input.readMessage(skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank.PARSER, extensionRegistry));
+              break;
+            }
+            case 112: {
+              bitField0_ |= 0x00000800;
+              leaderboardNameStatus_ = input.readUInt32();
+              break;
+            }
+            case 120: {
+              bitField0_ |= 0x00001000;
               highestRank_ = input.readUInt32();
               break;
             }
             case 128: {
-              bitField0_ |= 0x00000080;
+              bitField0_ |= 0x00002000;
               rankExpiry_ = input.readUInt32();
               break;
             }
@@ -3958,6 +4080,9 @@ public final class CsCommonGcMessages {
         throw new skadistats.clarity.protobuf.InvalidProtocolBufferException(
             e.getMessage()).setUnfinishedMessage(this);
       } finally {
+        if (((mutable_bitField0_ & 0x00000800) == 0x00000800)) {
+          perMapRank_ = java.util.Collections.unmodifiableList(perMapRank_);
+        }
         this.unknownFields = unknownFields.build();
         makeExtensionsImmutable();
       }
@@ -3987,6 +4112,559 @@ public final class CsCommonGcMessages {
     @java.lang.Override
     public skadistats.clarity.protobuf.Parser<PlayerRankingInfo> getParserForType() {
       return PARSER;
+    }
+
+    public interface PerMapRankOrBuilder extends
+        // @@protoc_insertion_point(interface_extends:PlayerRankingInfo.PerMapRank)
+        skadistats.clarity.protobuf.MessageOrBuilder {
+
+      /**
+       * <code>optional uint32 map_id = 1;</code>
+       */
+      boolean hasMapId();
+      /**
+       * <code>optional uint32 map_id = 1;</code>
+       */
+      int getMapId();
+
+      /**
+       * <code>optional uint32 rank_id = 2;</code>
+       */
+      boolean hasRankId();
+      /**
+       * <code>optional uint32 rank_id = 2;</code>
+       */
+      int getRankId();
+
+      /**
+       * <code>optional uint32 wins = 3;</code>
+       */
+      boolean hasWins();
+      /**
+       * <code>optional uint32 wins = 3;</code>
+       */
+      int getWins();
+    }
+    /**
+     * Protobuf type {@code PlayerRankingInfo.PerMapRank}
+     */
+    public static final class PerMapRank extends
+        skadistats.clarity.protobuf.GeneratedMessage implements
+        // @@protoc_insertion_point(message_implements:PlayerRankingInfo.PerMapRank)
+        PerMapRankOrBuilder {
+      // Use PerMapRank.newBuilder() to construct.
+      private PerMapRank(skadistats.clarity.protobuf.GeneratedMessage.Builder<?> builder) {
+        super(builder);
+        this.unknownFields = builder.getUnknownFields();
+      }
+      private PerMapRank(boolean noInit) { this.unknownFields = skadistats.clarity.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+      private static final PerMapRank defaultInstance;
+      public static PerMapRank getDefaultInstance() {
+        return defaultInstance;
+      }
+
+      public PerMapRank getDefaultInstanceForType() {
+        return defaultInstance;
+      }
+
+      private final skadistats.clarity.protobuf.UnknownFieldSet unknownFields;
+      @java.lang.Override
+      public final skadistats.clarity.protobuf.UnknownFieldSet
+          getUnknownFields() {
+        return this.unknownFields;
+      }
+      private PerMapRank(
+          skadistats.clarity.protobuf.CodedInputStream input,
+          skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+        initFields();
+        int mutable_bitField0_ = 0;
+        skadistats.clarity.protobuf.UnknownFieldSet.Builder unknownFields =
+            skadistats.clarity.protobuf.UnknownFieldSet.newBuilder();
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              default: {
+                if (!parseUnknownField(input, unknownFields,
+                                       extensionRegistry, tag)) {
+                  done = true;
+                }
+                break;
+              }
+              case 8: {
+                bitField0_ |= 0x00000001;
+                mapId_ = input.readUInt32();
+                break;
+              }
+              case 16: {
+                bitField0_ |= 0x00000002;
+                rankId_ = input.readUInt32();
+                break;
+              }
+              case 24: {
+                bitField0_ |= 0x00000004;
+                wins_ = input.readUInt32();
+                break;
+              }
+            }
+          }
+        } catch (skadistats.clarity.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(this);
+        } catch (java.io.IOException e) {
+          throw new skadistats.clarity.protobuf.InvalidProtocolBufferException(
+              e.getMessage()).setUnfinishedMessage(this);
+        } finally {
+          this.unknownFields = unknownFields.build();
+          makeExtensionsImmutable();
+        }
+      }
+      public static final skadistats.clarity.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.internal_static_PlayerRankingInfo_PerMapRank_descriptor;
+      }
+
+      protected skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.internal_static_PlayerRankingInfo_PerMapRank_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank.class, skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank.Builder.class);
+      }
+
+      public static skadistats.clarity.protobuf.Parser<PerMapRank> PARSER =
+          new skadistats.clarity.protobuf.AbstractParser<PerMapRank>() {
+        public PerMapRank parsePartialFrom(
+            skadistats.clarity.protobuf.CodedInputStream input,
+            skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+            throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+          return new PerMapRank(input, extensionRegistry);
+        }
+      };
+
+      @java.lang.Override
+      public skadistats.clarity.protobuf.Parser<PerMapRank> getParserForType() {
+        return PARSER;
+      }
+
+      private int bitField0_;
+      public static final int MAP_ID_FIELD_NUMBER = 1;
+      private int mapId_;
+      /**
+       * <code>optional uint32 map_id = 1;</code>
+       */
+      public boolean hasMapId() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>optional uint32 map_id = 1;</code>
+       */
+      public int getMapId() {
+        return mapId_;
+      }
+
+      public static final int RANK_ID_FIELD_NUMBER = 2;
+      private int rankId_;
+      /**
+       * <code>optional uint32 rank_id = 2;</code>
+       */
+      public boolean hasRankId() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>optional uint32 rank_id = 2;</code>
+       */
+      public int getRankId() {
+        return rankId_;
+      }
+
+      public static final int WINS_FIELD_NUMBER = 3;
+      private int wins_;
+      /**
+       * <code>optional uint32 wins = 3;</code>
+       */
+      public boolean hasWins() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional uint32 wins = 3;</code>
+       */
+      public int getWins() {
+        return wins_;
+      }
+
+      private void initFields() {
+        mapId_ = 0;
+        rankId_ = 0;
+        wins_ = 0;
+      }
+      private byte memoizedIsInitialized = -1;
+      public final boolean isInitialized() {
+        byte isInitialized = memoizedIsInitialized;
+        if (isInitialized == 1) return true;
+        if (isInitialized == 0) return false;
+
+        memoizedIsInitialized = 1;
+        return true;
+      }
+
+      public void writeTo(skadistats.clarity.protobuf.CodedOutputStream output)
+                          throws java.io.IOException {
+        getSerializedSize();
+        if (((bitField0_ & 0x00000001) == 0x00000001)) {
+          output.writeUInt32(1, mapId_);
+        }
+        if (((bitField0_ & 0x00000002) == 0x00000002)) {
+          output.writeUInt32(2, rankId_);
+        }
+        if (((bitField0_ & 0x00000004) == 0x00000004)) {
+          output.writeUInt32(3, wins_);
+        }
+        getUnknownFields().writeTo(output);
+      }
+
+      private int memoizedSerializedSize = -1;
+      public int getSerializedSize() {
+        int size = memoizedSerializedSize;
+        if (size != -1) return size;
+
+        size = 0;
+        if (((bitField0_ & 0x00000001) == 0x00000001)) {
+          size += skadistats.clarity.protobuf.CodedOutputStream
+            .computeUInt32Size(1, mapId_);
+        }
+        if (((bitField0_ & 0x00000002) == 0x00000002)) {
+          size += skadistats.clarity.protobuf.CodedOutputStream
+            .computeUInt32Size(2, rankId_);
+        }
+        if (((bitField0_ & 0x00000004) == 0x00000004)) {
+          size += skadistats.clarity.protobuf.CodedOutputStream
+            .computeUInt32Size(3, wins_);
+        }
+        size += getUnknownFields().getSerializedSize();
+        memoizedSerializedSize = size;
+        return size;
+      }
+
+      private static final long serialVersionUID = 0L;
+      @java.lang.Override
+      protected java.lang.Object writeReplace()
+          throws java.io.ObjectStreamException {
+        return super.writeReplace();
+      }
+
+      public static skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank parseFrom(
+          skadistats.clarity.protobuf.ByteString data)
+          throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data);
+      }
+      public static skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank parseFrom(
+          skadistats.clarity.protobuf.ByteString data,
+          skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data, extensionRegistry);
+      }
+      public static skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank parseFrom(byte[] data)
+          throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data);
+      }
+      public static skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank parseFrom(
+          byte[] data,
+          skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+        return PARSER.parseFrom(data, extensionRegistry);
+      }
+      public static skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank parseFrom(java.io.InputStream input)
+          throws java.io.IOException {
+        return PARSER.parseFrom(input);
+      }
+      public static skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank parseFrom(
+          java.io.InputStream input,
+          skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        return PARSER.parseFrom(input, extensionRegistry);
+      }
+      public static skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank parseDelimitedFrom(java.io.InputStream input)
+          throws java.io.IOException {
+        return PARSER.parseDelimitedFrom(input);
+      }
+      public static skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank parseDelimitedFrom(
+          java.io.InputStream input,
+          skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        return PARSER.parseDelimitedFrom(input, extensionRegistry);
+      }
+      public static skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank parseFrom(
+          skadistats.clarity.protobuf.CodedInputStream input)
+          throws java.io.IOException {
+        return PARSER.parseFrom(input);
+      }
+      public static skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank parseFrom(
+          skadistats.clarity.protobuf.CodedInputStream input,
+          skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        return PARSER.parseFrom(input, extensionRegistry);
+      }
+
+      public static Builder newBuilder() { return Builder.create(); }
+      public Builder newBuilderForType() { return newBuilder(); }
+      public static Builder newBuilder(skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank prototype) {
+        return newBuilder().mergeFrom(prototype);
+      }
+      public Builder toBuilder() { return newBuilder(this); }
+
+      @java.lang.Override
+      protected Builder newBuilderForType(
+          skadistats.clarity.protobuf.GeneratedMessage.BuilderParent parent) {
+        Builder builder = new Builder(parent);
+        return builder;
+      }
+      /**
+       * Protobuf type {@code PlayerRankingInfo.PerMapRank}
+       */
+      public static final class Builder extends
+          skadistats.clarity.protobuf.GeneratedMessage.Builder<Builder> implements
+          // @@protoc_insertion_point(builder_implements:PlayerRankingInfo.PerMapRank)
+          skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRankOrBuilder {
+        public static final skadistats.clarity.protobuf.Descriptors.Descriptor
+            getDescriptor() {
+          return skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.internal_static_PlayerRankingInfo_PerMapRank_descriptor;
+        }
+
+        protected skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
+            internalGetFieldAccessorTable() {
+          return skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.internal_static_PlayerRankingInfo_PerMapRank_fieldAccessorTable
+              .ensureFieldAccessorsInitialized(
+                  skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank.class, skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank.Builder.class);
+        }
+
+        // Construct using skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank.newBuilder()
+        private Builder() {
+          maybeForceBuilderInitialization();
+        }
+
+        private Builder(
+            skadistats.clarity.protobuf.GeneratedMessage.BuilderParent parent) {
+          super(parent);
+          maybeForceBuilderInitialization();
+        }
+        private void maybeForceBuilderInitialization() {
+          if (skadistats.clarity.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+          }
+        }
+        private static Builder create() {
+          return new Builder();
+        }
+
+        public Builder clear() {
+          super.clear();
+          mapId_ = 0;
+          bitField0_ = (bitField0_ & ~0x00000001);
+          rankId_ = 0;
+          bitField0_ = (bitField0_ & ~0x00000002);
+          wins_ = 0;
+          bitField0_ = (bitField0_ & ~0x00000004);
+          return this;
+        }
+
+        public Builder clone() {
+          return create().mergeFrom(buildPartial());
+        }
+
+        public skadistats.clarity.protobuf.Descriptors.Descriptor
+            getDescriptorForType() {
+          return skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.internal_static_PlayerRankingInfo_PerMapRank_descriptor;
+        }
+
+        public skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank getDefaultInstanceForType() {
+          return skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank.getDefaultInstance();
+        }
+
+        public skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank build() {
+          skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank result = buildPartial();
+          if (!result.isInitialized()) {
+            throw newUninitializedMessageException(result);
+          }
+          return result;
+        }
+
+        public skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank buildPartial() {
+          skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank result = new skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank(this);
+          int from_bitField0_ = bitField0_;
+          int to_bitField0_ = 0;
+          if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+            to_bitField0_ |= 0x00000001;
+          }
+          result.mapId_ = mapId_;
+          if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+            to_bitField0_ |= 0x00000002;
+          }
+          result.rankId_ = rankId_;
+          if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+            to_bitField0_ |= 0x00000004;
+          }
+          result.wins_ = wins_;
+          result.bitField0_ = to_bitField0_;
+          onBuilt();
+          return result;
+        }
+
+        public Builder mergeFrom(skadistats.clarity.protobuf.Message other) {
+          if (other instanceof skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank) {
+            return mergeFrom((skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank)other);
+          } else {
+            super.mergeFrom(other);
+            return this;
+          }
+        }
+
+        public Builder mergeFrom(skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank other) {
+          if (other == skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank.getDefaultInstance()) return this;
+          if (other.hasMapId()) {
+            setMapId(other.getMapId());
+          }
+          if (other.hasRankId()) {
+            setRankId(other.getRankId());
+          }
+          if (other.hasWins()) {
+            setWins(other.getWins());
+          }
+          this.mergeUnknownFields(other.getUnknownFields());
+          return this;
+        }
+
+        public final boolean isInitialized() {
+          return true;
+        }
+
+        public Builder mergeFrom(
+            skadistats.clarity.protobuf.CodedInputStream input,
+            skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+            throws java.io.IOException {
+          skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank parsedMessage = null;
+          try {
+            parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+          } catch (skadistats.clarity.protobuf.InvalidProtocolBufferException e) {
+            parsedMessage = (skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank) e.getUnfinishedMessage();
+            throw e;
+          } finally {
+            if (parsedMessage != null) {
+              mergeFrom(parsedMessage);
+            }
+          }
+          return this;
+        }
+        private int bitField0_;
+
+        private int mapId_ ;
+        /**
+         * <code>optional uint32 map_id = 1;</code>
+         */
+        public boolean hasMapId() {
+          return ((bitField0_ & 0x00000001) == 0x00000001);
+        }
+        /**
+         * <code>optional uint32 map_id = 1;</code>
+         */
+        public int getMapId() {
+          return mapId_;
+        }
+        /**
+         * <code>optional uint32 map_id = 1;</code>
+         */
+        public Builder setMapId(int value) {
+          bitField0_ |= 0x00000001;
+          mapId_ = value;
+          onChanged();
+          return this;
+        }
+        /**
+         * <code>optional uint32 map_id = 1;</code>
+         */
+        public Builder clearMapId() {
+          bitField0_ = (bitField0_ & ~0x00000001);
+          mapId_ = 0;
+          onChanged();
+          return this;
+        }
+
+        private int rankId_ ;
+        /**
+         * <code>optional uint32 rank_id = 2;</code>
+         */
+        public boolean hasRankId() {
+          return ((bitField0_ & 0x00000002) == 0x00000002);
+        }
+        /**
+         * <code>optional uint32 rank_id = 2;</code>
+         */
+        public int getRankId() {
+          return rankId_;
+        }
+        /**
+         * <code>optional uint32 rank_id = 2;</code>
+         */
+        public Builder setRankId(int value) {
+          bitField0_ |= 0x00000002;
+          rankId_ = value;
+          onChanged();
+          return this;
+        }
+        /**
+         * <code>optional uint32 rank_id = 2;</code>
+         */
+        public Builder clearRankId() {
+          bitField0_ = (bitField0_ & ~0x00000002);
+          rankId_ = 0;
+          onChanged();
+          return this;
+        }
+
+        private int wins_ ;
+        /**
+         * <code>optional uint32 wins = 3;</code>
+         */
+        public boolean hasWins() {
+          return ((bitField0_ & 0x00000004) == 0x00000004);
+        }
+        /**
+         * <code>optional uint32 wins = 3;</code>
+         */
+        public int getWins() {
+          return wins_;
+        }
+        /**
+         * <code>optional uint32 wins = 3;</code>
+         */
+        public Builder setWins(int value) {
+          bitField0_ |= 0x00000004;
+          wins_ = value;
+          onChanged();
+          return this;
+        }
+        /**
+         * <code>optional uint32 wins = 3;</code>
+         */
+        public Builder clearWins() {
+          bitField0_ = (bitField0_ & ~0x00000004);
+          wins_ = 0;
+          onChanged();
+          return this;
+        }
+
+        // @@protoc_insertion_point(builder_scope:PlayerRankingInfo.PerMapRank)
+      }
+
+      static {
+        defaultInstance = new PerMapRank(true);
+        defaultInstance.initFields();
+      }
+
+      // @@protoc_insertion_point(class_scope:PlayerRankingInfo.PerMapRank)
     }
 
     private int bitField0_;
@@ -4080,13 +4758,165 @@ public final class CsCommonGcMessages {
       return tvControl_;
     }
 
+    public static final int RANK_WINDOW_STATS_FIELD_NUMBER = 8;
+    private long rankWindowStats_;
+    /**
+     * <code>optional uint64 rank_window_stats = 8;</code>
+     */
+    public boolean hasRankWindowStats() {
+      return ((bitField0_ & 0x00000040) == 0x00000040);
+    }
+    /**
+     * <code>optional uint64 rank_window_stats = 8;</code>
+     */
+    public long getRankWindowStats() {
+      return rankWindowStats_;
+    }
+
+    public static final int LEADERBOARD_NAME_FIELD_NUMBER = 9;
+    private java.lang.Object leaderboardName_;
+    /**
+     * <code>optional string leaderboard_name = 9;</code>
+     */
+    public boolean hasLeaderboardName() {
+      return ((bitField0_ & 0x00000080) == 0x00000080);
+    }
+    /**
+     * <code>optional string leaderboard_name = 9;</code>
+     */
+    public java.lang.String getLeaderboardName() {
+      java.lang.Object ref = leaderboardName_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        skadistats.clarity.protobuf.ByteString bs = 
+            (skadistats.clarity.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          leaderboardName_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string leaderboard_name = 9;</code>
+     */
+    public skadistats.clarity.protobuf.ByteString
+        getLeaderboardNameBytes() {
+      java.lang.Object ref = leaderboardName_;
+      if (ref instanceof java.lang.String) {
+        skadistats.clarity.protobuf.ByteString b = 
+            skadistats.clarity.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        leaderboardName_ = b;
+        return b;
+      } else {
+        return (skadistats.clarity.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int RANK_IF_WIN_FIELD_NUMBER = 10;
+    private int rankIfWin_;
+    /**
+     * <code>optional uint32 rank_if_win = 10;</code>
+     */
+    public boolean hasRankIfWin() {
+      return ((bitField0_ & 0x00000100) == 0x00000100);
+    }
+    /**
+     * <code>optional uint32 rank_if_win = 10;</code>
+     */
+    public int getRankIfWin() {
+      return rankIfWin_;
+    }
+
+    public static final int RANK_IF_LOSE_FIELD_NUMBER = 11;
+    private int rankIfLose_;
+    /**
+     * <code>optional uint32 rank_if_lose = 11;</code>
+     */
+    public boolean hasRankIfLose() {
+      return ((bitField0_ & 0x00000200) == 0x00000200);
+    }
+    /**
+     * <code>optional uint32 rank_if_lose = 11;</code>
+     */
+    public int getRankIfLose() {
+      return rankIfLose_;
+    }
+
+    public static final int RANK_IF_TIE_FIELD_NUMBER = 12;
+    private int rankIfTie_;
+    /**
+     * <code>optional uint32 rank_if_tie = 12;</code>
+     */
+    public boolean hasRankIfTie() {
+      return ((bitField0_ & 0x00000400) == 0x00000400);
+    }
+    /**
+     * <code>optional uint32 rank_if_tie = 12;</code>
+     */
+    public int getRankIfTie() {
+      return rankIfTie_;
+    }
+
+    public static final int PER_MAP_RANK_FIELD_NUMBER = 13;
+    private java.util.List<skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank> perMapRank_;
+    /**
+     * <code>repeated .PlayerRankingInfo.PerMapRank per_map_rank = 13;</code>
+     */
+    public java.util.List<skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank> getPerMapRankList() {
+      return perMapRank_;
+    }
+    /**
+     * <code>repeated .PlayerRankingInfo.PerMapRank per_map_rank = 13;</code>
+     */
+    public java.util.List<? extends skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRankOrBuilder> 
+        getPerMapRankOrBuilderList() {
+      return perMapRank_;
+    }
+    /**
+     * <code>repeated .PlayerRankingInfo.PerMapRank per_map_rank = 13;</code>
+     */
+    public int getPerMapRankCount() {
+      return perMapRank_.size();
+    }
+    /**
+     * <code>repeated .PlayerRankingInfo.PerMapRank per_map_rank = 13;</code>
+     */
+    public skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank getPerMapRank(int index) {
+      return perMapRank_.get(index);
+    }
+    /**
+     * <code>repeated .PlayerRankingInfo.PerMapRank per_map_rank = 13;</code>
+     */
+    public skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRankOrBuilder getPerMapRankOrBuilder(
+        int index) {
+      return perMapRank_.get(index);
+    }
+
+    public static final int LEADERBOARD_NAME_STATUS_FIELD_NUMBER = 14;
+    private int leaderboardNameStatus_;
+    /**
+     * <code>optional uint32 leaderboard_name_status = 14;</code>
+     */
+    public boolean hasLeaderboardNameStatus() {
+      return ((bitField0_ & 0x00000800) == 0x00000800);
+    }
+    /**
+     * <code>optional uint32 leaderboard_name_status = 14;</code>
+     */
+    public int getLeaderboardNameStatus() {
+      return leaderboardNameStatus_;
+    }
+
     public static final int HIGHEST_RANK_FIELD_NUMBER = 15;
     private int highestRank_;
     /**
      * <code>optional uint32 highest_rank = 15;</code>
      */
     public boolean hasHighestRank() {
-      return ((bitField0_ & 0x00000040) == 0x00000040);
+      return ((bitField0_ & 0x00001000) == 0x00001000);
     }
     /**
      * <code>optional uint32 highest_rank = 15;</code>
@@ -4101,7 +4931,7 @@ public final class CsCommonGcMessages {
      * <code>optional uint32 rank_expiry = 16;</code>
      */
     public boolean hasRankExpiry() {
-      return ((bitField0_ & 0x00000080) == 0x00000080);
+      return ((bitField0_ & 0x00002000) == 0x00002000);
     }
     /**
      * <code>optional uint32 rank_expiry = 16;</code>
@@ -4117,6 +4947,13 @@ public final class CsCommonGcMessages {
       rankChange_ = 0F;
       rankTypeId_ = 0;
       tvControl_ = 0;
+      rankWindowStats_ = 0L;
+      leaderboardName_ = "";
+      rankIfWin_ = 0;
+      rankIfLose_ = 0;
+      rankIfTie_ = 0;
+      perMapRank_ = java.util.Collections.emptyList();
+      leaderboardNameStatus_ = 0;
       highestRank_ = 0;
       rankExpiry_ = 0;
     }
@@ -4152,9 +4989,30 @@ public final class CsCommonGcMessages {
         output.writeUInt32(7, tvControl_);
       }
       if (((bitField0_ & 0x00000040) == 0x00000040)) {
-        output.writeUInt32(15, highestRank_);
+        output.writeUInt64(8, rankWindowStats_);
       }
       if (((bitField0_ & 0x00000080) == 0x00000080)) {
+        output.writeBytes(9, getLeaderboardNameBytes());
+      }
+      if (((bitField0_ & 0x00000100) == 0x00000100)) {
+        output.writeUInt32(10, rankIfWin_);
+      }
+      if (((bitField0_ & 0x00000200) == 0x00000200)) {
+        output.writeUInt32(11, rankIfLose_);
+      }
+      if (((bitField0_ & 0x00000400) == 0x00000400)) {
+        output.writeUInt32(12, rankIfTie_);
+      }
+      for (int i = 0; i < perMapRank_.size(); i++) {
+        output.writeMessage(13, perMapRank_.get(i));
+      }
+      if (((bitField0_ & 0x00000800) == 0x00000800)) {
+        output.writeUInt32(14, leaderboardNameStatus_);
+      }
+      if (((bitField0_ & 0x00001000) == 0x00001000)) {
+        output.writeUInt32(15, highestRank_);
+      }
+      if (((bitField0_ & 0x00002000) == 0x00002000)) {
         output.writeUInt32(16, rankExpiry_);
       }
       getUnknownFields().writeTo(output);
@@ -4192,9 +5050,37 @@ public final class CsCommonGcMessages {
       }
       if (((bitField0_ & 0x00000040) == 0x00000040)) {
         size += skadistats.clarity.protobuf.CodedOutputStream
-          .computeUInt32Size(15, highestRank_);
+          .computeUInt64Size(8, rankWindowStats_);
       }
       if (((bitField0_ & 0x00000080) == 0x00000080)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeBytesSize(9, getLeaderboardNameBytes());
+      }
+      if (((bitField0_ & 0x00000100) == 0x00000100)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeUInt32Size(10, rankIfWin_);
+      }
+      if (((bitField0_ & 0x00000200) == 0x00000200)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeUInt32Size(11, rankIfLose_);
+      }
+      if (((bitField0_ & 0x00000400) == 0x00000400)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeUInt32Size(12, rankIfTie_);
+      }
+      for (int i = 0; i < perMapRank_.size(); i++) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeMessageSize(13, perMapRank_.get(i));
+      }
+      if (((bitField0_ & 0x00000800) == 0x00000800)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeUInt32Size(14, leaderboardNameStatus_);
+      }
+      if (((bitField0_ & 0x00001000) == 0x00001000)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeUInt32Size(15, highestRank_);
+      }
+      if (((bitField0_ & 0x00002000) == 0x00002000)) {
         size += skadistats.clarity.protobuf.CodedOutputStream
           .computeUInt32Size(16, rankExpiry_);
       }
@@ -4311,6 +5197,7 @@ public final class CsCommonGcMessages {
       }
       private void maybeForceBuilderInitialization() {
         if (skadistats.clarity.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+          getPerMapRankFieldBuilder();
         }
       }
       private static Builder create() {
@@ -4331,10 +5218,28 @@ public final class CsCommonGcMessages {
         bitField0_ = (bitField0_ & ~0x00000010);
         tvControl_ = 0;
         bitField0_ = (bitField0_ & ~0x00000020);
-        highestRank_ = 0;
+        rankWindowStats_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000040);
-        rankExpiry_ = 0;
+        leaderboardName_ = "";
         bitField0_ = (bitField0_ & ~0x00000080);
+        rankIfWin_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000100);
+        rankIfLose_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000200);
+        rankIfTie_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000400);
+        if (perMapRankBuilder_ == null) {
+          perMapRank_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000800);
+        } else {
+          perMapRankBuilder_.clear();
+        }
+        leaderboardNameStatus_ = 0;
+        bitField0_ = (bitField0_ & ~0x00001000);
+        highestRank_ = 0;
+        bitField0_ = (bitField0_ & ~0x00002000);
+        rankExpiry_ = 0;
+        bitField0_ = (bitField0_ & ~0x00004000);
         return this;
       }
 
@@ -4390,9 +5295,42 @@ public final class CsCommonGcMessages {
         if (((from_bitField0_ & 0x00000040) == 0x00000040)) {
           to_bitField0_ |= 0x00000040;
         }
-        result.highestRank_ = highestRank_;
+        result.rankWindowStats_ = rankWindowStats_;
         if (((from_bitField0_ & 0x00000080) == 0x00000080)) {
           to_bitField0_ |= 0x00000080;
+        }
+        result.leaderboardName_ = leaderboardName_;
+        if (((from_bitField0_ & 0x00000100) == 0x00000100)) {
+          to_bitField0_ |= 0x00000100;
+        }
+        result.rankIfWin_ = rankIfWin_;
+        if (((from_bitField0_ & 0x00000200) == 0x00000200)) {
+          to_bitField0_ |= 0x00000200;
+        }
+        result.rankIfLose_ = rankIfLose_;
+        if (((from_bitField0_ & 0x00000400) == 0x00000400)) {
+          to_bitField0_ |= 0x00000400;
+        }
+        result.rankIfTie_ = rankIfTie_;
+        if (perMapRankBuilder_ == null) {
+          if (((bitField0_ & 0x00000800) == 0x00000800)) {
+            perMapRank_ = java.util.Collections.unmodifiableList(perMapRank_);
+            bitField0_ = (bitField0_ & ~0x00000800);
+          }
+          result.perMapRank_ = perMapRank_;
+        } else {
+          result.perMapRank_ = perMapRankBuilder_.build();
+        }
+        if (((from_bitField0_ & 0x00001000) == 0x00001000)) {
+          to_bitField0_ |= 0x00000800;
+        }
+        result.leaderboardNameStatus_ = leaderboardNameStatus_;
+        if (((from_bitField0_ & 0x00002000) == 0x00002000)) {
+          to_bitField0_ |= 0x00001000;
+        }
+        result.highestRank_ = highestRank_;
+        if (((from_bitField0_ & 0x00004000) == 0x00004000)) {
+          to_bitField0_ |= 0x00002000;
         }
         result.rankExpiry_ = rankExpiry_;
         result.bitField0_ = to_bitField0_;
@@ -4428,6 +5366,52 @@ public final class CsCommonGcMessages {
         }
         if (other.hasTvControl()) {
           setTvControl(other.getTvControl());
+        }
+        if (other.hasRankWindowStats()) {
+          setRankWindowStats(other.getRankWindowStats());
+        }
+        if (other.hasLeaderboardName()) {
+          bitField0_ |= 0x00000080;
+          leaderboardName_ = other.leaderboardName_;
+          onChanged();
+        }
+        if (other.hasRankIfWin()) {
+          setRankIfWin(other.getRankIfWin());
+        }
+        if (other.hasRankIfLose()) {
+          setRankIfLose(other.getRankIfLose());
+        }
+        if (other.hasRankIfTie()) {
+          setRankIfTie(other.getRankIfTie());
+        }
+        if (perMapRankBuilder_ == null) {
+          if (!other.perMapRank_.isEmpty()) {
+            if (perMapRank_.isEmpty()) {
+              perMapRank_ = other.perMapRank_;
+              bitField0_ = (bitField0_ & ~0x00000800);
+            } else {
+              ensurePerMapRankIsMutable();
+              perMapRank_.addAll(other.perMapRank_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.perMapRank_.isEmpty()) {
+            if (perMapRankBuilder_.isEmpty()) {
+              perMapRankBuilder_.dispose();
+              perMapRankBuilder_ = null;
+              perMapRank_ = other.perMapRank_;
+              bitField0_ = (bitField0_ & ~0x00000800);
+              perMapRankBuilder_ = 
+                skadistats.clarity.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getPerMapRankFieldBuilder() : null;
+            } else {
+              perMapRankBuilder_.addAllMessages(other.perMapRank_);
+            }
+          }
+        }
+        if (other.hasLeaderboardNameStatus()) {
+          setLeaderboardNameStatus(other.getLeaderboardNameStatus());
         }
         if (other.hasHighestRank()) {
           setHighestRank(other.getHighestRank());
@@ -4654,12 +5638,488 @@ public final class CsCommonGcMessages {
         return this;
       }
 
+      private long rankWindowStats_ ;
+      /**
+       * <code>optional uint64 rank_window_stats = 8;</code>
+       */
+      public boolean hasRankWindowStats() {
+        return ((bitField0_ & 0x00000040) == 0x00000040);
+      }
+      /**
+       * <code>optional uint64 rank_window_stats = 8;</code>
+       */
+      public long getRankWindowStats() {
+        return rankWindowStats_;
+      }
+      /**
+       * <code>optional uint64 rank_window_stats = 8;</code>
+       */
+      public Builder setRankWindowStats(long value) {
+        bitField0_ |= 0x00000040;
+        rankWindowStats_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional uint64 rank_window_stats = 8;</code>
+       */
+      public Builder clearRankWindowStats() {
+        bitField0_ = (bitField0_ & ~0x00000040);
+        rankWindowStats_ = 0L;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object leaderboardName_ = "";
+      /**
+       * <code>optional string leaderboard_name = 9;</code>
+       */
+      public boolean hasLeaderboardName() {
+        return ((bitField0_ & 0x00000080) == 0x00000080);
+      }
+      /**
+       * <code>optional string leaderboard_name = 9;</code>
+       */
+      public java.lang.String getLeaderboardName() {
+        java.lang.Object ref = leaderboardName_;
+        if (!(ref instanceof java.lang.String)) {
+          skadistats.clarity.protobuf.ByteString bs =
+              (skadistats.clarity.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            leaderboardName_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string leaderboard_name = 9;</code>
+       */
+      public skadistats.clarity.protobuf.ByteString
+          getLeaderboardNameBytes() {
+        java.lang.Object ref = leaderboardName_;
+        if (ref instanceof String) {
+          skadistats.clarity.protobuf.ByteString b = 
+              skadistats.clarity.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          leaderboardName_ = b;
+          return b;
+        } else {
+          return (skadistats.clarity.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string leaderboard_name = 9;</code>
+       */
+      public Builder setLeaderboardName(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000080;
+        leaderboardName_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string leaderboard_name = 9;</code>
+       */
+      public Builder clearLeaderboardName() {
+        bitField0_ = (bitField0_ & ~0x00000080);
+        leaderboardName_ = getDefaultInstance().getLeaderboardName();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string leaderboard_name = 9;</code>
+       */
+      public Builder setLeaderboardNameBytes(
+          skadistats.clarity.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000080;
+        leaderboardName_ = value;
+        onChanged();
+        return this;
+      }
+
+      private int rankIfWin_ ;
+      /**
+       * <code>optional uint32 rank_if_win = 10;</code>
+       */
+      public boolean hasRankIfWin() {
+        return ((bitField0_ & 0x00000100) == 0x00000100);
+      }
+      /**
+       * <code>optional uint32 rank_if_win = 10;</code>
+       */
+      public int getRankIfWin() {
+        return rankIfWin_;
+      }
+      /**
+       * <code>optional uint32 rank_if_win = 10;</code>
+       */
+      public Builder setRankIfWin(int value) {
+        bitField0_ |= 0x00000100;
+        rankIfWin_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional uint32 rank_if_win = 10;</code>
+       */
+      public Builder clearRankIfWin() {
+        bitField0_ = (bitField0_ & ~0x00000100);
+        rankIfWin_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int rankIfLose_ ;
+      /**
+       * <code>optional uint32 rank_if_lose = 11;</code>
+       */
+      public boolean hasRankIfLose() {
+        return ((bitField0_ & 0x00000200) == 0x00000200);
+      }
+      /**
+       * <code>optional uint32 rank_if_lose = 11;</code>
+       */
+      public int getRankIfLose() {
+        return rankIfLose_;
+      }
+      /**
+       * <code>optional uint32 rank_if_lose = 11;</code>
+       */
+      public Builder setRankIfLose(int value) {
+        bitField0_ |= 0x00000200;
+        rankIfLose_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional uint32 rank_if_lose = 11;</code>
+       */
+      public Builder clearRankIfLose() {
+        bitField0_ = (bitField0_ & ~0x00000200);
+        rankIfLose_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int rankIfTie_ ;
+      /**
+       * <code>optional uint32 rank_if_tie = 12;</code>
+       */
+      public boolean hasRankIfTie() {
+        return ((bitField0_ & 0x00000400) == 0x00000400);
+      }
+      /**
+       * <code>optional uint32 rank_if_tie = 12;</code>
+       */
+      public int getRankIfTie() {
+        return rankIfTie_;
+      }
+      /**
+       * <code>optional uint32 rank_if_tie = 12;</code>
+       */
+      public Builder setRankIfTie(int value) {
+        bitField0_ |= 0x00000400;
+        rankIfTie_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional uint32 rank_if_tie = 12;</code>
+       */
+      public Builder clearRankIfTie() {
+        bitField0_ = (bitField0_ & ~0x00000400);
+        rankIfTie_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private java.util.List<skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank> perMapRank_ =
+        java.util.Collections.emptyList();
+      private void ensurePerMapRankIsMutable() {
+        if (!((bitField0_ & 0x00000800) == 0x00000800)) {
+          perMapRank_ = new java.util.ArrayList<skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank>(perMapRank_);
+          bitField0_ |= 0x00000800;
+         }
+      }
+
+      private skadistats.clarity.protobuf.RepeatedFieldBuilder<
+          skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank, skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank.Builder, skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRankOrBuilder> perMapRankBuilder_;
+
+      /**
+       * <code>repeated .PlayerRankingInfo.PerMapRank per_map_rank = 13;</code>
+       */
+      public java.util.List<skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank> getPerMapRankList() {
+        if (perMapRankBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(perMapRank_);
+        } else {
+          return perMapRankBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .PlayerRankingInfo.PerMapRank per_map_rank = 13;</code>
+       */
+      public int getPerMapRankCount() {
+        if (perMapRankBuilder_ == null) {
+          return perMapRank_.size();
+        } else {
+          return perMapRankBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .PlayerRankingInfo.PerMapRank per_map_rank = 13;</code>
+       */
+      public skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank getPerMapRank(int index) {
+        if (perMapRankBuilder_ == null) {
+          return perMapRank_.get(index);
+        } else {
+          return perMapRankBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .PlayerRankingInfo.PerMapRank per_map_rank = 13;</code>
+       */
+      public Builder setPerMapRank(
+          int index, skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank value) {
+        if (perMapRankBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensurePerMapRankIsMutable();
+          perMapRank_.set(index, value);
+          onChanged();
+        } else {
+          perMapRankBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PlayerRankingInfo.PerMapRank per_map_rank = 13;</code>
+       */
+      public Builder setPerMapRank(
+          int index, skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank.Builder builderForValue) {
+        if (perMapRankBuilder_ == null) {
+          ensurePerMapRankIsMutable();
+          perMapRank_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          perMapRankBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PlayerRankingInfo.PerMapRank per_map_rank = 13;</code>
+       */
+      public Builder addPerMapRank(skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank value) {
+        if (perMapRankBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensurePerMapRankIsMutable();
+          perMapRank_.add(value);
+          onChanged();
+        } else {
+          perMapRankBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PlayerRankingInfo.PerMapRank per_map_rank = 13;</code>
+       */
+      public Builder addPerMapRank(
+          int index, skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank value) {
+        if (perMapRankBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensurePerMapRankIsMutable();
+          perMapRank_.add(index, value);
+          onChanged();
+        } else {
+          perMapRankBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PlayerRankingInfo.PerMapRank per_map_rank = 13;</code>
+       */
+      public Builder addPerMapRank(
+          skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank.Builder builderForValue) {
+        if (perMapRankBuilder_ == null) {
+          ensurePerMapRankIsMutable();
+          perMapRank_.add(builderForValue.build());
+          onChanged();
+        } else {
+          perMapRankBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PlayerRankingInfo.PerMapRank per_map_rank = 13;</code>
+       */
+      public Builder addPerMapRank(
+          int index, skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank.Builder builderForValue) {
+        if (perMapRankBuilder_ == null) {
+          ensurePerMapRankIsMutable();
+          perMapRank_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          perMapRankBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PlayerRankingInfo.PerMapRank per_map_rank = 13;</code>
+       */
+      public Builder addAllPerMapRank(
+          java.lang.Iterable<? extends skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank> values) {
+        if (perMapRankBuilder_ == null) {
+          ensurePerMapRankIsMutable();
+          skadistats.clarity.protobuf.AbstractMessageLite.Builder.addAll(
+              values, perMapRank_);
+          onChanged();
+        } else {
+          perMapRankBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PlayerRankingInfo.PerMapRank per_map_rank = 13;</code>
+       */
+      public Builder clearPerMapRank() {
+        if (perMapRankBuilder_ == null) {
+          perMapRank_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000800);
+          onChanged();
+        } else {
+          perMapRankBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PlayerRankingInfo.PerMapRank per_map_rank = 13;</code>
+       */
+      public Builder removePerMapRank(int index) {
+        if (perMapRankBuilder_ == null) {
+          ensurePerMapRankIsMutable();
+          perMapRank_.remove(index);
+          onChanged();
+        } else {
+          perMapRankBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .PlayerRankingInfo.PerMapRank per_map_rank = 13;</code>
+       */
+      public skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank.Builder getPerMapRankBuilder(
+          int index) {
+        return getPerMapRankFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .PlayerRankingInfo.PerMapRank per_map_rank = 13;</code>
+       */
+      public skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRankOrBuilder getPerMapRankOrBuilder(
+          int index) {
+        if (perMapRankBuilder_ == null) {
+          return perMapRank_.get(index);  } else {
+          return perMapRankBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .PlayerRankingInfo.PerMapRank per_map_rank = 13;</code>
+       */
+      public java.util.List<? extends skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRankOrBuilder> 
+           getPerMapRankOrBuilderList() {
+        if (perMapRankBuilder_ != null) {
+          return perMapRankBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(perMapRank_);
+        }
+      }
+      /**
+       * <code>repeated .PlayerRankingInfo.PerMapRank per_map_rank = 13;</code>
+       */
+      public skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank.Builder addPerMapRankBuilder() {
+        return getPerMapRankFieldBuilder().addBuilder(
+            skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .PlayerRankingInfo.PerMapRank per_map_rank = 13;</code>
+       */
+      public skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank.Builder addPerMapRankBuilder(
+          int index) {
+        return getPerMapRankFieldBuilder().addBuilder(
+            index, skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .PlayerRankingInfo.PerMapRank per_map_rank = 13;</code>
+       */
+      public java.util.List<skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank.Builder> 
+           getPerMapRankBuilderList() {
+        return getPerMapRankFieldBuilder().getBuilderList();
+      }
+      private skadistats.clarity.protobuf.RepeatedFieldBuilder<
+          skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank, skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank.Builder, skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRankOrBuilder> 
+          getPerMapRankFieldBuilder() {
+        if (perMapRankBuilder_ == null) {
+          perMapRankBuilder_ = new skadistats.clarity.protobuf.RepeatedFieldBuilder<
+              skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank, skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRank.Builder, skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.PlayerRankingInfo.PerMapRankOrBuilder>(
+                  perMapRank_,
+                  ((bitField0_ & 0x00000800) == 0x00000800),
+                  getParentForChildren(),
+                  isClean());
+          perMapRank_ = null;
+        }
+        return perMapRankBuilder_;
+      }
+
+      private int leaderboardNameStatus_ ;
+      /**
+       * <code>optional uint32 leaderboard_name_status = 14;</code>
+       */
+      public boolean hasLeaderboardNameStatus() {
+        return ((bitField0_ & 0x00001000) == 0x00001000);
+      }
+      /**
+       * <code>optional uint32 leaderboard_name_status = 14;</code>
+       */
+      public int getLeaderboardNameStatus() {
+        return leaderboardNameStatus_;
+      }
+      /**
+       * <code>optional uint32 leaderboard_name_status = 14;</code>
+       */
+      public Builder setLeaderboardNameStatus(int value) {
+        bitField0_ |= 0x00001000;
+        leaderboardNameStatus_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional uint32 leaderboard_name_status = 14;</code>
+       */
+      public Builder clearLeaderboardNameStatus() {
+        bitField0_ = (bitField0_ & ~0x00001000);
+        leaderboardNameStatus_ = 0;
+        onChanged();
+        return this;
+      }
+
       private int highestRank_ ;
       /**
        * <code>optional uint32 highest_rank = 15;</code>
        */
       public boolean hasHighestRank() {
-        return ((bitField0_ & 0x00000040) == 0x00000040);
+        return ((bitField0_ & 0x00002000) == 0x00002000);
       }
       /**
        * <code>optional uint32 highest_rank = 15;</code>
@@ -4671,7 +6131,7 @@ public final class CsCommonGcMessages {
        * <code>optional uint32 highest_rank = 15;</code>
        */
       public Builder setHighestRank(int value) {
-        bitField0_ |= 0x00000040;
+        bitField0_ |= 0x00002000;
         highestRank_ = value;
         onChanged();
         return this;
@@ -4680,7 +6140,7 @@ public final class CsCommonGcMessages {
        * <code>optional uint32 highest_rank = 15;</code>
        */
       public Builder clearHighestRank() {
-        bitField0_ = (bitField0_ & ~0x00000040);
+        bitField0_ = (bitField0_ & ~0x00002000);
         highestRank_ = 0;
         onChanged();
         return this;
@@ -4691,7 +6151,7 @@ public final class CsCommonGcMessages {
        * <code>optional uint32 rank_expiry = 16;</code>
        */
       public boolean hasRankExpiry() {
-        return ((bitField0_ & 0x00000080) == 0x00000080);
+        return ((bitField0_ & 0x00004000) == 0x00004000);
       }
       /**
        * <code>optional uint32 rank_expiry = 16;</code>
@@ -4703,7 +6163,7 @@ public final class CsCommonGcMessages {
        * <code>optional uint32 rank_expiry = 16;</code>
        */
       public Builder setRankExpiry(int value) {
-        bitField0_ |= 0x00000080;
+        bitField0_ |= 0x00004000;
         rankExpiry_ = value;
         onChanged();
         return this;
@@ -4712,7 +6172,7 @@ public final class CsCommonGcMessages {
        * <code>optional uint32 rank_expiry = 16;</code>
        */
       public Builder clearRankExpiry() {
-        bitField0_ = (bitField0_ & ~0x00000080);
+        bitField0_ = (bitField0_ & ~0x00004000);
         rankExpiry_ = 0;
         onChanged();
         return this;
@@ -6076,6 +7536,20 @@ public final class CsCommonGcMessages {
      */
     skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.ScoreLeaderboardData.EntryOrBuilder getMatchentriesOrBuilder(
         int index);
+
+    /**
+     * <code>optional string leaderboard_name = 6;</code>
+     */
+    boolean hasLeaderboardName();
+    /**
+     * <code>optional string leaderboard_name = 6;</code>
+     */
+    java.lang.String getLeaderboardName();
+    /**
+     * <code>optional string leaderboard_name = 6;</code>
+     */
+    skadistats.clarity.protobuf.ByteString
+        getLeaderboardNameBytes();
   }
   /**
    * Protobuf type {@code ScoreLeaderboardData}
@@ -6157,6 +7631,12 @@ public final class CsCommonGcMessages {
                 mutable_bitField0_ |= 0x00000008;
               }
               matchentries_.add(input.readMessage(skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.ScoreLeaderboardData.Entry.PARSER, extensionRegistry));
+              break;
+            }
+            case 50: {
+              skadistats.clarity.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000004;
+              leaderboardName_ = bs;
               break;
             }
           }
@@ -7537,11 +9017,54 @@ public final class CsCommonGcMessages {
       return matchentries_.get(index);
     }
 
+    public static final int LEADERBOARD_NAME_FIELD_NUMBER = 6;
+    private java.lang.Object leaderboardName_;
+    /**
+     * <code>optional string leaderboard_name = 6;</code>
+     */
+    public boolean hasLeaderboardName() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional string leaderboard_name = 6;</code>
+     */
+    public java.lang.String getLeaderboardName() {
+      java.lang.Object ref = leaderboardName_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        skadistats.clarity.protobuf.ByteString bs = 
+            (skadistats.clarity.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          leaderboardName_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string leaderboard_name = 6;</code>
+     */
+    public skadistats.clarity.protobuf.ByteString
+        getLeaderboardNameBytes() {
+      java.lang.Object ref = leaderboardName_;
+      if (ref instanceof java.lang.String) {
+        skadistats.clarity.protobuf.ByteString b = 
+            skadistats.clarity.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        leaderboardName_ = b;
+        return b;
+      } else {
+        return (skadistats.clarity.protobuf.ByteString) ref;
+      }
+    }
+
     private void initFields() {
       questId_ = 0L;
       score_ = 0;
       accountentries_ = java.util.Collections.emptyList();
       matchentries_ = java.util.Collections.emptyList();
+      leaderboardName_ = "";
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -7568,6 +9091,9 @@ public final class CsCommonGcMessages {
       for (int i = 0; i < matchentries_.size(); i++) {
         output.writeMessage(5, matchentries_.get(i));
       }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeBytes(6, getLeaderboardNameBytes());
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -7592,6 +9118,10 @@ public final class CsCommonGcMessages {
       for (int i = 0; i < matchentries_.size(); i++) {
         size += skadistats.clarity.protobuf.CodedOutputStream
           .computeMessageSize(5, matchentries_.get(i));
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeBytesSize(6, getLeaderboardNameBytes());
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -7732,6 +9262,8 @@ public final class CsCommonGcMessages {
         } else {
           matchentriesBuilder_.clear();
         }
+        leaderboardName_ = "";
+        bitField0_ = (bitField0_ & ~0x00000010);
         return this;
       }
 
@@ -7786,6 +9318,10 @@ public final class CsCommonGcMessages {
         } else {
           result.matchentries_ = matchentriesBuilder_.build();
         }
+        if (((from_bitField0_ & 0x00000010) == 0x00000010)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.leaderboardName_ = leaderboardName_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -7859,6 +9395,11 @@ public final class CsCommonGcMessages {
               matchentriesBuilder_.addAllMessages(other.matchentries_);
             }
           }
+        }
+        if (other.hasLeaderboardName()) {
+          bitField0_ |= 0x00000010;
+          leaderboardName_ = other.leaderboardName_;
+          onChanged();
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -8429,6 +9970,82 @@ public final class CsCommonGcMessages {
           matchentries_ = null;
         }
         return matchentriesBuilder_;
+      }
+
+      private java.lang.Object leaderboardName_ = "";
+      /**
+       * <code>optional string leaderboard_name = 6;</code>
+       */
+      public boolean hasLeaderboardName() {
+        return ((bitField0_ & 0x00000010) == 0x00000010);
+      }
+      /**
+       * <code>optional string leaderboard_name = 6;</code>
+       */
+      public java.lang.String getLeaderboardName() {
+        java.lang.Object ref = leaderboardName_;
+        if (!(ref instanceof java.lang.String)) {
+          skadistats.clarity.protobuf.ByteString bs =
+              (skadistats.clarity.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            leaderboardName_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string leaderboard_name = 6;</code>
+       */
+      public skadistats.clarity.protobuf.ByteString
+          getLeaderboardNameBytes() {
+        java.lang.Object ref = leaderboardName_;
+        if (ref instanceof String) {
+          skadistats.clarity.protobuf.ByteString b = 
+              skadistats.clarity.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          leaderboardName_ = b;
+          return b;
+        } else {
+          return (skadistats.clarity.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string leaderboard_name = 6;</code>
+       */
+      public Builder setLeaderboardName(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000010;
+        leaderboardName_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string leaderboard_name = 6;</code>
+       */
+      public Builder clearLeaderboardName() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        leaderboardName_ = getDefaultInstance().getLeaderboardName();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string leaderboard_name = 6;</code>
+       */
+      public Builder setLeaderboardNameBytes(
+          skadistats.clarity.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000010;
+        leaderboardName_ = value;
+        onChanged();
+        return this;
       }
 
       // @@protoc_insertion_point(builder_scope:ScoreLeaderboardData)
@@ -12557,6 +14174,124 @@ public final class CsCommonGcMessages {
      */
     skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CDataGCCStrike15_v2_TournamentMatchDraft.EntryOrBuilder getDraftsOrBuilder(
         int index);
+
+    /**
+     * <code>repeated int32 vote_mapid_0 = 11;</code>
+     */
+    java.util.List<java.lang.Integer> getVoteMapid0List();
+    /**
+     * <code>repeated int32 vote_mapid_0 = 11;</code>
+     */
+    int getVoteMapid0Count();
+    /**
+     * <code>repeated int32 vote_mapid_0 = 11;</code>
+     */
+    int getVoteMapid0(int index);
+
+    /**
+     * <code>repeated int32 vote_mapid_1 = 12;</code>
+     */
+    java.util.List<java.lang.Integer> getVoteMapid1List();
+    /**
+     * <code>repeated int32 vote_mapid_1 = 12;</code>
+     */
+    int getVoteMapid1Count();
+    /**
+     * <code>repeated int32 vote_mapid_1 = 12;</code>
+     */
+    int getVoteMapid1(int index);
+
+    /**
+     * <code>repeated int32 vote_mapid_2 = 13;</code>
+     */
+    java.util.List<java.lang.Integer> getVoteMapid2List();
+    /**
+     * <code>repeated int32 vote_mapid_2 = 13;</code>
+     */
+    int getVoteMapid2Count();
+    /**
+     * <code>repeated int32 vote_mapid_2 = 13;</code>
+     */
+    int getVoteMapid2(int index);
+
+    /**
+     * <code>repeated int32 vote_mapid_3 = 14;</code>
+     */
+    java.util.List<java.lang.Integer> getVoteMapid3List();
+    /**
+     * <code>repeated int32 vote_mapid_3 = 14;</code>
+     */
+    int getVoteMapid3Count();
+    /**
+     * <code>repeated int32 vote_mapid_3 = 14;</code>
+     */
+    int getVoteMapid3(int index);
+
+    /**
+     * <code>repeated int32 vote_mapid_4 = 15;</code>
+     */
+    java.util.List<java.lang.Integer> getVoteMapid4List();
+    /**
+     * <code>repeated int32 vote_mapid_4 = 15;</code>
+     */
+    int getVoteMapid4Count();
+    /**
+     * <code>repeated int32 vote_mapid_4 = 15;</code>
+     */
+    int getVoteMapid4(int index);
+
+    /**
+     * <code>repeated int32 vote_mapid_5 = 16;</code>
+     */
+    java.util.List<java.lang.Integer> getVoteMapid5List();
+    /**
+     * <code>repeated int32 vote_mapid_5 = 16;</code>
+     */
+    int getVoteMapid5Count();
+    /**
+     * <code>repeated int32 vote_mapid_5 = 16;</code>
+     */
+    int getVoteMapid5(int index);
+
+    /**
+     * <code>repeated int32 vote_starting_side = 17;</code>
+     */
+    java.util.List<java.lang.Integer> getVoteStartingSideList();
+    /**
+     * <code>repeated int32 vote_starting_side = 17;</code>
+     */
+    int getVoteStartingSideCount();
+    /**
+     * <code>repeated int32 vote_starting_side = 17;</code>
+     */
+    int getVoteStartingSide(int index);
+
+    /**
+     * <code>optional int32 vote_phase = 18;</code>
+     */
+    boolean hasVotePhase();
+    /**
+     * <code>optional int32 vote_phase = 18;</code>
+     */
+    int getVotePhase();
+
+    /**
+     * <code>optional float vote_phase_start = 19;</code>
+     */
+    boolean hasVotePhaseStart();
+    /**
+     * <code>optional float vote_phase_start = 19;</code>
+     */
+    float getVotePhaseStart();
+
+    /**
+     * <code>optional float vote_phase_length = 20;</code>
+     */
+    boolean hasVotePhaseLength();
+    /**
+     * <code>optional float vote_phase_length = 20;</code>
+     */
+    float getVotePhaseLength();
   }
   /**
    * Protobuf type {@code CDataGCCStrike15_v2_TournamentMatchDraft}
@@ -12667,6 +14402,168 @@ public final class CsCommonGcMessages {
               drafts_.add(input.readMessage(skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CDataGCCStrike15_v2_TournamentMatchDraft.Entry.PARSER, extensionRegistry));
               break;
             }
+            case 88: {
+              if (!((mutable_bitField0_ & 0x00000400) == 0x00000400)) {
+                voteMapid0_ = new java.util.ArrayList<java.lang.Integer>();
+                mutable_bitField0_ |= 0x00000400;
+              }
+              voteMapid0_.add(input.readInt32());
+              break;
+            }
+            case 90: {
+              int length = input.readRawVarint32();
+              int limit = input.pushLimit(length);
+              if (!((mutable_bitField0_ & 0x00000400) == 0x00000400) && input.getBytesUntilLimit() > 0) {
+                voteMapid0_ = new java.util.ArrayList<java.lang.Integer>();
+                mutable_bitField0_ |= 0x00000400;
+              }
+              while (input.getBytesUntilLimit() > 0) {
+                voteMapid0_.add(input.readInt32());
+              }
+              input.popLimit(limit);
+              break;
+            }
+            case 96: {
+              if (!((mutable_bitField0_ & 0x00000800) == 0x00000800)) {
+                voteMapid1_ = new java.util.ArrayList<java.lang.Integer>();
+                mutable_bitField0_ |= 0x00000800;
+              }
+              voteMapid1_.add(input.readInt32());
+              break;
+            }
+            case 98: {
+              int length = input.readRawVarint32();
+              int limit = input.pushLimit(length);
+              if (!((mutable_bitField0_ & 0x00000800) == 0x00000800) && input.getBytesUntilLimit() > 0) {
+                voteMapid1_ = new java.util.ArrayList<java.lang.Integer>();
+                mutable_bitField0_ |= 0x00000800;
+              }
+              while (input.getBytesUntilLimit() > 0) {
+                voteMapid1_.add(input.readInt32());
+              }
+              input.popLimit(limit);
+              break;
+            }
+            case 104: {
+              if (!((mutable_bitField0_ & 0x00001000) == 0x00001000)) {
+                voteMapid2_ = new java.util.ArrayList<java.lang.Integer>();
+                mutable_bitField0_ |= 0x00001000;
+              }
+              voteMapid2_.add(input.readInt32());
+              break;
+            }
+            case 106: {
+              int length = input.readRawVarint32();
+              int limit = input.pushLimit(length);
+              if (!((mutable_bitField0_ & 0x00001000) == 0x00001000) && input.getBytesUntilLimit() > 0) {
+                voteMapid2_ = new java.util.ArrayList<java.lang.Integer>();
+                mutable_bitField0_ |= 0x00001000;
+              }
+              while (input.getBytesUntilLimit() > 0) {
+                voteMapid2_.add(input.readInt32());
+              }
+              input.popLimit(limit);
+              break;
+            }
+            case 112: {
+              if (!((mutable_bitField0_ & 0x00002000) == 0x00002000)) {
+                voteMapid3_ = new java.util.ArrayList<java.lang.Integer>();
+                mutable_bitField0_ |= 0x00002000;
+              }
+              voteMapid3_.add(input.readInt32());
+              break;
+            }
+            case 114: {
+              int length = input.readRawVarint32();
+              int limit = input.pushLimit(length);
+              if (!((mutable_bitField0_ & 0x00002000) == 0x00002000) && input.getBytesUntilLimit() > 0) {
+                voteMapid3_ = new java.util.ArrayList<java.lang.Integer>();
+                mutable_bitField0_ |= 0x00002000;
+              }
+              while (input.getBytesUntilLimit() > 0) {
+                voteMapid3_.add(input.readInt32());
+              }
+              input.popLimit(limit);
+              break;
+            }
+            case 120: {
+              if (!((mutable_bitField0_ & 0x00004000) == 0x00004000)) {
+                voteMapid4_ = new java.util.ArrayList<java.lang.Integer>();
+                mutable_bitField0_ |= 0x00004000;
+              }
+              voteMapid4_.add(input.readInt32());
+              break;
+            }
+            case 122: {
+              int length = input.readRawVarint32();
+              int limit = input.pushLimit(length);
+              if (!((mutable_bitField0_ & 0x00004000) == 0x00004000) && input.getBytesUntilLimit() > 0) {
+                voteMapid4_ = new java.util.ArrayList<java.lang.Integer>();
+                mutable_bitField0_ |= 0x00004000;
+              }
+              while (input.getBytesUntilLimit() > 0) {
+                voteMapid4_.add(input.readInt32());
+              }
+              input.popLimit(limit);
+              break;
+            }
+            case 128: {
+              if (!((mutable_bitField0_ & 0x00008000) == 0x00008000)) {
+                voteMapid5_ = new java.util.ArrayList<java.lang.Integer>();
+                mutable_bitField0_ |= 0x00008000;
+              }
+              voteMapid5_.add(input.readInt32());
+              break;
+            }
+            case 130: {
+              int length = input.readRawVarint32();
+              int limit = input.pushLimit(length);
+              if (!((mutable_bitField0_ & 0x00008000) == 0x00008000) && input.getBytesUntilLimit() > 0) {
+                voteMapid5_ = new java.util.ArrayList<java.lang.Integer>();
+                mutable_bitField0_ |= 0x00008000;
+              }
+              while (input.getBytesUntilLimit() > 0) {
+                voteMapid5_.add(input.readInt32());
+              }
+              input.popLimit(limit);
+              break;
+            }
+            case 136: {
+              if (!((mutable_bitField0_ & 0x00010000) == 0x00010000)) {
+                voteStartingSide_ = new java.util.ArrayList<java.lang.Integer>();
+                mutable_bitField0_ |= 0x00010000;
+              }
+              voteStartingSide_.add(input.readInt32());
+              break;
+            }
+            case 138: {
+              int length = input.readRawVarint32();
+              int limit = input.pushLimit(length);
+              if (!((mutable_bitField0_ & 0x00010000) == 0x00010000) && input.getBytesUntilLimit() > 0) {
+                voteStartingSide_ = new java.util.ArrayList<java.lang.Integer>();
+                mutable_bitField0_ |= 0x00010000;
+              }
+              while (input.getBytesUntilLimit() > 0) {
+                voteStartingSide_.add(input.readInt32());
+              }
+              input.popLimit(limit);
+              break;
+            }
+            case 144: {
+              bitField0_ |= 0x00000200;
+              votePhase_ = input.readInt32();
+              break;
+            }
+            case 157: {
+              bitField0_ |= 0x00000400;
+              votePhaseStart_ = input.readFloat();
+              break;
+            }
+            case 165: {
+              bitField0_ |= 0x00000800;
+              votePhaseLength_ = input.readFloat();
+              break;
+            }
           }
         }
       } catch (skadistats.clarity.protobuf.InvalidProtocolBufferException e) {
@@ -12677,6 +14574,27 @@ public final class CsCommonGcMessages {
       } finally {
         if (((mutable_bitField0_ & 0x00000200) == 0x00000200)) {
           drafts_ = java.util.Collections.unmodifiableList(drafts_);
+        }
+        if (((mutable_bitField0_ & 0x00000400) == 0x00000400)) {
+          voteMapid0_ = java.util.Collections.unmodifiableList(voteMapid0_);
+        }
+        if (((mutable_bitField0_ & 0x00000800) == 0x00000800)) {
+          voteMapid1_ = java.util.Collections.unmodifiableList(voteMapid1_);
+        }
+        if (((mutable_bitField0_ & 0x00001000) == 0x00001000)) {
+          voteMapid2_ = java.util.Collections.unmodifiableList(voteMapid2_);
+        }
+        if (((mutable_bitField0_ & 0x00002000) == 0x00002000)) {
+          voteMapid3_ = java.util.Collections.unmodifiableList(voteMapid3_);
+        }
+        if (((mutable_bitField0_ & 0x00004000) == 0x00004000)) {
+          voteMapid4_ = java.util.Collections.unmodifiableList(voteMapid4_);
+        }
+        if (((mutable_bitField0_ & 0x00008000) == 0x00008000)) {
+          voteMapid5_ = java.util.Collections.unmodifiableList(voteMapid5_);
+        }
+        if (((mutable_bitField0_ & 0x00010000) == 0x00010000)) {
+          voteStartingSide_ = java.util.Collections.unmodifiableList(voteStartingSide_);
         }
         this.unknownFields = unknownFields.build();
         makeExtensionsImmutable();
@@ -13355,6 +15273,205 @@ public final class CsCommonGcMessages {
       return drafts_.get(index);
     }
 
+    public static final int VOTE_MAPID_0_FIELD_NUMBER = 11;
+    private java.util.List<java.lang.Integer> voteMapid0_;
+    /**
+     * <code>repeated int32 vote_mapid_0 = 11;</code>
+     */
+    public java.util.List<java.lang.Integer>
+        getVoteMapid0List() {
+      return voteMapid0_;
+    }
+    /**
+     * <code>repeated int32 vote_mapid_0 = 11;</code>
+     */
+    public int getVoteMapid0Count() {
+      return voteMapid0_.size();
+    }
+    /**
+     * <code>repeated int32 vote_mapid_0 = 11;</code>
+     */
+    public int getVoteMapid0(int index) {
+      return voteMapid0_.get(index);
+    }
+
+    public static final int VOTE_MAPID_1_FIELD_NUMBER = 12;
+    private java.util.List<java.lang.Integer> voteMapid1_;
+    /**
+     * <code>repeated int32 vote_mapid_1 = 12;</code>
+     */
+    public java.util.List<java.lang.Integer>
+        getVoteMapid1List() {
+      return voteMapid1_;
+    }
+    /**
+     * <code>repeated int32 vote_mapid_1 = 12;</code>
+     */
+    public int getVoteMapid1Count() {
+      return voteMapid1_.size();
+    }
+    /**
+     * <code>repeated int32 vote_mapid_1 = 12;</code>
+     */
+    public int getVoteMapid1(int index) {
+      return voteMapid1_.get(index);
+    }
+
+    public static final int VOTE_MAPID_2_FIELD_NUMBER = 13;
+    private java.util.List<java.lang.Integer> voteMapid2_;
+    /**
+     * <code>repeated int32 vote_mapid_2 = 13;</code>
+     */
+    public java.util.List<java.lang.Integer>
+        getVoteMapid2List() {
+      return voteMapid2_;
+    }
+    /**
+     * <code>repeated int32 vote_mapid_2 = 13;</code>
+     */
+    public int getVoteMapid2Count() {
+      return voteMapid2_.size();
+    }
+    /**
+     * <code>repeated int32 vote_mapid_2 = 13;</code>
+     */
+    public int getVoteMapid2(int index) {
+      return voteMapid2_.get(index);
+    }
+
+    public static final int VOTE_MAPID_3_FIELD_NUMBER = 14;
+    private java.util.List<java.lang.Integer> voteMapid3_;
+    /**
+     * <code>repeated int32 vote_mapid_3 = 14;</code>
+     */
+    public java.util.List<java.lang.Integer>
+        getVoteMapid3List() {
+      return voteMapid3_;
+    }
+    /**
+     * <code>repeated int32 vote_mapid_3 = 14;</code>
+     */
+    public int getVoteMapid3Count() {
+      return voteMapid3_.size();
+    }
+    /**
+     * <code>repeated int32 vote_mapid_3 = 14;</code>
+     */
+    public int getVoteMapid3(int index) {
+      return voteMapid3_.get(index);
+    }
+
+    public static final int VOTE_MAPID_4_FIELD_NUMBER = 15;
+    private java.util.List<java.lang.Integer> voteMapid4_;
+    /**
+     * <code>repeated int32 vote_mapid_4 = 15;</code>
+     */
+    public java.util.List<java.lang.Integer>
+        getVoteMapid4List() {
+      return voteMapid4_;
+    }
+    /**
+     * <code>repeated int32 vote_mapid_4 = 15;</code>
+     */
+    public int getVoteMapid4Count() {
+      return voteMapid4_.size();
+    }
+    /**
+     * <code>repeated int32 vote_mapid_4 = 15;</code>
+     */
+    public int getVoteMapid4(int index) {
+      return voteMapid4_.get(index);
+    }
+
+    public static final int VOTE_MAPID_5_FIELD_NUMBER = 16;
+    private java.util.List<java.lang.Integer> voteMapid5_;
+    /**
+     * <code>repeated int32 vote_mapid_5 = 16;</code>
+     */
+    public java.util.List<java.lang.Integer>
+        getVoteMapid5List() {
+      return voteMapid5_;
+    }
+    /**
+     * <code>repeated int32 vote_mapid_5 = 16;</code>
+     */
+    public int getVoteMapid5Count() {
+      return voteMapid5_.size();
+    }
+    /**
+     * <code>repeated int32 vote_mapid_5 = 16;</code>
+     */
+    public int getVoteMapid5(int index) {
+      return voteMapid5_.get(index);
+    }
+
+    public static final int VOTE_STARTING_SIDE_FIELD_NUMBER = 17;
+    private java.util.List<java.lang.Integer> voteStartingSide_;
+    /**
+     * <code>repeated int32 vote_starting_side = 17;</code>
+     */
+    public java.util.List<java.lang.Integer>
+        getVoteStartingSideList() {
+      return voteStartingSide_;
+    }
+    /**
+     * <code>repeated int32 vote_starting_side = 17;</code>
+     */
+    public int getVoteStartingSideCount() {
+      return voteStartingSide_.size();
+    }
+    /**
+     * <code>repeated int32 vote_starting_side = 17;</code>
+     */
+    public int getVoteStartingSide(int index) {
+      return voteStartingSide_.get(index);
+    }
+
+    public static final int VOTE_PHASE_FIELD_NUMBER = 18;
+    private int votePhase_;
+    /**
+     * <code>optional int32 vote_phase = 18;</code>
+     */
+    public boolean hasVotePhase() {
+      return ((bitField0_ & 0x00000200) == 0x00000200);
+    }
+    /**
+     * <code>optional int32 vote_phase = 18;</code>
+     */
+    public int getVotePhase() {
+      return votePhase_;
+    }
+
+    public static final int VOTE_PHASE_START_FIELD_NUMBER = 19;
+    private float votePhaseStart_;
+    /**
+     * <code>optional float vote_phase_start = 19;</code>
+     */
+    public boolean hasVotePhaseStart() {
+      return ((bitField0_ & 0x00000400) == 0x00000400);
+    }
+    /**
+     * <code>optional float vote_phase_start = 19;</code>
+     */
+    public float getVotePhaseStart() {
+      return votePhaseStart_;
+    }
+
+    public static final int VOTE_PHASE_LENGTH_FIELD_NUMBER = 20;
+    private float votePhaseLength_;
+    /**
+     * <code>optional float vote_phase_length = 20;</code>
+     */
+    public boolean hasVotePhaseLength() {
+      return ((bitField0_ & 0x00000800) == 0x00000800);
+    }
+    /**
+     * <code>optional float vote_phase_length = 20;</code>
+     */
+    public float getVotePhaseLength() {
+      return votePhaseLength_;
+    }
+
     private void initFields() {
       eventId_ = 0;
       eventStageId_ = 0;
@@ -13366,6 +15483,16 @@ public final class CsCommonGcMessages {
       teamIdVeto1_ = 0;
       teamIdPickn_ = 0;
       drafts_ = java.util.Collections.emptyList();
+      voteMapid0_ = java.util.Collections.emptyList();
+      voteMapid1_ = java.util.Collections.emptyList();
+      voteMapid2_ = java.util.Collections.emptyList();
+      voteMapid3_ = java.util.Collections.emptyList();
+      voteMapid4_ = java.util.Collections.emptyList();
+      voteMapid5_ = java.util.Collections.emptyList();
+      voteStartingSide_ = java.util.Collections.emptyList();
+      votePhase_ = 0;
+      votePhaseStart_ = 0F;
+      votePhaseLength_ = 0F;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -13409,6 +15536,36 @@ public final class CsCommonGcMessages {
       }
       for (int i = 0; i < drafts_.size(); i++) {
         output.writeMessage(10, drafts_.get(i));
+      }
+      for (int i = 0; i < voteMapid0_.size(); i++) {
+        output.writeInt32(11, voteMapid0_.get(i));
+      }
+      for (int i = 0; i < voteMapid1_.size(); i++) {
+        output.writeInt32(12, voteMapid1_.get(i));
+      }
+      for (int i = 0; i < voteMapid2_.size(); i++) {
+        output.writeInt32(13, voteMapid2_.get(i));
+      }
+      for (int i = 0; i < voteMapid3_.size(); i++) {
+        output.writeInt32(14, voteMapid3_.get(i));
+      }
+      for (int i = 0; i < voteMapid4_.size(); i++) {
+        output.writeInt32(15, voteMapid4_.get(i));
+      }
+      for (int i = 0; i < voteMapid5_.size(); i++) {
+        output.writeInt32(16, voteMapid5_.get(i));
+      }
+      for (int i = 0; i < voteStartingSide_.size(); i++) {
+        output.writeInt32(17, voteStartingSide_.get(i));
+      }
+      if (((bitField0_ & 0x00000200) == 0x00000200)) {
+        output.writeInt32(18, votePhase_);
+      }
+      if (((bitField0_ & 0x00000400) == 0x00000400)) {
+        output.writeFloat(19, votePhaseStart_);
+      }
+      if (((bitField0_ & 0x00000800) == 0x00000800)) {
+        output.writeFloat(20, votePhaseLength_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -13458,6 +15615,81 @@ public final class CsCommonGcMessages {
       for (int i = 0; i < drafts_.size(); i++) {
         size += skadistats.clarity.protobuf.CodedOutputStream
           .computeMessageSize(10, drafts_.get(i));
+      }
+      {
+        int dataSize = 0;
+        for (int i = 0; i < voteMapid0_.size(); i++) {
+          dataSize += skadistats.clarity.protobuf.CodedOutputStream
+            .computeInt32SizeNoTag(voteMapid0_.get(i));
+        }
+        size += dataSize;
+        size += 1 * getVoteMapid0List().size();
+      }
+      {
+        int dataSize = 0;
+        for (int i = 0; i < voteMapid1_.size(); i++) {
+          dataSize += skadistats.clarity.protobuf.CodedOutputStream
+            .computeInt32SizeNoTag(voteMapid1_.get(i));
+        }
+        size += dataSize;
+        size += 1 * getVoteMapid1List().size();
+      }
+      {
+        int dataSize = 0;
+        for (int i = 0; i < voteMapid2_.size(); i++) {
+          dataSize += skadistats.clarity.protobuf.CodedOutputStream
+            .computeInt32SizeNoTag(voteMapid2_.get(i));
+        }
+        size += dataSize;
+        size += 1 * getVoteMapid2List().size();
+      }
+      {
+        int dataSize = 0;
+        for (int i = 0; i < voteMapid3_.size(); i++) {
+          dataSize += skadistats.clarity.protobuf.CodedOutputStream
+            .computeInt32SizeNoTag(voteMapid3_.get(i));
+        }
+        size += dataSize;
+        size += 1 * getVoteMapid3List().size();
+      }
+      {
+        int dataSize = 0;
+        for (int i = 0; i < voteMapid4_.size(); i++) {
+          dataSize += skadistats.clarity.protobuf.CodedOutputStream
+            .computeInt32SizeNoTag(voteMapid4_.get(i));
+        }
+        size += dataSize;
+        size += 1 * getVoteMapid4List().size();
+      }
+      {
+        int dataSize = 0;
+        for (int i = 0; i < voteMapid5_.size(); i++) {
+          dataSize += skadistats.clarity.protobuf.CodedOutputStream
+            .computeInt32SizeNoTag(voteMapid5_.get(i));
+        }
+        size += dataSize;
+        size += 2 * getVoteMapid5List().size();
+      }
+      {
+        int dataSize = 0;
+        for (int i = 0; i < voteStartingSide_.size(); i++) {
+          dataSize += skadistats.clarity.protobuf.CodedOutputStream
+            .computeInt32SizeNoTag(voteStartingSide_.get(i));
+        }
+        size += dataSize;
+        size += 2 * getVoteStartingSideList().size();
+      }
+      if (((bitField0_ & 0x00000200) == 0x00000200)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeInt32Size(18, votePhase_);
+      }
+      if (((bitField0_ & 0x00000400) == 0x00000400)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeFloatSize(19, votePhaseStart_);
+      }
+      if (((bitField0_ & 0x00000800) == 0x00000800)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeFloatSize(20, votePhaseLength_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -13605,6 +15837,26 @@ public final class CsCommonGcMessages {
         } else {
           draftsBuilder_.clear();
         }
+        voteMapid0_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000400);
+        voteMapid1_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000800);
+        voteMapid2_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00001000);
+        voteMapid3_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00002000);
+        voteMapid4_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00004000);
+        voteMapid5_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00008000);
+        voteStartingSide_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00010000);
+        votePhase_ = 0;
+        bitField0_ = (bitField0_ & ~0x00020000);
+        votePhaseStart_ = 0F;
+        bitField0_ = (bitField0_ & ~0x00040000);
+        votePhaseLength_ = 0F;
+        bitField0_ = (bitField0_ & ~0x00080000);
         return this;
       }
 
@@ -13678,6 +15930,53 @@ public final class CsCommonGcMessages {
         } else {
           result.drafts_ = draftsBuilder_.build();
         }
+        if (((bitField0_ & 0x00000400) == 0x00000400)) {
+          voteMapid0_ = java.util.Collections.unmodifiableList(voteMapid0_);
+          bitField0_ = (bitField0_ & ~0x00000400);
+        }
+        result.voteMapid0_ = voteMapid0_;
+        if (((bitField0_ & 0x00000800) == 0x00000800)) {
+          voteMapid1_ = java.util.Collections.unmodifiableList(voteMapid1_);
+          bitField0_ = (bitField0_ & ~0x00000800);
+        }
+        result.voteMapid1_ = voteMapid1_;
+        if (((bitField0_ & 0x00001000) == 0x00001000)) {
+          voteMapid2_ = java.util.Collections.unmodifiableList(voteMapid2_);
+          bitField0_ = (bitField0_ & ~0x00001000);
+        }
+        result.voteMapid2_ = voteMapid2_;
+        if (((bitField0_ & 0x00002000) == 0x00002000)) {
+          voteMapid3_ = java.util.Collections.unmodifiableList(voteMapid3_);
+          bitField0_ = (bitField0_ & ~0x00002000);
+        }
+        result.voteMapid3_ = voteMapid3_;
+        if (((bitField0_ & 0x00004000) == 0x00004000)) {
+          voteMapid4_ = java.util.Collections.unmodifiableList(voteMapid4_);
+          bitField0_ = (bitField0_ & ~0x00004000);
+        }
+        result.voteMapid4_ = voteMapid4_;
+        if (((bitField0_ & 0x00008000) == 0x00008000)) {
+          voteMapid5_ = java.util.Collections.unmodifiableList(voteMapid5_);
+          bitField0_ = (bitField0_ & ~0x00008000);
+        }
+        result.voteMapid5_ = voteMapid5_;
+        if (((bitField0_ & 0x00010000) == 0x00010000)) {
+          voteStartingSide_ = java.util.Collections.unmodifiableList(voteStartingSide_);
+          bitField0_ = (bitField0_ & ~0x00010000);
+        }
+        result.voteStartingSide_ = voteStartingSide_;
+        if (((from_bitField0_ & 0x00020000) == 0x00020000)) {
+          to_bitField0_ |= 0x00000200;
+        }
+        result.votePhase_ = votePhase_;
+        if (((from_bitField0_ & 0x00040000) == 0x00040000)) {
+          to_bitField0_ |= 0x00000400;
+        }
+        result.votePhaseStart_ = votePhaseStart_;
+        if (((from_bitField0_ & 0x00080000) == 0x00080000)) {
+          to_bitField0_ |= 0x00000800;
+        }
+        result.votePhaseLength_ = votePhaseLength_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -13746,6 +16045,85 @@ public final class CsCommonGcMessages {
               draftsBuilder_.addAllMessages(other.drafts_);
             }
           }
+        }
+        if (!other.voteMapid0_.isEmpty()) {
+          if (voteMapid0_.isEmpty()) {
+            voteMapid0_ = other.voteMapid0_;
+            bitField0_ = (bitField0_ & ~0x00000400);
+          } else {
+            ensureVoteMapid0IsMutable();
+            voteMapid0_.addAll(other.voteMapid0_);
+          }
+          onChanged();
+        }
+        if (!other.voteMapid1_.isEmpty()) {
+          if (voteMapid1_.isEmpty()) {
+            voteMapid1_ = other.voteMapid1_;
+            bitField0_ = (bitField0_ & ~0x00000800);
+          } else {
+            ensureVoteMapid1IsMutable();
+            voteMapid1_.addAll(other.voteMapid1_);
+          }
+          onChanged();
+        }
+        if (!other.voteMapid2_.isEmpty()) {
+          if (voteMapid2_.isEmpty()) {
+            voteMapid2_ = other.voteMapid2_;
+            bitField0_ = (bitField0_ & ~0x00001000);
+          } else {
+            ensureVoteMapid2IsMutable();
+            voteMapid2_.addAll(other.voteMapid2_);
+          }
+          onChanged();
+        }
+        if (!other.voteMapid3_.isEmpty()) {
+          if (voteMapid3_.isEmpty()) {
+            voteMapid3_ = other.voteMapid3_;
+            bitField0_ = (bitField0_ & ~0x00002000);
+          } else {
+            ensureVoteMapid3IsMutable();
+            voteMapid3_.addAll(other.voteMapid3_);
+          }
+          onChanged();
+        }
+        if (!other.voteMapid4_.isEmpty()) {
+          if (voteMapid4_.isEmpty()) {
+            voteMapid4_ = other.voteMapid4_;
+            bitField0_ = (bitField0_ & ~0x00004000);
+          } else {
+            ensureVoteMapid4IsMutable();
+            voteMapid4_.addAll(other.voteMapid4_);
+          }
+          onChanged();
+        }
+        if (!other.voteMapid5_.isEmpty()) {
+          if (voteMapid5_.isEmpty()) {
+            voteMapid5_ = other.voteMapid5_;
+            bitField0_ = (bitField0_ & ~0x00008000);
+          } else {
+            ensureVoteMapid5IsMutable();
+            voteMapid5_.addAll(other.voteMapid5_);
+          }
+          onChanged();
+        }
+        if (!other.voteStartingSide_.isEmpty()) {
+          if (voteStartingSide_.isEmpty()) {
+            voteStartingSide_ = other.voteStartingSide_;
+            bitField0_ = (bitField0_ & ~0x00010000);
+          } else {
+            ensureVoteStartingSideIsMutable();
+            voteStartingSide_.addAll(other.voteStartingSide_);
+          }
+          onChanged();
+        }
+        if (other.hasVotePhase()) {
+          setVotePhase(other.getVotePhase());
+        }
+        if (other.hasVotePhaseStart()) {
+          setVotePhaseStart(other.getVotePhaseStart());
+        }
+        if (other.hasVotePhaseLength()) {
+          setVotePhaseLength(other.getVotePhaseLength());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -14300,6 +16678,564 @@ public final class CsCommonGcMessages {
           drafts_ = null;
         }
         return draftsBuilder_;
+      }
+
+      private java.util.List<java.lang.Integer> voteMapid0_ = java.util.Collections.emptyList();
+      private void ensureVoteMapid0IsMutable() {
+        if (!((bitField0_ & 0x00000400) == 0x00000400)) {
+          voteMapid0_ = new java.util.ArrayList<java.lang.Integer>(voteMapid0_);
+          bitField0_ |= 0x00000400;
+         }
+      }
+      /**
+       * <code>repeated int32 vote_mapid_0 = 11;</code>
+       */
+      public java.util.List<java.lang.Integer>
+          getVoteMapid0List() {
+        return java.util.Collections.unmodifiableList(voteMapid0_);
+      }
+      /**
+       * <code>repeated int32 vote_mapid_0 = 11;</code>
+       */
+      public int getVoteMapid0Count() {
+        return voteMapid0_.size();
+      }
+      /**
+       * <code>repeated int32 vote_mapid_0 = 11;</code>
+       */
+      public int getVoteMapid0(int index) {
+        return voteMapid0_.get(index);
+      }
+      /**
+       * <code>repeated int32 vote_mapid_0 = 11;</code>
+       */
+      public Builder setVoteMapid0(
+          int index, int value) {
+        ensureVoteMapid0IsMutable();
+        voteMapid0_.set(index, value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int32 vote_mapid_0 = 11;</code>
+       */
+      public Builder addVoteMapid0(int value) {
+        ensureVoteMapid0IsMutable();
+        voteMapid0_.add(value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int32 vote_mapid_0 = 11;</code>
+       */
+      public Builder addAllVoteMapid0(
+          java.lang.Iterable<? extends java.lang.Integer> values) {
+        ensureVoteMapid0IsMutable();
+        skadistats.clarity.protobuf.AbstractMessageLite.Builder.addAll(
+            values, voteMapid0_);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int32 vote_mapid_0 = 11;</code>
+       */
+      public Builder clearVoteMapid0() {
+        voteMapid0_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000400);
+        onChanged();
+        return this;
+      }
+
+      private java.util.List<java.lang.Integer> voteMapid1_ = java.util.Collections.emptyList();
+      private void ensureVoteMapid1IsMutable() {
+        if (!((bitField0_ & 0x00000800) == 0x00000800)) {
+          voteMapid1_ = new java.util.ArrayList<java.lang.Integer>(voteMapid1_);
+          bitField0_ |= 0x00000800;
+         }
+      }
+      /**
+       * <code>repeated int32 vote_mapid_1 = 12;</code>
+       */
+      public java.util.List<java.lang.Integer>
+          getVoteMapid1List() {
+        return java.util.Collections.unmodifiableList(voteMapid1_);
+      }
+      /**
+       * <code>repeated int32 vote_mapid_1 = 12;</code>
+       */
+      public int getVoteMapid1Count() {
+        return voteMapid1_.size();
+      }
+      /**
+       * <code>repeated int32 vote_mapid_1 = 12;</code>
+       */
+      public int getVoteMapid1(int index) {
+        return voteMapid1_.get(index);
+      }
+      /**
+       * <code>repeated int32 vote_mapid_1 = 12;</code>
+       */
+      public Builder setVoteMapid1(
+          int index, int value) {
+        ensureVoteMapid1IsMutable();
+        voteMapid1_.set(index, value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int32 vote_mapid_1 = 12;</code>
+       */
+      public Builder addVoteMapid1(int value) {
+        ensureVoteMapid1IsMutable();
+        voteMapid1_.add(value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int32 vote_mapid_1 = 12;</code>
+       */
+      public Builder addAllVoteMapid1(
+          java.lang.Iterable<? extends java.lang.Integer> values) {
+        ensureVoteMapid1IsMutable();
+        skadistats.clarity.protobuf.AbstractMessageLite.Builder.addAll(
+            values, voteMapid1_);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int32 vote_mapid_1 = 12;</code>
+       */
+      public Builder clearVoteMapid1() {
+        voteMapid1_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000800);
+        onChanged();
+        return this;
+      }
+
+      private java.util.List<java.lang.Integer> voteMapid2_ = java.util.Collections.emptyList();
+      private void ensureVoteMapid2IsMutable() {
+        if (!((bitField0_ & 0x00001000) == 0x00001000)) {
+          voteMapid2_ = new java.util.ArrayList<java.lang.Integer>(voteMapid2_);
+          bitField0_ |= 0x00001000;
+         }
+      }
+      /**
+       * <code>repeated int32 vote_mapid_2 = 13;</code>
+       */
+      public java.util.List<java.lang.Integer>
+          getVoteMapid2List() {
+        return java.util.Collections.unmodifiableList(voteMapid2_);
+      }
+      /**
+       * <code>repeated int32 vote_mapid_2 = 13;</code>
+       */
+      public int getVoteMapid2Count() {
+        return voteMapid2_.size();
+      }
+      /**
+       * <code>repeated int32 vote_mapid_2 = 13;</code>
+       */
+      public int getVoteMapid2(int index) {
+        return voteMapid2_.get(index);
+      }
+      /**
+       * <code>repeated int32 vote_mapid_2 = 13;</code>
+       */
+      public Builder setVoteMapid2(
+          int index, int value) {
+        ensureVoteMapid2IsMutable();
+        voteMapid2_.set(index, value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int32 vote_mapid_2 = 13;</code>
+       */
+      public Builder addVoteMapid2(int value) {
+        ensureVoteMapid2IsMutable();
+        voteMapid2_.add(value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int32 vote_mapid_2 = 13;</code>
+       */
+      public Builder addAllVoteMapid2(
+          java.lang.Iterable<? extends java.lang.Integer> values) {
+        ensureVoteMapid2IsMutable();
+        skadistats.clarity.protobuf.AbstractMessageLite.Builder.addAll(
+            values, voteMapid2_);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int32 vote_mapid_2 = 13;</code>
+       */
+      public Builder clearVoteMapid2() {
+        voteMapid2_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00001000);
+        onChanged();
+        return this;
+      }
+
+      private java.util.List<java.lang.Integer> voteMapid3_ = java.util.Collections.emptyList();
+      private void ensureVoteMapid3IsMutable() {
+        if (!((bitField0_ & 0x00002000) == 0x00002000)) {
+          voteMapid3_ = new java.util.ArrayList<java.lang.Integer>(voteMapid3_);
+          bitField0_ |= 0x00002000;
+         }
+      }
+      /**
+       * <code>repeated int32 vote_mapid_3 = 14;</code>
+       */
+      public java.util.List<java.lang.Integer>
+          getVoteMapid3List() {
+        return java.util.Collections.unmodifiableList(voteMapid3_);
+      }
+      /**
+       * <code>repeated int32 vote_mapid_3 = 14;</code>
+       */
+      public int getVoteMapid3Count() {
+        return voteMapid3_.size();
+      }
+      /**
+       * <code>repeated int32 vote_mapid_3 = 14;</code>
+       */
+      public int getVoteMapid3(int index) {
+        return voteMapid3_.get(index);
+      }
+      /**
+       * <code>repeated int32 vote_mapid_3 = 14;</code>
+       */
+      public Builder setVoteMapid3(
+          int index, int value) {
+        ensureVoteMapid3IsMutable();
+        voteMapid3_.set(index, value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int32 vote_mapid_3 = 14;</code>
+       */
+      public Builder addVoteMapid3(int value) {
+        ensureVoteMapid3IsMutable();
+        voteMapid3_.add(value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int32 vote_mapid_3 = 14;</code>
+       */
+      public Builder addAllVoteMapid3(
+          java.lang.Iterable<? extends java.lang.Integer> values) {
+        ensureVoteMapid3IsMutable();
+        skadistats.clarity.protobuf.AbstractMessageLite.Builder.addAll(
+            values, voteMapid3_);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int32 vote_mapid_3 = 14;</code>
+       */
+      public Builder clearVoteMapid3() {
+        voteMapid3_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00002000);
+        onChanged();
+        return this;
+      }
+
+      private java.util.List<java.lang.Integer> voteMapid4_ = java.util.Collections.emptyList();
+      private void ensureVoteMapid4IsMutable() {
+        if (!((bitField0_ & 0x00004000) == 0x00004000)) {
+          voteMapid4_ = new java.util.ArrayList<java.lang.Integer>(voteMapid4_);
+          bitField0_ |= 0x00004000;
+         }
+      }
+      /**
+       * <code>repeated int32 vote_mapid_4 = 15;</code>
+       */
+      public java.util.List<java.lang.Integer>
+          getVoteMapid4List() {
+        return java.util.Collections.unmodifiableList(voteMapid4_);
+      }
+      /**
+       * <code>repeated int32 vote_mapid_4 = 15;</code>
+       */
+      public int getVoteMapid4Count() {
+        return voteMapid4_.size();
+      }
+      /**
+       * <code>repeated int32 vote_mapid_4 = 15;</code>
+       */
+      public int getVoteMapid4(int index) {
+        return voteMapid4_.get(index);
+      }
+      /**
+       * <code>repeated int32 vote_mapid_4 = 15;</code>
+       */
+      public Builder setVoteMapid4(
+          int index, int value) {
+        ensureVoteMapid4IsMutable();
+        voteMapid4_.set(index, value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int32 vote_mapid_4 = 15;</code>
+       */
+      public Builder addVoteMapid4(int value) {
+        ensureVoteMapid4IsMutable();
+        voteMapid4_.add(value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int32 vote_mapid_4 = 15;</code>
+       */
+      public Builder addAllVoteMapid4(
+          java.lang.Iterable<? extends java.lang.Integer> values) {
+        ensureVoteMapid4IsMutable();
+        skadistats.clarity.protobuf.AbstractMessageLite.Builder.addAll(
+            values, voteMapid4_);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int32 vote_mapid_4 = 15;</code>
+       */
+      public Builder clearVoteMapid4() {
+        voteMapid4_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00004000);
+        onChanged();
+        return this;
+      }
+
+      private java.util.List<java.lang.Integer> voteMapid5_ = java.util.Collections.emptyList();
+      private void ensureVoteMapid5IsMutable() {
+        if (!((bitField0_ & 0x00008000) == 0x00008000)) {
+          voteMapid5_ = new java.util.ArrayList<java.lang.Integer>(voteMapid5_);
+          bitField0_ |= 0x00008000;
+         }
+      }
+      /**
+       * <code>repeated int32 vote_mapid_5 = 16;</code>
+       */
+      public java.util.List<java.lang.Integer>
+          getVoteMapid5List() {
+        return java.util.Collections.unmodifiableList(voteMapid5_);
+      }
+      /**
+       * <code>repeated int32 vote_mapid_5 = 16;</code>
+       */
+      public int getVoteMapid5Count() {
+        return voteMapid5_.size();
+      }
+      /**
+       * <code>repeated int32 vote_mapid_5 = 16;</code>
+       */
+      public int getVoteMapid5(int index) {
+        return voteMapid5_.get(index);
+      }
+      /**
+       * <code>repeated int32 vote_mapid_5 = 16;</code>
+       */
+      public Builder setVoteMapid5(
+          int index, int value) {
+        ensureVoteMapid5IsMutable();
+        voteMapid5_.set(index, value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int32 vote_mapid_5 = 16;</code>
+       */
+      public Builder addVoteMapid5(int value) {
+        ensureVoteMapid5IsMutable();
+        voteMapid5_.add(value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int32 vote_mapid_5 = 16;</code>
+       */
+      public Builder addAllVoteMapid5(
+          java.lang.Iterable<? extends java.lang.Integer> values) {
+        ensureVoteMapid5IsMutable();
+        skadistats.clarity.protobuf.AbstractMessageLite.Builder.addAll(
+            values, voteMapid5_);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int32 vote_mapid_5 = 16;</code>
+       */
+      public Builder clearVoteMapid5() {
+        voteMapid5_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00008000);
+        onChanged();
+        return this;
+      }
+
+      private java.util.List<java.lang.Integer> voteStartingSide_ = java.util.Collections.emptyList();
+      private void ensureVoteStartingSideIsMutable() {
+        if (!((bitField0_ & 0x00010000) == 0x00010000)) {
+          voteStartingSide_ = new java.util.ArrayList<java.lang.Integer>(voteStartingSide_);
+          bitField0_ |= 0x00010000;
+         }
+      }
+      /**
+       * <code>repeated int32 vote_starting_side = 17;</code>
+       */
+      public java.util.List<java.lang.Integer>
+          getVoteStartingSideList() {
+        return java.util.Collections.unmodifiableList(voteStartingSide_);
+      }
+      /**
+       * <code>repeated int32 vote_starting_side = 17;</code>
+       */
+      public int getVoteStartingSideCount() {
+        return voteStartingSide_.size();
+      }
+      /**
+       * <code>repeated int32 vote_starting_side = 17;</code>
+       */
+      public int getVoteStartingSide(int index) {
+        return voteStartingSide_.get(index);
+      }
+      /**
+       * <code>repeated int32 vote_starting_side = 17;</code>
+       */
+      public Builder setVoteStartingSide(
+          int index, int value) {
+        ensureVoteStartingSideIsMutable();
+        voteStartingSide_.set(index, value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int32 vote_starting_side = 17;</code>
+       */
+      public Builder addVoteStartingSide(int value) {
+        ensureVoteStartingSideIsMutable();
+        voteStartingSide_.add(value);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int32 vote_starting_side = 17;</code>
+       */
+      public Builder addAllVoteStartingSide(
+          java.lang.Iterable<? extends java.lang.Integer> values) {
+        ensureVoteStartingSideIsMutable();
+        skadistats.clarity.protobuf.AbstractMessageLite.Builder.addAll(
+            values, voteStartingSide_);
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>repeated int32 vote_starting_side = 17;</code>
+       */
+      public Builder clearVoteStartingSide() {
+        voteStartingSide_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00010000);
+        onChanged();
+        return this;
+      }
+
+      private int votePhase_ ;
+      /**
+       * <code>optional int32 vote_phase = 18;</code>
+       */
+      public boolean hasVotePhase() {
+        return ((bitField0_ & 0x00020000) == 0x00020000);
+      }
+      /**
+       * <code>optional int32 vote_phase = 18;</code>
+       */
+      public int getVotePhase() {
+        return votePhase_;
+      }
+      /**
+       * <code>optional int32 vote_phase = 18;</code>
+       */
+      public Builder setVotePhase(int value) {
+        bitField0_ |= 0x00020000;
+        votePhase_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 vote_phase = 18;</code>
+       */
+      public Builder clearVotePhase() {
+        bitField0_ = (bitField0_ & ~0x00020000);
+        votePhase_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private float votePhaseStart_ ;
+      /**
+       * <code>optional float vote_phase_start = 19;</code>
+       */
+      public boolean hasVotePhaseStart() {
+        return ((bitField0_ & 0x00040000) == 0x00040000);
+      }
+      /**
+       * <code>optional float vote_phase_start = 19;</code>
+       */
+      public float getVotePhaseStart() {
+        return votePhaseStart_;
+      }
+      /**
+       * <code>optional float vote_phase_start = 19;</code>
+       */
+      public Builder setVotePhaseStart(float value) {
+        bitField0_ |= 0x00040000;
+        votePhaseStart_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional float vote_phase_start = 19;</code>
+       */
+      public Builder clearVotePhaseStart() {
+        bitField0_ = (bitField0_ & ~0x00040000);
+        votePhaseStart_ = 0F;
+        onChanged();
+        return this;
+      }
+
+      private float votePhaseLength_ ;
+      /**
+       * <code>optional float vote_phase_length = 20;</code>
+       */
+      public boolean hasVotePhaseLength() {
+        return ((bitField0_ & 0x00080000) == 0x00080000);
+      }
+      /**
+       * <code>optional float vote_phase_length = 20;</code>
+       */
+      public float getVotePhaseLength() {
+        return votePhaseLength_;
+      }
+      /**
+       * <code>optional float vote_phase_length = 20;</code>
+       */
+      public Builder setVotePhaseLength(float value) {
+        bitField0_ |= 0x00080000;
+        votePhaseLength_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional float vote_phase_length = 20;</code>
+       */
+      public Builder clearVotePhaseLength() {
+        bitField0_ = (bitField0_ & ~0x00080000);
+        votePhaseLength_ = 0F;
+        onChanged();
+        return this;
       }
 
       // @@protoc_insertion_point(builder_scope:CDataGCCStrike15_v2_TournamentMatchDraft)
@@ -16391,6 +19327,39 @@ public final class CsCommonGcMessages {
     int getTvControl();
 
     /**
+     * <code>repeated .OperationalVarValue op_var_values = 19;</code>
+     */
+    java.util.List<skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue> 
+        getOpVarValuesList();
+    /**
+     * <code>repeated .OperationalVarValue op_var_values = 19;</code>
+     */
+    skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue getOpVarValues(int index);
+    /**
+     * <code>repeated .OperationalVarValue op_var_values = 19;</code>
+     */
+    int getOpVarValuesCount();
+    /**
+     * <code>repeated .OperationalVarValue op_var_values = 19;</code>
+     */
+    java.util.List<? extends skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValueOrBuilder> 
+        getOpVarValuesOrBuilderList();
+    /**
+     * <code>repeated .OperationalVarValue op_var_values = 19;</code>
+     */
+    skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValueOrBuilder getOpVarValuesOrBuilder(
+        int index);
+
+    /**
+     * <code>optional uint32 socache_control = 20;</code>
+     */
+    boolean hasSocacheControl();
+    /**
+     * <code>optional uint32 socache_control = 20;</code>
+     */
+    int getSocacheControl();
+
+    /**
      * <code>repeated int32 teammate_colors = 21;</code>
      */
     java.util.List<java.lang.Integer> getTeammateColorsList();
@@ -16650,10 +19619,23 @@ public final class CsCommonGcMessages {
               flags_ = input.readUInt32();
               break;
             }
-            case 168: {
+            case 154: {
               if (!((mutable_bitField0_ & 0x00040000) == 0x00040000)) {
-                teammateColors_ = new java.util.ArrayList<java.lang.Integer>();
+                opVarValues_ = new java.util.ArrayList<skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue>();
                 mutable_bitField0_ |= 0x00040000;
+              }
+              opVarValues_.add(input.readMessage(skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue.PARSER, extensionRegistry));
+              break;
+            }
+            case 160: {
+              bitField0_ |= 0x00001000;
+              socacheControl_ = input.readUInt32();
+              break;
+            }
+            case 168: {
+              if (!((mutable_bitField0_ & 0x00100000) == 0x00100000)) {
+                teammateColors_ = new java.util.ArrayList<java.lang.Integer>();
+                mutable_bitField0_ |= 0x00100000;
               }
               teammateColors_.add(input.readInt32());
               break;
@@ -16661,9 +19643,9 @@ public final class CsCommonGcMessages {
             case 170: {
               int length = input.readRawVarint32();
               int limit = input.pushLimit(length);
-              if (!((mutable_bitField0_ & 0x00040000) == 0x00040000) && input.getBytesUntilLimit() > 0) {
+              if (!((mutable_bitField0_ & 0x00100000) == 0x00100000) && input.getBytesUntilLimit() > 0) {
                 teammateColors_ = new java.util.ArrayList<java.lang.Integer>();
-                mutable_bitField0_ |= 0x00040000;
+                mutable_bitField0_ |= 0x00100000;
               }
               while (input.getBytesUntilLimit() > 0) {
                 teammateColors_.add(input.readInt32());
@@ -16672,15 +19654,15 @@ public final class CsCommonGcMessages {
               break;
             }
             case 176: {
-              bitField0_ |= 0x00001000;
+              bitField0_ |= 0x00002000;
               matchIdAdditional_ = input.readUInt32();
               break;
             }
             case 186: {
               skadistats.clarity.protobuf.ByteString bs = input.readBytes();
-              if (!((mutable_bitField0_ & 0x00100000) == 0x00100000)) {
+              if (!((mutable_bitField0_ & 0x00400000) == 0x00400000)) {
                 clanTags_ = new skadistats.clarity.protobuf.LazyStringArrayList();
-                mutable_bitField0_ |= 0x00100000;
+                mutable_bitField0_ |= 0x00400000;
               }
               clanTags_.add(bs);
               break;
@@ -16712,9 +19694,12 @@ public final class CsCommonGcMessages {
           tournamentCastersAccountIds_ = java.util.Collections.unmodifiableList(tournamentCastersAccountIds_);
         }
         if (((mutable_bitField0_ & 0x00040000) == 0x00040000)) {
-          teammateColors_ = java.util.Collections.unmodifiableList(teammateColors_);
+          opVarValues_ = java.util.Collections.unmodifiableList(opVarValues_);
         }
         if (((mutable_bitField0_ & 0x00100000) == 0x00100000)) {
+          teammateColors_ = java.util.Collections.unmodifiableList(teammateColors_);
+        }
+        if (((mutable_bitField0_ & 0x00400000) == 0x00400000)) {
           clanTags_ = clanTags_.getUnmodifiableView();
         }
         this.unknownFields = unknownFields.build();
@@ -17112,6 +20097,56 @@ public final class CsCommonGcMessages {
       return tvControl_;
     }
 
+    public static final int OP_VAR_VALUES_FIELD_NUMBER = 19;
+    private java.util.List<skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue> opVarValues_;
+    /**
+     * <code>repeated .OperationalVarValue op_var_values = 19;</code>
+     */
+    public java.util.List<skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue> getOpVarValuesList() {
+      return opVarValues_;
+    }
+    /**
+     * <code>repeated .OperationalVarValue op_var_values = 19;</code>
+     */
+    public java.util.List<? extends skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValueOrBuilder> 
+        getOpVarValuesOrBuilderList() {
+      return opVarValues_;
+    }
+    /**
+     * <code>repeated .OperationalVarValue op_var_values = 19;</code>
+     */
+    public int getOpVarValuesCount() {
+      return opVarValues_.size();
+    }
+    /**
+     * <code>repeated .OperationalVarValue op_var_values = 19;</code>
+     */
+    public skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue getOpVarValues(int index) {
+      return opVarValues_.get(index);
+    }
+    /**
+     * <code>repeated .OperationalVarValue op_var_values = 19;</code>
+     */
+    public skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValueOrBuilder getOpVarValuesOrBuilder(
+        int index) {
+      return opVarValues_.get(index);
+    }
+
+    public static final int SOCACHE_CONTROL_FIELD_NUMBER = 20;
+    private int socacheControl_;
+    /**
+     * <code>optional uint32 socache_control = 20;</code>
+     */
+    public boolean hasSocacheControl() {
+      return ((bitField0_ & 0x00001000) == 0x00001000);
+    }
+    /**
+     * <code>optional uint32 socache_control = 20;</code>
+     */
+    public int getSocacheControl() {
+      return socacheControl_;
+    }
+
     public static final int TEAMMATE_COLORS_FIELD_NUMBER = 21;
     private java.util.List<java.lang.Integer> teammateColors_;
     /**
@@ -17140,7 +20175,7 @@ public final class CsCommonGcMessages {
      * <code>optional uint32 match_id_additional = 22;</code>
      */
     public boolean hasMatchIdAdditional() {
-      return ((bitField0_ & 0x00001000) == 0x00001000);
+      return ((bitField0_ & 0x00002000) == 0x00002000);
     }
     /**
      * <code>optional uint32 match_id_additional = 22;</code>
@@ -17197,6 +20232,8 @@ public final class CsCommonGcMessages {
       preMatchData_ = skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CPreMatchInfoData.getDefaultInstance();
       rtime32EventStart_ = 0;
       tvControl_ = 0;
+      opVarValues_ = java.util.Collections.emptyList();
+      socacheControl_ = 0;
       teammateColors_ = java.util.Collections.emptyList();
       matchIdAdditional_ = 0;
       clanTags_ = skadistats.clarity.protobuf.LazyStringArrayList.EMPTY;
@@ -17268,10 +20305,16 @@ public final class CsCommonGcMessages {
       if (((bitField0_ & 0x00000008) == 0x00000008)) {
         output.writeUInt32(18, flags_);
       }
+      for (int i = 0; i < opVarValues_.size(); i++) {
+        output.writeMessage(19, opVarValues_.get(i));
+      }
+      if (((bitField0_ & 0x00001000) == 0x00001000)) {
+        output.writeUInt32(20, socacheControl_);
+      }
       for (int i = 0; i < teammateColors_.size(); i++) {
         output.writeInt32(21, teammateColors_.get(i));
       }
-      if (((bitField0_ & 0x00001000) == 0x00001000)) {
+      if (((bitField0_ & 0x00002000) == 0x00002000)) {
         output.writeUInt32(22, matchIdAdditional_);
       }
       for (int i = 0; i < clanTags_.size(); i++) {
@@ -17373,6 +20416,14 @@ public final class CsCommonGcMessages {
         size += skadistats.clarity.protobuf.CodedOutputStream
           .computeUInt32Size(18, flags_);
       }
+      for (int i = 0; i < opVarValues_.size(); i++) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeMessageSize(19, opVarValues_.get(i));
+      }
+      if (((bitField0_ & 0x00001000) == 0x00001000)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeUInt32Size(20, socacheControl_);
+      }
       {
         int dataSize = 0;
         for (int i = 0; i < teammateColors_.size(); i++) {
@@ -17382,7 +20433,7 @@ public final class CsCommonGcMessages {
         size += dataSize;
         size += 2 * getTeammateColorsList().size();
       }
-      if (((bitField0_ & 0x00001000) == 0x00001000)) {
+      if (((bitField0_ & 0x00002000) == 0x00002000)) {
         size += skadistats.clarity.protobuf.CodedOutputStream
           .computeUInt32Size(22, matchIdAdditional_);
       }
@@ -17513,6 +20564,7 @@ public final class CsCommonGcMessages {
           getTournamentEventFieldBuilder();
           getTournamentTeamsFieldBuilder();
           getPreMatchDataFieldBuilder();
+          getOpVarValuesFieldBuilder();
         }
       }
       private static Builder create() {
@@ -17577,12 +20629,20 @@ public final class CsCommonGcMessages {
         bitField0_ = (bitField0_ & ~0x00010000);
         tvControl_ = 0;
         bitField0_ = (bitField0_ & ~0x00020000);
-        teammateColors_ = java.util.Collections.emptyList();
-        bitField0_ = (bitField0_ & ~0x00040000);
-        matchIdAdditional_ = 0;
+        if (opVarValuesBuilder_ == null) {
+          opVarValues_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00040000);
+        } else {
+          opVarValuesBuilder_.clear();
+        }
+        socacheControl_ = 0;
         bitField0_ = (bitField0_ & ~0x00080000);
-        clanTags_ = skadistats.clarity.protobuf.LazyStringArrayList.EMPTY;
+        teammateColors_ = java.util.Collections.emptyList();
         bitField0_ = (bitField0_ & ~0x00100000);
+        matchIdAdditional_ = 0;
+        bitField0_ = (bitField0_ & ~0x00200000);
+        clanTags_ = skadistats.clarity.protobuf.LazyStringArrayList.EMPTY;
+        bitField0_ = (bitField0_ & ~0x00400000);
         return this;
       }
 
@@ -17709,18 +20769,31 @@ public final class CsCommonGcMessages {
           to_bitField0_ |= 0x00000800;
         }
         result.tvControl_ = tvControl_;
-        if (((bitField0_ & 0x00040000) == 0x00040000)) {
-          teammateColors_ = java.util.Collections.unmodifiableList(teammateColors_);
-          bitField0_ = (bitField0_ & ~0x00040000);
+        if (opVarValuesBuilder_ == null) {
+          if (((bitField0_ & 0x00040000) == 0x00040000)) {
+            opVarValues_ = java.util.Collections.unmodifiableList(opVarValues_);
+            bitField0_ = (bitField0_ & ~0x00040000);
+          }
+          result.opVarValues_ = opVarValues_;
+        } else {
+          result.opVarValues_ = opVarValuesBuilder_.build();
         }
-        result.teammateColors_ = teammateColors_;
         if (((from_bitField0_ & 0x00080000) == 0x00080000)) {
           to_bitField0_ |= 0x00001000;
         }
-        result.matchIdAdditional_ = matchIdAdditional_;
+        result.socacheControl_ = socacheControl_;
         if (((bitField0_ & 0x00100000) == 0x00100000)) {
-          clanTags_ = clanTags_.getUnmodifiableView();
+          teammateColors_ = java.util.Collections.unmodifiableList(teammateColors_);
           bitField0_ = (bitField0_ & ~0x00100000);
+        }
+        result.teammateColors_ = teammateColors_;
+        if (((from_bitField0_ & 0x00200000) == 0x00200000)) {
+          to_bitField0_ |= 0x00002000;
+        }
+        result.matchIdAdditional_ = matchIdAdditional_;
+        if (((bitField0_ & 0x00400000) == 0x00400000)) {
+          clanTags_ = clanTags_.getUnmodifiableView();
+          bitField0_ = (bitField0_ & ~0x00400000);
         }
         result.clanTags_ = clanTags_;
         result.bitField0_ = to_bitField0_;
@@ -17883,10 +20956,39 @@ public final class CsCommonGcMessages {
         if (other.hasTvControl()) {
           setTvControl(other.getTvControl());
         }
+        if (opVarValuesBuilder_ == null) {
+          if (!other.opVarValues_.isEmpty()) {
+            if (opVarValues_.isEmpty()) {
+              opVarValues_ = other.opVarValues_;
+              bitField0_ = (bitField0_ & ~0x00040000);
+            } else {
+              ensureOpVarValuesIsMutable();
+              opVarValues_.addAll(other.opVarValues_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.opVarValues_.isEmpty()) {
+            if (opVarValuesBuilder_.isEmpty()) {
+              opVarValuesBuilder_.dispose();
+              opVarValuesBuilder_ = null;
+              opVarValues_ = other.opVarValues_;
+              bitField0_ = (bitField0_ & ~0x00040000);
+              opVarValuesBuilder_ = 
+                skadistats.clarity.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getOpVarValuesFieldBuilder() : null;
+            } else {
+              opVarValuesBuilder_.addAllMessages(other.opVarValues_);
+            }
+          }
+        }
+        if (other.hasSocacheControl()) {
+          setSocacheControl(other.getSocacheControl());
+        }
         if (!other.teammateColors_.isEmpty()) {
           if (teammateColors_.isEmpty()) {
             teammateColors_ = other.teammateColors_;
-            bitField0_ = (bitField0_ & ~0x00040000);
+            bitField0_ = (bitField0_ & ~0x00100000);
           } else {
             ensureTeammateColorsIsMutable();
             teammateColors_.addAll(other.teammateColors_);
@@ -17899,7 +21001,7 @@ public final class CsCommonGcMessages {
         if (!other.clanTags_.isEmpty()) {
           if (clanTags_.isEmpty()) {
             clanTags_ = other.clanTags_;
-            bitField0_ = (bitField0_ & ~0x00100000);
+            bitField0_ = (bitField0_ & ~0x00400000);
           } else {
             ensureClanTagsIsMutable();
             clanTags_.addAll(other.clanTags_);
@@ -19403,11 +22505,283 @@ public final class CsCommonGcMessages {
         return this;
       }
 
+      private java.util.List<skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue> opVarValues_ =
+        java.util.Collections.emptyList();
+      private void ensureOpVarValuesIsMutable() {
+        if (!((bitField0_ & 0x00040000) == 0x00040000)) {
+          opVarValues_ = new java.util.ArrayList<skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue>(opVarValues_);
+          bitField0_ |= 0x00040000;
+         }
+      }
+
+      private skadistats.clarity.protobuf.RepeatedFieldBuilder<
+          skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue, skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue.Builder, skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValueOrBuilder> opVarValuesBuilder_;
+
+      /**
+       * <code>repeated .OperationalVarValue op_var_values = 19;</code>
+       */
+      public java.util.List<skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue> getOpVarValuesList() {
+        if (opVarValuesBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(opVarValues_);
+        } else {
+          return opVarValuesBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .OperationalVarValue op_var_values = 19;</code>
+       */
+      public int getOpVarValuesCount() {
+        if (opVarValuesBuilder_ == null) {
+          return opVarValues_.size();
+        } else {
+          return opVarValuesBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .OperationalVarValue op_var_values = 19;</code>
+       */
+      public skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue getOpVarValues(int index) {
+        if (opVarValuesBuilder_ == null) {
+          return opVarValues_.get(index);
+        } else {
+          return opVarValuesBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .OperationalVarValue op_var_values = 19;</code>
+       */
+      public Builder setOpVarValues(
+          int index, skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue value) {
+        if (opVarValuesBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureOpVarValuesIsMutable();
+          opVarValues_.set(index, value);
+          onChanged();
+        } else {
+          opVarValuesBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .OperationalVarValue op_var_values = 19;</code>
+       */
+      public Builder setOpVarValues(
+          int index, skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue.Builder builderForValue) {
+        if (opVarValuesBuilder_ == null) {
+          ensureOpVarValuesIsMutable();
+          opVarValues_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          opVarValuesBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .OperationalVarValue op_var_values = 19;</code>
+       */
+      public Builder addOpVarValues(skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue value) {
+        if (opVarValuesBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureOpVarValuesIsMutable();
+          opVarValues_.add(value);
+          onChanged();
+        } else {
+          opVarValuesBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .OperationalVarValue op_var_values = 19;</code>
+       */
+      public Builder addOpVarValues(
+          int index, skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue value) {
+        if (opVarValuesBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureOpVarValuesIsMutable();
+          opVarValues_.add(index, value);
+          onChanged();
+        } else {
+          opVarValuesBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .OperationalVarValue op_var_values = 19;</code>
+       */
+      public Builder addOpVarValues(
+          skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue.Builder builderForValue) {
+        if (opVarValuesBuilder_ == null) {
+          ensureOpVarValuesIsMutable();
+          opVarValues_.add(builderForValue.build());
+          onChanged();
+        } else {
+          opVarValuesBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .OperationalVarValue op_var_values = 19;</code>
+       */
+      public Builder addOpVarValues(
+          int index, skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue.Builder builderForValue) {
+        if (opVarValuesBuilder_ == null) {
+          ensureOpVarValuesIsMutable();
+          opVarValues_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          opVarValuesBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .OperationalVarValue op_var_values = 19;</code>
+       */
+      public Builder addAllOpVarValues(
+          java.lang.Iterable<? extends skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue> values) {
+        if (opVarValuesBuilder_ == null) {
+          ensureOpVarValuesIsMutable();
+          skadistats.clarity.protobuf.AbstractMessageLite.Builder.addAll(
+              values, opVarValues_);
+          onChanged();
+        } else {
+          opVarValuesBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .OperationalVarValue op_var_values = 19;</code>
+       */
+      public Builder clearOpVarValues() {
+        if (opVarValuesBuilder_ == null) {
+          opVarValues_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00040000);
+          onChanged();
+        } else {
+          opVarValuesBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .OperationalVarValue op_var_values = 19;</code>
+       */
+      public Builder removeOpVarValues(int index) {
+        if (opVarValuesBuilder_ == null) {
+          ensureOpVarValuesIsMutable();
+          opVarValues_.remove(index);
+          onChanged();
+        } else {
+          opVarValuesBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .OperationalVarValue op_var_values = 19;</code>
+       */
+      public skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue.Builder getOpVarValuesBuilder(
+          int index) {
+        return getOpVarValuesFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .OperationalVarValue op_var_values = 19;</code>
+       */
+      public skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValueOrBuilder getOpVarValuesOrBuilder(
+          int index) {
+        if (opVarValuesBuilder_ == null) {
+          return opVarValues_.get(index);  } else {
+          return opVarValuesBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .OperationalVarValue op_var_values = 19;</code>
+       */
+      public java.util.List<? extends skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValueOrBuilder> 
+           getOpVarValuesOrBuilderList() {
+        if (opVarValuesBuilder_ != null) {
+          return opVarValuesBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(opVarValues_);
+        }
+      }
+      /**
+       * <code>repeated .OperationalVarValue op_var_values = 19;</code>
+       */
+      public skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue.Builder addOpVarValuesBuilder() {
+        return getOpVarValuesFieldBuilder().addBuilder(
+            skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .OperationalVarValue op_var_values = 19;</code>
+       */
+      public skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue.Builder addOpVarValuesBuilder(
+          int index) {
+        return getOpVarValuesFieldBuilder().addBuilder(
+            index, skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .OperationalVarValue op_var_values = 19;</code>
+       */
+      public java.util.List<skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue.Builder> 
+           getOpVarValuesBuilderList() {
+        return getOpVarValuesFieldBuilder().getBuilderList();
+      }
+      private skadistats.clarity.protobuf.RepeatedFieldBuilder<
+          skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue, skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue.Builder, skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValueOrBuilder> 
+          getOpVarValuesFieldBuilder() {
+        if (opVarValuesBuilder_ == null) {
+          opVarValuesBuilder_ = new skadistats.clarity.protobuf.RepeatedFieldBuilder<
+              skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue, skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue.Builder, skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValueOrBuilder>(
+                  opVarValues_,
+                  ((bitField0_ & 0x00040000) == 0x00040000),
+                  getParentForChildren(),
+                  isClean());
+          opVarValues_ = null;
+        }
+        return opVarValuesBuilder_;
+      }
+
+      private int socacheControl_ ;
+      /**
+       * <code>optional uint32 socache_control = 20;</code>
+       */
+      public boolean hasSocacheControl() {
+        return ((bitField0_ & 0x00080000) == 0x00080000);
+      }
+      /**
+       * <code>optional uint32 socache_control = 20;</code>
+       */
+      public int getSocacheControl() {
+        return socacheControl_;
+      }
+      /**
+       * <code>optional uint32 socache_control = 20;</code>
+       */
+      public Builder setSocacheControl(int value) {
+        bitField0_ |= 0x00080000;
+        socacheControl_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional uint32 socache_control = 20;</code>
+       */
+      public Builder clearSocacheControl() {
+        bitField0_ = (bitField0_ & ~0x00080000);
+        socacheControl_ = 0;
+        onChanged();
+        return this;
+      }
+
       private java.util.List<java.lang.Integer> teammateColors_ = java.util.Collections.emptyList();
       private void ensureTeammateColorsIsMutable() {
-        if (!((bitField0_ & 0x00040000) == 0x00040000)) {
+        if (!((bitField0_ & 0x00100000) == 0x00100000)) {
           teammateColors_ = new java.util.ArrayList<java.lang.Integer>(teammateColors_);
-          bitField0_ |= 0x00040000;
+          bitField0_ |= 0x00100000;
          }
       }
       /**
@@ -19464,7 +22838,7 @@ public final class CsCommonGcMessages {
        */
       public Builder clearTeammateColors() {
         teammateColors_ = java.util.Collections.emptyList();
-        bitField0_ = (bitField0_ & ~0x00040000);
+        bitField0_ = (bitField0_ & ~0x00100000);
         onChanged();
         return this;
       }
@@ -19474,7 +22848,7 @@ public final class CsCommonGcMessages {
        * <code>optional uint32 match_id_additional = 22;</code>
        */
       public boolean hasMatchIdAdditional() {
-        return ((bitField0_ & 0x00080000) == 0x00080000);
+        return ((bitField0_ & 0x00200000) == 0x00200000);
       }
       /**
        * <code>optional uint32 match_id_additional = 22;</code>
@@ -19486,7 +22860,7 @@ public final class CsCommonGcMessages {
        * <code>optional uint32 match_id_additional = 22;</code>
        */
       public Builder setMatchIdAdditional(int value) {
-        bitField0_ |= 0x00080000;
+        bitField0_ |= 0x00200000;
         matchIdAdditional_ = value;
         onChanged();
         return this;
@@ -19495,7 +22869,7 @@ public final class CsCommonGcMessages {
        * <code>optional uint32 match_id_additional = 22;</code>
        */
       public Builder clearMatchIdAdditional() {
-        bitField0_ = (bitField0_ & ~0x00080000);
+        bitField0_ = (bitField0_ & ~0x00200000);
         matchIdAdditional_ = 0;
         onChanged();
         return this;
@@ -19503,9 +22877,9 @@ public final class CsCommonGcMessages {
 
       private skadistats.clarity.protobuf.LazyStringList clanTags_ = skadistats.clarity.protobuf.LazyStringArrayList.EMPTY;
       private void ensureClanTagsIsMutable() {
-        if (!((bitField0_ & 0x00100000) == 0x00100000)) {
+        if (!((bitField0_ & 0x00400000) == 0x00400000)) {
           clanTags_ = new skadistats.clarity.protobuf.LazyStringArrayList(clanTags_);
-          bitField0_ |= 0x00100000;
+          bitField0_ |= 0x00400000;
          }
       }
       /**
@@ -19576,7 +22950,7 @@ public final class CsCommonGcMessages {
        */
       public Builder clearClanTags() {
         clanTags_ = skadistats.clarity.protobuf.LazyStringArrayList.EMPTY;
-        bitField0_ = (bitField0_ & ~0x00100000);
+        bitField0_ = (bitField0_ & ~0x00400000);
         onChanged();
         return this;
       }
@@ -22052,6 +25426,42 @@ public final class CsCommonGcMessages {
      * <code>optional uint32 operation_points_awarded = 6;</code>
      */
     int getOperationPointsAwarded();
+
+    /**
+     * <code>optional uint32 free_rewards = 7;</code>
+     */
+    boolean hasFreeRewards();
+    /**
+     * <code>optional uint32 free_rewards = 7;</code>
+     */
+    int getFreeRewards();
+
+    /**
+     * <code>optional uint32 xp_trail_remaining = 8;</code>
+     */
+    boolean hasXpTrailRemaining();
+    /**
+     * <code>optional uint32 xp_trail_remaining = 8;</code>
+     */
+    int getXpTrailRemaining();
+
+    /**
+     * <code>optional int32 xp_trail_xp_needed = 9;</code>
+     */
+    boolean hasXpTrailXpNeeded();
+    /**
+     * <code>optional int32 xp_trail_xp_needed = 9;</code>
+     */
+    int getXpTrailXpNeeded();
+
+    /**
+     * <code>optional uint32 xp_trail_level = 10;</code>
+     */
+    boolean hasXpTrailLevel();
+    /**
+     * <code>optional uint32 xp_trail_level = 10;</code>
+     */
+    int getXpTrailLevel();
   }
   /**
    * Protobuf type {@code CMsgGCCstrike15_v2_GC2ServerNotifyXPRewarded}
@@ -22140,6 +25550,26 @@ public final class CsCommonGcMessages {
             case 48: {
               bitField0_ |= 0x00000010;
               operationPointsAwarded_ = input.readUInt32();
+              break;
+            }
+            case 56: {
+              bitField0_ |= 0x00000020;
+              freeRewards_ = input.readUInt32();
+              break;
+            }
+            case 64: {
+              bitField0_ |= 0x00000040;
+              xpTrailRemaining_ = input.readUInt32();
+              break;
+            }
+            case 72: {
+              bitField0_ |= 0x00000080;
+              xpTrailXpNeeded_ = input.readInt32();
+              break;
+            }
+            case 80: {
+              bitField0_ |= 0x00000100;
+              xpTrailLevel_ = input.readUInt32();
               break;
             }
           }
@@ -22295,6 +25725,66 @@ public final class CsCommonGcMessages {
       return operationPointsAwarded_;
     }
 
+    public static final int FREE_REWARDS_FIELD_NUMBER = 7;
+    private int freeRewards_;
+    /**
+     * <code>optional uint32 free_rewards = 7;</code>
+     */
+    public boolean hasFreeRewards() {
+      return ((bitField0_ & 0x00000020) == 0x00000020);
+    }
+    /**
+     * <code>optional uint32 free_rewards = 7;</code>
+     */
+    public int getFreeRewards() {
+      return freeRewards_;
+    }
+
+    public static final int XP_TRAIL_REMAINING_FIELD_NUMBER = 8;
+    private int xpTrailRemaining_;
+    /**
+     * <code>optional uint32 xp_trail_remaining = 8;</code>
+     */
+    public boolean hasXpTrailRemaining() {
+      return ((bitField0_ & 0x00000040) == 0x00000040);
+    }
+    /**
+     * <code>optional uint32 xp_trail_remaining = 8;</code>
+     */
+    public int getXpTrailRemaining() {
+      return xpTrailRemaining_;
+    }
+
+    public static final int XP_TRAIL_XP_NEEDED_FIELD_NUMBER = 9;
+    private int xpTrailXpNeeded_;
+    /**
+     * <code>optional int32 xp_trail_xp_needed = 9;</code>
+     */
+    public boolean hasXpTrailXpNeeded() {
+      return ((bitField0_ & 0x00000080) == 0x00000080);
+    }
+    /**
+     * <code>optional int32 xp_trail_xp_needed = 9;</code>
+     */
+    public int getXpTrailXpNeeded() {
+      return xpTrailXpNeeded_;
+    }
+
+    public static final int XP_TRAIL_LEVEL_FIELD_NUMBER = 10;
+    private int xpTrailLevel_;
+    /**
+     * <code>optional uint32 xp_trail_level = 10;</code>
+     */
+    public boolean hasXpTrailLevel() {
+      return ((bitField0_ & 0x00000100) == 0x00000100);
+    }
+    /**
+     * <code>optional uint32 xp_trail_level = 10;</code>
+     */
+    public int getXpTrailLevel() {
+      return xpTrailLevel_;
+    }
+
     private void initFields() {
       xpProgressData_ = java.util.Collections.emptyList();
       accountId_ = 0;
@@ -22302,6 +25792,10 @@ public final class CsCommonGcMessages {
       currentLevel_ = 0;
       upgradedDefidx_ = 0;
       operationPointsAwarded_ = 0;
+      freeRewards_ = 0;
+      xpTrailRemaining_ = 0;
+      xpTrailXpNeeded_ = 0;
+      xpTrailLevel_ = 0;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -22333,6 +25827,18 @@ public final class CsCommonGcMessages {
       }
       if (((bitField0_ & 0x00000010) == 0x00000010)) {
         output.writeUInt32(6, operationPointsAwarded_);
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        output.writeUInt32(7, freeRewards_);
+      }
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+        output.writeUInt32(8, xpTrailRemaining_);
+      }
+      if (((bitField0_ & 0x00000080) == 0x00000080)) {
+        output.writeInt32(9, xpTrailXpNeeded_);
+      }
+      if (((bitField0_ & 0x00000100) == 0x00000100)) {
+        output.writeUInt32(10, xpTrailLevel_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -22366,6 +25872,22 @@ public final class CsCommonGcMessages {
       if (((bitField0_ & 0x00000010) == 0x00000010)) {
         size += skadistats.clarity.protobuf.CodedOutputStream
           .computeUInt32Size(6, operationPointsAwarded_);
+      }
+      if (((bitField0_ & 0x00000020) == 0x00000020)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeUInt32Size(7, freeRewards_);
+      }
+      if (((bitField0_ & 0x00000040) == 0x00000040)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeUInt32Size(8, xpTrailRemaining_);
+      }
+      if (((bitField0_ & 0x00000080) == 0x00000080)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeInt32Size(9, xpTrailXpNeeded_);
+      }
+      if (((bitField0_ & 0x00000100) == 0x00000100)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeUInt32Size(10, xpTrailLevel_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -22505,6 +26027,14 @@ public final class CsCommonGcMessages {
         bitField0_ = (bitField0_ & ~0x00000010);
         operationPointsAwarded_ = 0;
         bitField0_ = (bitField0_ & ~0x00000020);
+        freeRewards_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000040);
+        xpTrailRemaining_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000080);
+        xpTrailXpNeeded_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000100);
+        xpTrailLevel_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000200);
         return this;
       }
 
@@ -22562,6 +26092,22 @@ public final class CsCommonGcMessages {
           to_bitField0_ |= 0x00000010;
         }
         result.operationPointsAwarded_ = operationPointsAwarded_;
+        if (((from_bitField0_ & 0x00000040) == 0x00000040)) {
+          to_bitField0_ |= 0x00000020;
+        }
+        result.freeRewards_ = freeRewards_;
+        if (((from_bitField0_ & 0x00000080) == 0x00000080)) {
+          to_bitField0_ |= 0x00000040;
+        }
+        result.xpTrailRemaining_ = xpTrailRemaining_;
+        if (((from_bitField0_ & 0x00000100) == 0x00000100)) {
+          to_bitField0_ |= 0x00000080;
+        }
+        result.xpTrailXpNeeded_ = xpTrailXpNeeded_;
+        if (((from_bitField0_ & 0x00000200) == 0x00000200)) {
+          to_bitField0_ |= 0x00000100;
+        }
+        result.xpTrailLevel_ = xpTrailLevel_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -22618,6 +26164,18 @@ public final class CsCommonGcMessages {
         }
         if (other.hasOperationPointsAwarded()) {
           setOperationPointsAwarded(other.getOperationPointsAwarded());
+        }
+        if (other.hasFreeRewards()) {
+          setFreeRewards(other.getFreeRewards());
+        }
+        if (other.hasXpTrailRemaining()) {
+          setXpTrailRemaining(other.getXpTrailRemaining());
+        }
+        if (other.hasXpTrailXpNeeded()) {
+          setXpTrailXpNeeded(other.getXpTrailXpNeeded());
+        }
+        if (other.hasXpTrailLevel()) {
+          setXpTrailLevel(other.getXpTrailLevel());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -23046,6 +26604,134 @@ public final class CsCommonGcMessages {
         return this;
       }
 
+      private int freeRewards_ ;
+      /**
+       * <code>optional uint32 free_rewards = 7;</code>
+       */
+      public boolean hasFreeRewards() {
+        return ((bitField0_ & 0x00000040) == 0x00000040);
+      }
+      /**
+       * <code>optional uint32 free_rewards = 7;</code>
+       */
+      public int getFreeRewards() {
+        return freeRewards_;
+      }
+      /**
+       * <code>optional uint32 free_rewards = 7;</code>
+       */
+      public Builder setFreeRewards(int value) {
+        bitField0_ |= 0x00000040;
+        freeRewards_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional uint32 free_rewards = 7;</code>
+       */
+      public Builder clearFreeRewards() {
+        bitField0_ = (bitField0_ & ~0x00000040);
+        freeRewards_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int xpTrailRemaining_ ;
+      /**
+       * <code>optional uint32 xp_trail_remaining = 8;</code>
+       */
+      public boolean hasXpTrailRemaining() {
+        return ((bitField0_ & 0x00000080) == 0x00000080);
+      }
+      /**
+       * <code>optional uint32 xp_trail_remaining = 8;</code>
+       */
+      public int getXpTrailRemaining() {
+        return xpTrailRemaining_;
+      }
+      /**
+       * <code>optional uint32 xp_trail_remaining = 8;</code>
+       */
+      public Builder setXpTrailRemaining(int value) {
+        bitField0_ |= 0x00000080;
+        xpTrailRemaining_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional uint32 xp_trail_remaining = 8;</code>
+       */
+      public Builder clearXpTrailRemaining() {
+        bitField0_ = (bitField0_ & ~0x00000080);
+        xpTrailRemaining_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int xpTrailXpNeeded_ ;
+      /**
+       * <code>optional int32 xp_trail_xp_needed = 9;</code>
+       */
+      public boolean hasXpTrailXpNeeded() {
+        return ((bitField0_ & 0x00000100) == 0x00000100);
+      }
+      /**
+       * <code>optional int32 xp_trail_xp_needed = 9;</code>
+       */
+      public int getXpTrailXpNeeded() {
+        return xpTrailXpNeeded_;
+      }
+      /**
+       * <code>optional int32 xp_trail_xp_needed = 9;</code>
+       */
+      public Builder setXpTrailXpNeeded(int value) {
+        bitField0_ |= 0x00000100;
+        xpTrailXpNeeded_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 xp_trail_xp_needed = 9;</code>
+       */
+      public Builder clearXpTrailXpNeeded() {
+        bitField0_ = (bitField0_ & ~0x00000100);
+        xpTrailXpNeeded_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int xpTrailLevel_ ;
+      /**
+       * <code>optional uint32 xp_trail_level = 10;</code>
+       */
+      public boolean hasXpTrailLevel() {
+        return ((bitField0_ & 0x00000200) == 0x00000200);
+      }
+      /**
+       * <code>optional uint32 xp_trail_level = 10;</code>
+       */
+      public int getXpTrailLevel() {
+        return xpTrailLevel_;
+      }
+      /**
+       * <code>optional uint32 xp_trail_level = 10;</code>
+       */
+      public Builder setXpTrailLevel(int value) {
+        bitField0_ |= 0x00000200;
+        xpTrailLevel_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional uint32 xp_trail_level = 10;</code>
+       */
+      public Builder clearXpTrailLevel() {
+        bitField0_ = (bitField0_ & ~0x00000200);
+        xpTrailLevel_ = 0;
+        onChanged();
+        return this;
+      }
+
       // @@protoc_insertion_point(builder_scope:CMsgGCCstrike15_v2_GC2ServerNotifyXPRewarded)
     }
 
@@ -23242,6 +26928,39 @@ public final class CsCommonGcMessages {
      * <code>optional int32 entindex = 18;</code>
      */
     int getEntindex();
+
+    /**
+     * <code>optional uint32 petindex = 19;</code>
+     */
+    boolean hasPetindex();
+    /**
+     * <code>optional uint32 petindex = 19;</code>
+     */
+    int getPetindex();
+
+    /**
+     * <code>repeated .CEconItemPreviewDataBlock.Sticker keychains = 20;</code>
+     */
+    java.util.List<skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.Sticker> 
+        getKeychainsList();
+    /**
+     * <code>repeated .CEconItemPreviewDataBlock.Sticker keychains = 20;</code>
+     */
+    skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.Sticker getKeychains(int index);
+    /**
+     * <code>repeated .CEconItemPreviewDataBlock.Sticker keychains = 20;</code>
+     */
+    int getKeychainsCount();
+    /**
+     * <code>repeated .CEconItemPreviewDataBlock.Sticker keychains = 20;</code>
+     */
+    java.util.List<? extends skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.StickerOrBuilder> 
+        getKeychainsOrBuilderList();
+    /**
+     * <code>repeated .CEconItemPreviewDataBlock.Sticker keychains = 20;</code>
+     */
+    skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.StickerOrBuilder getKeychainsOrBuilder(
+        int index);
 
     /**
      * <code>optional uint32 style = 21;</code>
@@ -23453,31 +27172,44 @@ public final class CsCommonGcMessages {
               entindex_ = input.readInt32();
               break;
             }
-            case 168: {
+            case 152: {
               bitField0_ |= 0x00020000;
+              petindex_ = input.readUInt32();
+              break;
+            }
+            case 162: {
+              if (!((mutable_bitField0_ & 0x00080000) == 0x00080000)) {
+                keychains_ = new java.util.ArrayList<skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.Sticker>();
+                mutable_bitField0_ |= 0x00080000;
+              }
+              keychains_.add(input.readMessage(skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.Sticker.PARSER, extensionRegistry));
+              break;
+            }
+            case 168: {
+              bitField0_ |= 0x00040000;
               style_ = input.readUInt32();
               break;
             }
             case 178: {
-              if (!((mutable_bitField0_ & 0x00080000) == 0x00080000)) {
+              if (!((mutable_bitField0_ & 0x00200000) == 0x00200000)) {
                 variations_ = new java.util.ArrayList<skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.Sticker>();
-                mutable_bitField0_ |= 0x00080000;
+                mutable_bitField0_ |= 0x00200000;
               }
               variations_.add(input.readMessage(skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.Sticker.PARSER, extensionRegistry));
               break;
             }
             case 184: {
-              bitField0_ |= 0x00040000;
+              bitField0_ |= 0x00080000;
               upgradeLevel_ = input.readUInt32();
               break;
             }
             case 192: {
-              bitField0_ |= 0x00080000;
+              bitField0_ |= 0x00100000;
               petFoodExpirationDate_ = input.readUInt32();
               break;
             }
             case 202: {
-              bitField0_ |= 0x00100000;
+              bitField0_ |= 0x00200000;
               blobdata_ = input.readBytes();
               break;
             }
@@ -23493,6 +27225,9 @@ public final class CsCommonGcMessages {
           stickers_ = java.util.Collections.unmodifiableList(stickers_);
         }
         if (((mutable_bitField0_ & 0x00080000) == 0x00080000)) {
+          keychains_ = java.util.Collections.unmodifiableList(keychains_);
+        }
+        if (((mutable_bitField0_ & 0x00200000) == 0x00200000)) {
           variations_ = java.util.Collections.unmodifiableList(variations_);
         }
         this.unknownFields = unknownFields.build();
@@ -23583,6 +27318,60 @@ public final class CsCommonGcMessages {
        * <code>optional uint32 tint_id = 6;</code>
        */
       int getTintId();
+
+      /**
+       * <code>optional float offset_x = 7;</code>
+       */
+      boolean hasOffsetX();
+      /**
+       * <code>optional float offset_x = 7;</code>
+       */
+      float getOffsetX();
+
+      /**
+       * <code>optional float offset_y = 8;</code>
+       */
+      boolean hasOffsetY();
+      /**
+       * <code>optional float offset_y = 8;</code>
+       */
+      float getOffsetY();
+
+      /**
+       * <code>optional float offset_z = 9;</code>
+       */
+      boolean hasOffsetZ();
+      /**
+       * <code>optional float offset_z = 9;</code>
+       */
+      float getOffsetZ();
+
+      /**
+       * <code>optional uint32 pattern = 10;</code>
+       */
+      boolean hasPattern();
+      /**
+       * <code>optional uint32 pattern = 10;</code>
+       */
+      int getPattern();
+
+      /**
+       * <code>optional uint32 highlight_reel = 11;</code>
+       */
+      boolean hasHighlightReel();
+      /**
+       * <code>optional uint32 highlight_reel = 11;</code>
+       */
+      int getHighlightReel();
+
+      /**
+       * <code>optional uint32 wrapped_sticker = 12;</code>
+       */
+      boolean hasWrappedSticker();
+      /**
+       * <code>optional uint32 wrapped_sticker = 12;</code>
+       */
+      int getWrappedSticker();
     }
     /**
      * Protobuf type {@code CEconItemPreviewDataBlock.Sticker}
@@ -23664,6 +27453,36 @@ public final class CsCommonGcMessages {
               case 48: {
                 bitField0_ |= 0x00000020;
                 tintId_ = input.readUInt32();
+                break;
+              }
+              case 61: {
+                bitField0_ |= 0x00000040;
+                offsetX_ = input.readFloat();
+                break;
+              }
+              case 69: {
+                bitField0_ |= 0x00000080;
+                offsetY_ = input.readFloat();
+                break;
+              }
+              case 77: {
+                bitField0_ |= 0x00000100;
+                offsetZ_ = input.readFloat();
+                break;
+              }
+              case 80: {
+                bitField0_ |= 0x00000200;
+                pattern_ = input.readUInt32();
+                break;
+              }
+              case 88: {
+                bitField0_ |= 0x00000400;
+                highlightReel_ = input.readUInt32();
+                break;
+              }
+              case 96: {
+                bitField0_ |= 0x00000800;
+                wrappedSticker_ = input.readUInt32();
                 break;
               }
             }
@@ -23796,6 +27615,96 @@ public final class CsCommonGcMessages {
         return tintId_;
       }
 
+      public static final int OFFSET_X_FIELD_NUMBER = 7;
+      private float offsetX_;
+      /**
+       * <code>optional float offset_x = 7;</code>
+       */
+      public boolean hasOffsetX() {
+        return ((bitField0_ & 0x00000040) == 0x00000040);
+      }
+      /**
+       * <code>optional float offset_x = 7;</code>
+       */
+      public float getOffsetX() {
+        return offsetX_;
+      }
+
+      public static final int OFFSET_Y_FIELD_NUMBER = 8;
+      private float offsetY_;
+      /**
+       * <code>optional float offset_y = 8;</code>
+       */
+      public boolean hasOffsetY() {
+        return ((bitField0_ & 0x00000080) == 0x00000080);
+      }
+      /**
+       * <code>optional float offset_y = 8;</code>
+       */
+      public float getOffsetY() {
+        return offsetY_;
+      }
+
+      public static final int OFFSET_Z_FIELD_NUMBER = 9;
+      private float offsetZ_;
+      /**
+       * <code>optional float offset_z = 9;</code>
+       */
+      public boolean hasOffsetZ() {
+        return ((bitField0_ & 0x00000100) == 0x00000100);
+      }
+      /**
+       * <code>optional float offset_z = 9;</code>
+       */
+      public float getOffsetZ() {
+        return offsetZ_;
+      }
+
+      public static final int PATTERN_FIELD_NUMBER = 10;
+      private int pattern_;
+      /**
+       * <code>optional uint32 pattern = 10;</code>
+       */
+      public boolean hasPattern() {
+        return ((bitField0_ & 0x00000200) == 0x00000200);
+      }
+      /**
+       * <code>optional uint32 pattern = 10;</code>
+       */
+      public int getPattern() {
+        return pattern_;
+      }
+
+      public static final int HIGHLIGHT_REEL_FIELD_NUMBER = 11;
+      private int highlightReel_;
+      /**
+       * <code>optional uint32 highlight_reel = 11;</code>
+       */
+      public boolean hasHighlightReel() {
+        return ((bitField0_ & 0x00000400) == 0x00000400);
+      }
+      /**
+       * <code>optional uint32 highlight_reel = 11;</code>
+       */
+      public int getHighlightReel() {
+        return highlightReel_;
+      }
+
+      public static final int WRAPPED_STICKER_FIELD_NUMBER = 12;
+      private int wrappedSticker_;
+      /**
+       * <code>optional uint32 wrapped_sticker = 12;</code>
+       */
+      public boolean hasWrappedSticker() {
+        return ((bitField0_ & 0x00000800) == 0x00000800);
+      }
+      /**
+       * <code>optional uint32 wrapped_sticker = 12;</code>
+       */
+      public int getWrappedSticker() {
+        return wrappedSticker_;
+      }
+
       private void initFields() {
         slot_ = 0;
         stickerId_ = 0;
@@ -23803,6 +27712,12 @@ public final class CsCommonGcMessages {
         scale_ = 0F;
         rotation_ = 0F;
         tintId_ = 0;
+        offsetX_ = 0F;
+        offsetY_ = 0F;
+        offsetZ_ = 0F;
+        pattern_ = 0;
+        highlightReel_ = 0;
+        wrappedSticker_ = 0;
       }
       private byte memoizedIsInitialized = -1;
       public final boolean isInitialized() {
@@ -23834,6 +27749,24 @@ public final class CsCommonGcMessages {
         }
         if (((bitField0_ & 0x00000020) == 0x00000020)) {
           output.writeUInt32(6, tintId_);
+        }
+        if (((bitField0_ & 0x00000040) == 0x00000040)) {
+          output.writeFloat(7, offsetX_);
+        }
+        if (((bitField0_ & 0x00000080) == 0x00000080)) {
+          output.writeFloat(8, offsetY_);
+        }
+        if (((bitField0_ & 0x00000100) == 0x00000100)) {
+          output.writeFloat(9, offsetZ_);
+        }
+        if (((bitField0_ & 0x00000200) == 0x00000200)) {
+          output.writeUInt32(10, pattern_);
+        }
+        if (((bitField0_ & 0x00000400) == 0x00000400)) {
+          output.writeUInt32(11, highlightReel_);
+        }
+        if (((bitField0_ & 0x00000800) == 0x00000800)) {
+          output.writeUInt32(12, wrappedSticker_);
         }
         getUnknownFields().writeTo(output);
       }
@@ -23867,6 +27800,30 @@ public final class CsCommonGcMessages {
         if (((bitField0_ & 0x00000020) == 0x00000020)) {
           size += skadistats.clarity.protobuf.CodedOutputStream
             .computeUInt32Size(6, tintId_);
+        }
+        if (((bitField0_ & 0x00000040) == 0x00000040)) {
+          size += skadistats.clarity.protobuf.CodedOutputStream
+            .computeFloatSize(7, offsetX_);
+        }
+        if (((bitField0_ & 0x00000080) == 0x00000080)) {
+          size += skadistats.clarity.protobuf.CodedOutputStream
+            .computeFloatSize(8, offsetY_);
+        }
+        if (((bitField0_ & 0x00000100) == 0x00000100)) {
+          size += skadistats.clarity.protobuf.CodedOutputStream
+            .computeFloatSize(9, offsetZ_);
+        }
+        if (((bitField0_ & 0x00000200) == 0x00000200)) {
+          size += skadistats.clarity.protobuf.CodedOutputStream
+            .computeUInt32Size(10, pattern_);
+        }
+        if (((bitField0_ & 0x00000400) == 0x00000400)) {
+          size += skadistats.clarity.protobuf.CodedOutputStream
+            .computeUInt32Size(11, highlightReel_);
+        }
+        if (((bitField0_ & 0x00000800) == 0x00000800)) {
+          size += skadistats.clarity.protobuf.CodedOutputStream
+            .computeUInt32Size(12, wrappedSticker_);
         }
         size += getUnknownFields().getSerializedSize();
         memoizedSerializedSize = size;
@@ -23997,6 +27954,18 @@ public final class CsCommonGcMessages {
           bitField0_ = (bitField0_ & ~0x00000010);
           tintId_ = 0;
           bitField0_ = (bitField0_ & ~0x00000020);
+          offsetX_ = 0F;
+          bitField0_ = (bitField0_ & ~0x00000040);
+          offsetY_ = 0F;
+          bitField0_ = (bitField0_ & ~0x00000080);
+          offsetZ_ = 0F;
+          bitField0_ = (bitField0_ & ~0x00000100);
+          pattern_ = 0;
+          bitField0_ = (bitField0_ & ~0x00000200);
+          highlightReel_ = 0;
+          bitField0_ = (bitField0_ & ~0x00000400);
+          wrappedSticker_ = 0;
+          bitField0_ = (bitField0_ & ~0x00000800);
           return this;
         }
 
@@ -24049,6 +28018,30 @@ public final class CsCommonGcMessages {
             to_bitField0_ |= 0x00000020;
           }
           result.tintId_ = tintId_;
+          if (((from_bitField0_ & 0x00000040) == 0x00000040)) {
+            to_bitField0_ |= 0x00000040;
+          }
+          result.offsetX_ = offsetX_;
+          if (((from_bitField0_ & 0x00000080) == 0x00000080)) {
+            to_bitField0_ |= 0x00000080;
+          }
+          result.offsetY_ = offsetY_;
+          if (((from_bitField0_ & 0x00000100) == 0x00000100)) {
+            to_bitField0_ |= 0x00000100;
+          }
+          result.offsetZ_ = offsetZ_;
+          if (((from_bitField0_ & 0x00000200) == 0x00000200)) {
+            to_bitField0_ |= 0x00000200;
+          }
+          result.pattern_ = pattern_;
+          if (((from_bitField0_ & 0x00000400) == 0x00000400)) {
+            to_bitField0_ |= 0x00000400;
+          }
+          result.highlightReel_ = highlightReel_;
+          if (((from_bitField0_ & 0x00000800) == 0x00000800)) {
+            to_bitField0_ |= 0x00000800;
+          }
+          result.wrappedSticker_ = wrappedSticker_;
           result.bitField0_ = to_bitField0_;
           onBuilt();
           return result;
@@ -24082,6 +28075,24 @@ public final class CsCommonGcMessages {
           }
           if (other.hasTintId()) {
             setTintId(other.getTintId());
+          }
+          if (other.hasOffsetX()) {
+            setOffsetX(other.getOffsetX());
+          }
+          if (other.hasOffsetY()) {
+            setOffsetY(other.getOffsetY());
+          }
+          if (other.hasOffsetZ()) {
+            setOffsetZ(other.getOffsetZ());
+          }
+          if (other.hasPattern()) {
+            setPattern(other.getPattern());
+          }
+          if (other.hasHighlightReel()) {
+            setHighlightReel(other.getHighlightReel());
+          }
+          if (other.hasWrappedSticker()) {
+            setWrappedSticker(other.getWrappedSticker());
           }
           this.mergeUnknownFields(other.getUnknownFields());
           return this;
@@ -24298,6 +28309,198 @@ public final class CsCommonGcMessages {
         public Builder clearTintId() {
           bitField0_ = (bitField0_ & ~0x00000020);
           tintId_ = 0;
+          onChanged();
+          return this;
+        }
+
+        private float offsetX_ ;
+        /**
+         * <code>optional float offset_x = 7;</code>
+         */
+        public boolean hasOffsetX() {
+          return ((bitField0_ & 0x00000040) == 0x00000040);
+        }
+        /**
+         * <code>optional float offset_x = 7;</code>
+         */
+        public float getOffsetX() {
+          return offsetX_;
+        }
+        /**
+         * <code>optional float offset_x = 7;</code>
+         */
+        public Builder setOffsetX(float value) {
+          bitField0_ |= 0x00000040;
+          offsetX_ = value;
+          onChanged();
+          return this;
+        }
+        /**
+         * <code>optional float offset_x = 7;</code>
+         */
+        public Builder clearOffsetX() {
+          bitField0_ = (bitField0_ & ~0x00000040);
+          offsetX_ = 0F;
+          onChanged();
+          return this;
+        }
+
+        private float offsetY_ ;
+        /**
+         * <code>optional float offset_y = 8;</code>
+         */
+        public boolean hasOffsetY() {
+          return ((bitField0_ & 0x00000080) == 0x00000080);
+        }
+        /**
+         * <code>optional float offset_y = 8;</code>
+         */
+        public float getOffsetY() {
+          return offsetY_;
+        }
+        /**
+         * <code>optional float offset_y = 8;</code>
+         */
+        public Builder setOffsetY(float value) {
+          bitField0_ |= 0x00000080;
+          offsetY_ = value;
+          onChanged();
+          return this;
+        }
+        /**
+         * <code>optional float offset_y = 8;</code>
+         */
+        public Builder clearOffsetY() {
+          bitField0_ = (bitField0_ & ~0x00000080);
+          offsetY_ = 0F;
+          onChanged();
+          return this;
+        }
+
+        private float offsetZ_ ;
+        /**
+         * <code>optional float offset_z = 9;</code>
+         */
+        public boolean hasOffsetZ() {
+          return ((bitField0_ & 0x00000100) == 0x00000100);
+        }
+        /**
+         * <code>optional float offset_z = 9;</code>
+         */
+        public float getOffsetZ() {
+          return offsetZ_;
+        }
+        /**
+         * <code>optional float offset_z = 9;</code>
+         */
+        public Builder setOffsetZ(float value) {
+          bitField0_ |= 0x00000100;
+          offsetZ_ = value;
+          onChanged();
+          return this;
+        }
+        /**
+         * <code>optional float offset_z = 9;</code>
+         */
+        public Builder clearOffsetZ() {
+          bitField0_ = (bitField0_ & ~0x00000100);
+          offsetZ_ = 0F;
+          onChanged();
+          return this;
+        }
+
+        private int pattern_ ;
+        /**
+         * <code>optional uint32 pattern = 10;</code>
+         */
+        public boolean hasPattern() {
+          return ((bitField0_ & 0x00000200) == 0x00000200);
+        }
+        /**
+         * <code>optional uint32 pattern = 10;</code>
+         */
+        public int getPattern() {
+          return pattern_;
+        }
+        /**
+         * <code>optional uint32 pattern = 10;</code>
+         */
+        public Builder setPattern(int value) {
+          bitField0_ |= 0x00000200;
+          pattern_ = value;
+          onChanged();
+          return this;
+        }
+        /**
+         * <code>optional uint32 pattern = 10;</code>
+         */
+        public Builder clearPattern() {
+          bitField0_ = (bitField0_ & ~0x00000200);
+          pattern_ = 0;
+          onChanged();
+          return this;
+        }
+
+        private int highlightReel_ ;
+        /**
+         * <code>optional uint32 highlight_reel = 11;</code>
+         */
+        public boolean hasHighlightReel() {
+          return ((bitField0_ & 0x00000400) == 0x00000400);
+        }
+        /**
+         * <code>optional uint32 highlight_reel = 11;</code>
+         */
+        public int getHighlightReel() {
+          return highlightReel_;
+        }
+        /**
+         * <code>optional uint32 highlight_reel = 11;</code>
+         */
+        public Builder setHighlightReel(int value) {
+          bitField0_ |= 0x00000400;
+          highlightReel_ = value;
+          onChanged();
+          return this;
+        }
+        /**
+         * <code>optional uint32 highlight_reel = 11;</code>
+         */
+        public Builder clearHighlightReel() {
+          bitField0_ = (bitField0_ & ~0x00000400);
+          highlightReel_ = 0;
+          onChanged();
+          return this;
+        }
+
+        private int wrappedSticker_ ;
+        /**
+         * <code>optional uint32 wrapped_sticker = 12;</code>
+         */
+        public boolean hasWrappedSticker() {
+          return ((bitField0_ & 0x00000800) == 0x00000800);
+        }
+        /**
+         * <code>optional uint32 wrapped_sticker = 12;</code>
+         */
+        public int getWrappedSticker() {
+          return wrappedSticker_;
+        }
+        /**
+         * <code>optional uint32 wrapped_sticker = 12;</code>
+         */
+        public Builder setWrappedSticker(int value) {
+          bitField0_ |= 0x00000800;
+          wrappedSticker_ = value;
+          onChanged();
+          return this;
+        }
+        /**
+         * <code>optional uint32 wrapped_sticker = 12;</code>
+         */
+        public Builder clearWrappedSticker() {
+          bitField0_ = (bitField0_ & ~0x00000800);
+          wrappedSticker_ = 0;
           onChanged();
           return this;
         }
@@ -24631,13 +28834,63 @@ public final class CsCommonGcMessages {
       return entindex_;
     }
 
+    public static final int PETINDEX_FIELD_NUMBER = 19;
+    private int petindex_;
+    /**
+     * <code>optional uint32 petindex = 19;</code>
+     */
+    public boolean hasPetindex() {
+      return ((bitField0_ & 0x00020000) == 0x00020000);
+    }
+    /**
+     * <code>optional uint32 petindex = 19;</code>
+     */
+    public int getPetindex() {
+      return petindex_;
+    }
+
+    public static final int KEYCHAINS_FIELD_NUMBER = 20;
+    private java.util.List<skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.Sticker> keychains_;
+    /**
+     * <code>repeated .CEconItemPreviewDataBlock.Sticker keychains = 20;</code>
+     */
+    public java.util.List<skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.Sticker> getKeychainsList() {
+      return keychains_;
+    }
+    /**
+     * <code>repeated .CEconItemPreviewDataBlock.Sticker keychains = 20;</code>
+     */
+    public java.util.List<? extends skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.StickerOrBuilder> 
+        getKeychainsOrBuilderList() {
+      return keychains_;
+    }
+    /**
+     * <code>repeated .CEconItemPreviewDataBlock.Sticker keychains = 20;</code>
+     */
+    public int getKeychainsCount() {
+      return keychains_.size();
+    }
+    /**
+     * <code>repeated .CEconItemPreviewDataBlock.Sticker keychains = 20;</code>
+     */
+    public skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.Sticker getKeychains(int index) {
+      return keychains_.get(index);
+    }
+    /**
+     * <code>repeated .CEconItemPreviewDataBlock.Sticker keychains = 20;</code>
+     */
+    public skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.StickerOrBuilder getKeychainsOrBuilder(
+        int index) {
+      return keychains_.get(index);
+    }
+
     public static final int STYLE_FIELD_NUMBER = 21;
     private int style_;
     /**
      * <code>optional uint32 style = 21;</code>
      */
     public boolean hasStyle() {
-      return ((bitField0_ & 0x00020000) == 0x00020000);
+      return ((bitField0_ & 0x00040000) == 0x00040000);
     }
     /**
      * <code>optional uint32 style = 21;</code>
@@ -24687,7 +28940,7 @@ public final class CsCommonGcMessages {
      * <code>optional uint32 upgrade_level = 23;</code>
      */
     public boolean hasUpgradeLevel() {
-      return ((bitField0_ & 0x00040000) == 0x00040000);
+      return ((bitField0_ & 0x00080000) == 0x00080000);
     }
     /**
      * <code>optional uint32 upgrade_level = 23;</code>
@@ -24702,7 +28955,7 @@ public final class CsCommonGcMessages {
      * <code>optional uint32 pet_food_expiration_date = 24;</code>
      */
     public boolean hasPetFoodExpirationDate() {
-      return ((bitField0_ & 0x00080000) == 0x00080000);
+      return ((bitField0_ & 0x00100000) == 0x00100000);
     }
     /**
      * <code>optional uint32 pet_food_expiration_date = 24;</code>
@@ -24717,7 +28970,7 @@ public final class CsCommonGcMessages {
      * <code>optional bytes blobdata = 25;</code>
      */
     public boolean hasBlobdata() {
-      return ((bitField0_ & 0x00100000) == 0x00100000);
+      return ((bitField0_ & 0x00200000) == 0x00200000);
     }
     /**
      * <code>optional bytes blobdata = 25;</code>
@@ -24745,6 +28998,8 @@ public final class CsCommonGcMessages {
       dropreason_ = 0;
       musicindex_ = 0;
       entindex_ = 0;
+      petindex_ = 0;
+      keychains_ = java.util.Collections.emptyList();
       style_ = 0;
       variations_ = java.util.Collections.emptyList();
       upgradeLevel_ = 0;
@@ -24819,18 +29074,24 @@ public final class CsCommonGcMessages {
         output.writeInt32(18, entindex_);
       }
       if (((bitField0_ & 0x00020000) == 0x00020000)) {
+        output.writeUInt32(19, petindex_);
+      }
+      for (int i = 0; i < keychains_.size(); i++) {
+        output.writeMessage(20, keychains_.get(i));
+      }
+      if (((bitField0_ & 0x00040000) == 0x00040000)) {
         output.writeUInt32(21, style_);
       }
       for (int i = 0; i < variations_.size(); i++) {
         output.writeMessage(22, variations_.get(i));
       }
-      if (((bitField0_ & 0x00040000) == 0x00040000)) {
+      if (((bitField0_ & 0x00080000) == 0x00080000)) {
         output.writeUInt32(23, upgradeLevel_);
       }
-      if (((bitField0_ & 0x00080000) == 0x00080000)) {
+      if (((bitField0_ & 0x00100000) == 0x00100000)) {
         output.writeUInt32(24, petFoodExpirationDate_);
       }
-      if (((bitField0_ & 0x00100000) == 0x00100000)) {
+      if (((bitField0_ & 0x00200000) == 0x00200000)) {
         output.writeBytes(25, blobdata_);
       }
       getUnknownFields().writeTo(output);
@@ -24916,21 +29177,29 @@ public final class CsCommonGcMessages {
       }
       if (((bitField0_ & 0x00020000) == 0x00020000)) {
         size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeUInt32Size(19, petindex_);
+      }
+      for (int i = 0; i < keychains_.size(); i++) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeMessageSize(20, keychains_.get(i));
+      }
+      if (((bitField0_ & 0x00040000) == 0x00040000)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
           .computeUInt32Size(21, style_);
       }
       for (int i = 0; i < variations_.size(); i++) {
         size += skadistats.clarity.protobuf.CodedOutputStream
           .computeMessageSize(22, variations_.get(i));
       }
-      if (((bitField0_ & 0x00040000) == 0x00040000)) {
+      if (((bitField0_ & 0x00080000) == 0x00080000)) {
         size += skadistats.clarity.protobuf.CodedOutputStream
           .computeUInt32Size(23, upgradeLevel_);
       }
-      if (((bitField0_ & 0x00080000) == 0x00080000)) {
+      if (((bitField0_ & 0x00100000) == 0x00100000)) {
         size += skadistats.clarity.protobuf.CodedOutputStream
           .computeUInt32Size(24, petFoodExpirationDate_);
       }
-      if (((bitField0_ & 0x00100000) == 0x00100000)) {
+      if (((bitField0_ & 0x00200000) == 0x00200000)) {
         size += skadistats.clarity.protobuf.CodedOutputStream
           .computeBytesSize(25, blobdata_);
       }
@@ -25048,6 +29317,7 @@ public final class CsCommonGcMessages {
       private void maybeForceBuilderInitialization() {
         if (skadistats.clarity.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
           getStickersFieldBuilder();
+          getKeychainsFieldBuilder();
           getVariationsFieldBuilder();
         }
       }
@@ -25097,20 +29367,28 @@ public final class CsCommonGcMessages {
         bitField0_ = (bitField0_ & ~0x00010000);
         entindex_ = 0;
         bitField0_ = (bitField0_ & ~0x00020000);
-        style_ = 0;
+        petindex_ = 0;
         bitField0_ = (bitField0_ & ~0x00040000);
+        if (keychainsBuilder_ == null) {
+          keychains_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00080000);
+        } else {
+          keychainsBuilder_.clear();
+        }
+        style_ = 0;
+        bitField0_ = (bitField0_ & ~0x00100000);
         if (variationsBuilder_ == null) {
           variations_ = java.util.Collections.emptyList();
-          bitField0_ = (bitField0_ & ~0x00080000);
+          bitField0_ = (bitField0_ & ~0x00200000);
         } else {
           variationsBuilder_.clear();
         }
         upgradeLevel_ = 0;
-        bitField0_ = (bitField0_ & ~0x00100000);
-        petFoodExpirationDate_ = 0;
-        bitField0_ = (bitField0_ & ~0x00200000);
-        blobdata_ = skadistats.clarity.protobuf.ByteString.EMPTY;
         bitField0_ = (bitField0_ & ~0x00400000);
+        petFoodExpirationDate_ = 0;
+        bitField0_ = (bitField0_ & ~0x00800000);
+        blobdata_ = skadistats.clarity.protobuf.ByteString.EMPTY;
+        bitField0_ = (bitField0_ & ~0x01000000);
         return this;
       }
 
@@ -25219,26 +29497,39 @@ public final class CsCommonGcMessages {
         if (((from_bitField0_ & 0x00040000) == 0x00040000)) {
           to_bitField0_ |= 0x00020000;
         }
+        result.petindex_ = petindex_;
+        if (keychainsBuilder_ == null) {
+          if (((bitField0_ & 0x00080000) == 0x00080000)) {
+            keychains_ = java.util.Collections.unmodifiableList(keychains_);
+            bitField0_ = (bitField0_ & ~0x00080000);
+          }
+          result.keychains_ = keychains_;
+        } else {
+          result.keychains_ = keychainsBuilder_.build();
+        }
+        if (((from_bitField0_ & 0x00100000) == 0x00100000)) {
+          to_bitField0_ |= 0x00040000;
+        }
         result.style_ = style_;
         if (variationsBuilder_ == null) {
-          if (((bitField0_ & 0x00080000) == 0x00080000)) {
+          if (((bitField0_ & 0x00200000) == 0x00200000)) {
             variations_ = java.util.Collections.unmodifiableList(variations_);
-            bitField0_ = (bitField0_ & ~0x00080000);
+            bitField0_ = (bitField0_ & ~0x00200000);
           }
           result.variations_ = variations_;
         } else {
           result.variations_ = variationsBuilder_.build();
         }
-        if (((from_bitField0_ & 0x00100000) == 0x00100000)) {
-          to_bitField0_ |= 0x00040000;
-        }
-        result.upgradeLevel_ = upgradeLevel_;
-        if (((from_bitField0_ & 0x00200000) == 0x00200000)) {
+        if (((from_bitField0_ & 0x00400000) == 0x00400000)) {
           to_bitField0_ |= 0x00080000;
         }
-        result.petFoodExpirationDate_ = petFoodExpirationDate_;
-        if (((from_bitField0_ & 0x00400000) == 0x00400000)) {
+        result.upgradeLevel_ = upgradeLevel_;
+        if (((from_bitField0_ & 0x00800000) == 0x00800000)) {
           to_bitField0_ |= 0x00100000;
+        }
+        result.petFoodExpirationDate_ = petFoodExpirationDate_;
+        if (((from_bitField0_ & 0x01000000) == 0x01000000)) {
+          to_bitField0_ |= 0x00200000;
         }
         result.blobdata_ = blobdata_;
         result.bitField0_ = to_bitField0_;
@@ -25336,6 +29627,35 @@ public final class CsCommonGcMessages {
         if (other.hasEntindex()) {
           setEntindex(other.getEntindex());
         }
+        if (other.hasPetindex()) {
+          setPetindex(other.getPetindex());
+        }
+        if (keychainsBuilder_ == null) {
+          if (!other.keychains_.isEmpty()) {
+            if (keychains_.isEmpty()) {
+              keychains_ = other.keychains_;
+              bitField0_ = (bitField0_ & ~0x00080000);
+            } else {
+              ensureKeychainsIsMutable();
+              keychains_.addAll(other.keychains_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.keychains_.isEmpty()) {
+            if (keychainsBuilder_.isEmpty()) {
+              keychainsBuilder_.dispose();
+              keychainsBuilder_ = null;
+              keychains_ = other.keychains_;
+              bitField0_ = (bitField0_ & ~0x00080000);
+              keychainsBuilder_ = 
+                skadistats.clarity.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
+                   getKeychainsFieldBuilder() : null;
+            } else {
+              keychainsBuilder_.addAllMessages(other.keychains_);
+            }
+          }
+        }
         if (other.hasStyle()) {
           setStyle(other.getStyle());
         }
@@ -25343,7 +29663,7 @@ public final class CsCommonGcMessages {
           if (!other.variations_.isEmpty()) {
             if (variations_.isEmpty()) {
               variations_ = other.variations_;
-              bitField0_ = (bitField0_ & ~0x00080000);
+              bitField0_ = (bitField0_ & ~0x00200000);
             } else {
               ensureVariationsIsMutable();
               variations_.addAll(other.variations_);
@@ -25356,7 +29676,7 @@ public final class CsCommonGcMessages {
               variationsBuilder_.dispose();
               variationsBuilder_ = null;
               variations_ = other.variations_;
-              bitField0_ = (bitField0_ & ~0x00080000);
+              bitField0_ = (bitField0_ & ~0x00200000);
               variationsBuilder_ = 
                 skadistats.clarity.protobuf.GeneratedMessage.alwaysUseFieldBuilders ?
                    getVariationsFieldBuilder() : null;
@@ -26229,12 +30549,284 @@ public final class CsCommonGcMessages {
         return this;
       }
 
+      private int petindex_ ;
+      /**
+       * <code>optional uint32 petindex = 19;</code>
+       */
+      public boolean hasPetindex() {
+        return ((bitField0_ & 0x00040000) == 0x00040000);
+      }
+      /**
+       * <code>optional uint32 petindex = 19;</code>
+       */
+      public int getPetindex() {
+        return petindex_;
+      }
+      /**
+       * <code>optional uint32 petindex = 19;</code>
+       */
+      public Builder setPetindex(int value) {
+        bitField0_ |= 0x00040000;
+        petindex_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional uint32 petindex = 19;</code>
+       */
+      public Builder clearPetindex() {
+        bitField0_ = (bitField0_ & ~0x00040000);
+        petindex_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private java.util.List<skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.Sticker> keychains_ =
+        java.util.Collections.emptyList();
+      private void ensureKeychainsIsMutable() {
+        if (!((bitField0_ & 0x00080000) == 0x00080000)) {
+          keychains_ = new java.util.ArrayList<skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.Sticker>(keychains_);
+          bitField0_ |= 0x00080000;
+         }
+      }
+
+      private skadistats.clarity.protobuf.RepeatedFieldBuilder<
+          skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.Sticker, skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.Sticker.Builder, skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.StickerOrBuilder> keychainsBuilder_;
+
+      /**
+       * <code>repeated .CEconItemPreviewDataBlock.Sticker keychains = 20;</code>
+       */
+      public java.util.List<skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.Sticker> getKeychainsList() {
+        if (keychainsBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(keychains_);
+        } else {
+          return keychainsBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <code>repeated .CEconItemPreviewDataBlock.Sticker keychains = 20;</code>
+       */
+      public int getKeychainsCount() {
+        if (keychainsBuilder_ == null) {
+          return keychains_.size();
+        } else {
+          return keychainsBuilder_.getCount();
+        }
+      }
+      /**
+       * <code>repeated .CEconItemPreviewDataBlock.Sticker keychains = 20;</code>
+       */
+      public skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.Sticker getKeychains(int index) {
+        if (keychainsBuilder_ == null) {
+          return keychains_.get(index);
+        } else {
+          return keychainsBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <code>repeated .CEconItemPreviewDataBlock.Sticker keychains = 20;</code>
+       */
+      public Builder setKeychains(
+          int index, skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.Sticker value) {
+        if (keychainsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureKeychainsIsMutable();
+          keychains_.set(index, value);
+          onChanged();
+        } else {
+          keychainsBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .CEconItemPreviewDataBlock.Sticker keychains = 20;</code>
+       */
+      public Builder setKeychains(
+          int index, skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.Sticker.Builder builderForValue) {
+        if (keychainsBuilder_ == null) {
+          ensureKeychainsIsMutable();
+          keychains_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          keychainsBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .CEconItemPreviewDataBlock.Sticker keychains = 20;</code>
+       */
+      public Builder addKeychains(skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.Sticker value) {
+        if (keychainsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureKeychainsIsMutable();
+          keychains_.add(value);
+          onChanged();
+        } else {
+          keychainsBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .CEconItemPreviewDataBlock.Sticker keychains = 20;</code>
+       */
+      public Builder addKeychains(
+          int index, skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.Sticker value) {
+        if (keychainsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureKeychainsIsMutable();
+          keychains_.add(index, value);
+          onChanged();
+        } else {
+          keychainsBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .CEconItemPreviewDataBlock.Sticker keychains = 20;</code>
+       */
+      public Builder addKeychains(
+          skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.Sticker.Builder builderForValue) {
+        if (keychainsBuilder_ == null) {
+          ensureKeychainsIsMutable();
+          keychains_.add(builderForValue.build());
+          onChanged();
+        } else {
+          keychainsBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .CEconItemPreviewDataBlock.Sticker keychains = 20;</code>
+       */
+      public Builder addKeychains(
+          int index, skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.Sticker.Builder builderForValue) {
+        if (keychainsBuilder_ == null) {
+          ensureKeychainsIsMutable();
+          keychains_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          keychainsBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .CEconItemPreviewDataBlock.Sticker keychains = 20;</code>
+       */
+      public Builder addAllKeychains(
+          java.lang.Iterable<? extends skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.Sticker> values) {
+        if (keychainsBuilder_ == null) {
+          ensureKeychainsIsMutable();
+          skadistats.clarity.protobuf.AbstractMessageLite.Builder.addAll(
+              values, keychains_);
+          onChanged();
+        } else {
+          keychainsBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .CEconItemPreviewDataBlock.Sticker keychains = 20;</code>
+       */
+      public Builder clearKeychains() {
+        if (keychainsBuilder_ == null) {
+          keychains_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00080000);
+          onChanged();
+        } else {
+          keychainsBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .CEconItemPreviewDataBlock.Sticker keychains = 20;</code>
+       */
+      public Builder removeKeychains(int index) {
+        if (keychainsBuilder_ == null) {
+          ensureKeychainsIsMutable();
+          keychains_.remove(index);
+          onChanged();
+        } else {
+          keychainsBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <code>repeated .CEconItemPreviewDataBlock.Sticker keychains = 20;</code>
+       */
+      public skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.Sticker.Builder getKeychainsBuilder(
+          int index) {
+        return getKeychainsFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <code>repeated .CEconItemPreviewDataBlock.Sticker keychains = 20;</code>
+       */
+      public skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.StickerOrBuilder getKeychainsOrBuilder(
+          int index) {
+        if (keychainsBuilder_ == null) {
+          return keychains_.get(index);  } else {
+          return keychainsBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <code>repeated .CEconItemPreviewDataBlock.Sticker keychains = 20;</code>
+       */
+      public java.util.List<? extends skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.StickerOrBuilder> 
+           getKeychainsOrBuilderList() {
+        if (keychainsBuilder_ != null) {
+          return keychainsBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(keychains_);
+        }
+      }
+      /**
+       * <code>repeated .CEconItemPreviewDataBlock.Sticker keychains = 20;</code>
+       */
+      public skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.Sticker.Builder addKeychainsBuilder() {
+        return getKeychainsFieldBuilder().addBuilder(
+            skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.Sticker.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .CEconItemPreviewDataBlock.Sticker keychains = 20;</code>
+       */
+      public skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.Sticker.Builder addKeychainsBuilder(
+          int index) {
+        return getKeychainsFieldBuilder().addBuilder(
+            index, skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.Sticker.getDefaultInstance());
+      }
+      /**
+       * <code>repeated .CEconItemPreviewDataBlock.Sticker keychains = 20;</code>
+       */
+      public java.util.List<skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.Sticker.Builder> 
+           getKeychainsBuilderList() {
+        return getKeychainsFieldBuilder().getBuilderList();
+      }
+      private skadistats.clarity.protobuf.RepeatedFieldBuilder<
+          skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.Sticker, skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.Sticker.Builder, skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.StickerOrBuilder> 
+          getKeychainsFieldBuilder() {
+        if (keychainsBuilder_ == null) {
+          keychainsBuilder_ = new skadistats.clarity.protobuf.RepeatedFieldBuilder<
+              skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.Sticker, skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.Sticker.Builder, skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.StickerOrBuilder>(
+                  keychains_,
+                  ((bitField0_ & 0x00080000) == 0x00080000),
+                  getParentForChildren(),
+                  isClean());
+          keychains_ = null;
+        }
+        return keychainsBuilder_;
+      }
+
       private int style_ ;
       /**
        * <code>optional uint32 style = 21;</code>
        */
       public boolean hasStyle() {
-        return ((bitField0_ & 0x00040000) == 0x00040000);
+        return ((bitField0_ & 0x00100000) == 0x00100000);
       }
       /**
        * <code>optional uint32 style = 21;</code>
@@ -26246,7 +30838,7 @@ public final class CsCommonGcMessages {
        * <code>optional uint32 style = 21;</code>
        */
       public Builder setStyle(int value) {
-        bitField0_ |= 0x00040000;
+        bitField0_ |= 0x00100000;
         style_ = value;
         onChanged();
         return this;
@@ -26255,7 +30847,7 @@ public final class CsCommonGcMessages {
        * <code>optional uint32 style = 21;</code>
        */
       public Builder clearStyle() {
-        bitField0_ = (bitField0_ & ~0x00040000);
+        bitField0_ = (bitField0_ & ~0x00100000);
         style_ = 0;
         onChanged();
         return this;
@@ -26264,9 +30856,9 @@ public final class CsCommonGcMessages {
       private java.util.List<skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.Sticker> variations_ =
         java.util.Collections.emptyList();
       private void ensureVariationsIsMutable() {
-        if (!((bitField0_ & 0x00080000) == 0x00080000)) {
+        if (!((bitField0_ & 0x00200000) == 0x00200000)) {
           variations_ = new java.util.ArrayList<skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.Sticker>(variations_);
-          bitField0_ |= 0x00080000;
+          bitField0_ |= 0x00200000;
          }
       }
 
@@ -26416,7 +31008,7 @@ public final class CsCommonGcMessages {
       public Builder clearVariations() {
         if (variationsBuilder_ == null) {
           variations_ = java.util.Collections.emptyList();
-          bitField0_ = (bitField0_ & ~0x00080000);
+          bitField0_ = (bitField0_ & ~0x00200000);
           onChanged();
         } else {
           variationsBuilder_.clear();
@@ -26493,7 +31085,7 @@ public final class CsCommonGcMessages {
           variationsBuilder_ = new skadistats.clarity.protobuf.RepeatedFieldBuilder<
               skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.Sticker, skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.Sticker.Builder, skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.CEconItemPreviewDataBlock.StickerOrBuilder>(
                   variations_,
-                  ((bitField0_ & 0x00080000) == 0x00080000),
+                  ((bitField0_ & 0x00200000) == 0x00200000),
                   getParentForChildren(),
                   isClean());
           variations_ = null;
@@ -26506,7 +31098,7 @@ public final class CsCommonGcMessages {
        * <code>optional uint32 upgrade_level = 23;</code>
        */
       public boolean hasUpgradeLevel() {
-        return ((bitField0_ & 0x00100000) == 0x00100000);
+        return ((bitField0_ & 0x00400000) == 0x00400000);
       }
       /**
        * <code>optional uint32 upgrade_level = 23;</code>
@@ -26518,7 +31110,7 @@ public final class CsCommonGcMessages {
        * <code>optional uint32 upgrade_level = 23;</code>
        */
       public Builder setUpgradeLevel(int value) {
-        bitField0_ |= 0x00100000;
+        bitField0_ |= 0x00400000;
         upgradeLevel_ = value;
         onChanged();
         return this;
@@ -26527,7 +31119,7 @@ public final class CsCommonGcMessages {
        * <code>optional uint32 upgrade_level = 23;</code>
        */
       public Builder clearUpgradeLevel() {
-        bitField0_ = (bitField0_ & ~0x00100000);
+        bitField0_ = (bitField0_ & ~0x00400000);
         upgradeLevel_ = 0;
         onChanged();
         return this;
@@ -26538,7 +31130,7 @@ public final class CsCommonGcMessages {
        * <code>optional uint32 pet_food_expiration_date = 24;</code>
        */
       public boolean hasPetFoodExpirationDate() {
-        return ((bitField0_ & 0x00200000) == 0x00200000);
+        return ((bitField0_ & 0x00800000) == 0x00800000);
       }
       /**
        * <code>optional uint32 pet_food_expiration_date = 24;</code>
@@ -26550,7 +31142,7 @@ public final class CsCommonGcMessages {
        * <code>optional uint32 pet_food_expiration_date = 24;</code>
        */
       public Builder setPetFoodExpirationDate(int value) {
-        bitField0_ |= 0x00200000;
+        bitField0_ |= 0x00800000;
         petFoodExpirationDate_ = value;
         onChanged();
         return this;
@@ -26559,7 +31151,7 @@ public final class CsCommonGcMessages {
        * <code>optional uint32 pet_food_expiration_date = 24;</code>
        */
       public Builder clearPetFoodExpirationDate() {
-        bitField0_ = (bitField0_ & ~0x00200000);
+        bitField0_ = (bitField0_ & ~0x00800000);
         petFoodExpirationDate_ = 0;
         onChanged();
         return this;
@@ -26570,7 +31162,7 @@ public final class CsCommonGcMessages {
        * <code>optional bytes blobdata = 25;</code>
        */
       public boolean hasBlobdata() {
-        return ((bitField0_ & 0x00400000) == 0x00400000);
+        return ((bitField0_ & 0x01000000) == 0x01000000);
       }
       /**
        * <code>optional bytes blobdata = 25;</code>
@@ -26585,7 +31177,7 @@ public final class CsCommonGcMessages {
         if (value == null) {
     throw new NullPointerException();
   }
-  bitField0_ |= 0x00400000;
+  bitField0_ |= 0x01000000;
         blobdata_ = value;
         onChanged();
         return this;
@@ -26594,7 +31186,7 @@ public final class CsCommonGcMessages {
        * <code>optional bytes blobdata = 25;</code>
        */
       public Builder clearBlobdata() {
-        bitField0_ = (bitField0_ & ~0x00400000);
+        bitField0_ = (bitField0_ & ~0x01000000);
         blobdata_ = getDefaultInstance().getBlobdata();
         onChanged();
         return this;
@@ -28329,6 +32921,719 @@ public final class CsCommonGcMessages {
     // @@protoc_insertion_point(class_scope:PlayerDecalDigitalSignature)
   }
 
+  public interface OperationalVarValueOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:OperationalVarValue)
+      skadistats.clarity.protobuf.MessageOrBuilder {
+
+    /**
+     * <code>optional string name = 1;</code>
+     */
+    boolean hasName();
+    /**
+     * <code>optional string name = 1;</code>
+     */
+    java.lang.String getName();
+    /**
+     * <code>optional string name = 1;</code>
+     */
+    skadistats.clarity.protobuf.ByteString
+        getNameBytes();
+
+    /**
+     * <code>optional int32 ivalue = 2;</code>
+     */
+    boolean hasIvalue();
+    /**
+     * <code>optional int32 ivalue = 2;</code>
+     */
+    int getIvalue();
+
+    /**
+     * <code>optional float fvalue = 3;</code>
+     */
+    boolean hasFvalue();
+    /**
+     * <code>optional float fvalue = 3;</code>
+     */
+    float getFvalue();
+
+    /**
+     * <code>optional bytes svalue = 4;</code>
+     */
+    boolean hasSvalue();
+    /**
+     * <code>optional bytes svalue = 4;</code>
+     */
+    skadistats.clarity.protobuf.ByteString getSvalue();
+  }
+  /**
+   * Protobuf type {@code OperationalVarValue}
+   */
+  public static final class OperationalVarValue extends
+      skadistats.clarity.protobuf.GeneratedMessage implements
+      // @@protoc_insertion_point(message_implements:OperationalVarValue)
+      OperationalVarValueOrBuilder {
+    // Use OperationalVarValue.newBuilder() to construct.
+    private OperationalVarValue(skadistats.clarity.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+      this.unknownFields = builder.getUnknownFields();
+    }
+    private OperationalVarValue(boolean noInit) { this.unknownFields = skadistats.clarity.protobuf.UnknownFieldSet.getDefaultInstance(); }
+
+    private static final OperationalVarValue defaultInstance;
+    public static OperationalVarValue getDefaultInstance() {
+      return defaultInstance;
+    }
+
+    public OperationalVarValue getDefaultInstanceForType() {
+      return defaultInstance;
+    }
+
+    private final skadistats.clarity.protobuf.UnknownFieldSet unknownFields;
+    @java.lang.Override
+    public final skadistats.clarity.protobuf.UnknownFieldSet
+        getUnknownFields() {
+      return this.unknownFields;
+    }
+    private OperationalVarValue(
+        skadistats.clarity.protobuf.CodedInputStream input,
+        skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+      initFields();
+      int mutable_bitField0_ = 0;
+      skadistats.clarity.protobuf.UnknownFieldSet.Builder unknownFields =
+          skadistats.clarity.protobuf.UnknownFieldSet.newBuilder();
+      try {
+        boolean done = false;
+        while (!done) {
+          int tag = input.readTag();
+          switch (tag) {
+            case 0:
+              done = true;
+              break;
+            default: {
+              if (!parseUnknownField(input, unknownFields,
+                                     extensionRegistry, tag)) {
+                done = true;
+              }
+              break;
+            }
+            case 10: {
+              skadistats.clarity.protobuf.ByteString bs = input.readBytes();
+              bitField0_ |= 0x00000001;
+              name_ = bs;
+              break;
+            }
+            case 16: {
+              bitField0_ |= 0x00000002;
+              ivalue_ = input.readInt32();
+              break;
+            }
+            case 29: {
+              bitField0_ |= 0x00000004;
+              fvalue_ = input.readFloat();
+              break;
+            }
+            case 34: {
+              bitField0_ |= 0x00000008;
+              svalue_ = input.readBytes();
+              break;
+            }
+          }
+        }
+      } catch (skadistats.clarity.protobuf.InvalidProtocolBufferException e) {
+        throw e.setUnfinishedMessage(this);
+      } catch (java.io.IOException e) {
+        throw new skadistats.clarity.protobuf.InvalidProtocolBufferException(
+            e.getMessage()).setUnfinishedMessage(this);
+      } finally {
+        this.unknownFields = unknownFields.build();
+        makeExtensionsImmutable();
+      }
+    }
+    public static final skadistats.clarity.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.internal_static_OperationalVarValue_descriptor;
+    }
+
+    protected skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.internal_static_OperationalVarValue_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue.class, skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue.Builder.class);
+    }
+
+    public static skadistats.clarity.protobuf.Parser<OperationalVarValue> PARSER =
+        new skadistats.clarity.protobuf.AbstractParser<OperationalVarValue>() {
+      public OperationalVarValue parsePartialFrom(
+          skadistats.clarity.protobuf.CodedInputStream input,
+          skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+        return new OperationalVarValue(input, extensionRegistry);
+      }
+    };
+
+    @java.lang.Override
+    public skadistats.clarity.protobuf.Parser<OperationalVarValue> getParserForType() {
+      return PARSER;
+    }
+
+    private int bitField0_;
+    public static final int NAME_FIELD_NUMBER = 1;
+    private java.lang.Object name_;
+    /**
+     * <code>optional string name = 1;</code>
+     */
+    public boolean hasName() {
+      return ((bitField0_ & 0x00000001) == 0x00000001);
+    }
+    /**
+     * <code>optional string name = 1;</code>
+     */
+    public java.lang.String getName() {
+      java.lang.Object ref = name_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        skadistats.clarity.protobuf.ByteString bs = 
+            (skadistats.clarity.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        if (bs.isValidUtf8()) {
+          name_ = s;
+        }
+        return s;
+      }
+    }
+    /**
+     * <code>optional string name = 1;</code>
+     */
+    public skadistats.clarity.protobuf.ByteString
+        getNameBytes() {
+      java.lang.Object ref = name_;
+      if (ref instanceof java.lang.String) {
+        skadistats.clarity.protobuf.ByteString b = 
+            skadistats.clarity.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        name_ = b;
+        return b;
+      } else {
+        return (skadistats.clarity.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int IVALUE_FIELD_NUMBER = 2;
+    private int ivalue_;
+    /**
+     * <code>optional int32 ivalue = 2;</code>
+     */
+    public boolean hasIvalue() {
+      return ((bitField0_ & 0x00000002) == 0x00000002);
+    }
+    /**
+     * <code>optional int32 ivalue = 2;</code>
+     */
+    public int getIvalue() {
+      return ivalue_;
+    }
+
+    public static final int FVALUE_FIELD_NUMBER = 3;
+    private float fvalue_;
+    /**
+     * <code>optional float fvalue = 3;</code>
+     */
+    public boolean hasFvalue() {
+      return ((bitField0_ & 0x00000004) == 0x00000004);
+    }
+    /**
+     * <code>optional float fvalue = 3;</code>
+     */
+    public float getFvalue() {
+      return fvalue_;
+    }
+
+    public static final int SVALUE_FIELD_NUMBER = 4;
+    private skadistats.clarity.protobuf.ByteString svalue_;
+    /**
+     * <code>optional bytes svalue = 4;</code>
+     */
+    public boolean hasSvalue() {
+      return ((bitField0_ & 0x00000008) == 0x00000008);
+    }
+    /**
+     * <code>optional bytes svalue = 4;</code>
+     */
+    public skadistats.clarity.protobuf.ByteString getSvalue() {
+      return svalue_;
+    }
+
+    private void initFields() {
+      name_ = "";
+      ivalue_ = 0;
+      fvalue_ = 0F;
+      svalue_ = skadistats.clarity.protobuf.ByteString.EMPTY;
+    }
+    private byte memoizedIsInitialized = -1;
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    public void writeTo(skadistats.clarity.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      getSerializedSize();
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        output.writeBytes(1, getNameBytes());
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        output.writeInt32(2, ivalue_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        output.writeFloat(3, fvalue_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        output.writeBytes(4, svalue_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    private int memoizedSerializedSize = -1;
+    public int getSerializedSize() {
+      int size = memoizedSerializedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) == 0x00000001)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeBytesSize(1, getNameBytes());
+      }
+      if (((bitField0_ & 0x00000002) == 0x00000002)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeInt32Size(2, ivalue_);
+      }
+      if (((bitField0_ & 0x00000004) == 0x00000004)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeFloatSize(3, fvalue_);
+      }
+      if (((bitField0_ & 0x00000008) == 0x00000008)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeBytesSize(4, svalue_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSerializedSize = size;
+      return size;
+    }
+
+    private static final long serialVersionUID = 0L;
+    @java.lang.Override
+    protected java.lang.Object writeReplace()
+        throws java.io.ObjectStreamException {
+      return super.writeReplace();
+    }
+
+    public static skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue parseFrom(
+        skadistats.clarity.protobuf.ByteString data)
+        throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue parseFrom(
+        skadistats.clarity.protobuf.ByteString data,
+        skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue parseFrom(byte[] data)
+        throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue parseFrom(
+        byte[] data,
+        skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws skadistats.clarity.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue parseFrom(
+        java.io.InputStream input,
+        skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+    public static skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input);
+    }
+    public static skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue parseDelimitedFrom(
+        java.io.InputStream input,
+        skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseDelimitedFrom(input, extensionRegistry);
+    }
+    public static skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue parseFrom(
+        skadistats.clarity.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input);
+    }
+    public static skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue parseFrom(
+        skadistats.clarity.protobuf.CodedInputStream input,
+        skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return PARSER.parseFrom(input, extensionRegistry);
+    }
+
+    public static Builder newBuilder() { return Builder.create(); }
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder(skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue prototype) {
+      return newBuilder().mergeFrom(prototype);
+    }
+    public Builder toBuilder() { return newBuilder(this); }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        skadistats.clarity.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code OperationalVarValue}
+     */
+    public static final class Builder extends
+        skadistats.clarity.protobuf.GeneratedMessage.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:OperationalVarValue)
+        skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValueOrBuilder {
+      public static final skadistats.clarity.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.internal_static_OperationalVarValue_descriptor;
+      }
+
+      protected skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.internal_static_OperationalVarValue_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue.class, skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue.Builder.class);
+      }
+
+      // Construct using skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue.newBuilder()
+      private Builder() {
+        maybeForceBuilderInitialization();
+      }
+
+      private Builder(
+          skadistats.clarity.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+        maybeForceBuilderInitialization();
+      }
+      private void maybeForceBuilderInitialization() {
+        if (skadistats.clarity.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        }
+      }
+      private static Builder create() {
+        return new Builder();
+      }
+
+      public Builder clear() {
+        super.clear();
+        name_ = "";
+        bitField0_ = (bitField0_ & ~0x00000001);
+        ivalue_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000002);
+        fvalue_ = 0F;
+        bitField0_ = (bitField0_ & ~0x00000004);
+        svalue_ = skadistats.clarity.protobuf.ByteString.EMPTY;
+        bitField0_ = (bitField0_ & ~0x00000008);
+        return this;
+      }
+
+      public Builder clone() {
+        return create().mergeFrom(buildPartial());
+      }
+
+      public skadistats.clarity.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.internal_static_OperationalVarValue_descriptor;
+      }
+
+      public skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue getDefaultInstanceForType() {
+        return skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue.getDefaultInstance();
+      }
+
+      public skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue build() {
+        skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      public skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue buildPartial() {
+        skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue result = new skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue(this);
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) == 0x00000001)) {
+          to_bitField0_ |= 0x00000001;
+        }
+        result.name_ = name_;
+        if (((from_bitField0_ & 0x00000002) == 0x00000002)) {
+          to_bitField0_ |= 0x00000002;
+        }
+        result.ivalue_ = ivalue_;
+        if (((from_bitField0_ & 0x00000004) == 0x00000004)) {
+          to_bitField0_ |= 0x00000004;
+        }
+        result.fvalue_ = fvalue_;
+        if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
+          to_bitField0_ |= 0x00000008;
+        }
+        result.svalue_ = svalue_;
+        result.bitField0_ = to_bitField0_;
+        onBuilt();
+        return result;
+      }
+
+      public Builder mergeFrom(skadistats.clarity.protobuf.Message other) {
+        if (other instanceof skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue) {
+          return mergeFrom((skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue other) {
+        if (other == skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue.getDefaultInstance()) return this;
+        if (other.hasName()) {
+          bitField0_ |= 0x00000001;
+          name_ = other.name_;
+          onChanged();
+        }
+        if (other.hasIvalue()) {
+          setIvalue(other.getIvalue());
+        }
+        if (other.hasFvalue()) {
+          setFvalue(other.getFvalue());
+        }
+        if (other.hasSvalue()) {
+          setSvalue(other.getSvalue());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        return this;
+      }
+
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      public Builder mergeFrom(
+          skadistats.clarity.protobuf.CodedInputStream input,
+          skadistats.clarity.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue parsedMessage = null;
+        try {
+          parsedMessage = PARSER.parsePartialFrom(input, extensionRegistry);
+        } catch (skadistats.clarity.protobuf.InvalidProtocolBufferException e) {
+          parsedMessage = (skadistats.clarity.wire.cs.common.proto.CsCommonGcMessages.OperationalVarValue) e.getUnfinishedMessage();
+          throw e;
+        } finally {
+          if (parsedMessage != null) {
+            mergeFrom(parsedMessage);
+          }
+        }
+        return this;
+      }
+      private int bitField0_;
+
+      private java.lang.Object name_ = "";
+      /**
+       * <code>optional string name = 1;</code>
+       */
+      public boolean hasName() {
+        return ((bitField0_ & 0x00000001) == 0x00000001);
+      }
+      /**
+       * <code>optional string name = 1;</code>
+       */
+      public java.lang.String getName() {
+        java.lang.Object ref = name_;
+        if (!(ref instanceof java.lang.String)) {
+          skadistats.clarity.protobuf.ByteString bs =
+              (skadistats.clarity.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          if (bs.isValidUtf8()) {
+            name_ = s;
+          }
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <code>optional string name = 1;</code>
+       */
+      public skadistats.clarity.protobuf.ByteString
+          getNameBytes() {
+        java.lang.Object ref = name_;
+        if (ref instanceof String) {
+          skadistats.clarity.protobuf.ByteString b = 
+              skadistats.clarity.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          name_ = b;
+          return b;
+        } else {
+          return (skadistats.clarity.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <code>optional string name = 1;</code>
+       */
+      public Builder setName(
+          java.lang.String value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000001;
+        name_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string name = 1;</code>
+       */
+      public Builder clearName() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        name_ = getDefaultInstance().getName();
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional string name = 1;</code>
+       */
+      public Builder setNameBytes(
+          skadistats.clarity.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000001;
+        name_ = value;
+        onChanged();
+        return this;
+      }
+
+      private int ivalue_ ;
+      /**
+       * <code>optional int32 ivalue = 2;</code>
+       */
+      public boolean hasIvalue() {
+        return ((bitField0_ & 0x00000002) == 0x00000002);
+      }
+      /**
+       * <code>optional int32 ivalue = 2;</code>
+       */
+      public int getIvalue() {
+        return ivalue_;
+      }
+      /**
+       * <code>optional int32 ivalue = 2;</code>
+       */
+      public Builder setIvalue(int value) {
+        bitField0_ |= 0x00000002;
+        ivalue_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 ivalue = 2;</code>
+       */
+      public Builder clearIvalue() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        ivalue_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private float fvalue_ ;
+      /**
+       * <code>optional float fvalue = 3;</code>
+       */
+      public boolean hasFvalue() {
+        return ((bitField0_ & 0x00000004) == 0x00000004);
+      }
+      /**
+       * <code>optional float fvalue = 3;</code>
+       */
+      public float getFvalue() {
+        return fvalue_;
+      }
+      /**
+       * <code>optional float fvalue = 3;</code>
+       */
+      public Builder setFvalue(float value) {
+        bitField0_ |= 0x00000004;
+        fvalue_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional float fvalue = 3;</code>
+       */
+      public Builder clearFvalue() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        fvalue_ = 0F;
+        onChanged();
+        return this;
+      }
+
+      private skadistats.clarity.protobuf.ByteString svalue_ = skadistats.clarity.protobuf.ByteString.EMPTY;
+      /**
+       * <code>optional bytes svalue = 4;</code>
+       */
+      public boolean hasSvalue() {
+        return ((bitField0_ & 0x00000008) == 0x00000008);
+      }
+      /**
+       * <code>optional bytes svalue = 4;</code>
+       */
+      public skadistats.clarity.protobuf.ByteString getSvalue() {
+        return svalue_;
+      }
+      /**
+       * <code>optional bytes svalue = 4;</code>
+       */
+      public Builder setSvalue(skadistats.clarity.protobuf.ByteString value) {
+        if (value == null) {
+    throw new NullPointerException();
+  }
+  bitField0_ |= 0x00000008;
+        svalue_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional bytes svalue = 4;</code>
+       */
+      public Builder clearSvalue() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        svalue_ = getDefaultInstance().getSvalue();
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:OperationalVarValue)
+    }
+
+    static {
+      defaultInstance = new OperationalVarValue(true);
+      defaultInstance.initFields();
+    }
+
+    // @@protoc_insertion_point(class_scope:OperationalVarValue)
+  }
+
   private static final skadistats.clarity.protobuf.Descriptors.Descriptor
     internal_static_TournamentPlayer_descriptor;
   private static
@@ -28349,6 +33654,11 @@ public final class CsCommonGcMessages {
   private static
     skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_PlayerRankingInfo_fieldAccessorTable;
+  private static final skadistats.clarity.protobuf.Descriptors.Descriptor
+    internal_static_PlayerRankingInfo_PerMapRank_descriptor;
+  private static
+    skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_PlayerRankingInfo_PerMapRank_fieldAccessorTable;
   private static final skadistats.clarity.protobuf.Descriptors.Descriptor
     internal_static_IpAddressMask_descriptor;
   private static
@@ -28444,6 +33754,11 @@ public final class CsCommonGcMessages {
   private static
     skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_PlayerDecalDigitalSignature_fieldAccessorTable;
+  private static final skadistats.clarity.protobuf.Descriptors.Descriptor
+    internal_static_OperationalVarValue_descriptor;
+  private static
+    skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_OperationalVarValue_fieldAccessorTable;
 
   public static skadistats.clarity.protobuf.Descriptors.FileDescriptor
       getDescriptor() {
@@ -28466,117 +33781,142 @@ public final class CsCommonGcMessages {
       "ame\030\003 \001(\t\022\030\n\020event_time_start\030\004 \001(\r\022\026\n\016e" +
       "vent_time_end\030\005 \001(\r\022\024\n\014event_public\030\006 \001(" +
       "\005\022\026\n\016event_stage_id\030\007 \001(\005\022\030\n\020event_stage" +
-      "_name\030\010 \001(\t\022\031\n\021active_section_id\030\t \001(\r\"\260" +
-      "\001\n\021PlayerRankingInfo\022\022\n\naccount_id\030\001 \001(\r" +
+      "_name\030\010 \001(\t\022\031\n\021active_section_id\030\t \001(\r\"\270" +
+      "\003\n\021PlayerRankingInfo\022\022\n\naccount_id\030\001 \001(\r" +
       "\022\017\n\007rank_id\030\002 \001(\r\022\014\n\004wins\030\003 \001(\r\022\023\n\013rank_" +
       "change\030\004 \001(\002\022\024\n\014rank_type_id\030\006 \001(\r\022\022\n\ntv" +
-      "_control\030\007 \001(\r\022\024\n\014highest_rank\030\017 \001(\r\022\023\n\013" +
-      "rank_expiry\030\020 \001(\r\"X\n\rIpAddressMask\022\t\n\001a\030" +
-      "\001 \001(\r\022\t\n\001b\030\002 \001(\r\022\t\n\001c\030\003 \001(\r\022\t\n\001d\030\004 \001(\r\022\014",
-      "\n\004bits\030\005 \001(\r\022\r\n\005token\030\006 \001(\r\"8\n\016XpProgres" +
-      "sData\022\021\n\txp_points\030\001 \001(\r\022\023\n\013xp_category\030" +
-      "\002 \001(\005\"\236\002\n\024ScoreLeaderboardData\022\020\n\010quest_" +
-      "id\030\001 \001(\004\022\r\n\005score\030\002 \001(\r\022<\n\016accountentrie" +
-      "s\030\003 \003(\0132$.ScoreLeaderboardData.AccountEn" +
-      "tries\0221\n\014matchentries\030\005 \003(\0132\033.ScoreLeade" +
-      "rboardData.Entry\032!\n\005Entry\022\013\n\003tag\030\001 \001(\r\022\013" +
-      "\n\003val\030\002 \001(\r\032Q\n\016AccountEntries\022\021\n\taccount" +
-      "id\030\001 \001(\r\022,\n\007entries\030\002 \003(\0132\033.ScoreLeaderb" +
-      "oardData.Entry\"\226\005\n\024DeepPlayerStatsEntry\022",
-      "\021\n\taccountid\030\001 \001(\r\022\020\n\010match_id\030\002 \001(\004\022\024\n\014" +
-      "mm_game_mode\030\003 \001(\r\022\r\n\005mapid\030\004 \001(\r\022\025\n\rb_s" +
-      "tarting_ct\030\005 \001(\010\022\025\n\rmatch_outcome\030\006 \001(\r\022" +
-      "\022\n\nrounds_won\030\007 \001(\r\022\023\n\013rounds_lost\030\010 \001(\r" +
-      "\022\022\n\nstat_score\030\t \001(\r\022\023\n\013stat_deaths\030\014 \001(" +
-      "\r\022\021\n\tstat_mvps\030\r \001(\r\022\023\n\013enemy_kills\030\016 \001(" +
-      "\r\022\027\n\017enemy_headshots\030\017 \001(\r\022\021\n\tenemy_2ks\030" +
-      "\020 \001(\r\022\021\n\tenemy_3ks\030\021 \001(\r\022\021\n\tenemy_4ks\030\022 " +
-      "\001(\r\022\024\n\014total_damage\030\023 \001(\r\022\037\n\027engagements" +
-      "_entry_count\030\027 \001(\r\022\036\n\026engagements_entry_",
-      "wins\030\030 \001(\r\022\035\n\025engagements_1v1_count\030\031 \001(" +
-      "\r\022\034\n\024engagements_1v1_wins\030\032 \001(\r\022\035\n\025engag" +
-      "ements_1v2_count\030\033 \001(\r\022\034\n\024engagements_1v" +
-      "2_wins\030\034 \001(\r\022\025\n\rutility_count\030\035 \001(\r\022\027\n\017u" +
-      "tility_success\030\036 \001(\r\022\023\n\013flash_count\030  \001(" +
-      "\r\022\025\n\rflash_success\030! \001(\r\022\r\n\005mates\030\" \003(\r\"" +
-      "\261\002\n\024DeepPlayerMatchEvent\022\021\n\taccountid\030\001 " +
-      "\001(\r\022\020\n\010match_id\030\002 \001(\004\022\020\n\010event_id\030\003 \001(\r\022" +
-      "\022\n\nevent_type\030\004 \001(\r\022\024\n\014b_playing_ct\030\005 \001(" +
-      "\010\022\022\n\nuser_pos_x\030\006 \001(\005\022\022\n\nuser_pos_y\030\007 \001(",
-      "\005\022\022\n\nuser_pos_z\030\014 \001(\005\022\023\n\013user_defidx\030\010 \001" +
-      "(\r\022\023\n\013other_pos_x\030\t \001(\005\022\023\n\013other_pos_y\030\n" +
-      " \001(\005\022\023\n\013other_pos_z\030\r \001(\005\022\024\n\014other_defid" +
-      "x\030\013 \001(\r\022\022\n\nevent_data\030\016 \001(\005\"\326\002\n(CDataGCC" +
-      "Strike15_v2_TournamentMatchDraft\022\020\n\010even" +
-      "t_id\030\001 \001(\005\022\026\n\016event_stage_id\030\002 \001(\005\022\021\n\tte" +
-      "am_id_0\030\003 \001(\005\022\021\n\tteam_id_1\030\004 \001(\005\022\022\n\nmaps" +
-      "_count\030\005 \001(\005\022\024\n\014maps_current\030\006 \001(\005\022\025\n\rte" +
-      "am_id_start\030\007 \001(\005\022\025\n\rteam_id_veto1\030\010 \001(\005" +
-      "\022\025\n\rteam_id_pickn\030\t \001(\005\022?\n\006drafts\030\n \003(\0132",
-      "/.CDataGCCStrike15_v2_TournamentMatchDra" +
-      "ft.Entry\032*\n\005Entry\022\r\n\005mapid\030\001 \001(\005\022\022\n\nteam" +
-      "_id_ct\030\002 \001(\005\"\373\001\n\021CPreMatchInfoData\022\027\n\017pr" +
-      "edictions_pct\030\001 \001(\005\0228\n\005draft\030\004 \001(\0132).CDa" +
-      "taGCCStrike15_v2_TournamentMatchDraft\022+\n" +
-      "\005stats\030\005 \003(\0132\034.CPreMatchInfoData.TeamSta" +
-      "ts\022\014\n\004wins\030\006 \003(\005\032X\n\tTeamStats\022\031\n\021match_i" +
-      "nfo_idxtxt\030\001 \001(\005\022\026\n\016match_info_txt\030\002 \001(\t" +
-      "\022\030\n\020match_info_teams\030\003 \003(\t\"\373\004\n.CMsgGCCSt" +
-      "rike15_v2_MatchmakingGC2ServerReserve\022\023\n",
-      "\013account_ids\030\001 \003(\r\022\021\n\tgame_type\030\002 \001(\r\022\020\n" +
-      "\010match_id\030\003 \001(\004\022\026\n\016server_version\030\004 \001(\r\022" +
-      "\r\n\005flags\030\022 \001(\r\022$\n\010rankings\030\005 \003(\0132\022.Playe" +
-      "rRankingInfo\022\026\n\016encryption_key\030\006 \001(\004\022\032\n\022" +
-      "encryption_key_pub\030\007 \001(\004\022\021\n\tparty_ids\030\010 " +
-      "\003(\r\022!\n\twhitelist\030\t \003(\0132\016.IpAddressMask\022\031" +
-      "\n\021tv_master_steamid\030\n \001(\004\022*\n\020tournament_" +
-      "event\030\013 \001(\0132\020.TournamentEvent\022)\n\020tournam" +
-      "ent_teams\030\014 \003(\0132\017.TournamentTeam\022&\n\036tour" +
-      "nament_casters_account_ids\030\r \003(\r\022\030\n\020tv_r",
-      "elay_steamid\030\016 \001(\004\022*\n\016pre_match_data\030\017 \001" +
-      "(\0132\022.CPreMatchInfoData\022\033\n\023rtime32_event_" +
-      "start\030\020 \001(\r\022\022\n\ntv_control\030\021 \001(\r\022\027\n\017teamm" +
-      "ate_colors\030\025 \003(\005\022\033\n\023match_id_additional\030" +
-      "\026 \001(\r\022\021\n\tclan_tags\030\027 \003(\t\"\325\002\n\037CMsgGCCStri" +
-      "ke15_ClientDeepStats\022\022\n\naccount_id\030\001 \001(\r" +
-      "\022>\n\005range\030\002 \001(\0132/.CMsgGCCStrike15_Client" +
-      "DeepStats.DeepStatsRange\022@\n\007matches\030\003 \003(" +
-      "\0132/.CMsgGCCStrike15_ClientDeepStats.Deep" +
-      "StatsMatch\032<\n\016DeepStatsRange\022\r\n\005begin\030\001 ",
-      "\001(\r\022\013\n\003end\030\002 \001(\r\022\016\n\006frozen\030\003 \001(\010\032^\n\016Deep" +
-      "StatsMatch\022%\n\006player\030\001 \001(\0132\025.DeepPlayerS" +
-      "tatsEntry\022%\n\006events\030\002 \003(\0132\025.DeepPlayerMa" +
-      "tchEvent\"\323\001\n,CMsgGCCstrike15_v2_GC2Serve" +
-      "rNotifyXPRewarded\022)\n\020xp_progress_data\030\001 " +
-      "\003(\0132\017.XpProgressData\022\022\n\naccount_id\030\002 \001(\r" +
-      "\022\022\n\ncurrent_xp\030\003 \001(\r\022\025\n\rcurrent_level\030\004 " +
-      "\001(\r\022\027\n\017upgraded_defidx\030\005 \001(\r\022 \n\030operatio" +
-      "n_points_awarded\030\006 \001(\r\"\226\005\n\031CEconItemPrev" +
-      "iewDataBlock\022\021\n\taccountid\030\001 \001(\r\022\016\n\006itemi",
-      "d\030\002 \001(\004\022\020\n\010defindex\030\003 \001(\r\022\022\n\npaintindex\030" +
-      "\004 \001(\r\022\016\n\006rarity\030\005 \001(\r\022\017\n\007quality\030\006 \001(\r\022\021" +
-      "\n\tpaintwear\030\007 \001(\r\022\021\n\tpaintseed\030\010 \001(\r\022\032\n\022" +
-      "killeaterscoretype\030\t \001(\r\022\026\n\016killeaterval" +
-      "ue\030\n \001(\r\022\022\n\ncustomname\030\013 \001(\t\0224\n\010stickers" +
-      "\030\014 \003(\0132\".CEconItemPreviewDataBlock.Stick" +
-      "er\022\021\n\tinventory\030\r \001(\r\022\016\n\006origin\030\016 \001(\r\022\017\n" +
-      "\007questid\030\017 \001(\r\022\022\n\ndropreason\030\020 \001(\r\022\022\n\nmu" +
-      "sicindex\030\021 \001(\r\022\020\n\010entindex\030\022 \001(\005\022\r\n\005styl" +
-      "e\030\025 \001(\r\0226\n\nvariations\030\026 \003(\0132\".CEconItemP",
-      "reviewDataBlock.Sticker\022\025\n\rupgrade_level" +
-      "\030\027 \001(\r\022 \n\030pet_food_expiration_date\030\030 \001(\r" +
-      "\022\020\n\010blobdata\030\031 \001(\014\032k\n\007Sticker\022\014\n\004slot\030\001 " +
-      "\001(\r\022\022\n\nsticker_id\030\002 \001(\r\022\014\n\004wear\030\003 \001(\002\022\r\n" +
-      "\005scale\030\004 \001(\002\022\020\n\010rotation\030\005 \001(\002\022\017\n\007tint_i" +
-      "d\030\006 \001(\r\"\223\002\n\033PlayerDecalDigitalSignature\022" +
-      "\021\n\tsignature\030\001 \001(\014\022\021\n\taccountid\030\002 \001(\r\022\r\n" +
-      "\005rtime\030\003 \001(\r\022\016\n\006endpos\030\004 \003(\002\022\020\n\010startpos" +
-      "\030\005 \003(\002\022\014\n\004left\030\006 \003(\002\022\021\n\ttx_defidx\030\007 \001(\r\022" +
-      "\020\n\010entindex\030\010 \001(\005\022\016\n\006hitbox\030\t \001(\r\022\024\n\014cre",
-      "ationtime\030\n \001(\002\022\021\n\tequipslot\030\013 \001(\r\022\020\n\010tr" +
-      "ace_id\030\014 \001(\r\022\016\n\006normal\030\r \003(\002\022\017\n\007tint_id\030" +
-      "\016 \001(\rB=\n\'skadistats.clarity.wire.cs.comm" +
-      "on.protoB\022CsCommonGcMessages"
+      "_control\030\007 \001(\r\022\031\n\021rank_window_stats\030\010 \001(" +
+      "\004\022\030\n\020leaderboard_name\030\t \001(\t\022\023\n\013rank_if_w" +
+      "in\030\n \001(\r\022\024\n\014rank_if_lose\030\013 \001(\r\022\023\n\013rank_i",
+      "f_tie\030\014 \001(\r\0223\n\014per_map_rank\030\r \003(\0132\035.Play" +
+      "erRankingInfo.PerMapRank\022\037\n\027leaderboard_" +
+      "name_status\030\016 \001(\r\022\024\n\014highest_rank\030\017 \001(\r\022" +
+      "\023\n\013rank_expiry\030\020 \001(\r\032;\n\nPerMapRank\022\016\n\006ma" +
+      "p_id\030\001 \001(\r\022\017\n\007rank_id\030\002 \001(\r\022\014\n\004wins\030\003 \001(" +
+      "\r\"X\n\rIpAddressMask\022\t\n\001a\030\001 \001(\r\022\t\n\001b\030\002 \001(\r" +
+      "\022\t\n\001c\030\003 \001(\r\022\t\n\001d\030\004 \001(\r\022\014\n\004bits\030\005 \001(\r\022\r\n\005" +
+      "token\030\006 \001(\r\"8\n\016XpProgressData\022\021\n\txp_poin" +
+      "ts\030\001 \001(\r\022\023\n\013xp_category\030\002 \001(\005\"\270\002\n\024ScoreL" +
+      "eaderboardData\022\020\n\010quest_id\030\001 \001(\004\022\r\n\005scor",
+      "e\030\002 \001(\r\022<\n\016accountentries\030\003 \003(\0132$.ScoreL" +
+      "eaderboardData.AccountEntries\0221\n\014matchen" +
+      "tries\030\005 \003(\0132\033.ScoreLeaderboardData.Entry" +
+      "\022\030\n\020leaderboard_name\030\006 \001(\t\032!\n\005Entry\022\013\n\003t" +
+      "ag\030\001 \001(\r\022\013\n\003val\030\002 \001(\r\032Q\n\016AccountEntries\022" +
+      "\021\n\taccountid\030\001 \001(\r\022,\n\007entries\030\002 \003(\0132\033.Sc" +
+      "oreLeaderboardData.Entry\"\226\005\n\024DeepPlayerS" +
+      "tatsEntry\022\021\n\taccountid\030\001 \001(\r\022\020\n\010match_id" +
+      "\030\002 \001(\004\022\024\n\014mm_game_mode\030\003 \001(\r\022\r\n\005mapid\030\004 " +
+      "\001(\r\022\025\n\rb_starting_ct\030\005 \001(\010\022\025\n\rmatch_outc",
+      "ome\030\006 \001(\r\022\022\n\nrounds_won\030\007 \001(\r\022\023\n\013rounds_" +
+      "lost\030\010 \001(\r\022\022\n\nstat_score\030\t \001(\r\022\023\n\013stat_d" +
+      "eaths\030\014 \001(\r\022\021\n\tstat_mvps\030\r \001(\r\022\023\n\013enemy_" +
+      "kills\030\016 \001(\r\022\027\n\017enemy_headshots\030\017 \001(\r\022\021\n\t" +
+      "enemy_2ks\030\020 \001(\r\022\021\n\tenemy_3ks\030\021 \001(\r\022\021\n\ten" +
+      "emy_4ks\030\022 \001(\r\022\024\n\014total_damage\030\023 \001(\r\022\037\n\027e" +
+      "ngagements_entry_count\030\027 \001(\r\022\036\n\026engageme" +
+      "nts_entry_wins\030\030 \001(\r\022\035\n\025engagements_1v1_" +
+      "count\030\031 \001(\r\022\034\n\024engagements_1v1_wins\030\032 \001(" +
+      "\r\022\035\n\025engagements_1v2_count\030\033 \001(\r\022\034\n\024enga",
+      "gements_1v2_wins\030\034 \001(\r\022\025\n\rutility_count\030" +
+      "\035 \001(\r\022\027\n\017utility_success\030\036 \001(\r\022\023\n\013flash_" +
+      "count\030  \001(\r\022\025\n\rflash_success\030! \001(\r\022\r\n\005ma" +
+      "tes\030\" \003(\r\"\261\002\n\024DeepPlayerMatchEvent\022\021\n\tac" +
+      "countid\030\001 \001(\r\022\020\n\010match_id\030\002 \001(\004\022\020\n\010event" +
+      "_id\030\003 \001(\r\022\022\n\nevent_type\030\004 \001(\r\022\024\n\014b_playi" +
+      "ng_ct\030\005 \001(\010\022\022\n\nuser_pos_x\030\006 \001(\005\022\022\n\nuser_" +
+      "pos_y\030\007 \001(\005\022\022\n\nuser_pos_z\030\014 \001(\005\022\023\n\013user_" +
+      "defidx\030\010 \001(\r\022\023\n\013other_pos_x\030\t \001(\005\022\023\n\013oth" +
+      "er_pos_y\030\n \001(\005\022\023\n\013other_pos_z\030\r \001(\005\022\024\n\014o",
+      "ther_defidx\030\013 \001(\r\022\022\n\nevent_data\030\016 \001(\005\"\277\004" +
+      "\n(CDataGCCStrike15_v2_TournamentMatchDra" +
+      "ft\022\020\n\010event_id\030\001 \001(\005\022\026\n\016event_stage_id\030\002" +
+      " \001(\005\022\021\n\tteam_id_0\030\003 \001(\005\022\021\n\tteam_id_1\030\004 \001" +
+      "(\005\022\022\n\nmaps_count\030\005 \001(\005\022\024\n\014maps_current\030\006" +
+      " \001(\005\022\025\n\rteam_id_start\030\007 \001(\005\022\025\n\rteam_id_v" +
+      "eto1\030\010 \001(\005\022\025\n\rteam_id_pickn\030\t \001(\005\022?\n\006dra" +
+      "fts\030\n \003(\0132/.CDataGCCStrike15_v2_Tourname" +
+      "ntMatchDraft.Entry\022\024\n\014vote_mapid_0\030\013 \003(\005" +
+      "\022\024\n\014vote_mapid_1\030\014 \003(\005\022\024\n\014vote_mapid_2\030\r",
+      " \003(\005\022\024\n\014vote_mapid_3\030\016 \003(\005\022\024\n\014vote_mapid" +
+      "_4\030\017 \003(\005\022\024\n\014vote_mapid_5\030\020 \003(\005\022\032\n\022vote_s" +
+      "tarting_side\030\021 \003(\005\022\022\n\nvote_phase\030\022 \001(\005\022\030" +
+      "\n\020vote_phase_start\030\023 \001(\002\022\031\n\021vote_phase_l" +
+      "ength\030\024 \001(\002\032*\n\005Entry\022\r\n\005mapid\030\001 \001(\005\022\022\n\nt" +
+      "eam_id_ct\030\002 \001(\005\"\373\001\n\021CPreMatchInfoData\022\027\n" +
+      "\017predictions_pct\030\001 \001(\005\0228\n\005draft\030\004 \001(\0132)." +
+      "CDataGCCStrike15_v2_TournamentMatchDraft" +
+      "\022+\n\005stats\030\005 \003(\0132\034.CPreMatchInfoData.Team" +
+      "Stats\022\014\n\004wins\030\006 \003(\005\032X\n\tTeamStats\022\031\n\021matc",
+      "h_info_idxtxt\030\001 \001(\005\022\026\n\016match_info_txt\030\002 " +
+      "\001(\t\022\030\n\020match_info_teams\030\003 \003(\t\"\301\005\n.CMsgGC" +
+      "CStrike15_v2_MatchmakingGC2ServerReserve" +
+      "\022\023\n\013account_ids\030\001 \003(\r\022\021\n\tgame_type\030\002 \001(\r" +
+      "\022\020\n\010match_id\030\003 \001(\004\022\026\n\016server_version\030\004 \001" +
+      "(\r\022\r\n\005flags\030\022 \001(\r\022$\n\010rankings\030\005 \003(\0132\022.Pl" +
+      "ayerRankingInfo\022\026\n\016encryption_key\030\006 \001(\004\022" +
+      "\032\n\022encryption_key_pub\030\007 \001(\004\022\021\n\tparty_ids" +
+      "\030\010 \003(\r\022!\n\twhitelist\030\t \003(\0132\016.IpAddressMas" +
+      "k\022\031\n\021tv_master_steamid\030\n \001(\004\022*\n\020tourname",
+      "nt_event\030\013 \001(\0132\020.TournamentEvent\022)\n\020tour" +
+      "nament_teams\030\014 \003(\0132\017.TournamentTeam\022&\n\036t" +
+      "ournament_casters_account_ids\030\r \003(\r\022\030\n\020t" +
+      "v_relay_steamid\030\016 \001(\004\022*\n\016pre_match_data\030" +
+      "\017 \001(\0132\022.CPreMatchInfoData\022\033\n\023rtime32_eve" +
+      "nt_start\030\020 \001(\r\022\022\n\ntv_control\030\021 \001(\r\022+\n\rop" +
+      "_var_values\030\023 \003(\0132\024.OperationalVarValue\022" +
+      "\027\n\017socache_control\030\024 \001(\r\022\027\n\017teammate_col" +
+      "ors\030\025 \003(\005\022\033\n\023match_id_additional\030\026 \001(\r\022\021" +
+      "\n\tclan_tags\030\027 \003(\t\"\325\002\n\037CMsgGCCStrike15_Cl",
+      "ientDeepStats\022\022\n\naccount_id\030\001 \001(\r\022>\n\005ran" +
+      "ge\030\002 \001(\0132/.CMsgGCCStrike15_ClientDeepSta" +
+      "ts.DeepStatsRange\022@\n\007matches\030\003 \003(\0132/.CMs" +
+      "gGCCStrike15_ClientDeepStats.DeepStatsMa" +
+      "tch\032<\n\016DeepStatsRange\022\r\n\005begin\030\001 \001(\r\022\013\n\003" +
+      "end\030\002 \001(\r\022\016\n\006frozen\030\003 \001(\010\032^\n\016DeepStatsMa" +
+      "tch\022%\n\006player\030\001 \001(\0132\025.DeepPlayerStatsEnt" +
+      "ry\022%\n\006events\030\002 \003(\0132\025.DeepPlayerMatchEven" +
+      "t\"\271\002\n,CMsgGCCstrike15_v2_GC2ServerNotify" +
+      "XPRewarded\022)\n\020xp_progress_data\030\001 \003(\0132\017.X",
+      "pProgressData\022\022\n\naccount_id\030\002 \001(\r\022\022\n\ncur" +
+      "rent_xp\030\003 \001(\r\022\025\n\rcurrent_level\030\004 \001(\r\022\027\n\017" +
+      "upgraded_defidx\030\005 \001(\r\022 \n\030operation_point" +
+      "s_awarded\030\006 \001(\r\022\024\n\014free_rewards\030\007 \001(\r\022\032\n" +
+      "\022xp_trail_remaining\030\010 \001(\r\022\032\n\022xp_trail_xp" +
+      "_needed\030\t \001(\005\022\026\n\016xp_trail_level\030\n \001(\r\"\330\006" +
+      "\n\031CEconItemPreviewDataBlock\022\021\n\taccountid" +
+      "\030\001 \001(\r\022\016\n\006itemid\030\002 \001(\004\022\020\n\010defindex\030\003 \001(\r" +
+      "\022\022\n\npaintindex\030\004 \001(\r\022\016\n\006rarity\030\005 \001(\r\022\017\n\007" +
+      "quality\030\006 \001(\r\022\021\n\tpaintwear\030\007 \001(\r\022\021\n\tpain",
+      "tseed\030\010 \001(\r\022\032\n\022killeaterscoretype\030\t \001(\r\022" +
+      "\026\n\016killeatervalue\030\n \001(\r\022\022\n\ncustomname\030\013 " +
+      "\001(\t\0224\n\010stickers\030\014 \003(\0132\".CEconItemPreview" +
+      "DataBlock.Sticker\022\021\n\tinventory\030\r \001(\r\022\016\n\006" +
+      "origin\030\016 \001(\r\022\017\n\007questid\030\017 \001(\r\022\022\n\ndroprea" +
+      "son\030\020 \001(\r\022\022\n\nmusicindex\030\021 \001(\r\022\020\n\010entinde" +
+      "x\030\022 \001(\005\022\020\n\010petindex\030\023 \001(\r\0225\n\tkeychains\030\024" +
+      " \003(\0132\".CEconItemPreviewDataBlock.Sticker" +
+      "\022\r\n\005style\030\025 \001(\r\0226\n\nvariations\030\026 \003(\0132\".CE" +
+      "conItemPreviewDataBlock.Sticker\022\025\n\rupgra",
+      "de_level\030\027 \001(\r\022 \n\030pet_food_expiration_da" +
+      "te\030\030 \001(\r\022\020\n\010blobdata\030\031 \001(\014\032\343\001\n\007Sticker\022\014" +
+      "\n\004slot\030\001 \001(\r\022\022\n\nsticker_id\030\002 \001(\r\022\014\n\004wear" +
+      "\030\003 \001(\002\022\r\n\005scale\030\004 \001(\002\022\020\n\010rotation\030\005 \001(\002\022" +
+      "\017\n\007tint_id\030\006 \001(\r\022\020\n\010offset_x\030\007 \001(\002\022\020\n\010of" +
+      "fset_y\030\010 \001(\002\022\020\n\010offset_z\030\t \001(\002\022\017\n\007patter" +
+      "n\030\n \001(\r\022\026\n\016highlight_reel\030\013 \001(\r\022\027\n\017wrapp" +
+      "ed_sticker\030\014 \001(\r\"\223\002\n\033PlayerDecalDigitalS" +
+      "ignature\022\021\n\tsignature\030\001 \001(\014\022\021\n\taccountid" +
+      "\030\002 \001(\r\022\r\n\005rtime\030\003 \001(\r\022\016\n\006endpos\030\004 \003(\002\022\020\n",
+      "\010startpos\030\005 \003(\002\022\014\n\004left\030\006 \003(\002\022\021\n\ttx_defi" +
+      "dx\030\007 \001(\r\022\020\n\010entindex\030\010 \001(\005\022\016\n\006hitbox\030\t \001" +
+      "(\r\022\024\n\014creationtime\030\n \001(\002\022\021\n\tequipslot\030\013 " +
+      "\001(\r\022\020\n\010trace_id\030\014 \001(\r\022\016\n\006normal\030\r \003(\002\022\017\n" +
+      "\007tint_id\030\016 \001(\r\"S\n\023OperationalVarValue\022\014\n" +
+      "\004name\030\001 \001(\t\022\016\n\006ivalue\030\002 \001(\005\022\016\n\006fvalue\030\003 " +
+      "\001(\002\022\016\n\006svalue\030\004 \001(\014B=\n\'skadistats.clarit" +
+      "y.wire.cs.common.protoB\022CsCommonGcMessag" +
+      "es"
     };
     skadistats.clarity.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new skadistats.clarity.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -28613,7 +33953,13 @@ public final class CsCommonGcMessages {
     internal_static_PlayerRankingInfo_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_PlayerRankingInfo_descriptor,
-        new java.lang.String[] { "AccountId", "RankId", "Wins", "RankChange", "RankTypeId", "TvControl", "HighestRank", "RankExpiry", });
+        new java.lang.String[] { "AccountId", "RankId", "Wins", "RankChange", "RankTypeId", "TvControl", "RankWindowStats", "LeaderboardName", "RankIfWin", "RankIfLose", "RankIfTie", "PerMapRank", "LeaderboardNameStatus", "HighestRank", "RankExpiry", });
+    internal_static_PlayerRankingInfo_PerMapRank_descriptor =
+      internal_static_PlayerRankingInfo_descriptor.getNestedTypes().get(0);
+    internal_static_PlayerRankingInfo_PerMapRank_fieldAccessorTable = new
+      skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_PlayerRankingInfo_PerMapRank_descriptor,
+        new java.lang.String[] { "MapId", "RankId", "Wins", });
     internal_static_IpAddressMask_descriptor =
       getDescriptor().getMessageTypes().get(4);
     internal_static_IpAddressMask_fieldAccessorTable = new
@@ -28631,7 +33977,7 @@ public final class CsCommonGcMessages {
     internal_static_ScoreLeaderboardData_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_ScoreLeaderboardData_descriptor,
-        new java.lang.String[] { "QuestId", "Score", "Accountentries", "Matchentries", });
+        new java.lang.String[] { "QuestId", "Score", "Accountentries", "Matchentries", "LeaderboardName", });
     internal_static_ScoreLeaderboardData_Entry_descriptor =
       internal_static_ScoreLeaderboardData_descriptor.getNestedTypes().get(0);
     internal_static_ScoreLeaderboardData_Entry_fieldAccessorTable = new
@@ -28661,7 +34007,7 @@ public final class CsCommonGcMessages {
     internal_static_CDataGCCStrike15_v2_TournamentMatchDraft_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CDataGCCStrike15_v2_TournamentMatchDraft_descriptor,
-        new java.lang.String[] { "EventId", "EventStageId", "TeamId0", "TeamId1", "MapsCount", "MapsCurrent", "TeamIdStart", "TeamIdVeto1", "TeamIdPickn", "Drafts", });
+        new java.lang.String[] { "EventId", "EventStageId", "TeamId0", "TeamId1", "MapsCount", "MapsCurrent", "TeamIdStart", "TeamIdVeto1", "TeamIdPickn", "Drafts", "VoteMapid0", "VoteMapid1", "VoteMapid2", "VoteMapid3", "VoteMapid4", "VoteMapid5", "VoteStartingSide", "VotePhase", "VotePhaseStart", "VotePhaseLength", });
     internal_static_CDataGCCStrike15_v2_TournamentMatchDraft_Entry_descriptor =
       internal_static_CDataGCCStrike15_v2_TournamentMatchDraft_descriptor.getNestedTypes().get(0);
     internal_static_CDataGCCStrike15_v2_TournamentMatchDraft_Entry_fieldAccessorTable = new
@@ -28685,7 +34031,7 @@ public final class CsCommonGcMessages {
     internal_static_CMsgGCCStrike15_v2_MatchmakingGC2ServerReserve_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CMsgGCCStrike15_v2_MatchmakingGC2ServerReserve_descriptor,
-        new java.lang.String[] { "AccountIds", "GameType", "MatchId", "ServerVersion", "Flags", "Rankings", "EncryptionKey", "EncryptionKeyPub", "PartyIds", "Whitelist", "TvMasterSteamid", "TournamentEvent", "TournamentTeams", "TournamentCastersAccountIds", "TvRelaySteamid", "PreMatchData", "Rtime32EventStart", "TvControl", "TeammateColors", "MatchIdAdditional", "ClanTags", });
+        new java.lang.String[] { "AccountIds", "GameType", "MatchId", "ServerVersion", "Flags", "Rankings", "EncryptionKey", "EncryptionKeyPub", "PartyIds", "Whitelist", "TvMasterSteamid", "TournamentEvent", "TournamentTeams", "TournamentCastersAccountIds", "TvRelaySteamid", "PreMatchData", "Rtime32EventStart", "TvControl", "OpVarValues", "SocacheControl", "TeammateColors", "MatchIdAdditional", "ClanTags", });
     internal_static_CMsgGCCStrike15_ClientDeepStats_descriptor =
       getDescriptor().getMessageTypes().get(12);
     internal_static_CMsgGCCStrike15_ClientDeepStats_fieldAccessorTable = new
@@ -28709,25 +34055,31 @@ public final class CsCommonGcMessages {
     internal_static_CMsgGCCstrike15_v2_GC2ServerNotifyXPRewarded_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CMsgGCCstrike15_v2_GC2ServerNotifyXPRewarded_descriptor,
-        new java.lang.String[] { "XpProgressData", "AccountId", "CurrentXp", "CurrentLevel", "UpgradedDefidx", "OperationPointsAwarded", });
+        new java.lang.String[] { "XpProgressData", "AccountId", "CurrentXp", "CurrentLevel", "UpgradedDefidx", "OperationPointsAwarded", "FreeRewards", "XpTrailRemaining", "XpTrailXpNeeded", "XpTrailLevel", });
     internal_static_CEconItemPreviewDataBlock_descriptor =
       getDescriptor().getMessageTypes().get(14);
     internal_static_CEconItemPreviewDataBlock_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CEconItemPreviewDataBlock_descriptor,
-        new java.lang.String[] { "Accountid", "Itemid", "Defindex", "Paintindex", "Rarity", "Quality", "Paintwear", "Paintseed", "Killeaterscoretype", "Killeatervalue", "Customname", "Stickers", "Inventory", "Origin", "Questid", "Dropreason", "Musicindex", "Entindex", "Style", "Variations", "UpgradeLevel", "PetFoodExpirationDate", "Blobdata", });
+        new java.lang.String[] { "Accountid", "Itemid", "Defindex", "Paintindex", "Rarity", "Quality", "Paintwear", "Paintseed", "Killeaterscoretype", "Killeatervalue", "Customname", "Stickers", "Inventory", "Origin", "Questid", "Dropreason", "Musicindex", "Entindex", "Petindex", "Keychains", "Style", "Variations", "UpgradeLevel", "PetFoodExpirationDate", "Blobdata", });
     internal_static_CEconItemPreviewDataBlock_Sticker_descriptor =
       internal_static_CEconItemPreviewDataBlock_descriptor.getNestedTypes().get(0);
     internal_static_CEconItemPreviewDataBlock_Sticker_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CEconItemPreviewDataBlock_Sticker_descriptor,
-        new java.lang.String[] { "Slot", "StickerId", "Wear", "Scale", "Rotation", "TintId", });
+        new java.lang.String[] { "Slot", "StickerId", "Wear", "Scale", "Rotation", "TintId", "OffsetX", "OffsetY", "OffsetZ", "Pattern", "HighlightReel", "WrappedSticker", });
     internal_static_PlayerDecalDigitalSignature_descriptor =
       getDescriptor().getMessageTypes().get(15);
     internal_static_PlayerDecalDigitalSignature_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_PlayerDecalDigitalSignature_descriptor,
         new java.lang.String[] { "Signature", "Accountid", "Rtime", "Endpos", "Startpos", "Left", "TxDefidx", "Entindex", "Hitbox", "Creationtime", "Equipslot", "TraceId", "Normal", "TintId", });
+    internal_static_OperationalVarValue_descriptor =
+      getDescriptor().getMessageTypes().get(16);
+    internal_static_OperationalVarValue_fieldAccessorTable = new
+      skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
+        internal_static_OperationalVarValue_descriptor,
+        new java.lang.String[] { "Name", "Ivalue", "Fvalue", "Svalue", });
   }
 
   // @@protoc_insertion_point(outer_class_scope)

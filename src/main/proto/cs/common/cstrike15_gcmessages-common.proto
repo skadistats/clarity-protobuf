@@ -36,12 +36,25 @@ message TournamentEvent {
 
 // 213
 message PlayerRankingInfo {
+	message PerMapRank {
+		optional uint32 map_id = 1;
+		optional uint32 rank_id = 2;
+		optional uint32 wins = 3;
+	}
+
 	optional uint32 account_id = 1;
 	optional uint32 rank_id = 2;
 	optional uint32 wins = 3;
 	optional float rank_change = 4;
 	optional uint32 rank_type_id = 6;
 	optional uint32 tv_control = 7;
+	optional uint64 rank_window_stats = 8;
+	optional string leaderboard_name = 9;
+	optional uint32 rank_if_win = 10;
+	optional uint32 rank_if_lose = 11;
+	optional uint32 rank_if_tie = 12;
+	repeated .PlayerRankingInfo.PerMapRank per_map_rank = 13;
+	optional uint32 leaderboard_name_status = 14;
 	optional uint32 highest_rank = 15;
 	optional uint32 rank_expiry = 16;
 }
@@ -78,6 +91,7 @@ message ScoreLeaderboardData {
 	optional uint32 score = 2;
 	repeated .ScoreLeaderboardData.AccountEntries accountentries = 3;
 	repeated .ScoreLeaderboardData.Entry matchentries = 5;
+	optional string leaderboard_name = 6;
 }
 
 // 330
@@ -147,6 +161,16 @@ message CDataGCCStrike15_v2_TournamentMatchDraft {
 	optional int32 team_id_veto1 = 8;
 	optional int32 team_id_pickn = 9;
 	repeated .CDataGCCStrike15_v2_TournamentMatchDraft.Entry drafts = 10;
+	repeated int32 vote_mapid_0 = 11;
+	repeated int32 vote_mapid_1 = 12;
+	repeated int32 vote_mapid_2 = 13;
+	repeated int32 vote_mapid_3 = 14;
+	repeated int32 vote_mapid_4 = 15;
+	repeated int32 vote_mapid_5 = 16;
+	repeated int32 vote_starting_side = 17;
+	optional int32 vote_phase = 18;
+	optional float vote_phase_start = 19;
+	optional float vote_phase_length = 20;
 }
 
 // 470
@@ -183,6 +207,8 @@ message CMsgGCCStrike15_v2_MatchmakingGC2ServerReserve {
 	optional .CPreMatchInfoData pre_match_data = 15;
 	optional uint32 rtime32_event_start = 16;
 	optional uint32 tv_control = 17;
+	repeated .OperationalVarValue op_var_values = 19;
+	optional uint32 socache_control = 20;
 	repeated int32 teammate_colors = 21;
 	optional uint32 match_id_additional = 22;
 	repeated string clan_tags = 23;
@@ -216,6 +242,10 @@ message CMsgGCCstrike15_v2_GC2ServerNotifyXPRewarded {
 	optional uint32 current_level = 4;
 	optional uint32 upgraded_defidx = 5;
 	optional uint32 operation_points_awarded = 6;
+	optional uint32 free_rewards = 7;
+	optional uint32 xp_trail_remaining = 8;
+	optional int32 xp_trail_xp_needed = 9;
+	optional uint32 xp_trail_level = 10;
 }
 
 
@@ -228,6 +258,12 @@ message CEconItemPreviewDataBlock {
 		optional float scale = 4;
 		optional float rotation = 5;
 		optional uint32 tint_id = 6;
+		optional float offset_x = 7;
+		optional float offset_y = 8;
+		optional float offset_z = 9;
+		optional uint32 pattern = 10;
+		optional uint32 highlight_reel = 11;
+		optional uint32 wrapped_sticker = 12;
 	}
 
 	optional uint32 accountid = 1;
@@ -248,6 +284,8 @@ message CEconItemPreviewDataBlock {
 	optional uint32 dropreason = 16;
 	optional uint32 musicindex = 17;
 	optional int32 entindex = 18;
+	optional uint32 petindex = 19;
+	repeated .CEconItemPreviewDataBlock.Sticker keychains = 20;
 	optional uint32 style = 21;
 	repeated .CEconItemPreviewDataBlock.Sticker variations = 22;
 	optional uint32 upgrade_level = 23;
@@ -271,4 +309,11 @@ message PlayerDecalDigitalSignature {
 	optional uint32 trace_id = 12;
 	repeated float normal = 13;
 	optional uint32 tint_id = 14;
+}
+
+message OperationalVarValue {
+	optional string name = 1;
+	optional int32 ivalue = 2;
+	optional float fvalue = 3;
+	optional bytes svalue = 4;
 }

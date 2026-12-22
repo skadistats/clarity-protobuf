@@ -126,6 +126,7 @@ enum DOTA_CHAT_MESSAGE {
   CHAT_MESSAGE_STONE_OF_RECALL_USED = 124;
   CHAT_MESSAGE_DEITY_BLESSING = 125;
   CHAT_MESSAGE_SMOKE_ACTIVATED = 126;
+  CHAT_MESSAGE_HORN_OF_BATTLE_USED = 128;
 }
 
 enum DOTA_NO_BATTLE_POINTS_REASONS {
@@ -594,12 +595,16 @@ message CDOTAResponseQuerySerialized {
     enum ValueType {
       NUMERIC = 1;
       STRING = 2;
+      STRINGTABLE_INDEX = 3;
+      INT_NUMERIC = 4;
     }
 
     required int32 key = 1;
     optional CDOTAResponseQuerySerialized.Fact.ValueType valtype = 2 [default = NUMERIC];
     optional float val_numeric = 3;
     optional string val_string = 4;
+    optional int32 val_stringtable_index = 5;
+    optional sint32 val_int_numeric = 6;
   }
 
   repeated CDOTAResponseQuerySerialized.Fact facts = 1;
@@ -626,6 +631,9 @@ message CDOTAUserMsg_UnitEvent {
     optional bool muteable = 5 [default = false];
     optional .CDOTAUserMsg_UnitEvent.Interval predelay = 6;
     optional uint32 flags = 7;
+    optional int32 response_type = 8;
+    optional int32 speech_target_entity_index = 9;
+    optional int32 second_speech_target_entity_index = 10;
   }
 
   message SpeechMute {
@@ -959,6 +967,7 @@ message CDOTAUserMsg_SalutePlayer {
   optional uint32 tip_amount = 3;
   optional uint32 event_id = 4;
   optional string custom_tip_style = 5;
+  optional uint32 num_recent_tips = 6;
 }
 
 message CDOTAUserMsg_GiftPlayer {

@@ -355,141 +355,157 @@ public final class CommonNetworkConnection {
      */
     NETWORK_DISCONNECT_INTERNAL_ERROR(84, 85),
     /**
+     * <code>NETWORK_DISCONNECT_STEAM_GROUPMEMBERSHIP = 86;</code>
+     */
+    NETWORK_DISCONNECT_STEAM_GROUPMEMBERSHIP(85, 86),
+    /**
      * <code>NETWORK_DISCONNECT_REJECT_BADCHALLENGE = 128;</code>
      */
-    NETWORK_DISCONNECT_REJECT_BADCHALLENGE(85, 128),
+    NETWORK_DISCONNECT_REJECT_BADCHALLENGE(86, 128),
     /**
      * <code>NETWORK_DISCONNECT_REJECT_NOLOBBY = 129;</code>
      */
-    NETWORK_DISCONNECT_REJECT_NOLOBBY(86, 129),
+    NETWORK_DISCONNECT_REJECT_NOLOBBY(87, 129),
     /**
      * <code>NETWORK_DISCONNECT_REJECT_BACKGROUND_MAP = 130;</code>
      */
-    NETWORK_DISCONNECT_REJECT_BACKGROUND_MAP(87, 130),
+    NETWORK_DISCONNECT_REJECT_BACKGROUND_MAP(88, 130),
     /**
      * <code>NETWORK_DISCONNECT_REJECT_SINGLE_PLAYER = 131;</code>
      */
-    NETWORK_DISCONNECT_REJECT_SINGLE_PLAYER(88, 131),
+    NETWORK_DISCONNECT_REJECT_SINGLE_PLAYER(89, 131),
     /**
      * <code>NETWORK_DISCONNECT_REJECT_HIDDEN_GAME = 132;</code>
      */
-    NETWORK_DISCONNECT_REJECT_HIDDEN_GAME(89, 132),
+    NETWORK_DISCONNECT_REJECT_HIDDEN_GAME(90, 132),
     /**
      * <code>NETWORK_DISCONNECT_REJECT_LANRESTRICT = 133;</code>
      */
-    NETWORK_DISCONNECT_REJECT_LANRESTRICT(90, 133),
+    NETWORK_DISCONNECT_REJECT_LANRESTRICT(91, 133),
     /**
      * <code>NETWORK_DISCONNECT_REJECT_BADPASSWORD = 134;</code>
      */
-    NETWORK_DISCONNECT_REJECT_BADPASSWORD(91, 134),
+    NETWORK_DISCONNECT_REJECT_BADPASSWORD(92, 134),
     /**
      * <code>NETWORK_DISCONNECT_REJECT_SERVERFULL = 135;</code>
      */
-    NETWORK_DISCONNECT_REJECT_SERVERFULL(92, 135),
+    NETWORK_DISCONNECT_REJECT_SERVERFULL(93, 135),
     /**
      * <code>NETWORK_DISCONNECT_REJECT_INVALIDRESERVATION = 136;</code>
      */
-    NETWORK_DISCONNECT_REJECT_INVALIDRESERVATION(93, 136),
+    NETWORK_DISCONNECT_REJECT_INVALIDRESERVATION(94, 136),
     /**
      * <code>NETWORK_DISCONNECT_REJECT_FAILEDCHANNEL = 137;</code>
      */
-    NETWORK_DISCONNECT_REJECT_FAILEDCHANNEL(94, 137),
+    NETWORK_DISCONNECT_REJECT_FAILEDCHANNEL(95, 137),
     /**
      * <code>NETWORK_DISCONNECT_REJECT_CONNECT_FROM_LOBBY = 138;</code>
      */
-    NETWORK_DISCONNECT_REJECT_CONNECT_FROM_LOBBY(95, 138),
+    NETWORK_DISCONNECT_REJECT_CONNECT_FROM_LOBBY(96, 138),
     /**
      * <code>NETWORK_DISCONNECT_REJECT_RESERVED_FOR_LOBBY = 139;</code>
      */
-    NETWORK_DISCONNECT_REJECT_RESERVED_FOR_LOBBY(96, 139),
+    NETWORK_DISCONNECT_REJECT_RESERVED_FOR_LOBBY(97, 139),
     /**
      * <code>NETWORK_DISCONNECT_REJECT_INVALIDKEYLENGTH = 140;</code>
      */
-    NETWORK_DISCONNECT_REJECT_INVALIDKEYLENGTH(97, 140),
+    NETWORK_DISCONNECT_REJECT_INVALIDKEYLENGTH(98, 140),
     /**
      * <code>NETWORK_DISCONNECT_REJECT_OLDPROTOCOL = 141;</code>
      */
-    NETWORK_DISCONNECT_REJECT_OLDPROTOCOL(98, 141),
+    NETWORK_DISCONNECT_REJECT_OLDPROTOCOL(99, 141),
     /**
      * <code>NETWORK_DISCONNECT_REJECT_NEWPROTOCOL = 142;</code>
      */
-    NETWORK_DISCONNECT_REJECT_NEWPROTOCOL(99, 142),
+    NETWORK_DISCONNECT_REJECT_NEWPROTOCOL(100, 142),
     /**
      * <code>NETWORK_DISCONNECT_REJECT_INVALIDCONNECTION = 143;</code>
      */
-    NETWORK_DISCONNECT_REJECT_INVALIDCONNECTION(100, 143),
+    NETWORK_DISCONNECT_REJECT_INVALIDCONNECTION(101, 143),
     /**
      * <code>NETWORK_DISCONNECT_REJECT_INVALIDCERTLEN = 144;</code>
      */
-    NETWORK_DISCONNECT_REJECT_INVALIDCERTLEN(101, 144),
+    NETWORK_DISCONNECT_REJECT_INVALIDCERTLEN(102, 144),
     /**
      * <code>NETWORK_DISCONNECT_REJECT_INVALIDSTEAMCERTLEN = 145;</code>
      */
-    NETWORK_DISCONNECT_REJECT_INVALIDSTEAMCERTLEN(102, 145),
+    NETWORK_DISCONNECT_REJECT_INVALIDSTEAMCERTLEN(103, 145),
     /**
      * <code>NETWORK_DISCONNECT_REJECT_STEAM = 146;</code>
      */
-    NETWORK_DISCONNECT_REJECT_STEAM(103, 146),
+    NETWORK_DISCONNECT_REJECT_STEAM(104, 146),
     /**
      * <code>NETWORK_DISCONNECT_REJECT_SERVERAUTHDISABLED = 147;</code>
      */
-    NETWORK_DISCONNECT_REJECT_SERVERAUTHDISABLED(104, 147),
+    NETWORK_DISCONNECT_REJECT_SERVERAUTHDISABLED(105, 147),
     /**
      * <code>NETWORK_DISCONNECT_REJECT_SERVERCDKEYAUTHINVALID = 148;</code>
      */
-    NETWORK_DISCONNECT_REJECT_SERVERCDKEYAUTHINVALID(105, 148),
+    NETWORK_DISCONNECT_REJECT_SERVERCDKEYAUTHINVALID(106, 148),
     /**
      * <code>NETWORK_DISCONNECT_REJECT_BANNED = 149;</code>
      */
-    NETWORK_DISCONNECT_REJECT_BANNED(106, 149),
+    NETWORK_DISCONNECT_REJECT_BANNED(107, 149),
     /**
      * <code>NETWORK_DISCONNECT_KICKED_TEAMKILLING = 150;</code>
      */
-    NETWORK_DISCONNECT_KICKED_TEAMKILLING(107, 150),
+    NETWORK_DISCONNECT_KICKED_TEAMKILLING(108, 150),
     /**
      * <code>NETWORK_DISCONNECT_KICKED_TK_START = 151;</code>
      */
-    NETWORK_DISCONNECT_KICKED_TK_START(108, 151),
+    NETWORK_DISCONNECT_KICKED_TK_START(109, 151),
     /**
      * <code>NETWORK_DISCONNECT_KICKED_UNTRUSTEDACCOUNT = 152;</code>
      */
-    NETWORK_DISCONNECT_KICKED_UNTRUSTEDACCOUNT(109, 152),
+    NETWORK_DISCONNECT_KICKED_UNTRUSTEDACCOUNT(110, 152),
     /**
      * <code>NETWORK_DISCONNECT_KICKED_CONVICTEDACCOUNT = 153;</code>
      */
-    NETWORK_DISCONNECT_KICKED_CONVICTEDACCOUNT(110, 153),
+    NETWORK_DISCONNECT_KICKED_CONVICTEDACCOUNT(111, 153),
     /**
      * <code>NETWORK_DISCONNECT_KICKED_COMPETITIVECOOLDOWN = 154;</code>
      */
-    NETWORK_DISCONNECT_KICKED_COMPETITIVECOOLDOWN(111, 154),
+    NETWORK_DISCONNECT_KICKED_COMPETITIVECOOLDOWN(112, 154),
     /**
      * <code>NETWORK_DISCONNECT_KICKED_TEAMHURTING = 155;</code>
      */
-    NETWORK_DISCONNECT_KICKED_TEAMHURTING(112, 155),
+    NETWORK_DISCONNECT_KICKED_TEAMHURTING(113, 155),
     /**
      * <code>NETWORK_DISCONNECT_KICKED_HOSTAGEKILLING = 156;</code>
      */
-    NETWORK_DISCONNECT_KICKED_HOSTAGEKILLING(113, 156),
+    NETWORK_DISCONNECT_KICKED_HOSTAGEKILLING(114, 156),
     /**
      * <code>NETWORK_DISCONNECT_KICKED_VOTEDOFF = 157;</code>
      */
-    NETWORK_DISCONNECT_KICKED_VOTEDOFF(114, 157),
+    NETWORK_DISCONNECT_KICKED_VOTEDOFF(115, 157),
     /**
      * <code>NETWORK_DISCONNECT_KICKED_IDLE = 158;</code>
      */
-    NETWORK_DISCONNECT_KICKED_IDLE(115, 158),
+    NETWORK_DISCONNECT_KICKED_IDLE(116, 158),
     /**
      * <code>NETWORK_DISCONNECT_KICKED_SUICIDE = 159;</code>
      */
-    NETWORK_DISCONNECT_KICKED_SUICIDE(116, 159),
+    NETWORK_DISCONNECT_KICKED_SUICIDE(117, 159),
     /**
      * <code>NETWORK_DISCONNECT_KICKED_NOSTEAMLOGIN = 160;</code>
      */
-    NETWORK_DISCONNECT_KICKED_NOSTEAMLOGIN(117, 160),
+    NETWORK_DISCONNECT_KICKED_NOSTEAMLOGIN(118, 160),
     /**
      * <code>NETWORK_DISCONNECT_KICKED_NOSTEAMTICKET = 161;</code>
      */
-    NETWORK_DISCONNECT_KICKED_NOSTEAMTICKET(118, 161),
+    NETWORK_DISCONNECT_KICKED_NOSTEAMTICKET(119, 161),
+    /**
+     * <code>NETWORK_DISCONNECT_KICKED_INPUTAUTOMATION = 162;</code>
+     */
+    NETWORK_DISCONNECT_KICKED_INPUTAUTOMATION(120, 162),
+    /**
+     * <code>NETWORK_DISCONNECT_KICKED_VACNETABNORMALBEHAVIOR = 163;</code>
+     */
+    NETWORK_DISCONNECT_KICKED_VACNETABNORMALBEHAVIOR(121, 163),
+    /**
+     * <code>NETWORK_DISCONNECT_KICKED_INSECURECLIENT = 164;</code>
+     */
+    NETWORK_DISCONNECT_KICKED_INSECURECLIENT(122, 164),
     ;
 
     /**
@@ -833,6 +849,10 @@ public final class CommonNetworkConnection {
      */
     public static final int NETWORK_DISCONNECT_INTERNAL_ERROR_VALUE = 85;
     /**
+     * <code>NETWORK_DISCONNECT_STEAM_GROUPMEMBERSHIP = 86;</code>
+     */
+    public static final int NETWORK_DISCONNECT_STEAM_GROUPMEMBERSHIP_VALUE = 86;
+    /**
      * <code>NETWORK_DISCONNECT_REJECT_BADCHALLENGE = 128;</code>
      */
     public static final int NETWORK_DISCONNECT_REJECT_BADCHALLENGE_VALUE = 128;
@@ -968,6 +988,18 @@ public final class CommonNetworkConnection {
      * <code>NETWORK_DISCONNECT_KICKED_NOSTEAMTICKET = 161;</code>
      */
     public static final int NETWORK_DISCONNECT_KICKED_NOSTEAMTICKET_VALUE = 161;
+    /**
+     * <code>NETWORK_DISCONNECT_KICKED_INPUTAUTOMATION = 162;</code>
+     */
+    public static final int NETWORK_DISCONNECT_KICKED_INPUTAUTOMATION_VALUE = 162;
+    /**
+     * <code>NETWORK_DISCONNECT_KICKED_VACNETABNORMALBEHAVIOR = 163;</code>
+     */
+    public static final int NETWORK_DISCONNECT_KICKED_VACNETABNORMALBEHAVIOR_VALUE = 163;
+    /**
+     * <code>NETWORK_DISCONNECT_KICKED_INSECURECLIENT = 164;</code>
+     */
+    public static final int NETWORK_DISCONNECT_KICKED_INSECURECLIENT_VALUE = 164;
 
 
     public final int getNumber() { return value; }
@@ -1059,6 +1091,7 @@ public final class CommonNetworkConnection {
         case 83: return NETWORK_DISCONNECT_REMOTE_CERTNOTTRUSTED;
         case 84: return NETWORK_DISCONNECT_UNUSUAL;
         case 85: return NETWORK_DISCONNECT_INTERNAL_ERROR;
+        case 86: return NETWORK_DISCONNECT_STEAM_GROUPMEMBERSHIP;
         case 128: return NETWORK_DISCONNECT_REJECT_BADCHALLENGE;
         case 129: return NETWORK_DISCONNECT_REJECT_NOLOBBY;
         case 130: return NETWORK_DISCONNECT_REJECT_BACKGROUND_MAP;
@@ -1093,6 +1126,9 @@ public final class CommonNetworkConnection {
         case 159: return NETWORK_DISCONNECT_KICKED_SUICIDE;
         case 160: return NETWORK_DISCONNECT_KICKED_NOSTEAMLOGIN;
         case 161: return NETWORK_DISCONNECT_KICKED_NOSTEAMTICKET;
+        case 162: return NETWORK_DISCONNECT_KICKED_INPUTAUTOMATION;
+        case 163: return NETWORK_DISCONNECT_KICKED_VACNETABNORMALBEHAVIOR;
+        case 164: return NETWORK_DISCONNECT_KICKED_INSECURECLIENT;
         default: return null;
       }
     }
@@ -1165,7 +1201,7 @@ public final class CommonNetworkConnection {
   static {
     java.lang.String[] descriptorData = {
       "\n\037network_connection-common.proto\032 googl" +
-      "e/protobuf/descriptor.proto*\262K\n\033ENetwork" +
+      "e/protobuf/descriptor.proto*\263N\n\033ENetwork" +
       "DisconnectionReason\022\036\n\032NETWORK_DISCONNEC" +
       "T_INVALID\020\000\022\037\n\033NETWORK_DISCONNECT_SHUTDO" +
       "WN\020\001\022F\n%NETWORK_DISCONNECT_DISCONNECT_BY" +
@@ -1335,82 +1371,92 @@ public final class CommonNetworkConnection {
       "ONNECT_UNUSUAL\020T\032\036\242\324\030\032#GameUI_Disconnect" +
       "_Unusual\022K\n!NETWORK_DISCONNECT_INTERNAL_",
       "ERROR\020U\032$\242\324\030 #GameUI_Disconnect_Internal" +
-      "Error\022Q\n&NETWORK_DISCONNECT_REJECT_BADCH" +
-      "ALLENGE\020\200\001\032$\242\324\030 #GameUI_ServerRejectBadC" +
-      "hallenge\022A\n!NETWORK_DISCONNECT_REJECT_NO" +
-      "LOBBY\020\201\001\032\031\242\324\030\025#GameUI_ServerNoLobby\022O\n(N" +
-      "ETWORK_DISCONNECT_REJECT_BACKGROUND_MAP\020" +
-      "\202\001\032 \242\324\030\034#Valve_Reject_Background_Map\022M\n\'" +
-      "NETWORK_DISCONNECT_REJECT_SINGLE_PLAYER\020" +
-      "\203\001\032\037\242\324\030\033#Valve_Reject_Single_Player\022I\n%N" +
-      "ETWORK_DISCONNECT_REJECT_HIDDEN_GAME\020\204\001\032",
-      "\035\242\324\030\031#Valve_Reject_Hidden_Game\022O\n%NETWOR" +
-      "K_DISCONNECT_REJECT_LANRESTRICT\020\205\001\032#\242\324\030\037" +
-      "#GameUI_ServerRejectLANRestrict\022O\n%NETWO" +
-      "RK_DISCONNECT_REJECT_BADPASSWORD\020\206\001\032#\242\324\030" +
-      "\037#GameUI_ServerRejectBadPassword\022M\n$NETW" +
-      "ORK_DISCONNECT_REJECT_SERVERFULL\020\207\001\032\"\242\324\030" +
-      "\036#GameUI_ServerRejectServerFull\022]\n,NETWO" +
-      "RK_DISCONNECT_REJECT_INVALIDRESERVATION\020" +
-      "\210\001\032*\242\324\030&#GameUI_ServerRejectInvalidReser" +
-      "vation\022S\n\'NETWORK_DISCONNECT_REJECT_FAIL",
-      "EDCHANNEL\020\211\001\032%\242\324\030!#GameUI_ServerRejectFa" +
-      "iledChannel\022W\n,NETWORK_DISCONNECT_REJECT" +
-      "_CONNECT_FROM_LOBBY\020\212\001\032$\242\324\030 #Valve_Rejec" +
-      "t_Connect_From_Lobby\022W\n,NETWORK_DISCONNE" +
-      "CT_REJECT_RESERVED_FOR_LOBBY\020\213\001\032$\242\324\030 #Va" +
-      "lve_Reject_Reserved_For_Lobby\022Z\n*NETWORK" +
-      "_DISCONNECT_REJECT_INVALIDKEYLENGTH\020\214\001\032)" +
-      "\242\324\030%#GameUI_ServerReject_InvalidKeyLengt" +
-      "h\022O\n%NETWORK_DISCONNECT_REJECT_OLDPROTOC" +
-      "OL\020\215\001\032#\242\324\030\037#GameUI_ServerRejectOldProtoc",
-      "ol\022O\n%NETWORK_DISCONNECT_REJECT_NEWPROTO" +
-      "COL\020\216\001\032#\242\324\030\037#GameUI_ServerRejectNewProto" +
-      "col\022[\n+NETWORK_DISCONNECT_REJECT_INVALID" +
-      "CONNECTION\020\217\001\032)\242\324\030%#GameUI_ServerRejectI" +
-      "nvalidConnection\022U\n(NETWORK_DISCONNECT_R" +
-      "EJECT_INVALIDCERTLEN\020\220\001\032&\242\324\030\"#GameUI_Ser" +
-      "verRejectInvalidCertLen\022_\n-NETWORK_DISCO" +
-      "NNECT_REJECT_INVALIDSTEAMCERTLEN\020\221\001\032+\242\324\030" +
-      "\'#GameUI_ServerRejectInvalidSteamCertLen" +
-      "\022C\n\037NETWORK_DISCONNECT_REJECT_STEAM\020\222\001\032\035",
-      "\242\324\030\031#GameUI_ServerRejectSteam\022Q\n,NETWORK" +
-      "_DISCONNECT_REJECT_SERVERAUTHDISABLED\020\223\001" +
-      "\032\036\242\324\030\032#GameUI_ServerAuthDisabled\022Y\n0NETW" +
-      "ORK_DISCONNECT_REJECT_SERVERCDKEYAUTHINV" +
-      "ALID\020\224\001\032\"\242\324\030\036#GameUI_ServerCDKeyAuthInva" +
-      "lid\022E\n NETWORK_DISCONNECT_REJECT_BANNED\020" +
-      "\225\001\032\036\242\324\030\032#GameUI_ServerRejectBanned\022T\n%NE" +
-      "TWORK_DISCONNECT_KICKED_TEAMKILLING\020\226\001\032(" +
-      "\242\324\030$#Player_DisconnectReason_TeamKilling" +
-      "\022N\n\"NETWORK_DISCONNECT_KICKED_TK_START\020\227",
-      "\001\032%\242\324\030!#Player_DisconnectReason_TK_Start" +
-      "\022^\n*NETWORK_DISCONNECT_KICKED_UNTRUSTEDA" +
-      "CCOUNT\020\230\001\032-\242\324\030)#Player_DisconnectReason_" +
-      "UntrustedAccount\022^\n*NETWORK_DISCONNECT_K" +
-      "ICKED_CONVICTEDACCOUNT\020\231\001\032-\242\324\030)#Player_D" +
-      "isconnectReason_ConvictedAccount\022d\n-NETW" +
-      "ORK_DISCONNECT_KICKED_COMPETITIVECOOLDOW" +
-      "N\020\232\001\0320\242\324\030,#Player_DisconnectReason_Compe" +
-      "titiveCooldown\022T\n%NETWORK_DISCONNECT_KIC" +
-      "KED_TEAMHURTING\020\233\001\032(\242\324\030$#Player_Disconne",
-      "ctReason_TeamHurting\022Z\n(NETWORK_DISCONNE" +
-      "CT_KICKED_HOSTAGEKILLING\020\234\001\032+\242\324\030\'#Player" +
-      "_DisconnectReason_HostageKilling\022N\n\"NETW" +
-      "ORK_DISCONNECT_KICKED_VOTEDOFF\020\235\001\032%\242\324\030!#" +
-      "Player_DisconnectReason_VotedOff\022F\n\036NETW" +
-      "ORK_DISCONNECT_KICKED_IDLE\020\236\001\032!\242\324\030\035#Play" +
-      "er_DisconnectReason_Idle\022L\n!NETWORK_DISC" +
-      "ONNECT_KICKED_SUICIDE\020\237\001\032$\242\324\030 #Player_Di" +
-      "sconnectReason_Suicide\022V\n&NETWORK_DISCON" +
-      "NECT_KICKED_NOSTEAMLOGIN\020\240\001\032)\242\324\030%#Player",
-      "_DisconnectReason_NoSteamLogin\022X\n\'NETWOR" +
-      "K_DISCONNECT_KICKED_NOSTEAMTICKET\020\241\001\032*\242\324" +
-      "\030&#Player_DisconnectReason_NoSteamTicket" +
-      ":E\n\030network_connection_token\022!.google.pr" +
-      "otobuf.EnumValueOptions\030\304\212\003 \001(\tBF\n+skadi" +
-      "stats.clarity.wire.shared.common.protoB\027" +
-      "CommonNetworkConnection"
+      "Error\022Y\n(NETWORK_DISCONNECT_STEAM_GROUPM" +
+      "EMBERSHIP\020V\032+\242\324\030\'#GameUI_Disconnect_Stea" +
+      "mGroupMembership\022Q\n&NETWORK_DISCONNECT_R" +
+      "EJECT_BADCHALLENGE\020\200\001\032$\242\324\030 #GameUI_Serve" +
+      "rRejectBadChallenge\022A\n!NETWORK_DISCONNEC" +
+      "T_REJECT_NOLOBBY\020\201\001\032\031\242\324\030\025#GameUI_ServerN" +
+      "oLobby\022O\n(NETWORK_DISCONNECT_REJECT_BACK" +
+      "GROUND_MAP\020\202\001\032 \242\324\030\034#Valve_Reject_Backgro" +
+      "und_Map\022M\n\'NETWORK_DISCONNECT_REJECT_SIN",
+      "GLE_PLAYER\020\203\001\032\037\242\324\030\033#Valve_Reject_Single_" +
+      "Player\022I\n%NETWORK_DISCONNECT_REJECT_HIDD" +
+      "EN_GAME\020\204\001\032\035\242\324\030\031#Valve_Reject_Hidden_Gam" +
+      "e\022O\n%NETWORK_DISCONNECT_REJECT_LANRESTRI" +
+      "CT\020\205\001\032#\242\324\030\037#GameUI_ServerRejectLANRestri" +
+      "ct\022O\n%NETWORK_DISCONNECT_REJECT_BADPASSW" +
+      "ORD\020\206\001\032#\242\324\030\037#GameUI_ServerRejectBadPassw" +
+      "ord\022M\n$NETWORK_DISCONNECT_REJECT_SERVERF" +
+      "ULL\020\207\001\032\"\242\324\030\036#GameUI_ServerRejectServerFu" +
+      "ll\022]\n,NETWORK_DISCONNECT_REJECT_INVALIDR",
+      "ESERVATION\020\210\001\032*\242\324\030&#GameUI_ServerRejectI" +
+      "nvalidReservation\022S\n\'NETWORK_DISCONNECT_" +
+      "REJECT_FAILEDCHANNEL\020\211\001\032%\242\324\030!#GameUI_Ser" +
+      "verRejectFailedChannel\022W\n,NETWORK_DISCON" +
+      "NECT_REJECT_CONNECT_FROM_LOBBY\020\212\001\032$\242\324\030 #" +
+      "Valve_Reject_Connect_From_Lobby\022W\n,NETWO" +
+      "RK_DISCONNECT_REJECT_RESERVED_FOR_LOBBY\020" +
+      "\213\001\032$\242\324\030 #Valve_Reject_Reserved_For_Lobby" +
+      "\022Z\n*NETWORK_DISCONNECT_REJECT_INVALIDKEY" +
+      "LENGTH\020\214\001\032)\242\324\030%#GameUI_ServerReject_Inva",
+      "lidKeyLength\022O\n%NETWORK_DISCONNECT_REJEC" +
+      "T_OLDPROTOCOL\020\215\001\032#\242\324\030\037#GameUI_ServerReje" +
+      "ctOldProtocol\022O\n%NETWORK_DISCONNECT_REJE" +
+      "CT_NEWPROTOCOL\020\216\001\032#\242\324\030\037#GameUI_ServerRej" +
+      "ectNewProtocol\022[\n+NETWORK_DISCONNECT_REJ" +
+      "ECT_INVALIDCONNECTION\020\217\001\032)\242\324\030%#GameUI_Se" +
+      "rverRejectInvalidConnection\022U\n(NETWORK_D" +
+      "ISCONNECT_REJECT_INVALIDCERTLEN\020\220\001\032&\242\324\030\"" +
+      "#GameUI_ServerRejectInvalidCertLen\022_\n-NE" +
+      "TWORK_DISCONNECT_REJECT_INVALIDSTEAMCERT",
+      "LEN\020\221\001\032+\242\324\030\'#GameUI_ServerRejectInvalidS" +
+      "teamCertLen\022C\n\037NETWORK_DISCONNECT_REJECT" +
+      "_STEAM\020\222\001\032\035\242\324\030\031#GameUI_ServerRejectSteam" +
+      "\022Q\n,NETWORK_DISCONNECT_REJECT_SERVERAUTH" +
+      "DISABLED\020\223\001\032\036\242\324\030\032#GameUI_ServerAuthDisab" +
+      "led\022Y\n0NETWORK_DISCONNECT_REJECT_SERVERC" +
+      "DKEYAUTHINVALID\020\224\001\032\"\242\324\030\036#GameUI_ServerCD" +
+      "KeyAuthInvalid\022E\n NETWORK_DISCONNECT_REJ" +
+      "ECT_BANNED\020\225\001\032\036\242\324\030\032#GameUI_ServerRejectB" +
+      "anned\022T\n%NETWORK_DISCONNECT_KICKED_TEAMK",
+      "ILLING\020\226\001\032(\242\324\030$#Player_DisconnectReason_" +
+      "TeamKilling\022N\n\"NETWORK_DISCONNECT_KICKED" +
+      "_TK_START\020\227\001\032%\242\324\030!#Player_DisconnectReas" +
+      "on_TK_Start\022^\n*NETWORK_DISCONNECT_KICKED" +
+      "_UNTRUSTEDACCOUNT\020\230\001\032-\242\324\030)#Player_Discon" +
+      "nectReason_UntrustedAccount\022^\n*NETWORK_D" +
+      "ISCONNECT_KICKED_CONVICTEDACCOUNT\020\231\001\032-\242\324" +
+      "\030)#Player_DisconnectReason_ConvictedAcco" +
+      "unt\022d\n-NETWORK_DISCONNECT_KICKED_COMPETI" +
+      "TIVECOOLDOWN\020\232\001\0320\242\324\030,#Player_DisconnectR",
+      "eason_CompetitiveCooldown\022T\n%NETWORK_DIS" +
+      "CONNECT_KICKED_TEAMHURTING\020\233\001\032(\242\324\030$#Play" +
+      "er_DisconnectReason_TeamHurting\022Z\n(NETWO" +
+      "RK_DISCONNECT_KICKED_HOSTAGEKILLING\020\234\001\032+" +
+      "\242\324\030\'#Player_DisconnectReason_HostageKill" +
+      "ing\022N\n\"NETWORK_DISCONNECT_KICKED_VOTEDOF" +
+      "F\020\235\001\032%\242\324\030!#Player_DisconnectReason_Voted" +
+      "Off\022F\n\036NETWORK_DISCONNECT_KICKED_IDLE\020\236\001" +
+      "\032!\242\324\030\035#Player_DisconnectReason_Idle\022L\n!N" +
+      "ETWORK_DISCONNECT_KICKED_SUICIDE\020\237\001\032$\242\324\030",
+      " #Player_DisconnectReason_Suicide\022V\n&NET" +
+      "WORK_DISCONNECT_KICKED_NOSTEAMLOGIN\020\240\001\032)" +
+      "\242\324\030%#Player_DisconnectReason_NoSteamLogi" +
+      "n\022X\n\'NETWORK_DISCONNECT_KICKED_NOSTEAMTI" +
+      "CKET\020\241\001\032*\242\324\030&#Player_DisconnectReason_No" +
+      "SteamTicket\022\\\n)NETWORK_DISCONNECT_KICKED" +
+      "_INPUTAUTOMATION\020\242\001\032,\242\324\030(#Player_Disconn" +
+      "ectReason_InputAutomation\022j\n0NETWORK_DIS" +
+      "CONNECT_KICKED_VACNETABNORMALBEHAVIOR\020\243\001" +
+      "\0323\242\324\030/#Player_DisconnectReason_VacNetAbn",
+      "ormalBehavior\022Z\n(NETWORK_DISCONNECT_KICK" +
+      "ED_INSECURECLIENT\020\244\001\032+\242\324\030\'#Player_Discon" +
+      "nectReason_InsecureClient:E\n\030network_con" +
+      "nection_token\022!.google.protobuf.EnumValu" +
+      "eOptions\030\304\212\003 \001(\tBF\n+skadistats.clarity.w" +
+      "ire.shared.common.protoB\027CommonNetworkCo" +
+      "nnection"
     };
     skadistats.clarity.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new skadistats.clarity.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -1428,6 +1474,10 @@ public final class CommonNetworkConnection {
     networkConnectionToken.internalInit(descriptor.getExtensions().get(0));
     skadistats.clarity.protobuf.ExtensionRegistry registry =
         skadistats.clarity.protobuf.ExtensionRegistry.newInstance();
+    registry.add(skadistats.clarity.wire.shared.common.proto.CommonNetworkConnection.networkConnectionToken);
+    registry.add(skadistats.clarity.wire.shared.common.proto.CommonNetworkConnection.networkConnectionToken);
+    registry.add(skadistats.clarity.wire.shared.common.proto.CommonNetworkConnection.networkConnectionToken);
+    registry.add(skadistats.clarity.wire.shared.common.proto.CommonNetworkConnection.networkConnectionToken);
     registry.add(skadistats.clarity.wire.shared.common.proto.CommonNetworkConnection.networkConnectionToken);
     registry.add(skadistats.clarity.wire.shared.common.proto.CommonNetworkConnection.networkConnectionToken);
     registry.add(skadistats.clarity.wire.shared.common.proto.CommonNetworkConnection.networkConnectionToken);

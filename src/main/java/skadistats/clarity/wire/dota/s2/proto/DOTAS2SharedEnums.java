@@ -732,25 +732,33 @@ public final class DOTAS2SharedEnums {
      */
     EVENT_ID_FALL_2025(52, 53),
     /**
+     * <code>EVENT_ID_DARK_CARNIVAL = 54;</code>
+     */
+    EVENT_ID_DARK_CARNIVAL(53, 54),
+    /**
      * <code>EVENT_ID_WINTER_2025 = 55;</code>
      */
-    EVENT_ID_WINTER_2025(53, 55),
+    EVENT_ID_WINTER_2025(54, 55),
     /**
      * <code>EVENT_ID_SPRING_2026 = 56;</code>
      */
-    EVENT_ID_SPRING_2026(54, 56),
+    EVENT_ID_SPRING_2026(55, 56),
     /**
      * <code>EVENT_ID_SUMMER_2026 = 57;</code>
      */
-    EVENT_ID_SUMMER_2026(55, 57),
+    EVENT_ID_SUMMER_2026(56, 57),
     /**
      * <code>EVENT_ID_FALL_2026 = 58;</code>
      */
-    EVENT_ID_FALL_2026(56, 58),
+    EVENT_ID_FALL_2026(57, 58),
     /**
      * <code>EVENT_ID_WINTER_2026 = 59;</code>
      */
-    EVENT_ID_WINTER_2026(57, 59),
+    EVENT_ID_WINTER_2026(58, 59),
+    /**
+     * <code>EVENT_ID_INTERNATIONAL_2026 = 60;</code>
+     */
+    EVENT_ID_INTERNATIONAL_2026(59, 60),
     ;
 
     /**
@@ -966,6 +974,10 @@ public final class DOTAS2SharedEnums {
      */
     public static final int EVENT_ID_FALL_2025_VALUE = 53;
     /**
+     * <code>EVENT_ID_DARK_CARNIVAL = 54;</code>
+     */
+    public static final int EVENT_ID_DARK_CARNIVAL_VALUE = 54;
+    /**
      * <code>EVENT_ID_WINTER_2025 = 55;</code>
      */
     public static final int EVENT_ID_WINTER_2025_VALUE = 55;
@@ -985,6 +997,10 @@ public final class DOTAS2SharedEnums {
      * <code>EVENT_ID_WINTER_2026 = 59;</code>
      */
     public static final int EVENT_ID_WINTER_2026_VALUE = 59;
+    /**
+     * <code>EVENT_ID_INTERNATIONAL_2026 = 60;</code>
+     */
+    public static final int EVENT_ID_INTERNATIONAL_2026_VALUE = 60;
 
 
     public final int getNumber() { return value; }
@@ -1044,11 +1060,13 @@ public final class DOTAS2SharedEnums {
         case 51: return EVENT_ID_MONSTER_HUNTER;
         case 52: return EVENT_ID_INTERNATIONAL_2025;
         case 53: return EVENT_ID_FALL_2025;
+        case 54: return EVENT_ID_DARK_CARNIVAL;
         case 55: return EVENT_ID_WINTER_2025;
         case 56: return EVENT_ID_SPRING_2026;
         case 57: return EVENT_ID_SUMMER_2026;
         case 58: return EVENT_ID_FALL_2026;
         case 59: return EVENT_ID_WINTER_2026;
+        case 60: return EVENT_ID_INTERNATIONAL_2026;
         default: return null;
       }
     }
@@ -1726,7 +1744,7 @@ public final class DOTAS2SharedEnums {
       "A_GC_TEAM_CUSTOM_4\020\t\022\031\n\025DOTA_GC_TEAM_CUS" +
       "TOM_5\020\n\022\031\n\025DOTA_GC_TEAM_CUSTOM_6\020\013\022\031\n\025DO" +
       "TA_GC_TEAM_CUSTOM_7\020\014\022\031\n\025DOTA_GC_TEAM_CU" +
-      "STOM_8\020\r\022\031\n\025DOTA_GC_TEAM_NEUTRALS\020\016*\303\r\n\006" +
+      "STOM_8\020\r\022\031\n\025DOTA_GC_TEAM_NEUTRALS\020\016*\200\016\n\006" +
       "EEvent\022\021\n\rEVENT_ID_NONE\020\000\022\025\n\021EVENT_ID_DI",
       "RETIDE\020\001\022\034\n\030EVENT_ID_SPRING_FESTIVAL\020\002\022\033" +
       "\n\027EVENT_ID_FROSTIVUS_2013\020\003\022\034\n\030EVENT_ID_" +
@@ -1767,49 +1785,50 @@ public final class DOTAS2SharedEnums {
       "NATIONAL_2024\0201\022\022\n\016EVENT_ID_COUNT\0202\022\033\n\027E" +
       "VENT_ID_MONSTER_HUNTER\0203\022\037\n\033EVENT_ID_INT" +
       "ERNATIONAL_2025\0204\022\026\n\022EVENT_ID_FALL_2025\020" +
-      "5\022\030\n\024EVENT_ID_WINTER_2025\0207\022\030\n\024EVENT_ID_",
-      "SPRING_2026\0208\022\030\n\024EVENT_ID_SUMMER_2026\0209\022" +
-      "\026\n\022EVENT_ID_FALL_2026\020:\022\030\n\024EVENT_ID_WINT" +
-      "ER_2026\020;*\327\005\n\rEMatchOutcome\022\033\n\027k_EMatchO" +
-      "utcome_Unknown\020\000\022\036\n\032k_EMatchOutcome_RadV" +
-      "ictory\020\002\022\037\n\033k_EMatchOutcome_DireVictory\020" +
-      "\003\022\"\n\036k_EMatchOutcome_NeutralVictory\020\004\022 \n" +
-      "\034k_EMatchOutcome_NoTeamWinner\020\005\022\"\n\036k_EMa" +
-      "tchOutcome_Custom1Victory\020\006\022\"\n\036k_EMatchO" +
-      "utcome_Custom2Victory\020\007\022\"\n\036k_EMatchOutco" +
-      "me_Custom3Victory\020\010\022\"\n\036k_EMatchOutcome_C",
-      "ustom4Victory\020\t\022\"\n\036k_EMatchOutcome_Custo" +
-      "m5Victory\020\n\022\"\n\036k_EMatchOutcome_Custom6Vi" +
-      "ctory\020\013\022\"\n\036k_EMatchOutcome_Custom7Victor" +
-      "y\020\014\022\"\n\036k_EMatchOutcome_Custom8Victory\020\r\022" +
-      "3\n/k_EMatchOutcome_NotScored_PoorNetwork" +
-      "Conditions\020@\022$\n k_EMatchOutcome_NotScore" +
-      "d_Leaver\020A\022)\n%k_EMatchOutcome_NotScored_" +
-      "ServerCrash\020B\022*\n&k_EMatchOutcome_NotScor" +
-      "ed_NeverStarted\020C\022&\n\"k_EMatchOutcome_Not" +
-      "Scored_Canceled\020D\022(\n$k_EMatchOutcome_Not",
-      "Scored_Suspicious\020E*\321\003\n\022EDOTAPlayerMMRTy" +
-      "pe\022 \n\034k_EDOTAPlayerMMRType_Invalid\020\000\022&\n\"" +
-      "k_EDOTAPlayerMMRType_GeneralHidden\020\001\022/\n+" +
-      "k_EDOTAPlayerMMRType_GeneralCompetitive2" +
-      "019\020\003\022,\n(k_EDOTAPlayerMMRType_SoloCompet" +
-      "itive2019\020\004\022.\n*k_EDOTAPlayerMMRType_1v1C" +
-      "ompetitive_UNUSED\020\005\022.\n*k_EDOTAPlayerMMRT" +
-      "ype_GeneralSeasonalRanked\020\006\022+\n\'k_EDOTAPl" +
-      "ayerMMRType_SoloSeasonalRanked\020\007\022)\n%k_ED" +
-      "OTAPlayerMMRType_Competitive_Core\020\010\022,\n(k",
-      "_EDOTAPlayerMMRType_Competitive_Support\020" +
-      "\t\022,\n(k_EDOTAPlayerMMRType_Competitive_Cl" +
-      "assic\020\n*\267\001\n\017ETimerAlertType\022\036\n\032k_TimerAl" +
-      "ertType_PowerRune\020\001\022\037\n\033k_TimerAlertType_" +
-      "BountyRune\020\002\022!\n\035k_TimerAlertType_WisdomS" +
-      "hrine\020\003\022 \n\034k_TimerAlertType_JungleCamps\020" +
-      "\004\022\036\n\032k_TimerAlertType_LotusPool\020\005*s\n\021EDO" +
-      "TAMMRBoostType\022\034\n\030k_EDOTAMMRBoostType_No" +
-      "ne\020\000\022\036\n\032k_EDOTAMMRBoostType_Leader\020\001\022 \n\034" +
-      "k_EDOTAMMRBoostType_Follower\020\002B:\n%skadis",
-      "tats.clarity.wire.dota.s2.protoB\021DOTAS2S" +
-      "haredEnums"
+      "5\022\032\n\026EVENT_ID_DARK_CARNIVAL\0206\022\030\n\024EVENT_I",
+      "D_WINTER_2025\0207\022\030\n\024EVENT_ID_SPRING_2026\020" +
+      "8\022\030\n\024EVENT_ID_SUMMER_2026\0209\022\026\n\022EVENT_ID_" +
+      "FALL_2026\020:\022\030\n\024EVENT_ID_WINTER_2026\020;\022\037\n" +
+      "\033EVENT_ID_INTERNATIONAL_2026\020<*\327\005\n\rEMatc" +
+      "hOutcome\022\033\n\027k_EMatchOutcome_Unknown\020\000\022\036\n" +
+      "\032k_EMatchOutcome_RadVictory\020\002\022\037\n\033k_EMatc" +
+      "hOutcome_DireVictory\020\003\022\"\n\036k_EMatchOutcom" +
+      "e_NeutralVictory\020\004\022 \n\034k_EMatchOutcome_No" +
+      "TeamWinner\020\005\022\"\n\036k_EMatchOutcome_Custom1V" +
+      "ictory\020\006\022\"\n\036k_EMatchOutcome_Custom2Victo",
+      "ry\020\007\022\"\n\036k_EMatchOutcome_Custom3Victory\020\010" +
+      "\022\"\n\036k_EMatchOutcome_Custom4Victory\020\t\022\"\n\036" +
+      "k_EMatchOutcome_Custom5Victory\020\n\022\"\n\036k_EM" +
+      "atchOutcome_Custom6Victory\020\013\022\"\n\036k_EMatch" +
+      "Outcome_Custom7Victory\020\014\022\"\n\036k_EMatchOutc" +
+      "ome_Custom8Victory\020\r\0223\n/k_EMatchOutcome_" +
+      "NotScored_PoorNetworkConditions\020@\022$\n k_E" +
+      "MatchOutcome_NotScored_Leaver\020A\022)\n%k_EMa" +
+      "tchOutcome_NotScored_ServerCrash\020B\022*\n&k_" +
+      "EMatchOutcome_NotScored_NeverStarted\020C\022&",
+      "\n\"k_EMatchOutcome_NotScored_Canceled\020D\022(" +
+      "\n$k_EMatchOutcome_NotScored_Suspicious\020E" +
+      "*\321\003\n\022EDOTAPlayerMMRType\022 \n\034k_EDOTAPlayer" +
+      "MMRType_Invalid\020\000\022&\n\"k_EDOTAPlayerMMRTyp" +
+      "e_GeneralHidden\020\001\022/\n+k_EDOTAPlayerMMRTyp" +
+      "e_GeneralCompetitive2019\020\003\022,\n(k_EDOTAPla" +
+      "yerMMRType_SoloCompetitive2019\020\004\022.\n*k_ED" +
+      "OTAPlayerMMRType_1v1Competitive_UNUSED\020\005" +
+      "\022.\n*k_EDOTAPlayerMMRType_GeneralSeasonal" +
+      "Ranked\020\006\022+\n\'k_EDOTAPlayerMMRType_SoloSea",
+      "sonalRanked\020\007\022)\n%k_EDOTAPlayerMMRType_Co" +
+      "mpetitive_Core\020\010\022,\n(k_EDOTAPlayerMMRType" +
+      "_Competitive_Support\020\t\022,\n(k_EDOTAPlayerM" +
+      "MRType_Competitive_Classic\020\n*\267\001\n\017ETimerA" +
+      "lertType\022\036\n\032k_TimerAlertType_PowerRune\020\001" +
+      "\022\037\n\033k_TimerAlertType_BountyRune\020\002\022!\n\035k_T" +
+      "imerAlertType_WisdomShrine\020\003\022 \n\034k_TimerA" +
+      "lertType_JungleCamps\020\004\022\036\n\032k_TimerAlertTy" +
+      "pe_LotusPool\020\005*s\n\021EDOTAMMRBoostType\022\034\n\030k" +
+      "_EDOTAMMRBoostType_None\020\000\022\036\n\032k_EDOTAMMRB",
+      "oostType_Leader\020\001\022 \n\034k_EDOTAMMRBoostType" +
+      "_Follower\020\002B:\n%skadistats.clarity.wire.d" +
+      "ota.s2.protoB\021DOTAS2SharedEnums"
     };
     skadistats.clarity.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new skadistats.clarity.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {

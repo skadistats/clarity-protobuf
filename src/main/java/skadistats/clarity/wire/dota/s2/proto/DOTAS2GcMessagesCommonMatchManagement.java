@@ -2201,6 +2201,70 @@ public final class DOTAS2GcMessagesCommonMatchManagement {
            * <code>kKillEaterEventType_Muerta_DeadShotsIntoTheCalling = 278;</code>
            */
           kKillEaterEventType_Muerta_DeadShotsIntoTheCalling(271, 278),
+          /**
+           * <code>kKillEaterEventType_Ringmaster_LongRangeDaggerHits = 279;</code>
+           */
+          kKillEaterEventType_Ringmaster_LongRangeDaggerHits(272, 279),
+          /**
+           * <code>kKillEaterEventType_Ringmaster_MultiHeroWhips = 280;</code>
+           */
+          kKillEaterEventType_Ringmaster_MultiHeroWhips(273, 280),
+          /**
+           * <code>kKillEaterEventType_Ringmaster_MultiHeroMesmerizes = 281;</code>
+           */
+          kKillEaterEventType_Ringmaster_MultiHeroMesmerizes(274, 281),
+          /**
+           * <code>kKillEaterEventType_Kez_ParryCounterAttacks = 282;</code>
+           */
+          kKillEaterEventType_Kez_ParryCounterAttacks(275, 282),
+          /**
+           * <code>kKillEaterEventType_Kez_RavensVeilKills = 283;</code>
+           */
+          kKillEaterEventType_Kez_RavensVeilKills(276, 283),
+          /**
+           * <code>kKillEaterEventType_Kez_RaptorDanceHealing = 284;</code>
+           */
+          kKillEaterEventType_Kez_RaptorDanceHealing(277, 284),
+          /**
+           * <code>kKillEaterEventType_Kez_KillsDuringFalconRush = 285;</code>
+           */
+          kKillEaterEventType_Kez_KillsDuringFalconRush(278, 285),
+          /**
+           * <code>kKillEaterEventType_Seasonal_PartyHatsStolen = 286;</code>
+           */
+          kKillEaterEventType_Seasonal_PartyHatsStolen(279, 286),
+          /**
+           * <code>kKillEaterEventType_Seasonal_TallestHat = 287;</code>
+           */
+          kKillEaterEventType_Seasonal_TallestHat(280, 287),
+          /**
+           * <code>kKillEaterEventType_Largo_MultiHeroFrogstomp = 288;</code>
+           */
+          kKillEaterEventType_Largo_MultiHeroFrogstomp(281, 288),
+          /**
+           * <code>kKillEaterEventType_Largo_AmphibianRhapsodyKillsAndAssists = 289;</code>
+           */
+          kKillEaterEventType_Largo_AmphibianRhapsodyKillsAndAssists(282, 289),
+          /**
+           * <code>kKillEaterEventType_Bex_KillsDuringHowlingMass = 290;</code>
+           */
+          kKillEaterEventType_Bex_KillsDuringHowlingMass(283, 290),
+          /**
+           * <code>kKillEaterEventType_Bex_FriendlyFireDamage = 291;</code>
+           */
+          kKillEaterEventType_Bex_FriendlyFireDamage(284, 291),
+          /**
+           * <code>kKillEaterEventType_Bex_MultiHeroEngorge = 292;</code>
+           */
+          kKillEaterEventType_Bex_MultiHeroEngorge(285, 292),
+          /**
+           * <code>kKillEaterEventType_Bex_MultiHeroCosmicHorrors = 293;</code>
+           */
+          kKillEaterEventType_Bex_MultiHeroCosmicHorrors(286, 293),
+          /**
+           * <code>kKillEaterEventType_Bex_MadnessKills = 294;</code>
+           */
+          kKillEaterEventType_Bex_MadnessKills(287, 294),
           ;
 
           /**
@@ -3291,6 +3355,70 @@ public final class DOTAS2GcMessagesCommonMatchManagement {
            * <code>kKillEaterEventType_Muerta_DeadShotsIntoTheCalling = 278;</code>
            */
           public static final int kKillEaterEventType_Muerta_DeadShotsIntoTheCalling_VALUE = 278;
+          /**
+           * <code>kKillEaterEventType_Ringmaster_LongRangeDaggerHits = 279;</code>
+           */
+          public static final int kKillEaterEventType_Ringmaster_LongRangeDaggerHits_VALUE = 279;
+          /**
+           * <code>kKillEaterEventType_Ringmaster_MultiHeroWhips = 280;</code>
+           */
+          public static final int kKillEaterEventType_Ringmaster_MultiHeroWhips_VALUE = 280;
+          /**
+           * <code>kKillEaterEventType_Ringmaster_MultiHeroMesmerizes = 281;</code>
+           */
+          public static final int kKillEaterEventType_Ringmaster_MultiHeroMesmerizes_VALUE = 281;
+          /**
+           * <code>kKillEaterEventType_Kez_ParryCounterAttacks = 282;</code>
+           */
+          public static final int kKillEaterEventType_Kez_ParryCounterAttacks_VALUE = 282;
+          /**
+           * <code>kKillEaterEventType_Kez_RavensVeilKills = 283;</code>
+           */
+          public static final int kKillEaterEventType_Kez_RavensVeilKills_VALUE = 283;
+          /**
+           * <code>kKillEaterEventType_Kez_RaptorDanceHealing = 284;</code>
+           */
+          public static final int kKillEaterEventType_Kez_RaptorDanceHealing_VALUE = 284;
+          /**
+           * <code>kKillEaterEventType_Kez_KillsDuringFalconRush = 285;</code>
+           */
+          public static final int kKillEaterEventType_Kez_KillsDuringFalconRush_VALUE = 285;
+          /**
+           * <code>kKillEaterEventType_Seasonal_PartyHatsStolen = 286;</code>
+           */
+          public static final int kKillEaterEventType_Seasonal_PartyHatsStolen_VALUE = 286;
+          /**
+           * <code>kKillEaterEventType_Seasonal_TallestHat = 287;</code>
+           */
+          public static final int kKillEaterEventType_Seasonal_TallestHat_VALUE = 287;
+          /**
+           * <code>kKillEaterEventType_Largo_MultiHeroFrogstomp = 288;</code>
+           */
+          public static final int kKillEaterEventType_Largo_MultiHeroFrogstomp_VALUE = 288;
+          /**
+           * <code>kKillEaterEventType_Largo_AmphibianRhapsodyKillsAndAssists = 289;</code>
+           */
+          public static final int kKillEaterEventType_Largo_AmphibianRhapsodyKillsAndAssists_VALUE = 289;
+          /**
+           * <code>kKillEaterEventType_Bex_KillsDuringHowlingMass = 290;</code>
+           */
+          public static final int kKillEaterEventType_Bex_KillsDuringHowlingMass_VALUE = 290;
+          /**
+           * <code>kKillEaterEventType_Bex_FriendlyFireDamage = 291;</code>
+           */
+          public static final int kKillEaterEventType_Bex_FriendlyFireDamage_VALUE = 291;
+          /**
+           * <code>kKillEaterEventType_Bex_MultiHeroEngorge = 292;</code>
+           */
+          public static final int kKillEaterEventType_Bex_MultiHeroEngorge_VALUE = 292;
+          /**
+           * <code>kKillEaterEventType_Bex_MultiHeroCosmicHorrors = 293;</code>
+           */
+          public static final int kKillEaterEventType_Bex_MultiHeroCosmicHorrors_VALUE = 293;
+          /**
+           * <code>kKillEaterEventType_Bex_MadnessKills = 294;</code>
+           */
+          public static final int kKillEaterEventType_Bex_MadnessKills_VALUE = 294;
 
 
           public final int getNumber() { return value; }
@@ -3569,6 +3697,22 @@ public final class DOTAS2GcMessagesCommonMatchManagement {
               case 276: return kKillEaterEventType_Muerta_PierceTheVeilKills;
               case 277: return kKillEaterEventType_Muerta_MultiHeroDeadShot;
               case 278: return kKillEaterEventType_Muerta_DeadShotsIntoTheCalling;
+              case 279: return kKillEaterEventType_Ringmaster_LongRangeDaggerHits;
+              case 280: return kKillEaterEventType_Ringmaster_MultiHeroWhips;
+              case 281: return kKillEaterEventType_Ringmaster_MultiHeroMesmerizes;
+              case 282: return kKillEaterEventType_Kez_ParryCounterAttacks;
+              case 283: return kKillEaterEventType_Kez_RavensVeilKills;
+              case 284: return kKillEaterEventType_Kez_RaptorDanceHealing;
+              case 285: return kKillEaterEventType_Kez_KillsDuringFalconRush;
+              case 286: return kKillEaterEventType_Seasonal_PartyHatsStolen;
+              case 287: return kKillEaterEventType_Seasonal_TallestHat;
+              case 288: return kKillEaterEventType_Largo_MultiHeroFrogstomp;
+              case 289: return kKillEaterEventType_Largo_AmphibianRhapsodyKillsAndAssists;
+              case 290: return kKillEaterEventType_Bex_KillsDuringHowlingMass;
+              case 291: return kKillEaterEventType_Bex_FriendlyFireDamage;
+              case 292: return kKillEaterEventType_Bex_MultiHeroEngorge;
+              case 293: return kKillEaterEventType_Bex_MultiHeroCosmicHorrors;
+              case 294: return kKillEaterEventType_Bex_MadnessKills;
               default: return null;
             }
           }
@@ -5493,14 +5637,14 @@ public final class DOTAS2GcMessagesCommonMatchManagement {
       "\022average_queue_time\030\001 \001(\r\022\032\n\022maximum_que" +
       "ue_time\030\002 \001(\r\022d\n\027behavior_score_variance" +
       "\030\003 \001(\0162\034.EMatchBehaviorScoreVariance:%k_" +
-      "EMatchBehaviorScoreVariance_Invalid\"\217k\n\010" +
+      "EMatchBehaviorScoreVariance_Invalid\"\304q\n\010" +
       "CMvpData\022 \n\004mvps\030\001 \003(\0132\022.CMvpData.MvpDat" +
       "um\022&\n\nevent_mvps\030\002 \003(\0132\022.CMvpData.MvpDat" +
-      "um\032\270j\n\010MvpDatum\022\023\n\013player_slot\030\001 \001(\r\0221\n\t" +
+      "um\032\355p\n\010MvpDatum\022\023\n\013player_slot\030\001 \001(\r\0221\n\t" +
       "accolades\030\002 \003(\0132\036.CMvpData.MvpDatum.MvpA",
-      "ccolade\032\343i\n\013MvpAccolade\022C\n\004type\030\001 \001(\0162.." +
+      "ccolade\032\230p\n\013MvpAccolade\022C\n\004type\030\001 \001(\0162.." +
       "CMvpData.MvpDatum.MvpAccolade.MvpAccolad" +
-      "eType:\005kills\022\024\n\014detail_value\030\002 \001(\002\"\370h\n\017M" +
+      "eType:\005kills\022\024\n\014detail_value\030\002 \001(\002\"\255o\n\017M" +
       "vpAccoladeType\022\t\n\005kills\020\001\022\n\n\006deaths\020\002\022\013\n" +
       "\007assists\020\003\022\r\n\tnet_worth\020\005\022\016\n\nitem_value\020" +
       "\006\022\026\n\022support_gold_spent\020\007\022\020\n\014wards_place" +
@@ -5836,14 +5980,35 @@ public final class DOTAS2GcMessagesCommonMatchManagement {
       "terEventType_Muerta_PierceTheVeilKills\020\224" +
       "\002\0221\n,kKillEaterEventType_Muerta_MultiHer" +
       "oDeadShot\020\225\002\0227\n2kKillEaterEventType_Muer" +
-      "ta_DeadShotsIntoTheCalling\020\226\002*\301\001\n\033EMatch" +
-      "BehaviorScoreVariance\022)\n%k_EMatchBehavio",
-      "rScoreVariance_Invalid\020\000\022%\n!k_EMatchBeha" +
-      "viorScoreVariance_Low\020\001\022(\n$k_EMatchBehav" +
-      "iorScoreVariance_Medium\020\002\022&\n\"k_EMatchBeh" +
-      "aviorScoreVariance_High\020\003BN\n%skadistats." +
-      "clarity.wire.dota.s2.protoB%DOTAS2GcMess" +
-      "agesCommonMatchManagement"
+      "ta_DeadShotsIntoTheCalling\020\226\002\0227\n2kKillEa" +
+      "terEventType_Ringmaster_LongRangeDaggerH",
+      "its\020\227\002\0222\n-kKillEaterEventType_Ringmaster" +
+      "_MultiHeroWhips\020\230\002\0227\n2kKillEaterEventTyp" +
+      "e_Ringmaster_MultiHeroMesmerizes\020\231\002\0220\n+k" +
+      "KillEaterEventType_Kez_ParryCounterAttac" +
+      "ks\020\232\002\022,\n\'kKillEaterEventType_Kez_RavensV" +
+      "eilKills\020\233\002\022/\n*kKillEaterEventType_Kez_R" +
+      "aptorDanceHealing\020\234\002\0222\n-kKillEaterEventT" +
+      "ype_Kez_KillsDuringFalconRush\020\235\002\0221\n,kKil" +
+      "lEaterEventType_Seasonal_PartyHatsStolen" +
+      "\020\236\002\022,\n\'kKillEaterEventType_Seasonal_Tall",
+      "estHat\020\237\002\0221\n,kKillEaterEventType_Largo_M" +
+      "ultiHeroFrogstomp\020\240\002\022?\n:kKillEaterEventT" +
+      "ype_Largo_AmphibianRhapsodyKillsAndAssis" +
+      "ts\020\241\002\0223\n.kKillEaterEventType_Bex_KillsDu" +
+      "ringHowlingMass\020\242\002\022/\n*kKillEaterEventTyp" +
+      "e_Bex_FriendlyFireDamage\020\243\002\022-\n(kKillEate" +
+      "rEventType_Bex_MultiHeroEngorge\020\244\002\0223\n.kK" +
+      "illEaterEventType_Bex_MultiHeroCosmicHor" +
+      "rors\020\245\002\022)\n$kKillEaterEventType_Bex_Madne" +
+      "ssKills\020\246\002*\301\001\n\033EMatchBehaviorScoreVarian",
+      "ce\022)\n%k_EMatchBehaviorScoreVariance_Inva" +
+      "lid\020\000\022%\n!k_EMatchBehaviorScoreVariance_L" +
+      "ow\020\001\022(\n$k_EMatchBehaviorScoreVariance_Me" +
+      "dium\020\002\022&\n\"k_EMatchBehaviorScoreVariance_" +
+      "High\020\003BN\n%skadistats.clarity.wire.dota.s" +
+      "2.protoB%DOTAS2GcMessagesCommonMatchMana" +
+      "gement"
     };
     skadistats.clarity.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new skadistats.clarity.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {

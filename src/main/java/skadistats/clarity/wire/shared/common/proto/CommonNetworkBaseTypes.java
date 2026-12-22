@@ -5998,6 +5998,15 @@ public final class CommonNetworkBaseTypes {
      * <code>optional uint32 jitter = 12;</code>
      */
     int getJitter();
+
+    /**
+     * <code>optional uint32 host_frame_irregular_arrival_pct_x10 = 13;</code>
+     */
+    boolean hasHostFrameIrregularArrivalPctX10();
+    /**
+     * <code>optional uint32 host_frame_irregular_arrival_pct_x10 = 13;</code>
+     */
+    int getHostFrameIrregularArrivalPctX10();
   }
   /**
    * Protobuf type {@code CNETMsg_Tick}
@@ -6110,6 +6119,11 @@ public final class CommonNetworkBaseTypes {
             case 96: {
               bitField0_ |= 0x00000800;
               jitter_ = input.readUInt32();
+              break;
+            }
+            case 104: {
+              bitField0_ |= 0x00001000;
+              hostFrameIrregularArrivalPctX10_ = input.readUInt32();
               break;
             }
           }
@@ -6359,6 +6373,21 @@ public final class CommonNetworkBaseTypes {
       return jitter_;
     }
 
+    public static final int HOST_FRAME_IRREGULAR_ARRIVAL_PCT_X10_FIELD_NUMBER = 13;
+    private int hostFrameIrregularArrivalPctX10_;
+    /**
+     * <code>optional uint32 host_frame_irregular_arrival_pct_x10 = 13;</code>
+     */
+    public boolean hasHostFrameIrregularArrivalPctX10() {
+      return ((bitField0_ & 0x00001000) == 0x00001000);
+    }
+    /**
+     * <code>optional uint32 host_frame_irregular_arrival_pct_x10 = 13;</code>
+     */
+    public int getHostFrameIrregularArrivalPctX10() {
+      return hostFrameIrregularArrivalPctX10_;
+    }
+
     private void initFields() {
       tick_ = 0;
       hostFrametime_ = 0;
@@ -6372,6 +6401,7 @@ public final class CommonNetworkBaseTypes {
       expectedLongTick_ = 0;
       expectedLongTickReason_ = "";
       jitter_ = 0;
+      hostFrameIrregularArrivalPctX10_ = 0;
     }
     private byte memoizedIsInitialized = -1;
     public final boolean isInitialized() {
@@ -6421,6 +6451,9 @@ public final class CommonNetworkBaseTypes {
       }
       if (((bitField0_ & 0x00000800) == 0x00000800)) {
         output.writeUInt32(12, jitter_);
+      }
+      if (((bitField0_ & 0x00001000) == 0x00001000)) {
+        output.writeUInt32(13, hostFrameIrregularArrivalPctX10_);
       }
       getUnknownFields().writeTo(output);
     }
@@ -6478,6 +6511,10 @@ public final class CommonNetworkBaseTypes {
       if (((bitField0_ & 0x00000800) == 0x00000800)) {
         size += skadistats.clarity.protobuf.CodedOutputStream
           .computeUInt32Size(12, jitter_);
+      }
+      if (((bitField0_ & 0x00001000) == 0x00001000)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeUInt32Size(13, hostFrameIrregularArrivalPctX10_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSerializedSize = size;
@@ -6620,6 +6657,8 @@ public final class CommonNetworkBaseTypes {
         bitField0_ = (bitField0_ & ~0x00000400);
         jitter_ = 0;
         bitField0_ = (bitField0_ & ~0x00000800);
+        hostFrameIrregularArrivalPctX10_ = 0;
+        bitField0_ = (bitField0_ & ~0x00001000);
         return this;
       }
 
@@ -6696,6 +6735,10 @@ public final class CommonNetworkBaseTypes {
           to_bitField0_ |= 0x00000800;
         }
         result.jitter_ = jitter_;
+        if (((from_bitField0_ & 0x00001000) == 0x00001000)) {
+          to_bitField0_ |= 0x00001000;
+        }
+        result.hostFrameIrregularArrivalPctX10_ = hostFrameIrregularArrivalPctX10_;
         result.bitField0_ = to_bitField0_;
         onBuilt();
         return result;
@@ -6749,6 +6792,9 @@ public final class CommonNetworkBaseTypes {
         }
         if (other.hasJitter()) {
           setJitter(other.getJitter());
+        }
+        if (other.hasHostFrameIrregularArrivalPctX10()) {
+          setHostFrameIrregularArrivalPctX10(other.getHostFrameIrregularArrivalPctX10());
         }
         this.mergeUnknownFields(other.getUnknownFields());
         return this;
@@ -7201,6 +7247,38 @@ public final class CommonNetworkBaseTypes {
       public Builder clearJitter() {
         bitField0_ = (bitField0_ & ~0x00000800);
         jitter_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int hostFrameIrregularArrivalPctX10_ ;
+      /**
+       * <code>optional uint32 host_frame_irregular_arrival_pct_x10 = 13;</code>
+       */
+      public boolean hasHostFrameIrregularArrivalPctX10() {
+        return ((bitField0_ & 0x00001000) == 0x00001000);
+      }
+      /**
+       * <code>optional uint32 host_frame_irregular_arrival_pct_x10 = 13;</code>
+       */
+      public int getHostFrameIrregularArrivalPctX10() {
+        return hostFrameIrregularArrivalPctX10_;
+      }
+      /**
+       * <code>optional uint32 host_frame_irregular_arrival_pct_x10 = 13;</code>
+       */
+      public Builder setHostFrameIrregularArrivalPctX10(int value) {
+        bitField0_ |= 0x00001000;
+        hostFrameIrregularArrivalPctX10_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional uint32 host_frame_irregular_arrival_pct_x10 = 13;</code>
+       */
+      public Builder clearHostFrameIrregularArrivalPctX10() {
+        bitField0_ = (bitField0_ & ~0x00001000);
+        hostFrameIrregularArrivalPctX10_ = 0;
         onChanged();
         return this;
       }
@@ -12809,7 +12887,7 @@ public final class CommonNetworkBaseTypes {
       "DISCONNECT_INVALID\"|\n\014CNETMsg_File\022\023\n\013tr" +
       "ansfer_id\030\001 \001(\005\022\021\n\tfile_name\030\002 \001(\t\022\033\n\023is" +
       "_replay_demo_file\030\003 \001(\010\022\014\n\004deny\030\004 \001(\010\022\031\n" +
-      "\021is_file_requested\030\005 \001(\010\"\357\002\n\014CNETMsg_Tic" +
+      "\021is_file_requested\030\005 \001(\010\"\235\003\n\014CNETMsg_Tic" +
       "k\022\014\n\004tick\030\001 \001(\r\022\026\n\016host_frametime\030\002 \001(\r\022" +
       "$\n\034host_frametime_std_deviation\030\003 \001(\r\022\034\n" +
       "\024host_computationtime\030\004 \001(\r\022*\n\"host_comp",
@@ -12818,33 +12896,34 @@ public final class CommonNetworkBaseTypes {
       "st_loss\030\007 \001(\r\022!\n\031host_unfiltered_frameti" +
       "me\030\010 \001(\r\022\031\n\021hltv_replay_flags\030\t \001(\r\022\032\n\022e" +
       "xpected_long_tick\030\n \001(\r\022!\n\031expected_long" +
-      "_tick_reason\030\013 \001(\t\022\016\n\006jitter\030\014 \001(\r\"=\n\021CN" +
-      "ETMsg_StringCmd\022\017\n\007command\030\001 \001(\t\022\027\n\017pred" +
-      "iction_sync\030\002 \001(\r\"1\n\021CNETMsg_SetConVar\022\034" +
-      "\n\007convars\030\001 \001(\0132\013.CMsg_CVars\"\274\001\n\023CNETMsg" +
-      "_SignonState\0226\n\014signon_state\030\001 \001(\0162\016.Sig",
-      "nonState_t:\020SIGNONSTATE_NONE\022\023\n\013spawn_co" +
-      "unt\030\002 \001(\r\022\032\n\022num_server_players\030\003 \001(\r\022\032\n" +
-      "\022players_networkids\030\004 \003(\t\022\020\n\010map_name\030\005 " +
-      "\001(\t\022\016\n\006addons\030\006 \001(\t\"\246\002\n\021CSVCMsg_GameEven" +
-      "t\022\022\n\nevent_name\030\001 \001(\t\022\017\n\007eventid\030\002 \001(\005\022&" +
-      "\n\004keys\030\003 \003(\0132\030.CSVCMsg_GameEvent.key_t\022\023" +
-      "\n\013passthrough\030\004 \001(\005\032\256\001\n\005key_t\022\014\n\004type\030\001 " +
-      "\001(\005\022\022\n\nval_string\030\002 \001(\t\022\021\n\tval_float\030\003 \001" +
-      "(\002\022\020\n\010val_long\030\004 \001(\005\022\021\n\tval_short\030\005 \001(\005\022" +
-      "\020\n\010val_byte\030\006 \001(\005\022\020\n\010val_bool\030\007 \001(\010\022\022\n\nv",
-      "al_uint64\030\010 \001(\004\022\023\n\013val_wstring\030\t \001(\014\"\205\001\n" +
-      "\026CSVCMsgList_GameEvents\022/\n\006events\030\001 \003(\0132" +
-      "\037.CSVCMsgList_GameEvents.event_t\032:\n\007even" +
-      "t_t\022\014\n\004tick\030\001 \001(\005\022!\n\005event\030\002 \001(\0132\022.CSVCM" +
-      "sg_GameEvent*\324\001\n\rSignonState_t\022\024\n\020SIGNON" +
-      "STATE_NONE\020\000\022\031\n\025SIGNONSTATE_CHALLENGE\020\001\022" +
-      "\031\n\025SIGNONSTATE_CONNECTED\020\002\022\023\n\017SIGNONSTAT" +
-      "E_NEW\020\003\022\030\n\024SIGNONSTATE_PRESPAWN\020\004\022\025\n\021SIG" +
-      "NONSTATE_SPAWN\020\005\022\024\n\020SIGNONSTATE_FULL\020\006\022\033" +
-      "\n\027SIGNONSTATE_CHANGELEVEL\020\007BE\n+skadistat",
-      "s.clarity.wire.shared.common.protoB\026Comm" +
-      "onNetworkBaseTypes"
+      "_tick_reason\030\013 \001(\t\022\016\n\006jitter\030\014 \001(\r\022,\n$ho" +
+      "st_frame_irregular_arrival_pct_x10\030\r \001(\r" +
+      "\"=\n\021CNETMsg_StringCmd\022\017\n\007command\030\001 \001(\t\022\027" +
+      "\n\017prediction_sync\030\002 \001(\r\"1\n\021CNETMsg_SetCo" +
+      "nVar\022\034\n\007convars\030\001 \001(\0132\013.CMsg_CVars\"\274\001\n\023C",
+      "NETMsg_SignonState\0226\n\014signon_state\030\001 \001(\016" +
+      "2\016.SignonState_t:\020SIGNONSTATE_NONE\022\023\n\013sp" +
+      "awn_count\030\002 \001(\r\022\032\n\022num_server_players\030\003 " +
+      "\001(\r\022\032\n\022players_networkids\030\004 \003(\t\022\020\n\010map_n" +
+      "ame\030\005 \001(\t\022\016\n\006addons\030\006 \001(\t\"\246\002\n\021CSVCMsg_Ga" +
+      "meEvent\022\022\n\nevent_name\030\001 \001(\t\022\017\n\007eventid\030\002" +
+      " \001(\005\022&\n\004keys\030\003 \003(\0132\030.CSVCMsg_GameEvent.k" +
+      "ey_t\022\023\n\013passthrough\030\004 \001(\005\032\256\001\n\005key_t\022\014\n\004t" +
+      "ype\030\001 \001(\005\022\022\n\nval_string\030\002 \001(\t\022\021\n\tval_flo" +
+      "at\030\003 \001(\002\022\020\n\010val_long\030\004 \001(\005\022\021\n\tval_short\030",
+      "\005 \001(\005\022\020\n\010val_byte\030\006 \001(\005\022\020\n\010val_bool\030\007 \001(" +
+      "\010\022\022\n\nval_uint64\030\010 \001(\004\022\023\n\013val_wstring\030\t \001" +
+      "(\014\"\205\001\n\026CSVCMsgList_GameEvents\022/\n\006events\030" +
+      "\001 \003(\0132\037.CSVCMsgList_GameEvents.event_t\032:" +
+      "\n\007event_t\022\014\n\004tick\030\001 \001(\005\022!\n\005event\030\002 \001(\0132\022" +
+      ".CSVCMsg_GameEvent*\324\001\n\rSignonState_t\022\024\n\020" +
+      "SIGNONSTATE_NONE\020\000\022\031\n\025SIGNONSTATE_CHALLE" +
+      "NGE\020\001\022\031\n\025SIGNONSTATE_CONNECTED\020\002\022\023\n\017SIGN" +
+      "ONSTATE_NEW\020\003\022\030\n\024SIGNONSTATE_PRESPAWN\020\004\022" +
+      "\025\n\021SIGNONSTATE_SPAWN\020\005\022\024\n\020SIGNONSTATE_FU",
+      "LL\020\006\022\033\n\027SIGNONSTATE_CHANGELEVEL\020\007BE\n+ska" +
+      "distats.clarity.wire.shared.common.proto" +
+      "B\026CommonNetworkBaseTypes"
     };
     skadistats.clarity.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new skadistats.clarity.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -12924,7 +13003,7 @@ public final class CommonNetworkBaseTypes {
     internal_static_CNETMsg_Tick_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CNETMsg_Tick_descriptor,
-        new java.lang.String[] { "Tick", "HostFrametime", "HostFrametimeStdDeviation", "HostComputationtime", "HostComputationtimeStdDeviation", "HostFramestarttimeStdDeviation", "HostLoss", "HostUnfilteredFrametime", "HltvReplayFlags", "ExpectedLongTick", "ExpectedLongTickReason", "Jitter", });
+        new java.lang.String[] { "Tick", "HostFrametime", "HostFrametimeStdDeviation", "HostComputationtime", "HostComputationtimeStdDeviation", "HostFramestarttimeStdDeviation", "HostLoss", "HostUnfilteredFrametime", "HltvReplayFlags", "ExpectedLongTick", "ExpectedLongTickReason", "Jitter", "HostFrameIrregularArrivalPctX10", });
     internal_static_CNETMsg_StringCmd_descriptor =
       getDescriptor().getMessageTypes().get(10);
     internal_static_CNETMsg_StringCmd_fieldAccessorTable = new
