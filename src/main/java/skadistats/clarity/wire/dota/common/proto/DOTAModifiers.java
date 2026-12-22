@@ -95,38 +95,38 @@ public final class DOTAModifiers {
       skadistats.clarity.protobuf.MessageOrBuilder {
 
     /**
-     * <code>required .DOTA_MODIFIER_ENTRY_TYPE entry_type = 1 [default = DOTA_MODIFIER_ENTRY_TYPE_ACTIVE];</code>
+     * <code>optional .DOTA_MODIFIER_ENTRY_TYPE entry_type = 1 [default = DOTA_MODIFIER_ENTRY_TYPE_ACTIVE];</code>
      */
     boolean hasEntryType();
     /**
-     * <code>required .DOTA_MODIFIER_ENTRY_TYPE entry_type = 1 [default = DOTA_MODIFIER_ENTRY_TYPE_ACTIVE];</code>
+     * <code>optional .DOTA_MODIFIER_ENTRY_TYPE entry_type = 1 [default = DOTA_MODIFIER_ENTRY_TYPE_ACTIVE];</code>
      */
     skadistats.clarity.wire.dota.common.proto.DOTAModifiers.DOTA_MODIFIER_ENTRY_TYPE getEntryType();
 
     /**
-     * <code>required uint32 parent = 2 [default = 16777215];</code>
+     * <code>optional uint32 parent = 2 [default = 16777215];</code>
      */
     boolean hasParent();
     /**
-     * <code>required uint32 parent = 2 [default = 16777215];</code>
+     * <code>optional uint32 parent = 2 [default = 16777215];</code>
      */
     int getParent();
 
     /**
-     * <code>required int32 index = 3;</code>
+     * <code>optional int32 index = 3;</code>
      */
     boolean hasIndex();
     /**
-     * <code>required int32 index = 3;</code>
+     * <code>optional int32 index = 3;</code>
      */
     int getIndex();
 
     /**
-     * <code>required int32 serial_num = 4;</code>
+     * <code>optional int32 serial_num = 4;</code>
      */
     boolean hasSerialNum();
     /**
-     * <code>required int32 serial_num = 4;</code>
+     * <code>optional int32 serial_num = 4;</code>
      */
     int getSerialNum();
 
@@ -939,13 +939,13 @@ public final class DOTAModifiers {
     public static final int ENTRY_TYPE_FIELD_NUMBER = 1;
     private skadistats.clarity.wire.dota.common.proto.DOTAModifiers.DOTA_MODIFIER_ENTRY_TYPE entryType_;
     /**
-     * <code>required .DOTA_MODIFIER_ENTRY_TYPE entry_type = 1 [default = DOTA_MODIFIER_ENTRY_TYPE_ACTIVE];</code>
+     * <code>optional .DOTA_MODIFIER_ENTRY_TYPE entry_type = 1 [default = DOTA_MODIFIER_ENTRY_TYPE_ACTIVE];</code>
      */
     public boolean hasEntryType() {
       return ((bitField0_ & 0x00000001) == 0x00000001);
     }
     /**
-     * <code>required .DOTA_MODIFIER_ENTRY_TYPE entry_type = 1 [default = DOTA_MODIFIER_ENTRY_TYPE_ACTIVE];</code>
+     * <code>optional .DOTA_MODIFIER_ENTRY_TYPE entry_type = 1 [default = DOTA_MODIFIER_ENTRY_TYPE_ACTIVE];</code>
      */
     public skadistats.clarity.wire.dota.common.proto.DOTAModifiers.DOTA_MODIFIER_ENTRY_TYPE getEntryType() {
       return entryType_;
@@ -954,13 +954,13 @@ public final class DOTAModifiers {
     public static final int PARENT_FIELD_NUMBER = 2;
     private int parent_;
     /**
-     * <code>required uint32 parent = 2 [default = 16777215];</code>
+     * <code>optional uint32 parent = 2 [default = 16777215];</code>
      */
     public boolean hasParent() {
       return ((bitField0_ & 0x00000002) == 0x00000002);
     }
     /**
-     * <code>required uint32 parent = 2 [default = 16777215];</code>
+     * <code>optional uint32 parent = 2 [default = 16777215];</code>
      */
     public int getParent() {
       return parent_;
@@ -969,13 +969,13 @@ public final class DOTAModifiers {
     public static final int INDEX_FIELD_NUMBER = 3;
     private int index_;
     /**
-     * <code>required int32 index = 3;</code>
+     * <code>optional int32 index = 3;</code>
      */
     public boolean hasIndex() {
       return ((bitField0_ & 0x00000004) == 0x00000004);
     }
     /**
-     * <code>required int32 index = 3;</code>
+     * <code>optional int32 index = 3;</code>
      */
     public int getIndex() {
       return index_;
@@ -984,13 +984,13 @@ public final class DOTAModifiers {
     public static final int SERIAL_NUM_FIELD_NUMBER = 4;
     private int serialNum_;
     /**
-     * <code>required int32 serial_num = 4;</code>
+     * <code>optional int32 serial_num = 4;</code>
      */
     public boolean hasSerialNum() {
       return ((bitField0_ & 0x00000008) == 0x00000008);
     }
     /**
-     * <code>required int32 serial_num = 4;</code>
+     * <code>optional int32 serial_num = 4;</code>
      */
     public int getSerialNum() {
       return serialNum_;
@@ -1879,22 +1879,6 @@ public final class DOTAModifiers {
       if (isInitialized == 1) return true;
       if (isInitialized == 0) return false;
 
-      if (!hasEntryType()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!hasParent()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!hasIndex()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!hasSerialNum()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
       memoizedIsInitialized = 1;
       return true;
     }
@@ -2855,22 +2839,6 @@ public final class DOTAModifiers {
       }
 
       public final boolean isInitialized() {
-        if (!hasEntryType()) {
-          
-          return false;
-        }
-        if (!hasParent()) {
-          
-          return false;
-        }
-        if (!hasIndex()) {
-          
-          return false;
-        }
-        if (!hasSerialNum()) {
-          
-          return false;
-        }
         return true;
       }
 
@@ -2896,19 +2864,19 @@ public final class DOTAModifiers {
 
       private skadistats.clarity.wire.dota.common.proto.DOTAModifiers.DOTA_MODIFIER_ENTRY_TYPE entryType_ = skadistats.clarity.wire.dota.common.proto.DOTAModifiers.DOTA_MODIFIER_ENTRY_TYPE.DOTA_MODIFIER_ENTRY_TYPE_ACTIVE;
       /**
-       * <code>required .DOTA_MODIFIER_ENTRY_TYPE entry_type = 1 [default = DOTA_MODIFIER_ENTRY_TYPE_ACTIVE];</code>
+       * <code>optional .DOTA_MODIFIER_ENTRY_TYPE entry_type = 1 [default = DOTA_MODIFIER_ENTRY_TYPE_ACTIVE];</code>
        */
       public boolean hasEntryType() {
         return ((bitField0_ & 0x00000001) == 0x00000001);
       }
       /**
-       * <code>required .DOTA_MODIFIER_ENTRY_TYPE entry_type = 1 [default = DOTA_MODIFIER_ENTRY_TYPE_ACTIVE];</code>
+       * <code>optional .DOTA_MODIFIER_ENTRY_TYPE entry_type = 1 [default = DOTA_MODIFIER_ENTRY_TYPE_ACTIVE];</code>
        */
       public skadistats.clarity.wire.dota.common.proto.DOTAModifiers.DOTA_MODIFIER_ENTRY_TYPE getEntryType() {
         return entryType_;
       }
       /**
-       * <code>required .DOTA_MODIFIER_ENTRY_TYPE entry_type = 1 [default = DOTA_MODIFIER_ENTRY_TYPE_ACTIVE];</code>
+       * <code>optional .DOTA_MODIFIER_ENTRY_TYPE entry_type = 1 [default = DOTA_MODIFIER_ENTRY_TYPE_ACTIVE];</code>
        */
       public Builder setEntryType(skadistats.clarity.wire.dota.common.proto.DOTAModifiers.DOTA_MODIFIER_ENTRY_TYPE value) {
         if (value == null) {
@@ -2920,7 +2888,7 @@ public final class DOTAModifiers {
         return this;
       }
       /**
-       * <code>required .DOTA_MODIFIER_ENTRY_TYPE entry_type = 1 [default = DOTA_MODIFIER_ENTRY_TYPE_ACTIVE];</code>
+       * <code>optional .DOTA_MODIFIER_ENTRY_TYPE entry_type = 1 [default = DOTA_MODIFIER_ENTRY_TYPE_ACTIVE];</code>
        */
       public Builder clearEntryType() {
         bitField0_ = (bitField0_ & ~0x00000001);
@@ -2931,19 +2899,19 @@ public final class DOTAModifiers {
 
       private int parent_ = 16777215;
       /**
-       * <code>required uint32 parent = 2 [default = 16777215];</code>
+       * <code>optional uint32 parent = 2 [default = 16777215];</code>
        */
       public boolean hasParent() {
         return ((bitField0_ & 0x00000002) == 0x00000002);
       }
       /**
-       * <code>required uint32 parent = 2 [default = 16777215];</code>
+       * <code>optional uint32 parent = 2 [default = 16777215];</code>
        */
       public int getParent() {
         return parent_;
       }
       /**
-       * <code>required uint32 parent = 2 [default = 16777215];</code>
+       * <code>optional uint32 parent = 2 [default = 16777215];</code>
        */
       public Builder setParent(int value) {
         bitField0_ |= 0x00000002;
@@ -2952,7 +2920,7 @@ public final class DOTAModifiers {
         return this;
       }
       /**
-       * <code>required uint32 parent = 2 [default = 16777215];</code>
+       * <code>optional uint32 parent = 2 [default = 16777215];</code>
        */
       public Builder clearParent() {
         bitField0_ = (bitField0_ & ~0x00000002);
@@ -2963,19 +2931,19 @@ public final class DOTAModifiers {
 
       private int index_ ;
       /**
-       * <code>required int32 index = 3;</code>
+       * <code>optional int32 index = 3;</code>
        */
       public boolean hasIndex() {
         return ((bitField0_ & 0x00000004) == 0x00000004);
       }
       /**
-       * <code>required int32 index = 3;</code>
+       * <code>optional int32 index = 3;</code>
        */
       public int getIndex() {
         return index_;
       }
       /**
-       * <code>required int32 index = 3;</code>
+       * <code>optional int32 index = 3;</code>
        */
       public Builder setIndex(int value) {
         bitField0_ |= 0x00000004;
@@ -2984,7 +2952,7 @@ public final class DOTAModifiers {
         return this;
       }
       /**
-       * <code>required int32 index = 3;</code>
+       * <code>optional int32 index = 3;</code>
        */
       public Builder clearIndex() {
         bitField0_ = (bitField0_ & ~0x00000004);
@@ -2995,19 +2963,19 @@ public final class DOTAModifiers {
 
       private int serialNum_ ;
       /**
-       * <code>required int32 serial_num = 4;</code>
+       * <code>optional int32 serial_num = 4;</code>
        */
       public boolean hasSerialNum() {
         return ((bitField0_ & 0x00000008) == 0x00000008);
       }
       /**
-       * <code>required int32 serial_num = 4;</code>
+       * <code>optional int32 serial_num = 4;</code>
        */
       public int getSerialNum() {
         return serialNum_;
       }
       /**
-       * <code>required int32 serial_num = 4;</code>
+       * <code>optional int32 serial_num = 4;</code>
        */
       public Builder setSerialNum(int value) {
         bitField0_ |= 0x00000008;
@@ -3016,7 +2984,7 @@ public final class DOTAModifiers {
         return this;
       }
       /**
-       * <code>required int32 serial_num = 4;</code>
+       * <code>optional int32 serial_num = 4;</code>
        */
       public Builder clearSerialNum() {
         bitField0_ = (bitField0_ & ~0x00000008);
@@ -4897,24 +4865,24 @@ public final class DOTAModifiers {
       skadistats.clarity.protobuf.MessageOrBuilder {
 
     /**
-     * <code>required int32 modifier_type = 1;</code>
+     * <code>optional int32 modifier_type = 1;</code>
      */
     boolean hasModifierType();
     /**
-     * <code>required int32 modifier_type = 1;</code>
+     * <code>optional int32 modifier_type = 1;</code>
      */
     int getModifierType();
 
     /**
-     * <code>required string modifier_filename = 2;</code>
+     * <code>optional string modifier_filename = 2;</code>
      */
     boolean hasModifierFilename();
     /**
-     * <code>required string modifier_filename = 2;</code>
+     * <code>optional string modifier_filename = 2;</code>
      */
     java.lang.String getModifierFilename();
     /**
-     * <code>required string modifier_filename = 2;</code>
+     * <code>optional string modifier_filename = 2;</code>
      */
     skadistats.clarity.protobuf.ByteString
         getModifierFilenameBytes();
@@ -5025,13 +4993,13 @@ public final class DOTAModifiers {
     public static final int MODIFIER_TYPE_FIELD_NUMBER = 1;
     private int modifierType_;
     /**
-     * <code>required int32 modifier_type = 1;</code>
+     * <code>optional int32 modifier_type = 1;</code>
      */
     public boolean hasModifierType() {
       return ((bitField0_ & 0x00000001) == 0x00000001);
     }
     /**
-     * <code>required int32 modifier_type = 1;</code>
+     * <code>optional int32 modifier_type = 1;</code>
      */
     public int getModifierType() {
       return modifierType_;
@@ -5040,13 +5008,13 @@ public final class DOTAModifiers {
     public static final int MODIFIER_FILENAME_FIELD_NUMBER = 2;
     private java.lang.Object modifierFilename_;
     /**
-     * <code>required string modifier_filename = 2;</code>
+     * <code>optional string modifier_filename = 2;</code>
      */
     public boolean hasModifierFilename() {
       return ((bitField0_ & 0x00000002) == 0x00000002);
     }
     /**
-     * <code>required string modifier_filename = 2;</code>
+     * <code>optional string modifier_filename = 2;</code>
      */
     public java.lang.String getModifierFilename() {
       java.lang.Object ref = modifierFilename_;
@@ -5063,7 +5031,7 @@ public final class DOTAModifiers {
       }
     }
     /**
-     * <code>required string modifier_filename = 2;</code>
+     * <code>optional string modifier_filename = 2;</code>
      */
     public skadistats.clarity.protobuf.ByteString
         getModifierFilenameBytes() {
@@ -5089,14 +5057,6 @@ public final class DOTAModifiers {
       if (isInitialized == 1) return true;
       if (isInitialized == 0) return false;
 
-      if (!hasModifierType()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!hasModifierFilename()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
       memoizedIsInitialized = 1;
       return true;
     }
@@ -5313,14 +5273,6 @@ public final class DOTAModifiers {
       }
 
       public final boolean isInitialized() {
-        if (!hasModifierType()) {
-          
-          return false;
-        }
-        if (!hasModifierFilename()) {
-          
-          return false;
-        }
         return true;
       }
 
@@ -5345,19 +5297,19 @@ public final class DOTAModifiers {
 
       private int modifierType_ ;
       /**
-       * <code>required int32 modifier_type = 1;</code>
+       * <code>optional int32 modifier_type = 1;</code>
        */
       public boolean hasModifierType() {
         return ((bitField0_ & 0x00000001) == 0x00000001);
       }
       /**
-       * <code>required int32 modifier_type = 1;</code>
+       * <code>optional int32 modifier_type = 1;</code>
        */
       public int getModifierType() {
         return modifierType_;
       }
       /**
-       * <code>required int32 modifier_type = 1;</code>
+       * <code>optional int32 modifier_type = 1;</code>
        */
       public Builder setModifierType(int value) {
         bitField0_ |= 0x00000001;
@@ -5366,7 +5318,7 @@ public final class DOTAModifiers {
         return this;
       }
       /**
-       * <code>required int32 modifier_type = 1;</code>
+       * <code>optional int32 modifier_type = 1;</code>
        */
       public Builder clearModifierType() {
         bitField0_ = (bitField0_ & ~0x00000001);
@@ -5377,13 +5329,13 @@ public final class DOTAModifiers {
 
       private java.lang.Object modifierFilename_ = "";
       /**
-       * <code>required string modifier_filename = 2;</code>
+       * <code>optional string modifier_filename = 2;</code>
        */
       public boolean hasModifierFilename() {
         return ((bitField0_ & 0x00000002) == 0x00000002);
       }
       /**
-       * <code>required string modifier_filename = 2;</code>
+       * <code>optional string modifier_filename = 2;</code>
        */
       public java.lang.String getModifierFilename() {
         java.lang.Object ref = modifierFilename_;
@@ -5400,7 +5352,7 @@ public final class DOTAModifiers {
         }
       }
       /**
-       * <code>required string modifier_filename = 2;</code>
+       * <code>optional string modifier_filename = 2;</code>
        */
       public skadistats.clarity.protobuf.ByteString
           getModifierFilenameBytes() {
@@ -5416,7 +5368,7 @@ public final class DOTAModifiers {
         }
       }
       /**
-       * <code>required string modifier_filename = 2;</code>
+       * <code>optional string modifier_filename = 2;</code>
        */
       public Builder setModifierFilename(
           java.lang.String value) {
@@ -5429,7 +5381,7 @@ public final class DOTAModifiers {
         return this;
       }
       /**
-       * <code>required string modifier_filename = 2;</code>
+       * <code>optional string modifier_filename = 2;</code>
        */
       public Builder clearModifierFilename() {
         bitField0_ = (bitField0_ & ~0x00000002);
@@ -5438,7 +5390,7 @@ public final class DOTAModifiers {
         return this;
       }
       /**
-       * <code>required string modifier_filename = 2;</code>
+       * <code>optional string modifier_filename = 2;</code>
        */
       public Builder setModifierFilenameBytes(
           skadistats.clarity.protobuf.ByteString value) {
@@ -5483,10 +5435,10 @@ public final class DOTAModifiers {
     java.lang.String[] descriptorData = {
       "\n\024dota_modifiers.proto\032\035networkbasetypes" +
       "-common.proto\"\334\010\n\033CDOTAModifierBuffTable" +
-      "Entry\022N\n\nentry_type\030\001 \002(\0162\031.DOTA_MODIFIE" +
+      "Entry\022N\n\nentry_type\030\001 \001(\0162\031.DOTA_MODIFIE" +
       "R_ENTRY_TYPE:\037DOTA_MODIFIER_ENTRY_TYPE_A" +
-      "CTIVE\022\030\n\006parent\030\002 \002(\r:\01016777215\022\r\n\005index" +
-      "\030\003 \002(\005\022\022\n\nserial_num\030\004 \002(\005\022\026\n\016modifier_c" +
+      "CTIVE\022\030\n\006parent\030\002 \001(\r:\01016777215\022\r\n\005index" +
+      "\030\003 \001(\005\022\022\n\nserial_num\030\004 \001(\005\022\026\n\016modifier_c" +
       "lass\030\005 \001(\005\022\025\n\rability_level\030\006 \001(\005\022\023\n\013sta" +
       "ck_count\030\007 \001(\005\022\025\n\rcreation_time\030\010 \001(\002\022\024\n" +
       "\010duration\030\t \001(\002:\002-1\022\030\n\006caster\030\n \001(\r:\010167" +
@@ -5511,8 +5463,8 @@ public final class DOTAModifiers {
       "s_shard\030* \001(\010\022\031\n\021custom_int_values\030+ \003(\005" +
       "\022\033\n\023custom_float_values\030, \003(\002\022\025\n\reffecti" +
       "veness\030- \001(\002\"I\n\025CDOTALuaModifierEntry\022\025\n",
-      "\rmodifier_type\030\001 \002(\005\022\031\n\021modifier_filenam" +
-      "e\030\002 \002(\t*e\n\030DOTA_MODIFIER_ENTRY_TYPE\022#\n\037D" +
+      "\rmodifier_type\030\001 \001(\005\022\031\n\021modifier_filenam" +
+      "e\030\002 \001(\t*e\n\030DOTA_MODIFIER_ENTRY_TYPE\022#\n\037D" +
       "OTA_MODIFIER_ENTRY_TYPE_ACTIVE\020\001\022$\n DOTA" +
       "_MODIFIER_ENTRY_TYPE_REMOVED\020\002B:\n)skadis" +
       "tats.clarity.wire.dota.common.protoB\rDOT" +

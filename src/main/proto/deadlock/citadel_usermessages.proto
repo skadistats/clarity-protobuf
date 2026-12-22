@@ -8,8 +8,8 @@ import "citadel_gcmessages_common.proto";
 
 enum ChatMsgPingMarkerInfo {
 	k_EPingMarkerInfo_ShowMarkerAndSound = 0;
-	k_EPingMarkerInfo_HideMarkerAndSound = 1;
-	k_EPingMarkerInfo_ShowMarkerOnSender = 2;
+	k_EPingMarkerInfo_ShowMarkerOnSender = 1;
+	k_EPingMarkerInfo_HideMarkerAndSound = 2;
 	k_EPingMarkerInfo_OnlyShowMarker = 3;
 	k_EPingMarkerInfo_OnlyPlaySound = 4;
 	k_EPingMarkerInfo_OnlyMiniMap = 5;
@@ -35,8 +35,8 @@ enum ECitadelChatMessage {
 enum PostProcessingGameStates {
 	PostProcState_Killed = 0;
 	PostProcState_Black = 1;
-	PostProcState_Blinded = 2;
-	PostProcState_ShivPossessed = 3;
+	PostProcState_DoormanHotelVictim = 2;
+	PostProcState_Blinded = 3;
 	PostProcState_DrifterDarknessCaster = 4;
 	PostProcState_MatchIntro = 5;
 }
@@ -118,7 +118,7 @@ message PingCommonData {
 }
 
 message CCitadelUserMsg_MapPing {
-	required .PingCommonData ping_data = 1;
+	optional .PingCommonData ping_data = 1;
 	optional uint32 event_type = 2;
 	optional .ChatMsgPingMarkerInfo ping_marker_and_sound_info = 3 [default = k_EPingMarkerInfo_ShowMarkerAndSound];
 	optional bool pinged_enemy_entity = 4;
@@ -190,7 +190,7 @@ message CCitadelUserMsg_PostProcessingAnim {
 	optional int32 entindex_owner = 1 [default = -1];
 	optional bool clear_all_states = 2;
 	optional .PostProcessingGameStates state = 3 [default = PostProcState_Killed];
-	optional float start_time = 4;
+	optional float delay = 4;
 	optional float fade_in_time = 5;
 	optional float hold_time = 6;
 	optional float fade_out_time = 7;
@@ -210,37 +210,37 @@ message CCitadelUserMessage_GameOver {
 }
 
 message CCitadelUserMsg_ParticipantStartSoundEvent {
-	required .CMsgSosStartSoundEvent event = 1;
+	optional .CMsgSosStartSoundEvent event = 1;
 	repeated int32 player_slots = 2;
 }
 
 message CCitadelUserMsg_ParticipantStopSoundEvent {
-	required .CMsgSosStopSoundEvent event = 1;
+	optional .CMsgSosStopSoundEvent event = 1;
 	repeated int32 player_slots = 2;
 }
 
 message CCitadelUserMsg_ParticipantStopSoundEventHash {
-	required .CMsgSosStopSoundEventHash event = 1;
+	optional .CMsgSosStopSoundEventHash event = 1;
 	repeated int32 player_slots = 2;
 }
 
 message CCitadelUserMsg_ParticipantSetSoundEventParams {
-	required .CMsgSosSetSoundEventParams event = 1;
+	optional .CMsgSosSetSoundEventParams event = 1;
 	repeated int32 player_slots = 2;
 }
 
 message CCitadelUserMsg_ParticipantSetLibraryStackFields {
-	required .CMsgSosSetLibraryStackFields event = 1;
+	optional .CMsgSosSetLibraryStackFields event = 1;
 	repeated int32 player_slots = 2;
 }
 
 message CCitadelUserMsg_BossKilled {
 	optional int32 objective_team = 1;
 	optional int32 objective_mask_change = 2;
-	required uint32 entity_killed = 3 [default = 16777215];
-	required int32 entity_killed_class = 4;
-	required uint32 entity_killer = 5 [default = 16777215];
-	required float gametime = 6;
+	optional uint32 entity_killed = 3 [default = 16777215];
+	optional int32 entity_killed_class = 4;
+	optional uint32 entity_killer = 5 [default = 16777215];
+	optional float gametime = 6;
 	optional int32 bosses_remaining = 7;
 	optional .CMsgVector entity_position = 8;
 	optional int32 killfeed_gold = 9;

@@ -474,20 +474,20 @@ public final class DemoUserMessages {
           ExtendableMessageOrBuilder<CUserMsg_ParticleManager> {
 
     /**
-     * <code>required .PARTICLE_MESSAGE type = 1 [default = GAME_PARTICLE_MANAGER_EVENT_CREATE];</code>
+     * <code>optional .PARTICLE_MESSAGE type = 1 [default = GAME_PARTICLE_MANAGER_EVENT_CREATE];</code>
      */
     boolean hasType();
     /**
-     * <code>required .PARTICLE_MESSAGE type = 1 [default = GAME_PARTICLE_MANAGER_EVENT_CREATE];</code>
+     * <code>optional .PARTICLE_MESSAGE type = 1 [default = GAME_PARTICLE_MANAGER_EVENT_CREATE];</code>
      */
     skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.PARTICLE_MESSAGE getType();
 
     /**
-     * <code>required uint32 index = 2;</code>
+     * <code>optional uint32 index = 2;</code>
      */
     boolean hasIndex();
     /**
-     * <code>required uint32 index = 2;</code>
+     * <code>optional uint32 index = 2;</code>
      */
     int getIndex();
 
@@ -32433,13 +32433,13 @@ public final class DemoUserMessages {
     public static final int TYPE_FIELD_NUMBER = 1;
     private skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.PARTICLE_MESSAGE type_;
     /**
-     * <code>required .PARTICLE_MESSAGE type = 1 [default = GAME_PARTICLE_MANAGER_EVENT_CREATE];</code>
+     * <code>optional .PARTICLE_MESSAGE type = 1 [default = GAME_PARTICLE_MANAGER_EVENT_CREATE];</code>
      */
     public boolean hasType() {
       return ((bitField0_ & 0x00000001) == 0x00000001);
     }
     /**
-     * <code>required .PARTICLE_MESSAGE type = 1 [default = GAME_PARTICLE_MANAGER_EVENT_CREATE];</code>
+     * <code>optional .PARTICLE_MESSAGE type = 1 [default = GAME_PARTICLE_MANAGER_EVENT_CREATE];</code>
      */
     public skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.PARTICLE_MESSAGE getType() {
       return type_;
@@ -32448,13 +32448,13 @@ public final class DemoUserMessages {
     public static final int INDEX_FIELD_NUMBER = 2;
     private int index_;
     /**
-     * <code>required uint32 index = 2;</code>
+     * <code>optional uint32 index = 2;</code>
      */
     public boolean hasIndex() {
       return ((bitField0_ & 0x00000002) == 0x00000002);
     }
     /**
-     * <code>required uint32 index = 2;</code>
+     * <code>optional uint32 index = 2;</code>
      */
     public int getIndex() {
       return index_;
@@ -33416,14 +33416,6 @@ public final class DemoUserMessages {
       if (isInitialized == 1) return true;
       if (isInitialized == 0) return false;
 
-      if (!hasType()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!hasIndex()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
       if (!extensionsAreInitialized()) {
         memoizedIsInitialized = 0;
         return false;
@@ -34727,14 +34719,6 @@ public final class DemoUserMessages {
       }
 
       public final boolean isInitialized() {
-        if (!hasType()) {
-          
-          return false;
-        }
-        if (!hasIndex()) {
-          
-          return false;
-        }
         if (!extensionsAreInitialized()) {
           
           return false;
@@ -34764,19 +34748,19 @@ public final class DemoUserMessages {
 
       private skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.PARTICLE_MESSAGE type_ = skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.PARTICLE_MESSAGE.GAME_PARTICLE_MANAGER_EVENT_CREATE;
       /**
-       * <code>required .PARTICLE_MESSAGE type = 1 [default = GAME_PARTICLE_MANAGER_EVENT_CREATE];</code>
+       * <code>optional .PARTICLE_MESSAGE type = 1 [default = GAME_PARTICLE_MANAGER_EVENT_CREATE];</code>
        */
       public boolean hasType() {
         return ((bitField0_ & 0x00000001) == 0x00000001);
       }
       /**
-       * <code>required .PARTICLE_MESSAGE type = 1 [default = GAME_PARTICLE_MANAGER_EVENT_CREATE];</code>
+       * <code>optional .PARTICLE_MESSAGE type = 1 [default = GAME_PARTICLE_MANAGER_EVENT_CREATE];</code>
        */
       public skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.PARTICLE_MESSAGE getType() {
         return type_;
       }
       /**
-       * <code>required .PARTICLE_MESSAGE type = 1 [default = GAME_PARTICLE_MANAGER_EVENT_CREATE];</code>
+       * <code>optional .PARTICLE_MESSAGE type = 1 [default = GAME_PARTICLE_MANAGER_EVENT_CREATE];</code>
        */
       public Builder setType(skadistats.clarity.wire.shared.demo.proto.DemoUserMessages.PARTICLE_MESSAGE value) {
         if (value == null) {
@@ -34788,7 +34772,7 @@ public final class DemoUserMessages {
         return this;
       }
       /**
-       * <code>required .PARTICLE_MESSAGE type = 1 [default = GAME_PARTICLE_MANAGER_EVENT_CREATE];</code>
+       * <code>optional .PARTICLE_MESSAGE type = 1 [default = GAME_PARTICLE_MANAGER_EVENT_CREATE];</code>
        */
       public Builder clearType() {
         bitField0_ = (bitField0_ & ~0x00000001);
@@ -34799,19 +34783,19 @@ public final class DemoUserMessages {
 
       private int index_ ;
       /**
-       * <code>required uint32 index = 2;</code>
+       * <code>optional uint32 index = 2;</code>
        */
       public boolean hasIndex() {
         return ((bitField0_ & 0x00000002) == 0x00000002);
       }
       /**
-       * <code>required uint32 index = 2;</code>
+       * <code>optional uint32 index = 2;</code>
        */
       public int getIndex() {
         return index_;
       }
       /**
-       * <code>required uint32 index = 2;</code>
+       * <code>optional uint32 index = 2;</code>
        */
       public Builder setIndex(int value) {
         bitField0_ |= 0x00000002;
@@ -34820,7 +34804,7 @@ public final class DemoUserMessages {
         return this;
       }
       /**
-       * <code>required uint32 index = 2;</code>
+       * <code>optional uint32 index = 2;</code>
        */
       public Builder clearIndex() {
         bitField0_ = (bitField0_ & ~0x00000002);
@@ -40080,8 +40064,8 @@ public final class DemoUserMessages {
       "\n\027usermessages-demo.proto\032\035networkbasety" +
       "pes-common.proto\032\033networkbasetypes-demo." +
       "proto\"\374A\n\030CUserMsg_ParticleManager\022C\n\004ty" +
-      "pe\030\001 \002(\0162\021.PARTICLE_MESSAGE:\"GAME_PARTIC" +
-      "LE_MANAGER_EVENT_CREATE\022\r\n\005index\030\002 \002(\r\022N" +
+      "pe\030\001 \001(\0162\021.PARTICLE_MESSAGE:\"GAME_PARTIC" +
+      "LE_MANAGER_EVENT_CREATE\022\r\n\005index\030\002 \001(\r\022N" +
       "\n\026release_particle_index\030\003 \001(\0132..CUserMs" +
       "g_ParticleManager.ReleaseParticleIndex\022A" +
       "\n\017create_particle\030\004 \001(\0132(.CUserMsg_Parti" +

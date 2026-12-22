@@ -4048,31 +4048,31 @@ public final class DeadlockGameEvents {
     int getSurfaceType();
 
     /**
-     * <code>optional int32 ability_entindex = 7 [default = -1];</code>
+     * <code>optional uint32 ability_ehandle = 7 [default = 16777215];</code>
      */
-    boolean hasAbilityEntindex();
+    boolean hasAbilityEhandle();
     /**
-     * <code>optional int32 ability_entindex = 7 [default = -1];</code>
+     * <code>optional uint32 ability_ehandle = 7 [default = 16777215];</code>
      */
-    int getAbilityEntindex();
+    int getAbilityEhandle();
 
     /**
-     * <code>optional int32 impacted_entindex = 8 [default = -1];</code>
+     * <code>optional uint32 impacted_ehandle = 8 [default = 16777215];</code>
      */
-    boolean hasImpactedEntindex();
+    boolean hasImpactedEhandle();
     /**
-     * <code>optional int32 impacted_entindex = 8 [default = -1];</code>
+     * <code>optional uint32 impacted_ehandle = 8 [default = 16777215];</code>
      */
-    int getImpactedEntindex();
+    int getImpactedEhandle();
 
     /**
-     * <code>optional uint32 impacted_hitbox = 9;</code>
+     * <code>optional uint32 impacted_bone_index = 9;</code>
      */
-    boolean hasImpactedHitbox();
+    boolean hasImpactedBoneIndex();
     /**
-     * <code>optional uint32 impacted_hitbox = 9;</code>
+     * <code>optional uint32 impacted_bone_index = 9;</code>
      */
-    int getImpactedHitbox();
+    int getImpactedBoneIndex();
 
     /**
      * <code>optional uint32 weapon_subclass_id = 10;</code>
@@ -4084,13 +4084,13 @@ public final class DeadlockGameEvents {
     int getWeaponSubclassId();
 
     /**
-     * <code>optional int32 shooter_entindex = 11 [default = -1];</code>
+     * <code>optional uint32 shooter_ehandle = 11 [default = 16777215];</code>
      */
-    boolean hasShooterEntindex();
+    boolean hasShooterEhandle();
     /**
-     * <code>optional int32 shooter_entindex = 11 [default = -1];</code>
+     * <code>optional uint32 shooter_ehandle = 11 [default = 16777215];</code>
      */
-    int getShooterEntindex();
+    int getShooterEhandle();
 
     /**
      * <code>optional float bullet_radius_override = 12;</code>
@@ -4213,17 +4213,17 @@ public final class DeadlockGameEvents {
             }
             case 56: {
               bitField0_ |= 0x00000020;
-              abilityEntindex_ = input.readInt32();
+              abilityEhandle_ = input.readUInt32();
               break;
             }
             case 64: {
               bitField0_ |= 0x00000040;
-              impactedEntindex_ = input.readInt32();
+              impactedEhandle_ = input.readUInt32();
               break;
             }
             case 72: {
               bitField0_ |= 0x00000080;
-              impactedHitbox_ = input.readUInt32();
+              impactedBoneIndex_ = input.readUInt32();
               break;
             }
             case 80: {
@@ -4233,7 +4233,7 @@ public final class DeadlockGameEvents {
             }
             case 88: {
               bitField0_ |= 0x00000200;
-              shooterEntindex_ = input.readInt32();
+              shooterEhandle_ = input.readUInt32();
               break;
             }
             case 101: {
@@ -4379,49 +4379,49 @@ public final class DeadlockGameEvents {
       return surfaceType_;
     }
 
-    public static final int ABILITY_ENTINDEX_FIELD_NUMBER = 7;
-    private int abilityEntindex_;
+    public static final int ABILITY_EHANDLE_FIELD_NUMBER = 7;
+    private int abilityEhandle_;
     /**
-     * <code>optional int32 ability_entindex = 7 [default = -1];</code>
+     * <code>optional uint32 ability_ehandle = 7 [default = 16777215];</code>
      */
-    public boolean hasAbilityEntindex() {
+    public boolean hasAbilityEhandle() {
       return ((bitField0_ & 0x00000020) == 0x00000020);
     }
     /**
-     * <code>optional int32 ability_entindex = 7 [default = -1];</code>
+     * <code>optional uint32 ability_ehandle = 7 [default = 16777215];</code>
      */
-    public int getAbilityEntindex() {
-      return abilityEntindex_;
+    public int getAbilityEhandle() {
+      return abilityEhandle_;
     }
 
-    public static final int IMPACTED_ENTINDEX_FIELD_NUMBER = 8;
-    private int impactedEntindex_;
+    public static final int IMPACTED_EHANDLE_FIELD_NUMBER = 8;
+    private int impactedEhandle_;
     /**
-     * <code>optional int32 impacted_entindex = 8 [default = -1];</code>
+     * <code>optional uint32 impacted_ehandle = 8 [default = 16777215];</code>
      */
-    public boolean hasImpactedEntindex() {
+    public boolean hasImpactedEhandle() {
       return ((bitField0_ & 0x00000040) == 0x00000040);
     }
     /**
-     * <code>optional int32 impacted_entindex = 8 [default = -1];</code>
+     * <code>optional uint32 impacted_ehandle = 8 [default = 16777215];</code>
      */
-    public int getImpactedEntindex() {
-      return impactedEntindex_;
+    public int getImpactedEhandle() {
+      return impactedEhandle_;
     }
 
-    public static final int IMPACTED_HITBOX_FIELD_NUMBER = 9;
-    private int impactedHitbox_;
+    public static final int IMPACTED_BONE_INDEX_FIELD_NUMBER = 9;
+    private int impactedBoneIndex_;
     /**
-     * <code>optional uint32 impacted_hitbox = 9;</code>
+     * <code>optional uint32 impacted_bone_index = 9;</code>
      */
-    public boolean hasImpactedHitbox() {
+    public boolean hasImpactedBoneIndex() {
       return ((bitField0_ & 0x00000080) == 0x00000080);
     }
     /**
-     * <code>optional uint32 impacted_hitbox = 9;</code>
+     * <code>optional uint32 impacted_bone_index = 9;</code>
      */
-    public int getImpactedHitbox() {
-      return impactedHitbox_;
+    public int getImpactedBoneIndex() {
+      return impactedBoneIndex_;
     }
 
     public static final int WEAPON_SUBCLASS_ID_FIELD_NUMBER = 10;
@@ -4439,19 +4439,19 @@ public final class DeadlockGameEvents {
       return weaponSubclassId_;
     }
 
-    public static final int SHOOTER_ENTINDEX_FIELD_NUMBER = 11;
-    private int shooterEntindex_;
+    public static final int SHOOTER_EHANDLE_FIELD_NUMBER = 11;
+    private int shooterEhandle_;
     /**
-     * <code>optional int32 shooter_entindex = 11 [default = -1];</code>
+     * <code>optional uint32 shooter_ehandle = 11 [default = 16777215];</code>
      */
-    public boolean hasShooterEntindex() {
+    public boolean hasShooterEhandle() {
       return ((bitField0_ & 0x00000200) == 0x00000200);
     }
     /**
-     * <code>optional int32 shooter_entindex = 11 [default = -1];</code>
+     * <code>optional uint32 shooter_ehandle = 11 [default = 16777215];</code>
      */
-    public int getShooterEntindex() {
-      return shooterEntindex_;
+    public int getShooterEhandle() {
+      return shooterEhandle_;
     }
 
     public static final int BULLET_RADIUS_OVERRIDE_FIELD_NUMBER = 12;
@@ -4490,11 +4490,11 @@ public final class DeadlockGameEvents {
       surfaceNormal_ = skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.getDefaultInstance();
       damage_ = 0;
       surfaceType_ = 0;
-      abilityEntindex_ = -1;
-      impactedEntindex_ = -1;
-      impactedHitbox_ = 0;
+      abilityEhandle_ = 16777215;
+      impactedEhandle_ = 16777215;
+      impactedBoneIndex_ = 0;
       weaponSubclassId_ = 0;
-      shooterEntindex_ = -1;
+      shooterEhandle_ = 16777215;
       bulletRadiusOverride_ = 0F;
       weaponInfoId_ = 0;
     }
@@ -4527,19 +4527,19 @@ public final class DeadlockGameEvents {
         output.writeUInt32(5, surfaceType_);
       }
       if (((bitField0_ & 0x00000020) == 0x00000020)) {
-        output.writeInt32(7, abilityEntindex_);
+        output.writeUInt32(7, abilityEhandle_);
       }
       if (((bitField0_ & 0x00000040) == 0x00000040)) {
-        output.writeInt32(8, impactedEntindex_);
+        output.writeUInt32(8, impactedEhandle_);
       }
       if (((bitField0_ & 0x00000080) == 0x00000080)) {
-        output.writeUInt32(9, impactedHitbox_);
+        output.writeUInt32(9, impactedBoneIndex_);
       }
       if (((bitField0_ & 0x00000100) == 0x00000100)) {
         output.writeUInt32(10, weaponSubclassId_);
       }
       if (((bitField0_ & 0x00000200) == 0x00000200)) {
-        output.writeInt32(11, shooterEntindex_);
+        output.writeUInt32(11, shooterEhandle_);
       }
       if (((bitField0_ & 0x00000400) == 0x00000400)) {
         output.writeFloat(12, bulletRadiusOverride_);
@@ -4578,15 +4578,15 @@ public final class DeadlockGameEvents {
       }
       if (((bitField0_ & 0x00000020) == 0x00000020)) {
         size += skadistats.clarity.protobuf.CodedOutputStream
-          .computeInt32Size(7, abilityEntindex_);
+          .computeUInt32Size(7, abilityEhandle_);
       }
       if (((bitField0_ & 0x00000040) == 0x00000040)) {
         size += skadistats.clarity.protobuf.CodedOutputStream
-          .computeInt32Size(8, impactedEntindex_);
+          .computeUInt32Size(8, impactedEhandle_);
       }
       if (((bitField0_ & 0x00000080) == 0x00000080)) {
         size += skadistats.clarity.protobuf.CodedOutputStream
-          .computeUInt32Size(9, impactedHitbox_);
+          .computeUInt32Size(9, impactedBoneIndex_);
       }
       if (((bitField0_ & 0x00000100) == 0x00000100)) {
         size += skadistats.clarity.protobuf.CodedOutputStream
@@ -4594,7 +4594,7 @@ public final class DeadlockGameEvents {
       }
       if (((bitField0_ & 0x00000200) == 0x00000200)) {
         size += skadistats.clarity.protobuf.CodedOutputStream
-          .computeInt32Size(11, shooterEntindex_);
+          .computeUInt32Size(11, shooterEhandle_);
       }
       if (((bitField0_ & 0x00000400) == 0x00000400)) {
         size += skadistats.clarity.protobuf.CodedOutputStream
@@ -4746,15 +4746,15 @@ public final class DeadlockGameEvents {
         bitField0_ = (bitField0_ & ~0x00000008);
         surfaceType_ = 0;
         bitField0_ = (bitField0_ & ~0x00000010);
-        abilityEntindex_ = -1;
+        abilityEhandle_ = 16777215;
         bitField0_ = (bitField0_ & ~0x00000020);
-        impactedEntindex_ = -1;
+        impactedEhandle_ = 16777215;
         bitField0_ = (bitField0_ & ~0x00000040);
-        impactedHitbox_ = 0;
+        impactedBoneIndex_ = 0;
         bitField0_ = (bitField0_ & ~0x00000080);
         weaponSubclassId_ = 0;
         bitField0_ = (bitField0_ & ~0x00000100);
-        shooterEntindex_ = -1;
+        shooterEhandle_ = 16777215;
         bitField0_ = (bitField0_ & ~0x00000200);
         bulletRadiusOverride_ = 0F;
         bitField0_ = (bitField0_ & ~0x00000400);
@@ -4823,15 +4823,15 @@ public final class DeadlockGameEvents {
         if (((from_bitField0_ & 0x00000020) == 0x00000020)) {
           to_bitField0_ |= 0x00000020;
         }
-        result.abilityEntindex_ = abilityEntindex_;
+        result.abilityEhandle_ = abilityEhandle_;
         if (((from_bitField0_ & 0x00000040) == 0x00000040)) {
           to_bitField0_ |= 0x00000040;
         }
-        result.impactedEntindex_ = impactedEntindex_;
+        result.impactedEhandle_ = impactedEhandle_;
         if (((from_bitField0_ & 0x00000080) == 0x00000080)) {
           to_bitField0_ |= 0x00000080;
         }
-        result.impactedHitbox_ = impactedHitbox_;
+        result.impactedBoneIndex_ = impactedBoneIndex_;
         if (((from_bitField0_ & 0x00000100) == 0x00000100)) {
           to_bitField0_ |= 0x00000100;
         }
@@ -4839,7 +4839,7 @@ public final class DeadlockGameEvents {
         if (((from_bitField0_ & 0x00000200) == 0x00000200)) {
           to_bitField0_ |= 0x00000200;
         }
-        result.shooterEntindex_ = shooterEntindex_;
+        result.shooterEhandle_ = shooterEhandle_;
         if (((from_bitField0_ & 0x00000400) == 0x00000400)) {
           to_bitField0_ |= 0x00000400;
         }
@@ -4879,20 +4879,20 @@ public final class DeadlockGameEvents {
         if (other.hasSurfaceType()) {
           setSurfaceType(other.getSurfaceType());
         }
-        if (other.hasAbilityEntindex()) {
-          setAbilityEntindex(other.getAbilityEntindex());
+        if (other.hasAbilityEhandle()) {
+          setAbilityEhandle(other.getAbilityEhandle());
         }
-        if (other.hasImpactedEntindex()) {
-          setImpactedEntindex(other.getImpactedEntindex());
+        if (other.hasImpactedEhandle()) {
+          setImpactedEhandle(other.getImpactedEhandle());
         }
-        if (other.hasImpactedHitbox()) {
-          setImpactedHitbox(other.getImpactedHitbox());
+        if (other.hasImpactedBoneIndex()) {
+          setImpactedBoneIndex(other.getImpactedBoneIndex());
         }
         if (other.hasWeaponSubclassId()) {
           setWeaponSubclassId(other.getWeaponSubclassId());
         }
-        if (other.hasShooterEntindex()) {
-          setShooterEntindex(other.getShooterEntindex());
+        if (other.hasShooterEhandle()) {
+          setShooterEhandle(other.getShooterEhandle());
         }
         if (other.hasBulletRadiusOverride()) {
           setBulletRadiusOverride(other.getBulletRadiusOverride());
@@ -5339,98 +5339,98 @@ public final class DeadlockGameEvents {
         return this;
       }
 
-      private int abilityEntindex_ = -1;
+      private int abilityEhandle_ = 16777215;
       /**
-       * <code>optional int32 ability_entindex = 7 [default = -1];</code>
+       * <code>optional uint32 ability_ehandle = 7 [default = 16777215];</code>
        */
-      public boolean hasAbilityEntindex() {
+      public boolean hasAbilityEhandle() {
         return ((bitField0_ & 0x00000020) == 0x00000020);
       }
       /**
-       * <code>optional int32 ability_entindex = 7 [default = -1];</code>
+       * <code>optional uint32 ability_ehandle = 7 [default = 16777215];</code>
        */
-      public int getAbilityEntindex() {
-        return abilityEntindex_;
+      public int getAbilityEhandle() {
+        return abilityEhandle_;
       }
       /**
-       * <code>optional int32 ability_entindex = 7 [default = -1];</code>
+       * <code>optional uint32 ability_ehandle = 7 [default = 16777215];</code>
        */
-      public Builder setAbilityEntindex(int value) {
+      public Builder setAbilityEhandle(int value) {
         bitField0_ |= 0x00000020;
-        abilityEntindex_ = value;
+        abilityEhandle_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional int32 ability_entindex = 7 [default = -1];</code>
+       * <code>optional uint32 ability_ehandle = 7 [default = 16777215];</code>
        */
-      public Builder clearAbilityEntindex() {
+      public Builder clearAbilityEhandle() {
         bitField0_ = (bitField0_ & ~0x00000020);
-        abilityEntindex_ = -1;
+        abilityEhandle_ = 16777215;
         onChanged();
         return this;
       }
 
-      private int impactedEntindex_ = -1;
+      private int impactedEhandle_ = 16777215;
       /**
-       * <code>optional int32 impacted_entindex = 8 [default = -1];</code>
+       * <code>optional uint32 impacted_ehandle = 8 [default = 16777215];</code>
        */
-      public boolean hasImpactedEntindex() {
+      public boolean hasImpactedEhandle() {
         return ((bitField0_ & 0x00000040) == 0x00000040);
       }
       /**
-       * <code>optional int32 impacted_entindex = 8 [default = -1];</code>
+       * <code>optional uint32 impacted_ehandle = 8 [default = 16777215];</code>
        */
-      public int getImpactedEntindex() {
-        return impactedEntindex_;
+      public int getImpactedEhandle() {
+        return impactedEhandle_;
       }
       /**
-       * <code>optional int32 impacted_entindex = 8 [default = -1];</code>
+       * <code>optional uint32 impacted_ehandle = 8 [default = 16777215];</code>
        */
-      public Builder setImpactedEntindex(int value) {
+      public Builder setImpactedEhandle(int value) {
         bitField0_ |= 0x00000040;
-        impactedEntindex_ = value;
+        impactedEhandle_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional int32 impacted_entindex = 8 [default = -1];</code>
+       * <code>optional uint32 impacted_ehandle = 8 [default = 16777215];</code>
        */
-      public Builder clearImpactedEntindex() {
+      public Builder clearImpactedEhandle() {
         bitField0_ = (bitField0_ & ~0x00000040);
-        impactedEntindex_ = -1;
+        impactedEhandle_ = 16777215;
         onChanged();
         return this;
       }
 
-      private int impactedHitbox_ ;
+      private int impactedBoneIndex_ ;
       /**
-       * <code>optional uint32 impacted_hitbox = 9;</code>
+       * <code>optional uint32 impacted_bone_index = 9;</code>
        */
-      public boolean hasImpactedHitbox() {
+      public boolean hasImpactedBoneIndex() {
         return ((bitField0_ & 0x00000080) == 0x00000080);
       }
       /**
-       * <code>optional uint32 impacted_hitbox = 9;</code>
+       * <code>optional uint32 impacted_bone_index = 9;</code>
        */
-      public int getImpactedHitbox() {
-        return impactedHitbox_;
+      public int getImpactedBoneIndex() {
+        return impactedBoneIndex_;
       }
       /**
-       * <code>optional uint32 impacted_hitbox = 9;</code>
+       * <code>optional uint32 impacted_bone_index = 9;</code>
        */
-      public Builder setImpactedHitbox(int value) {
+      public Builder setImpactedBoneIndex(int value) {
         bitField0_ |= 0x00000080;
-        impactedHitbox_ = value;
+        impactedBoneIndex_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional uint32 impacted_hitbox = 9;</code>
+       * <code>optional uint32 impacted_bone_index = 9;</code>
        */
-      public Builder clearImpactedHitbox() {
+      public Builder clearImpactedBoneIndex() {
         bitField0_ = (bitField0_ & ~0x00000080);
-        impactedHitbox_ = 0;
+        impactedBoneIndex_ = 0;
         onChanged();
         return this;
       }
@@ -5467,34 +5467,34 @@ public final class DeadlockGameEvents {
         return this;
       }
 
-      private int shooterEntindex_ = -1;
+      private int shooterEhandle_ = 16777215;
       /**
-       * <code>optional int32 shooter_entindex = 11 [default = -1];</code>
+       * <code>optional uint32 shooter_ehandle = 11 [default = 16777215];</code>
        */
-      public boolean hasShooterEntindex() {
+      public boolean hasShooterEhandle() {
         return ((bitField0_ & 0x00000200) == 0x00000200);
       }
       /**
-       * <code>optional int32 shooter_entindex = 11 [default = -1];</code>
+       * <code>optional uint32 shooter_ehandle = 11 [default = 16777215];</code>
        */
-      public int getShooterEntindex() {
-        return shooterEntindex_;
+      public int getShooterEhandle() {
+        return shooterEhandle_;
       }
       /**
-       * <code>optional int32 shooter_entindex = 11 [default = -1];</code>
+       * <code>optional uint32 shooter_ehandle = 11 [default = 16777215];</code>
        */
-      public Builder setShooterEntindex(int value) {
+      public Builder setShooterEhandle(int value) {
         bitField0_ |= 0x00000200;
-        shooterEntindex_ = value;
+        shooterEhandle_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional int32 shooter_entindex = 11 [default = -1];</code>
+       * <code>optional uint32 shooter_ehandle = 11 [default = 16777215];</code>
        */
-      public Builder clearShooterEntindex() {
+      public Builder clearShooterEhandle() {
         bitField0_ = (bitField0_ & ~0x00000200);
-        shooterEntindex_ = -1;
+        shooterEhandle_ = 16777215;
         onChanged();
         return this;
       }
@@ -6180,28 +6180,28 @@ public final class DeadlockGameEvents {
       "state\030\034 \001(\r\022\026\n\016weapon_info_id\030\035 \001(\r\022\037\n\nt" +
       "arget_pos\030\036 \001(\0132\013.CMsgVector\032G\n\020TracerAs" +
       "signment\022\032\n\022tracer_resource_id\030\001 \001(\004\022\027\n\017" +
-      "bullet_indicies\030\002 \001(\r\"\353\002\n\020CMsgBulletImpa" +
+      "bullet_indicies\030\002 \001(\r\"\376\002\n\020CMsgBulletImpa" +
       "ct\022 \n\013trace_start\030\001 \001(\0132\013.CMsgVector\022\"\n\r" +
       "impact_origin\030\002 \001(\0132\013.CMsgVector\022#\n\016surf" +
       "ace_normal\030\003 \001(\0132\013.CMsgVector\022\016\n\006damage\030" +
-      "\004 \001(\r\022\024\n\014surface_type\030\005 \001(\r\022\034\n\020ability_e" +
-      "ntindex\030\007 \001(\005:\002-1\022\035\n\021impacted_entindex\030\010",
-      " \001(\005:\002-1\022\027\n\017impacted_hitbox\030\t \001(\r\022\032\n\022wea" +
-      "pon_subclass_id\030\n \001(\r\022\034\n\020shooter_entinde" +
-      "x\030\013 \001(\005:\002-1\022\036\n\026bullet_radius_override\030\014 " +
-      "\001(\002\022\026\n\016weapon_info_id\030\r \001(\r\"W\n\020CMsgRemov" +
-      "eBullet\022\034\n\020shooter_entindex\030\001 \001(\005:\002-1\022\017\n" +
-      "\007shot_id\030\002 \001(\r\022\024\n\014bullet_index\030\003 \001(\r*\300\002\n" +
-      "\022ECitadelGameEvents\022\023\n\016GE_FireBullets\020\302\003" +
-      "\022\027\n\022GE_PlayerAnimEvent\020\303\003\022\035\n\030GE_Particle" +
-      "SystemManager\020\312\003\022\030\n\023GE_ScreenTextPretty\020" +
-      "\313\003\022\035\n\030GE_ServerRequestedTracer\020\314\003\022\024\n\017GE_",
-      "BulletImpact\020\315\003\022\035\n\030GE_EnableSatVolumesEv" +
-      "ent\020\316\003\022\033\n\026GE_PlaceSatVolumeEvent\020\317\003\022\036\n\031G" +
-      "E_DisableSatVolumesEvent\020\320\003\022\034\n\027GE_Remove" +
-      "SatVolumeEvent\020\321\003\022\024\n\017GE_RemoveBullet\020\322\003B" +
-      "<\n&skadistats.clarity.wire.deadlock.prot" +
-      "oB\022DeadlockGameEvents"
+      "\004 \001(\r\022\024\n\014surface_type\030\005 \001(\r\022!\n\017ability_e" +
+      "handle\030\007 \001(\r:\01016777215\022\"\n\020impacted_ehand",
+      "le\030\010 \001(\r:\01016777215\022\033\n\023impacted_bone_inde" +
+      "x\030\t \001(\r\022\032\n\022weapon_subclass_id\030\n \001(\r\022!\n\017s" +
+      "hooter_ehandle\030\013 \001(\r:\01016777215\022\036\n\026bullet" +
+      "_radius_override\030\014 \001(\002\022\026\n\016weapon_info_id" +
+      "\030\r \001(\r\"W\n\020CMsgRemoveBullet\022\034\n\020shooter_en" +
+      "tindex\030\001 \001(\005:\002-1\022\017\n\007shot_id\030\002 \001(\r\022\024\n\014bul" +
+      "let_index\030\003 \001(\r*\300\002\n\022ECitadelGameEvents\022\023" +
+      "\n\016GE_FireBullets\020\302\003\022\027\n\022GE_PlayerAnimEven" +
+      "t\020\303\003\022\035\n\030GE_ParticleSystemManager\020\312\003\022\030\n\023G" +
+      "E_ScreenTextPretty\020\313\003\022\035\n\030GE_ServerReques",
+      "tedTracer\020\314\003\022\024\n\017GE_BulletImpact\020\315\003\022\035\n\030GE" +
+      "_EnableSatVolumesEvent\020\316\003\022\033\n\026GE_PlaceSat" +
+      "VolumeEvent\020\317\003\022\036\n\031GE_DisableSatVolumesEv" +
+      "ent\020\320\003\022\034\n\027GE_RemoveSatVolumeEvent\020\321\003\022\024\n\017" +
+      "GE_RemoveBullet\020\322\003B<\n&skadistats.clarity" +
+      ".wire.deadlock.protoB\022DeadlockGameEvents"
     };
     skadistats.clarity.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new skadistats.clarity.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -6233,7 +6233,7 @@ public final class DeadlockGameEvents {
     internal_static_CMsgBulletImpact_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CMsgBulletImpact_descriptor,
-        new java.lang.String[] { "TraceStart", "ImpactOrigin", "SurfaceNormal", "Damage", "SurfaceType", "AbilityEntindex", "ImpactedEntindex", "ImpactedHitbox", "WeaponSubclassId", "ShooterEntindex", "BulletRadiusOverride", "WeaponInfoId", });
+        new java.lang.String[] { "TraceStart", "ImpactOrigin", "SurfaceNormal", "Damage", "SurfaceType", "AbilityEhandle", "ImpactedEhandle", "ImpactedBoneIndex", "WeaponSubclassId", "ShooterEhandle", "BulletRadiusOverride", "WeaponInfoId", });
     internal_static_CMsgRemoveBullet_descriptor =
       getDescriptor().getMessageTypes().get(2);
     internal_static_CMsgRemoveBullet_fieldAccessorTable = new

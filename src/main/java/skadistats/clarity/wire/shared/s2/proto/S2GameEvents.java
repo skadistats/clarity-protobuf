@@ -814,13 +814,22 @@ public final class S2GameEvents {
     skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVectorOrBuilder getSaxisOrBuilder();
 
     /**
-     * <code>optional uint32 decalmaterialindex = 4;</code>
+     * <code>optional int32 boneindex = 4;</code>
      */
-    boolean hasDecalmaterialindex();
+    boolean hasBoneindex();
     /**
-     * <code>optional uint32 decalmaterialindex = 4;</code>
+     * <code>optional int32 boneindex = 4;</code>
      */
-    int getDecalmaterialindex();
+    int getBoneindex();
+
+    /**
+     * <code>optional int32 triangleindex = 13;</code>
+     */
+    boolean hasTriangleindex();
+    /**
+     * <code>optional int32 triangleindex = 13;</code>
+     */
+    int getTriangleindex();
 
     /**
      * <code>optional uint32 flags = 5;</code>
@@ -841,76 +850,71 @@ public final class S2GameEvents {
     int getColor();
 
     /**
-     * <code>optional float width = 7;</code>
+     * <code>optional int32 random_seed = 7;</code>
      */
-    boolean hasWidth();
+    boolean hasRandomSeed();
     /**
-     * <code>optional float width = 7;</code>
+     * <code>optional int32 random_seed = 7;</code>
      */
-    float getWidth();
+    int getRandomSeed();
 
     /**
-     * <code>optional float height = 8;</code>
+     * <code>optional uint32 decal_group_name = 8;</code>
      */
-    boolean hasHeight();
+    boolean hasDecalGroupName();
     /**
-     * <code>optional float height = 8;</code>
+     * <code>optional uint32 decal_group_name = 8;</code>
      */
-    float getHeight();
+    int getDecalGroupName();
 
     /**
-     * <code>optional float depth = 9;</code>
+     * <code>optional float size_override = 9;</code>
      */
-    boolean hasDepth();
+    boolean hasSizeOverride();
     /**
-     * <code>optional float depth = 9;</code>
+     * <code>optional float size_override = 9;</code>
      */
-    float getDepth();
+    float getSizeOverride();
 
     /**
-     * <code>optional uint32 entityhandleindex = 10;</code>
+     * <code>optional uint32 entityhandle = 10 [default = 16777215];</code>
      */
-    boolean hasEntityhandleindex();
+    boolean hasEntityhandle();
     /**
-     * <code>optional uint32 entityhandleindex = 10;</code>
+     * <code>optional uint32 entityhandle = 10 [default = 16777215];</code>
      */
-    int getEntityhandleindex();
+    int getEntityhandle();
 
     /**
-     * <code>optional fixed32 skeletoninstancehash = 11;</code>
+     * <code>optional uint64 material_id = 11;</code>
      */
-    boolean hasSkeletoninstancehash();
+    boolean hasMaterialId();
     /**
-     * <code>optional fixed32 skeletoninstancehash = 11;</code>
+     * <code>optional uint64 material_id = 11;</code>
      */
-    int getSkeletoninstancehash();
+    long getMaterialId();
 
     /**
-     * <code>optional int32 boneindex = 12;</code>
+     * <code>optional uint32 sequence_name = 12;</code>
      */
-    boolean hasBoneindex();
+    boolean hasSequenceName();
     /**
-     * <code>optional int32 boneindex = 12;</code>
+     * <code>optional uint32 sequence_name = 12;</code>
      */
-    int getBoneindex();
+    int getSequenceName();
 
     /**
-     * <code>optional bool translucenthit = 13;</code>
+     * <code>optional .CMsgVector position_objectspace = 14;</code>
      */
-    boolean hasTranslucenthit();
+    boolean hasPositionObjectspace();
     /**
-     * <code>optional bool translucenthit = 13;</code>
+     * <code>optional .CMsgVector position_objectspace = 14;</code>
      */
-    boolean getTranslucenthit();
-
+    skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector getPositionObjectspace();
     /**
-     * <code>optional bool is_adjacent = 14;</code>
+     * <code>optional .CMsgVector position_objectspace = 14;</code>
      */
-    boolean hasIsAdjacent();
-    /**
-     * <code>optional bool is_adjacent = 14;</code>
-     */
-    boolean getIsAdjacent();
+    skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVectorOrBuilder getPositionObjectspaceOrBuilder();
 
     /**
      * <code>optional .CMsgVector normal_objectspace = 15;</code>
@@ -1018,57 +1022,65 @@ public final class S2GameEvents {
             }
             case 32: {
               bitField0_ |= 0x00000008;
-              decalmaterialindex_ = input.readUInt32();
+              boneindex_ = input.readInt32();
               break;
             }
             case 40: {
-              bitField0_ |= 0x00000010;
+              bitField0_ |= 0x00000020;
               flags_ = input.readUInt32();
               break;
             }
             case 53: {
-              bitField0_ |= 0x00000020;
+              bitField0_ |= 0x00000040;
               color_ = input.readFixed32();
               break;
             }
-            case 61: {
-              bitField0_ |= 0x00000040;
-              width_ = input.readFloat();
+            case 56: {
+              bitField0_ |= 0x00000080;
+              randomSeed_ = input.readInt32();
               break;
             }
-            case 69: {
-              bitField0_ |= 0x00000080;
-              height_ = input.readFloat();
+            case 64: {
+              bitField0_ |= 0x00000100;
+              decalGroupName_ = input.readUInt32();
               break;
             }
             case 77: {
-              bitField0_ |= 0x00000100;
-              depth_ = input.readFloat();
+              bitField0_ |= 0x00000200;
+              sizeOverride_ = input.readFloat();
               break;
             }
             case 80: {
-              bitField0_ |= 0x00000200;
-              entityhandleindex_ = input.readUInt32();
+              bitField0_ |= 0x00000400;
+              entityhandle_ = input.readUInt32();
               break;
             }
-            case 93: {
-              bitField0_ |= 0x00000400;
-              skeletoninstancehash_ = input.readFixed32();
+            case 88: {
+              bitField0_ |= 0x00000800;
+              materialId_ = input.readUInt64();
               break;
             }
             case 96: {
-              bitField0_ |= 0x00000800;
-              boneindex_ = input.readInt32();
+              bitField0_ |= 0x00001000;
+              sequenceName_ = input.readUInt32();
               break;
             }
             case 104: {
-              bitField0_ |= 0x00001000;
-              translucenthit_ = input.readBool();
+              bitField0_ |= 0x00000010;
+              triangleindex_ = input.readInt32();
               break;
             }
-            case 112: {
+            case 114: {
+              skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.Builder subBuilder = null;
+              if (((bitField0_ & 0x00002000) == 0x00002000)) {
+                subBuilder = positionObjectspace_.toBuilder();
+              }
+              positionObjectspace_ = input.readMessage(skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.PARSER, extensionRegistry);
+              if (subBuilder != null) {
+                subBuilder.mergeFrom(positionObjectspace_);
+                positionObjectspace_ = subBuilder.buildPartial();
+              }
               bitField0_ |= 0x00002000;
-              isAdjacent_ = input.readBool();
               break;
             }
             case 122: {
@@ -1187,19 +1199,34 @@ public final class S2GameEvents {
       return saxis_;
     }
 
-    public static final int DECALMATERIALINDEX_FIELD_NUMBER = 4;
-    private int decalmaterialindex_;
+    public static final int BONEINDEX_FIELD_NUMBER = 4;
+    private int boneindex_;
     /**
-     * <code>optional uint32 decalmaterialindex = 4;</code>
+     * <code>optional int32 boneindex = 4;</code>
      */
-    public boolean hasDecalmaterialindex() {
+    public boolean hasBoneindex() {
       return ((bitField0_ & 0x00000008) == 0x00000008);
     }
     /**
-     * <code>optional uint32 decalmaterialindex = 4;</code>
+     * <code>optional int32 boneindex = 4;</code>
      */
-    public int getDecalmaterialindex() {
-      return decalmaterialindex_;
+    public int getBoneindex() {
+      return boneindex_;
+    }
+
+    public static final int TRIANGLEINDEX_FIELD_NUMBER = 13;
+    private int triangleindex_;
+    /**
+     * <code>optional int32 triangleindex = 13;</code>
+     */
+    public boolean hasTriangleindex() {
+      return ((bitField0_ & 0x00000010) == 0x00000010);
+    }
+    /**
+     * <code>optional int32 triangleindex = 13;</code>
+     */
+    public int getTriangleindex() {
+      return triangleindex_;
     }
 
     public static final int FLAGS_FIELD_NUMBER = 5;
@@ -1208,7 +1235,7 @@ public final class S2GameEvents {
      * <code>optional uint32 flags = 5;</code>
      */
     public boolean hasFlags() {
-      return ((bitField0_ & 0x00000010) == 0x00000010);
+      return ((bitField0_ & 0x00000020) == 0x00000020);
     }
     /**
      * <code>optional uint32 flags = 5;</code>
@@ -1223,7 +1250,7 @@ public final class S2GameEvents {
      * <code>optional fixed32 color = 6;</code>
      */
     public boolean hasColor() {
-      return ((bitField0_ & 0x00000020) == 0x00000020);
+      return ((bitField0_ & 0x00000040) == 0x00000040);
     }
     /**
      * <code>optional fixed32 color = 6;</code>
@@ -1232,124 +1259,115 @@ public final class S2GameEvents {
       return color_;
     }
 
-    public static final int WIDTH_FIELD_NUMBER = 7;
-    private float width_;
+    public static final int RANDOM_SEED_FIELD_NUMBER = 7;
+    private int randomSeed_;
     /**
-     * <code>optional float width = 7;</code>
+     * <code>optional int32 random_seed = 7;</code>
      */
-    public boolean hasWidth() {
-      return ((bitField0_ & 0x00000040) == 0x00000040);
-    }
-    /**
-     * <code>optional float width = 7;</code>
-     */
-    public float getWidth() {
-      return width_;
-    }
-
-    public static final int HEIGHT_FIELD_NUMBER = 8;
-    private float height_;
-    /**
-     * <code>optional float height = 8;</code>
-     */
-    public boolean hasHeight() {
+    public boolean hasRandomSeed() {
       return ((bitField0_ & 0x00000080) == 0x00000080);
     }
     /**
-     * <code>optional float height = 8;</code>
+     * <code>optional int32 random_seed = 7;</code>
      */
-    public float getHeight() {
-      return height_;
+    public int getRandomSeed() {
+      return randomSeed_;
     }
 
-    public static final int DEPTH_FIELD_NUMBER = 9;
-    private float depth_;
+    public static final int DECAL_GROUP_NAME_FIELD_NUMBER = 8;
+    private int decalGroupName_;
     /**
-     * <code>optional float depth = 9;</code>
+     * <code>optional uint32 decal_group_name = 8;</code>
      */
-    public boolean hasDepth() {
+    public boolean hasDecalGroupName() {
       return ((bitField0_ & 0x00000100) == 0x00000100);
     }
     /**
-     * <code>optional float depth = 9;</code>
+     * <code>optional uint32 decal_group_name = 8;</code>
      */
-    public float getDepth() {
-      return depth_;
+    public int getDecalGroupName() {
+      return decalGroupName_;
     }
 
-    public static final int ENTITYHANDLEINDEX_FIELD_NUMBER = 10;
-    private int entityhandleindex_;
+    public static final int SIZE_OVERRIDE_FIELD_NUMBER = 9;
+    private float sizeOverride_;
     /**
-     * <code>optional uint32 entityhandleindex = 10;</code>
+     * <code>optional float size_override = 9;</code>
      */
-    public boolean hasEntityhandleindex() {
+    public boolean hasSizeOverride() {
       return ((bitField0_ & 0x00000200) == 0x00000200);
     }
     /**
-     * <code>optional uint32 entityhandleindex = 10;</code>
+     * <code>optional float size_override = 9;</code>
      */
-    public int getEntityhandleindex() {
-      return entityhandleindex_;
+    public float getSizeOverride() {
+      return sizeOverride_;
     }
 
-    public static final int SKELETONINSTANCEHASH_FIELD_NUMBER = 11;
-    private int skeletoninstancehash_;
+    public static final int ENTITYHANDLE_FIELD_NUMBER = 10;
+    private int entityhandle_;
     /**
-     * <code>optional fixed32 skeletoninstancehash = 11;</code>
+     * <code>optional uint32 entityhandle = 10 [default = 16777215];</code>
      */
-    public boolean hasSkeletoninstancehash() {
+    public boolean hasEntityhandle() {
       return ((bitField0_ & 0x00000400) == 0x00000400);
     }
     /**
-     * <code>optional fixed32 skeletoninstancehash = 11;</code>
+     * <code>optional uint32 entityhandle = 10 [default = 16777215];</code>
      */
-    public int getSkeletoninstancehash() {
-      return skeletoninstancehash_;
+    public int getEntityhandle() {
+      return entityhandle_;
     }
 
-    public static final int BONEINDEX_FIELD_NUMBER = 12;
-    private int boneindex_;
+    public static final int MATERIAL_ID_FIELD_NUMBER = 11;
+    private long materialId_;
     /**
-     * <code>optional int32 boneindex = 12;</code>
+     * <code>optional uint64 material_id = 11;</code>
      */
-    public boolean hasBoneindex() {
+    public boolean hasMaterialId() {
       return ((bitField0_ & 0x00000800) == 0x00000800);
     }
     /**
-     * <code>optional int32 boneindex = 12;</code>
+     * <code>optional uint64 material_id = 11;</code>
      */
-    public int getBoneindex() {
-      return boneindex_;
+    public long getMaterialId() {
+      return materialId_;
     }
 
-    public static final int TRANSLUCENTHIT_FIELD_NUMBER = 13;
-    private boolean translucenthit_;
+    public static final int SEQUENCE_NAME_FIELD_NUMBER = 12;
+    private int sequenceName_;
     /**
-     * <code>optional bool translucenthit = 13;</code>
+     * <code>optional uint32 sequence_name = 12;</code>
      */
-    public boolean hasTranslucenthit() {
+    public boolean hasSequenceName() {
       return ((bitField0_ & 0x00001000) == 0x00001000);
     }
     /**
-     * <code>optional bool translucenthit = 13;</code>
+     * <code>optional uint32 sequence_name = 12;</code>
      */
-    public boolean getTranslucenthit() {
-      return translucenthit_;
+    public int getSequenceName() {
+      return sequenceName_;
     }
 
-    public static final int IS_ADJACENT_FIELD_NUMBER = 14;
-    private boolean isAdjacent_;
+    public static final int POSITION_OBJECTSPACE_FIELD_NUMBER = 14;
+    private skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector positionObjectspace_;
     /**
-     * <code>optional bool is_adjacent = 14;</code>
+     * <code>optional .CMsgVector position_objectspace = 14;</code>
      */
-    public boolean hasIsAdjacent() {
+    public boolean hasPositionObjectspace() {
       return ((bitField0_ & 0x00002000) == 0x00002000);
     }
     /**
-     * <code>optional bool is_adjacent = 14;</code>
+     * <code>optional .CMsgVector position_objectspace = 14;</code>
      */
-    public boolean getIsAdjacent() {
-      return isAdjacent_;
+    public skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector getPositionObjectspace() {
+      return positionObjectspace_;
+    }
+    /**
+     * <code>optional .CMsgVector position_objectspace = 14;</code>
+     */
+    public skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVectorOrBuilder getPositionObjectspaceOrBuilder() {
+      return positionObjectspace_;
     }
 
     public static final int NORMAL_OBJECTSPACE_FIELD_NUMBER = 15;
@@ -1377,17 +1395,17 @@ public final class S2GameEvents {
       position_ = skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.getDefaultInstance();
       normal_ = skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.getDefaultInstance();
       saxis_ = skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.getDefaultInstance();
-      decalmaterialindex_ = 0;
+      boneindex_ = 0;
+      triangleindex_ = 0;
       flags_ = 0;
       color_ = 0;
-      width_ = 0F;
-      height_ = 0F;
-      depth_ = 0F;
-      entityhandleindex_ = 0;
-      skeletoninstancehash_ = 0;
-      boneindex_ = 0;
-      translucenthit_ = false;
-      isAdjacent_ = false;
+      randomSeed_ = 0;
+      decalGroupName_ = 0;
+      sizeOverride_ = 0F;
+      entityhandle_ = 16777215;
+      materialId_ = 0L;
+      sequenceName_ = 0;
+      positionObjectspace_ = skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.getDefaultInstance();
       normalObjectspace_ = skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.getDefaultInstance();
     }
     private byte memoizedIsInitialized = -1;
@@ -1413,37 +1431,37 @@ public final class S2GameEvents {
         output.writeMessage(3, saxis_);
       }
       if (((bitField0_ & 0x00000008) == 0x00000008)) {
-        output.writeUInt32(4, decalmaterialindex_);
-      }
-      if (((bitField0_ & 0x00000010) == 0x00000010)) {
-        output.writeUInt32(5, flags_);
+        output.writeInt32(4, boneindex_);
       }
       if (((bitField0_ & 0x00000020) == 0x00000020)) {
-        output.writeFixed32(6, color_);
+        output.writeUInt32(5, flags_);
       }
       if (((bitField0_ & 0x00000040) == 0x00000040)) {
-        output.writeFloat(7, width_);
+        output.writeFixed32(6, color_);
       }
       if (((bitField0_ & 0x00000080) == 0x00000080)) {
-        output.writeFloat(8, height_);
+        output.writeInt32(7, randomSeed_);
       }
       if (((bitField0_ & 0x00000100) == 0x00000100)) {
-        output.writeFloat(9, depth_);
+        output.writeUInt32(8, decalGroupName_);
       }
       if (((bitField0_ & 0x00000200) == 0x00000200)) {
-        output.writeUInt32(10, entityhandleindex_);
+        output.writeFloat(9, sizeOverride_);
       }
       if (((bitField0_ & 0x00000400) == 0x00000400)) {
-        output.writeFixed32(11, skeletoninstancehash_);
+        output.writeUInt32(10, entityhandle_);
       }
       if (((bitField0_ & 0x00000800) == 0x00000800)) {
-        output.writeInt32(12, boneindex_);
+        output.writeUInt64(11, materialId_);
       }
       if (((bitField0_ & 0x00001000) == 0x00001000)) {
-        output.writeBool(13, translucenthit_);
+        output.writeUInt32(12, sequenceName_);
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        output.writeInt32(13, triangleindex_);
       }
       if (((bitField0_ & 0x00002000) == 0x00002000)) {
-        output.writeBool(14, isAdjacent_);
+        output.writeMessage(14, positionObjectspace_);
       }
       if (((bitField0_ & 0x00004000) == 0x00004000)) {
         output.writeMessage(15, normalObjectspace_);
@@ -1471,47 +1489,47 @@ public final class S2GameEvents {
       }
       if (((bitField0_ & 0x00000008) == 0x00000008)) {
         size += skadistats.clarity.protobuf.CodedOutputStream
-          .computeUInt32Size(4, decalmaterialindex_);
-      }
-      if (((bitField0_ & 0x00000010) == 0x00000010)) {
-        size += skadistats.clarity.protobuf.CodedOutputStream
-          .computeUInt32Size(5, flags_);
+          .computeInt32Size(4, boneindex_);
       }
       if (((bitField0_ & 0x00000020) == 0x00000020)) {
         size += skadistats.clarity.protobuf.CodedOutputStream
-          .computeFixed32Size(6, color_);
+          .computeUInt32Size(5, flags_);
       }
       if (((bitField0_ & 0x00000040) == 0x00000040)) {
         size += skadistats.clarity.protobuf.CodedOutputStream
-          .computeFloatSize(7, width_);
+          .computeFixed32Size(6, color_);
       }
       if (((bitField0_ & 0x00000080) == 0x00000080)) {
         size += skadistats.clarity.protobuf.CodedOutputStream
-          .computeFloatSize(8, height_);
+          .computeInt32Size(7, randomSeed_);
       }
       if (((bitField0_ & 0x00000100) == 0x00000100)) {
         size += skadistats.clarity.protobuf.CodedOutputStream
-          .computeFloatSize(9, depth_);
+          .computeUInt32Size(8, decalGroupName_);
       }
       if (((bitField0_ & 0x00000200) == 0x00000200)) {
         size += skadistats.clarity.protobuf.CodedOutputStream
-          .computeUInt32Size(10, entityhandleindex_);
+          .computeFloatSize(9, sizeOverride_);
       }
       if (((bitField0_ & 0x00000400) == 0x00000400)) {
         size += skadistats.clarity.protobuf.CodedOutputStream
-          .computeFixed32Size(11, skeletoninstancehash_);
+          .computeUInt32Size(10, entityhandle_);
       }
       if (((bitField0_ & 0x00000800) == 0x00000800)) {
         size += skadistats.clarity.protobuf.CodedOutputStream
-          .computeInt32Size(12, boneindex_);
+          .computeUInt64Size(11, materialId_);
       }
       if (((bitField0_ & 0x00001000) == 0x00001000)) {
         size += skadistats.clarity.protobuf.CodedOutputStream
-          .computeBoolSize(13, translucenthit_);
+          .computeUInt32Size(12, sequenceName_);
+      }
+      if (((bitField0_ & 0x00000010) == 0x00000010)) {
+        size += skadistats.clarity.protobuf.CodedOutputStream
+          .computeInt32Size(13, triangleindex_);
       }
       if (((bitField0_ & 0x00002000) == 0x00002000)) {
         size += skadistats.clarity.protobuf.CodedOutputStream
-          .computeBoolSize(14, isAdjacent_);
+          .computeMessageSize(14, positionObjectspace_);
       }
       if (((bitField0_ & 0x00004000) == 0x00004000)) {
         size += skadistats.clarity.protobuf.CodedOutputStream
@@ -1629,6 +1647,7 @@ public final class S2GameEvents {
           getPositionFieldBuilder();
           getNormalFieldBuilder();
           getSaxisFieldBuilder();
+          getPositionObjectspaceFieldBuilder();
           getNormalObjectspaceFieldBuilder();
         }
       }
@@ -1656,27 +1675,31 @@ public final class S2GameEvents {
           saxisBuilder_.clear();
         }
         bitField0_ = (bitField0_ & ~0x00000004);
-        decalmaterialindex_ = 0;
-        bitField0_ = (bitField0_ & ~0x00000008);
-        flags_ = 0;
-        bitField0_ = (bitField0_ & ~0x00000010);
-        color_ = 0;
-        bitField0_ = (bitField0_ & ~0x00000020);
-        width_ = 0F;
-        bitField0_ = (bitField0_ & ~0x00000040);
-        height_ = 0F;
-        bitField0_ = (bitField0_ & ~0x00000080);
-        depth_ = 0F;
-        bitField0_ = (bitField0_ & ~0x00000100);
-        entityhandleindex_ = 0;
-        bitField0_ = (bitField0_ & ~0x00000200);
-        skeletoninstancehash_ = 0;
-        bitField0_ = (bitField0_ & ~0x00000400);
         boneindex_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000008);
+        triangleindex_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000010);
+        flags_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000020);
+        color_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000040);
+        randomSeed_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000080);
+        decalGroupName_ = 0;
+        bitField0_ = (bitField0_ & ~0x00000100);
+        sizeOverride_ = 0F;
+        bitField0_ = (bitField0_ & ~0x00000200);
+        entityhandle_ = 16777215;
+        bitField0_ = (bitField0_ & ~0x00000400);
+        materialId_ = 0L;
         bitField0_ = (bitField0_ & ~0x00000800);
-        translucenthit_ = false;
+        sequenceName_ = 0;
         bitField0_ = (bitField0_ & ~0x00001000);
-        isAdjacent_ = false;
+        if (positionObjectspaceBuilder_ == null) {
+          positionObjectspace_ = skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.getDefaultInstance();
+        } else {
+          positionObjectspaceBuilder_.clear();
+        }
         bitField0_ = (bitField0_ & ~0x00002000);
         if (normalObjectspaceBuilder_ == null) {
           normalObjectspace_ = skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.getDefaultInstance();
@@ -1739,47 +1762,51 @@ public final class S2GameEvents {
         if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
           to_bitField0_ |= 0x00000008;
         }
-        result.decalmaterialindex_ = decalmaterialindex_;
+        result.boneindex_ = boneindex_;
         if (((from_bitField0_ & 0x00000010) == 0x00000010)) {
           to_bitField0_ |= 0x00000010;
         }
-        result.flags_ = flags_;
+        result.triangleindex_ = triangleindex_;
         if (((from_bitField0_ & 0x00000020) == 0x00000020)) {
           to_bitField0_ |= 0x00000020;
         }
-        result.color_ = color_;
+        result.flags_ = flags_;
         if (((from_bitField0_ & 0x00000040) == 0x00000040)) {
           to_bitField0_ |= 0x00000040;
         }
-        result.width_ = width_;
+        result.color_ = color_;
         if (((from_bitField0_ & 0x00000080) == 0x00000080)) {
           to_bitField0_ |= 0x00000080;
         }
-        result.height_ = height_;
+        result.randomSeed_ = randomSeed_;
         if (((from_bitField0_ & 0x00000100) == 0x00000100)) {
           to_bitField0_ |= 0x00000100;
         }
-        result.depth_ = depth_;
+        result.decalGroupName_ = decalGroupName_;
         if (((from_bitField0_ & 0x00000200) == 0x00000200)) {
           to_bitField0_ |= 0x00000200;
         }
-        result.entityhandleindex_ = entityhandleindex_;
+        result.sizeOverride_ = sizeOverride_;
         if (((from_bitField0_ & 0x00000400) == 0x00000400)) {
           to_bitField0_ |= 0x00000400;
         }
-        result.skeletoninstancehash_ = skeletoninstancehash_;
+        result.entityhandle_ = entityhandle_;
         if (((from_bitField0_ & 0x00000800) == 0x00000800)) {
           to_bitField0_ |= 0x00000800;
         }
-        result.boneindex_ = boneindex_;
+        result.materialId_ = materialId_;
         if (((from_bitField0_ & 0x00001000) == 0x00001000)) {
           to_bitField0_ |= 0x00001000;
         }
-        result.translucenthit_ = translucenthit_;
+        result.sequenceName_ = sequenceName_;
         if (((from_bitField0_ & 0x00002000) == 0x00002000)) {
           to_bitField0_ |= 0x00002000;
         }
-        result.isAdjacent_ = isAdjacent_;
+        if (positionObjectspaceBuilder_ == null) {
+          result.positionObjectspace_ = positionObjectspace_;
+        } else {
+          result.positionObjectspace_ = positionObjectspaceBuilder_.build();
+        }
         if (((from_bitField0_ & 0x00004000) == 0x00004000)) {
           to_bitField0_ |= 0x00004000;
         }
@@ -1813,8 +1840,11 @@ public final class S2GameEvents {
         if (other.hasSaxis()) {
           mergeSaxis(other.getSaxis());
         }
-        if (other.hasDecalmaterialindex()) {
-          setDecalmaterialindex(other.getDecalmaterialindex());
+        if (other.hasBoneindex()) {
+          setBoneindex(other.getBoneindex());
+        }
+        if (other.hasTriangleindex()) {
+          setTriangleindex(other.getTriangleindex());
         }
         if (other.hasFlags()) {
           setFlags(other.getFlags());
@@ -1822,29 +1852,26 @@ public final class S2GameEvents {
         if (other.hasColor()) {
           setColor(other.getColor());
         }
-        if (other.hasWidth()) {
-          setWidth(other.getWidth());
+        if (other.hasRandomSeed()) {
+          setRandomSeed(other.getRandomSeed());
         }
-        if (other.hasHeight()) {
-          setHeight(other.getHeight());
+        if (other.hasDecalGroupName()) {
+          setDecalGroupName(other.getDecalGroupName());
         }
-        if (other.hasDepth()) {
-          setDepth(other.getDepth());
+        if (other.hasSizeOverride()) {
+          setSizeOverride(other.getSizeOverride());
         }
-        if (other.hasEntityhandleindex()) {
-          setEntityhandleindex(other.getEntityhandleindex());
+        if (other.hasEntityhandle()) {
+          setEntityhandle(other.getEntityhandle());
         }
-        if (other.hasSkeletoninstancehash()) {
-          setSkeletoninstancehash(other.getSkeletoninstancehash());
+        if (other.hasMaterialId()) {
+          setMaterialId(other.getMaterialId());
         }
-        if (other.hasBoneindex()) {
-          setBoneindex(other.getBoneindex());
+        if (other.hasSequenceName()) {
+          setSequenceName(other.getSequenceName());
         }
-        if (other.hasTranslucenthit()) {
-          setTranslucenthit(other.getTranslucenthit());
-        }
-        if (other.hasIsAdjacent()) {
-          setIsAdjacent(other.getIsAdjacent());
+        if (other.hasPositionObjectspace()) {
+          mergePositionObjectspace(other.getPositionObjectspace());
         }
         if (other.hasNormalObjectspace()) {
           mergeNormalObjectspace(other.getNormalObjectspace());
@@ -2224,34 +2251,66 @@ public final class S2GameEvents {
         return saxisBuilder_;
       }
 
-      private int decalmaterialindex_ ;
+      private int boneindex_ ;
       /**
-       * <code>optional uint32 decalmaterialindex = 4;</code>
+       * <code>optional int32 boneindex = 4;</code>
        */
-      public boolean hasDecalmaterialindex() {
+      public boolean hasBoneindex() {
         return ((bitField0_ & 0x00000008) == 0x00000008);
       }
       /**
-       * <code>optional uint32 decalmaterialindex = 4;</code>
+       * <code>optional int32 boneindex = 4;</code>
        */
-      public int getDecalmaterialindex() {
-        return decalmaterialindex_;
+      public int getBoneindex() {
+        return boneindex_;
       }
       /**
-       * <code>optional uint32 decalmaterialindex = 4;</code>
+       * <code>optional int32 boneindex = 4;</code>
        */
-      public Builder setDecalmaterialindex(int value) {
+      public Builder setBoneindex(int value) {
         bitField0_ |= 0x00000008;
-        decalmaterialindex_ = value;
+        boneindex_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional uint32 decalmaterialindex = 4;</code>
+       * <code>optional int32 boneindex = 4;</code>
        */
-      public Builder clearDecalmaterialindex() {
+      public Builder clearBoneindex() {
         bitField0_ = (bitField0_ & ~0x00000008);
-        decalmaterialindex_ = 0;
+        boneindex_ = 0;
+        onChanged();
+        return this;
+      }
+
+      private int triangleindex_ ;
+      /**
+       * <code>optional int32 triangleindex = 13;</code>
+       */
+      public boolean hasTriangleindex() {
+        return ((bitField0_ & 0x00000010) == 0x00000010);
+      }
+      /**
+       * <code>optional int32 triangleindex = 13;</code>
+       */
+      public int getTriangleindex() {
+        return triangleindex_;
+      }
+      /**
+       * <code>optional int32 triangleindex = 13;</code>
+       */
+      public Builder setTriangleindex(int value) {
+        bitField0_ |= 0x00000010;
+        triangleindex_ = value;
+        onChanged();
+        return this;
+      }
+      /**
+       * <code>optional int32 triangleindex = 13;</code>
+       */
+      public Builder clearTriangleindex() {
+        bitField0_ = (bitField0_ & ~0x00000010);
+        triangleindex_ = 0;
         onChanged();
         return this;
       }
@@ -2261,7 +2320,7 @@ public final class S2GameEvents {
        * <code>optional uint32 flags = 5;</code>
        */
       public boolean hasFlags() {
-        return ((bitField0_ & 0x00000010) == 0x00000010);
+        return ((bitField0_ & 0x00000020) == 0x00000020);
       }
       /**
        * <code>optional uint32 flags = 5;</code>
@@ -2273,7 +2332,7 @@ public final class S2GameEvents {
        * <code>optional uint32 flags = 5;</code>
        */
       public Builder setFlags(int value) {
-        bitField0_ |= 0x00000010;
+        bitField0_ |= 0x00000020;
         flags_ = value;
         onChanged();
         return this;
@@ -2282,7 +2341,7 @@ public final class S2GameEvents {
        * <code>optional uint32 flags = 5;</code>
        */
       public Builder clearFlags() {
-        bitField0_ = (bitField0_ & ~0x00000010);
+        bitField0_ = (bitField0_ & ~0x00000020);
         flags_ = 0;
         onChanged();
         return this;
@@ -2293,7 +2352,7 @@ public final class S2GameEvents {
        * <code>optional fixed32 color = 6;</code>
        */
       public boolean hasColor() {
-        return ((bitField0_ & 0x00000020) == 0x00000020);
+        return ((bitField0_ & 0x00000040) == 0x00000040);
       }
       /**
        * <code>optional fixed32 color = 6;</code>
@@ -2305,7 +2364,7 @@ public final class S2GameEvents {
        * <code>optional fixed32 color = 6;</code>
        */
       public Builder setColor(int value) {
-        bitField0_ |= 0x00000020;
+        bitField0_ |= 0x00000040;
         color_ = value;
         onChanged();
         return this;
@@ -2314,266 +2373,318 @@ public final class S2GameEvents {
        * <code>optional fixed32 color = 6;</code>
        */
       public Builder clearColor() {
-        bitField0_ = (bitField0_ & ~0x00000020);
+        bitField0_ = (bitField0_ & ~0x00000040);
         color_ = 0;
         onChanged();
         return this;
       }
 
-      private float width_ ;
+      private int randomSeed_ ;
       /**
-       * <code>optional float width = 7;</code>
+       * <code>optional int32 random_seed = 7;</code>
        */
-      public boolean hasWidth() {
-        return ((bitField0_ & 0x00000040) == 0x00000040);
-      }
-      /**
-       * <code>optional float width = 7;</code>
-       */
-      public float getWidth() {
-        return width_;
-      }
-      /**
-       * <code>optional float width = 7;</code>
-       */
-      public Builder setWidth(float value) {
-        bitField0_ |= 0x00000040;
-        width_ = value;
-        onChanged();
-        return this;
-      }
-      /**
-       * <code>optional float width = 7;</code>
-       */
-      public Builder clearWidth() {
-        bitField0_ = (bitField0_ & ~0x00000040);
-        width_ = 0F;
-        onChanged();
-        return this;
-      }
-
-      private float height_ ;
-      /**
-       * <code>optional float height = 8;</code>
-       */
-      public boolean hasHeight() {
+      public boolean hasRandomSeed() {
         return ((bitField0_ & 0x00000080) == 0x00000080);
       }
       /**
-       * <code>optional float height = 8;</code>
+       * <code>optional int32 random_seed = 7;</code>
        */
-      public float getHeight() {
-        return height_;
+      public int getRandomSeed() {
+        return randomSeed_;
       }
       /**
-       * <code>optional float height = 8;</code>
+       * <code>optional int32 random_seed = 7;</code>
        */
-      public Builder setHeight(float value) {
+      public Builder setRandomSeed(int value) {
         bitField0_ |= 0x00000080;
-        height_ = value;
+        randomSeed_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional float height = 8;</code>
+       * <code>optional int32 random_seed = 7;</code>
        */
-      public Builder clearHeight() {
+      public Builder clearRandomSeed() {
         bitField0_ = (bitField0_ & ~0x00000080);
-        height_ = 0F;
+        randomSeed_ = 0;
         onChanged();
         return this;
       }
 
-      private float depth_ ;
+      private int decalGroupName_ ;
       /**
-       * <code>optional float depth = 9;</code>
+       * <code>optional uint32 decal_group_name = 8;</code>
        */
-      public boolean hasDepth() {
+      public boolean hasDecalGroupName() {
         return ((bitField0_ & 0x00000100) == 0x00000100);
       }
       /**
-       * <code>optional float depth = 9;</code>
+       * <code>optional uint32 decal_group_name = 8;</code>
        */
-      public float getDepth() {
-        return depth_;
+      public int getDecalGroupName() {
+        return decalGroupName_;
       }
       /**
-       * <code>optional float depth = 9;</code>
+       * <code>optional uint32 decal_group_name = 8;</code>
        */
-      public Builder setDepth(float value) {
+      public Builder setDecalGroupName(int value) {
         bitField0_ |= 0x00000100;
-        depth_ = value;
+        decalGroupName_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional float depth = 9;</code>
+       * <code>optional uint32 decal_group_name = 8;</code>
        */
-      public Builder clearDepth() {
+      public Builder clearDecalGroupName() {
         bitField0_ = (bitField0_ & ~0x00000100);
-        depth_ = 0F;
+        decalGroupName_ = 0;
         onChanged();
         return this;
       }
 
-      private int entityhandleindex_ ;
+      private float sizeOverride_ ;
       /**
-       * <code>optional uint32 entityhandleindex = 10;</code>
+       * <code>optional float size_override = 9;</code>
        */
-      public boolean hasEntityhandleindex() {
+      public boolean hasSizeOverride() {
         return ((bitField0_ & 0x00000200) == 0x00000200);
       }
       /**
-       * <code>optional uint32 entityhandleindex = 10;</code>
+       * <code>optional float size_override = 9;</code>
        */
-      public int getEntityhandleindex() {
-        return entityhandleindex_;
+      public float getSizeOverride() {
+        return sizeOverride_;
       }
       /**
-       * <code>optional uint32 entityhandleindex = 10;</code>
+       * <code>optional float size_override = 9;</code>
        */
-      public Builder setEntityhandleindex(int value) {
+      public Builder setSizeOverride(float value) {
         bitField0_ |= 0x00000200;
-        entityhandleindex_ = value;
+        sizeOverride_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional uint32 entityhandleindex = 10;</code>
+       * <code>optional float size_override = 9;</code>
        */
-      public Builder clearEntityhandleindex() {
+      public Builder clearSizeOverride() {
         bitField0_ = (bitField0_ & ~0x00000200);
-        entityhandleindex_ = 0;
+        sizeOverride_ = 0F;
         onChanged();
         return this;
       }
 
-      private int skeletoninstancehash_ ;
+      private int entityhandle_ = 16777215;
       /**
-       * <code>optional fixed32 skeletoninstancehash = 11;</code>
+       * <code>optional uint32 entityhandle = 10 [default = 16777215];</code>
        */
-      public boolean hasSkeletoninstancehash() {
+      public boolean hasEntityhandle() {
         return ((bitField0_ & 0x00000400) == 0x00000400);
       }
       /**
-       * <code>optional fixed32 skeletoninstancehash = 11;</code>
+       * <code>optional uint32 entityhandle = 10 [default = 16777215];</code>
        */
-      public int getSkeletoninstancehash() {
-        return skeletoninstancehash_;
+      public int getEntityhandle() {
+        return entityhandle_;
       }
       /**
-       * <code>optional fixed32 skeletoninstancehash = 11;</code>
+       * <code>optional uint32 entityhandle = 10 [default = 16777215];</code>
        */
-      public Builder setSkeletoninstancehash(int value) {
+      public Builder setEntityhandle(int value) {
         bitField0_ |= 0x00000400;
-        skeletoninstancehash_ = value;
+        entityhandle_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional fixed32 skeletoninstancehash = 11;</code>
+       * <code>optional uint32 entityhandle = 10 [default = 16777215];</code>
        */
-      public Builder clearSkeletoninstancehash() {
+      public Builder clearEntityhandle() {
         bitField0_ = (bitField0_ & ~0x00000400);
-        skeletoninstancehash_ = 0;
+        entityhandle_ = 16777215;
         onChanged();
         return this;
       }
 
-      private int boneindex_ ;
+      private long materialId_ ;
       /**
-       * <code>optional int32 boneindex = 12;</code>
+       * <code>optional uint64 material_id = 11;</code>
        */
-      public boolean hasBoneindex() {
+      public boolean hasMaterialId() {
         return ((bitField0_ & 0x00000800) == 0x00000800);
       }
       /**
-       * <code>optional int32 boneindex = 12;</code>
+       * <code>optional uint64 material_id = 11;</code>
        */
-      public int getBoneindex() {
-        return boneindex_;
+      public long getMaterialId() {
+        return materialId_;
       }
       /**
-       * <code>optional int32 boneindex = 12;</code>
+       * <code>optional uint64 material_id = 11;</code>
        */
-      public Builder setBoneindex(int value) {
+      public Builder setMaterialId(long value) {
         bitField0_ |= 0x00000800;
-        boneindex_ = value;
+        materialId_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional int32 boneindex = 12;</code>
+       * <code>optional uint64 material_id = 11;</code>
        */
-      public Builder clearBoneindex() {
+      public Builder clearMaterialId() {
         bitField0_ = (bitField0_ & ~0x00000800);
-        boneindex_ = 0;
+        materialId_ = 0L;
         onChanged();
         return this;
       }
 
-      private boolean translucenthit_ ;
+      private int sequenceName_ ;
       /**
-       * <code>optional bool translucenthit = 13;</code>
+       * <code>optional uint32 sequence_name = 12;</code>
        */
-      public boolean hasTranslucenthit() {
+      public boolean hasSequenceName() {
         return ((bitField0_ & 0x00001000) == 0x00001000);
       }
       /**
-       * <code>optional bool translucenthit = 13;</code>
+       * <code>optional uint32 sequence_name = 12;</code>
        */
-      public boolean getTranslucenthit() {
-        return translucenthit_;
+      public int getSequenceName() {
+        return sequenceName_;
       }
       /**
-       * <code>optional bool translucenthit = 13;</code>
+       * <code>optional uint32 sequence_name = 12;</code>
        */
-      public Builder setTranslucenthit(boolean value) {
+      public Builder setSequenceName(int value) {
         bitField0_ |= 0x00001000;
-        translucenthit_ = value;
+        sequenceName_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional bool translucenthit = 13;</code>
+       * <code>optional uint32 sequence_name = 12;</code>
        */
-      public Builder clearTranslucenthit() {
+      public Builder clearSequenceName() {
         bitField0_ = (bitField0_ & ~0x00001000);
-        translucenthit_ = false;
+        sequenceName_ = 0;
         onChanged();
         return this;
       }
 
-      private boolean isAdjacent_ ;
+      private skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector positionObjectspace_ = skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.getDefaultInstance();
+      private skadistats.clarity.protobuf.SingleFieldBuilder<
+          skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector, skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.Builder, skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVectorOrBuilder> positionObjectspaceBuilder_;
       /**
-       * <code>optional bool is_adjacent = 14;</code>
+       * <code>optional .CMsgVector position_objectspace = 14;</code>
        */
-      public boolean hasIsAdjacent() {
+      public boolean hasPositionObjectspace() {
         return ((bitField0_ & 0x00002000) == 0x00002000);
       }
       /**
-       * <code>optional bool is_adjacent = 14;</code>
+       * <code>optional .CMsgVector position_objectspace = 14;</code>
        */
-      public boolean getIsAdjacent() {
-        return isAdjacent_;
+      public skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector getPositionObjectspace() {
+        if (positionObjectspaceBuilder_ == null) {
+          return positionObjectspace_;
+        } else {
+          return positionObjectspaceBuilder_.getMessage();
+        }
       }
       /**
-       * <code>optional bool is_adjacent = 14;</code>
+       * <code>optional .CMsgVector position_objectspace = 14;</code>
        */
-      public Builder setIsAdjacent(boolean value) {
+      public Builder setPositionObjectspace(skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector value) {
+        if (positionObjectspaceBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          positionObjectspace_ = value;
+          onChanged();
+        } else {
+          positionObjectspaceBuilder_.setMessage(value);
+        }
         bitField0_ |= 0x00002000;
-        isAdjacent_ = value;
-        onChanged();
         return this;
       }
       /**
-       * <code>optional bool is_adjacent = 14;</code>
+       * <code>optional .CMsgVector position_objectspace = 14;</code>
        */
-      public Builder clearIsAdjacent() {
-        bitField0_ = (bitField0_ & ~0x00002000);
-        isAdjacent_ = false;
-        onChanged();
+      public Builder setPositionObjectspace(
+          skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.Builder builderForValue) {
+        if (positionObjectspaceBuilder_ == null) {
+          positionObjectspace_ = builderForValue.build();
+          onChanged();
+        } else {
+          positionObjectspaceBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00002000;
         return this;
+      }
+      /**
+       * <code>optional .CMsgVector position_objectspace = 14;</code>
+       */
+      public Builder mergePositionObjectspace(skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector value) {
+        if (positionObjectspaceBuilder_ == null) {
+          if (((bitField0_ & 0x00002000) == 0x00002000) &&
+              positionObjectspace_ != skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.getDefaultInstance()) {
+            positionObjectspace_ =
+              skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.newBuilder(positionObjectspace_).mergeFrom(value).buildPartial();
+          } else {
+            positionObjectspace_ = value;
+          }
+          onChanged();
+        } else {
+          positionObjectspaceBuilder_.mergeFrom(value);
+        }
+        bitField0_ |= 0x00002000;
+        return this;
+      }
+      /**
+       * <code>optional .CMsgVector position_objectspace = 14;</code>
+       */
+      public Builder clearPositionObjectspace() {
+        if (positionObjectspaceBuilder_ == null) {
+          positionObjectspace_ = skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.getDefaultInstance();
+          onChanged();
+        } else {
+          positionObjectspaceBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00002000);
+        return this;
+      }
+      /**
+       * <code>optional .CMsgVector position_objectspace = 14;</code>
+       */
+      public skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.Builder getPositionObjectspaceBuilder() {
+        bitField0_ |= 0x00002000;
+        onChanged();
+        return getPositionObjectspaceFieldBuilder().getBuilder();
+      }
+      /**
+       * <code>optional .CMsgVector position_objectspace = 14;</code>
+       */
+      public skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVectorOrBuilder getPositionObjectspaceOrBuilder() {
+        if (positionObjectspaceBuilder_ != null) {
+          return positionObjectspaceBuilder_.getMessageOrBuilder();
+        } else {
+          return positionObjectspace_;
+        }
+      }
+      /**
+       * <code>optional .CMsgVector position_objectspace = 14;</code>
+       */
+      private skadistats.clarity.protobuf.SingleFieldBuilder<
+          skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector, skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.Builder, skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVectorOrBuilder> 
+          getPositionObjectspaceFieldBuilder() {
+        if (positionObjectspaceBuilder_ == null) {
+          positionObjectspaceBuilder_ = new skadistats.clarity.protobuf.SingleFieldBuilder<
+              skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector, skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.Builder, skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVectorOrBuilder>(
+                  getPositionObjectspace(),
+                  getParentForChildren(),
+                  isClean());
+          positionObjectspace_ = null;
+        }
+        return positionObjectspaceBuilder_;
       }
 
       private skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector normalObjectspace_ = skadistats.clarity.wire.shared.common.proto.CommonNetworkBaseTypes.CMsgVector.getDefaultInstance();
@@ -12439,66 +12550,67 @@ public final class S2GameEvents {
       "\n\023gameevents-s2.proto\032\035networkbasetypes-" +
       "common.proto\"G\n\034CMsgVDebugGameSessionIDE" +
       "vent\022\020\n\010clientid\030\001 \001(\005\022\025\n\rgamesessionid\030" +
-      "\002 \001(\t\"\367\002\n\023CMsgPlaceDecalEvent\022\035\n\010positio" +
+      "\002 \001(\t\"\233\003\n\023CMsgPlaceDecalEvent\022\035\n\010positio" +
       "n\030\001 \001(\0132\013.CMsgVector\022\033\n\006normal\030\002 \001(\0132\013.C" +
-      "MsgVector\022\032\n\005saxis\030\003 \001(\0132\013.CMsgVector\022\032\n" +
-      "\022decalmaterialindex\030\004 \001(\r\022\r\n\005flags\030\005 \001(\r" +
-      "\022\r\n\005color\030\006 \001(\007\022\r\n\005width\030\007 \001(\002\022\016\n\006height" +
-      "\030\010 \001(\002\022\r\n\005depth\030\t \001(\002\022\031\n\021entityhandleind" +
-      "ex\030\n \001(\r\022\034\n\024skeletoninstancehash\030\013 \001(\007\022\021",
-      "\n\tboneindex\030\014 \001(\005\022\026\n\016translucenthit\030\r \001(" +
-      "\010\022\023\n\013is_adjacent\030\016 \001(\010\022\'\n\022normal_objects" +
-      "pace\030\017 \001(\0132\013.CMsgVector\"1\n\031CMsgClearWorl" +
-      "dDecalsEvent\022\024\n\014flagstoclear\030\001 \001(\r\"2\n\032CM" +
-      "sgClearEntityDecalsEvent\022\024\n\014flagstoclear" +
-      "\030\001 \001(\r\"x\n\'CMsgClearDecalsForSkeletonInst" +
-      "anceEvent\022\024\n\014flagstoclear\030\001 \001(\r\022\031\n\021entit" +
-      "yhandleindex\030\002 \001(\r\022\034\n\024skeletoninstanceha" +
-      "sh\030\003 \001(\r\"\354\001\n\036CMsgSource1LegacyGameEventL" +
-      "ist\022A\n\013descriptors\030\001 \003(\0132,.CMsgSource1Le",
-      "gacyGameEventList.descriptor_t\032#\n\005key_t\022" +
-      "\014\n\004type\030\001 \001(\005\022\014\n\004name\030\002 \001(\t\032b\n\014descripto" +
-      "r_t\022\017\n\007eventid\030\001 \001(\005\022\014\n\004name\030\002 \001(\t\0223\n\004ke" +
-      "ys\030\003 \003(\0132%.CMsgSource1LegacyGameEventLis" +
-      "t.key_t\"K\n\035CMsgSource1LegacyListenEvents" +
-      "\022\022\n\nplayerslot\030\001 \001(\005\022\026\n\016eventarraybits\030\002" +
-      " \003(\r\"\270\002\n\032CMsgSource1LegacyGameEvent\022\022\n\ne" +
-      "vent_name\030\001 \001(\t\022\017\n\007eventid\030\002 \001(\005\022/\n\004keys" +
-      "\030\003 \003(\0132!.CMsgSource1LegacyGameEvent.key_" +
-      "t\022\023\n\013server_tick\030\004 \001(\005\022\023\n\013passthrough\030\005 ",
-      "\001(\005\032\231\001\n\005key_t\022\014\n\004type\030\001 \001(\005\022\022\n\nval_strin" +
-      "g\030\002 \001(\t\022\021\n\tval_float\030\003 \001(\002\022\020\n\010val_long\030\004" +
-      " \001(\005\022\021\n\tval_short\030\005 \001(\005\022\020\n\010val_byte\030\006 \001(" +
-      "\005\022\020\n\010val_bool\030\007 \001(\010\022\022\n\nval_uint64\030\010 \001(\004\"" +
-      "\244\001\n\026CMsgSosStartSoundEvent\022\027\n\017soundevent" +
-      "_guid\030\001 \001(\005\022\027\n\017soundevent_hash\030\002 \001(\007\022\037\n\023" +
-      "source_entity_index\030\003 \001(\005:\002-1\022\014\n\004seed\030\004 " +
-      "\001(\005\022\025\n\rpacked_params\030\005 \001(\014\022\022\n\nstart_time" +
-      "\030\006 \001(\002\"0\n\025CMsgSosStopSoundEvent\022\027\n\017sound" +
-      "event_guid\030\001 \001(\005\"U\n\031CMsgSosStopSoundEven",
-      "tHash\022\027\n\017soundevent_hash\030\001 \001(\007\022\037\n\023source" +
-      "_entity_index\030\002 \001(\005:\002-1\"L\n\032CMsgSosSetSou" +
-      "ndEventParams\022\027\n\017soundevent_guid\030\001 \001(\005\022\025" +
-      "\n\rpacked_params\030\005 \001(\014\"I\n\034CMsgSosSetLibra" +
-      "ryStackFields\022\022\n\nstack_hash\030\001 \001(\007\022\025\n\rpac" +
-      "ked_fields\030\005 \001(\014\"m\n\030CMsgMoveWorldDecalsE" +
-      "vent\022\031\n\004mins\030\001 \001(\0132\013.CMsgVector\022\031\n\004maxs\030" +
-      "\002 \001(\0132\013.CMsgVector\022\033\n\006offset\030\003 \001(\0132\013.CMs" +
-      "gVector*\222\004\n\017EBaseGameEvents\022 \n\033GE_VDebug" +
-      "GameSessionIDEvent\020\310\001\022\027\n\022GE_PlaceDecalEv",
-      "ent\020\311\001\022\035\n\030GE_ClearWorldDecalsEvent\020\312\001\022\036\n" +
-      "\031GE_ClearEntityDecalsEvent\020\313\001\022+\n&GE_Clea" +
-      "rDecalsForSkeletonInstanceEvent\020\314\001\022\"\n\035GE" +
-      "_Source1LegacyGameEventList\020\315\001\022!\n\034GE_Sou" +
-      "rce1LegacyListenEvents\020\316\001\022\036\n\031GE_Source1L" +
-      "egacyGameEvent\020\317\001\022\032\n\025GE_SosStartSoundEve" +
-      "nt\020\320\001\022\031\n\024GE_SosStopSoundEvent\020\321\001\022\036\n\031GE_S" +
-      "osSetSoundEventParams\020\322\001\022 \n\033GE_SosSetLib" +
-      "raryStackFields\020\323\001\022\035\n\030GE_SosStopSoundEve" +
-      "ntHash\020\324\001\022\035\n\030GE_ClothStiffenAnimEvent\020\325\001",
-      "\022\034\n\027GE_ClothEffectAnimEvent\020\326\001\022\034\n\027GE_Mov" +
-      "eWorldDecalsEvent\020\327\001B7\n\'skadistats.clari" +
-      "ty.wire.shared.s2.protoB\014S2GameEvents"
+      "MsgVector\022\032\n\005saxis\030\003 \001(\0132\013.CMsgVector\022\021\n" +
+      "\tboneindex\030\004 \001(\005\022\025\n\rtriangleindex\030\r \001(\005\022" +
+      "\r\n\005flags\030\005 \001(\r\022\r\n\005color\030\006 \001(\007\022\023\n\013random_" +
+      "seed\030\007 \001(\005\022\030\n\020decal_group_name\030\010 \001(\r\022\025\n\r" +
+      "size_override\030\t \001(\002\022\036\n\014entityhandle\030\n \001(",
+      "\r:\01016777215\022\023\n\013material_id\030\013 \001(\004\022\025\n\rsequ" +
+      "ence_name\030\014 \001(\r\022)\n\024position_objectspace\030" +
+      "\016 \001(\0132\013.CMsgVector\022\'\n\022normal_objectspace" +
+      "\030\017 \001(\0132\013.CMsgVector\"1\n\031CMsgClearWorldDec" +
+      "alsEvent\022\024\n\014flagstoclear\030\001 \001(\r\"2\n\032CMsgCl" +
+      "earEntityDecalsEvent\022\024\n\014flagstoclear\030\001 \001" +
+      "(\r\"x\n\'CMsgClearDecalsForSkeletonInstance" +
+      "Event\022\024\n\014flagstoclear\030\001 \001(\r\022\031\n\021entityhan" +
+      "dleindex\030\002 \001(\r\022\034\n\024skeletoninstancehash\030\003" +
+      " \001(\r\"\354\001\n\036CMsgSource1LegacyGameEventList\022",
+      "A\n\013descriptors\030\001 \003(\0132,.CMsgSource1Legacy" +
+      "GameEventList.descriptor_t\032#\n\005key_t\022\014\n\004t" +
+      "ype\030\001 \001(\005\022\014\n\004name\030\002 \001(\t\032b\n\014descriptor_t\022" +
+      "\017\n\007eventid\030\001 \001(\005\022\014\n\004name\030\002 \001(\t\0223\n\004keys\030\003" +
+      " \003(\0132%.CMsgSource1LegacyGameEventList.ke" +
+      "y_t\"K\n\035CMsgSource1LegacyListenEvents\022\022\n\n" +
+      "playerslot\030\001 \001(\005\022\026\n\016eventarraybits\030\002 \003(\r" +
+      "\"\270\002\n\032CMsgSource1LegacyGameEvent\022\022\n\nevent" +
+      "_name\030\001 \001(\t\022\017\n\007eventid\030\002 \001(\005\022/\n\004keys\030\003 \003" +
+      "(\0132!.CMsgSource1LegacyGameEvent.key_t\022\023\n",
+      "\013server_tick\030\004 \001(\005\022\023\n\013passthrough\030\005 \001(\005\032" +
+      "\231\001\n\005key_t\022\014\n\004type\030\001 \001(\005\022\022\n\nval_string\030\002 " +
+      "\001(\t\022\021\n\tval_float\030\003 \001(\002\022\020\n\010val_long\030\004 \001(\005" +
+      "\022\021\n\tval_short\030\005 \001(\005\022\020\n\010val_byte\030\006 \001(\005\022\020\n" +
+      "\010val_bool\030\007 \001(\010\022\022\n\nval_uint64\030\010 \001(\004\"\244\001\n\026" +
+      "CMsgSosStartSoundEvent\022\027\n\017soundevent_gui" +
+      "d\030\001 \001(\005\022\027\n\017soundevent_hash\030\002 \001(\007\022\037\n\023sour" +
+      "ce_entity_index\030\003 \001(\005:\002-1\022\014\n\004seed\030\004 \001(\005\022" +
+      "\025\n\rpacked_params\030\005 \001(\014\022\022\n\nstart_time\030\006 \001" +
+      "(\002\"0\n\025CMsgSosStopSoundEvent\022\027\n\017soundeven",
+      "t_guid\030\001 \001(\005\"U\n\031CMsgSosStopSoundEventHas" +
+      "h\022\027\n\017soundevent_hash\030\001 \001(\007\022\037\n\023source_ent" +
+      "ity_index\030\002 \001(\005:\002-1\"L\n\032CMsgSosSetSoundEv" +
+      "entParams\022\027\n\017soundevent_guid\030\001 \001(\005\022\025\n\rpa" +
+      "cked_params\030\005 \001(\014\"I\n\034CMsgSosSetLibrarySt" +
+      "ackFields\022\022\n\nstack_hash\030\001 \001(\007\022\025\n\rpacked_" +
+      "fields\030\005 \001(\014\"m\n\030CMsgMoveWorldDecalsEvent" +
+      "\022\031\n\004mins\030\001 \001(\0132\013.CMsgVector\022\031\n\004maxs\030\002 \001(" +
+      "\0132\013.CMsgVector\022\033\n\006offset\030\003 \001(\0132\013.CMsgVec" +
+      "tor*\222\004\n\017EBaseGameEvents\022 \n\033GE_VDebugGame",
+      "SessionIDEvent\020\310\001\022\027\n\022GE_PlaceDecalEvent\020" +
+      "\311\001\022\035\n\030GE_ClearWorldDecalsEvent\020\312\001\022\036\n\031GE_" +
+      "ClearEntityDecalsEvent\020\313\001\022+\n&GE_ClearDec" +
+      "alsForSkeletonInstanceEvent\020\314\001\022\"\n\035GE_Sou" +
+      "rce1LegacyGameEventList\020\315\001\022!\n\034GE_Source1" +
+      "LegacyListenEvents\020\316\001\022\036\n\031GE_Source1Legac" +
+      "yGameEvent\020\317\001\022\032\n\025GE_SosStartSoundEvent\020\320" +
+      "\001\022\031\n\024GE_SosStopSoundEvent\020\321\001\022\036\n\031GE_SosSe" +
+      "tSoundEventParams\020\322\001\022 \n\033GE_SosSetLibrary" +
+      "StackFields\020\323\001\022\035\n\030GE_SosStopSoundEventHa",
+      "sh\020\324\001\022\035\n\030GE_ClothStiffenAnimEvent\020\325\001\022\034\n\027" +
+      "GE_ClothEffectAnimEvent\020\326\001\022\034\n\027GE_MoveWor" +
+      "ldDecalsEvent\020\327\001B7\n\'skadistats.clarity.w" +
+      "ire.shared.s2.protoB\014S2GameEvents"
     };
     skadistats.clarity.protobuf.Descriptors.FileDescriptor.InternalDescriptorAssigner assigner =
         new skadistats.clarity.protobuf.Descriptors.FileDescriptor.    InternalDescriptorAssigner() {
@@ -12524,7 +12636,7 @@ public final class S2GameEvents {
     internal_static_CMsgPlaceDecalEvent_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CMsgPlaceDecalEvent_descriptor,
-        new java.lang.String[] { "Position", "Normal", "Saxis", "Decalmaterialindex", "Flags", "Color", "Width", "Height", "Depth", "Entityhandleindex", "Skeletoninstancehash", "Boneindex", "Translucenthit", "IsAdjacent", "NormalObjectspace", });
+        new java.lang.String[] { "Position", "Normal", "Saxis", "Boneindex", "Triangleindex", "Flags", "Color", "RandomSeed", "DecalGroupName", "SizeOverride", "Entityhandle", "MaterialId", "SequenceName", "PositionObjectspace", "NormalObjectspace", });
     internal_static_CMsgClearWorldDecalsEvent_descriptor =
       getDescriptor().getMessageTypes().get(2);
     internal_static_CMsgClearWorldDecalsEvent_fieldAccessorTable = new

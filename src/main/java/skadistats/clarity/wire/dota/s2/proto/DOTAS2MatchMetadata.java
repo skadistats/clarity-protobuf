@@ -13,20 +13,20 @@ public final class DOTAS2MatchMetadata {
       skadistats.clarity.protobuf.MessageOrBuilder {
 
     /**
-     * <code>required int32 version = 1;</code>
+     * <code>optional int32 version = 1;</code>
      */
     boolean hasVersion();
     /**
-     * <code>required int32 version = 1;</code>
+     * <code>optional int32 version = 1;</code>
      */
     int getVersion();
 
     /**
-     * <code>required uint64 match_id = 2;</code>
+     * <code>optional uint64 match_id = 2;</code>
      */
     boolean hasMatchId();
     /**
-     * <code>required uint64 match_id = 2;</code>
+     * <code>optional uint64 match_id = 2;</code>
      */
     long getMatchId();
 
@@ -175,13 +175,13 @@ public final class DOTAS2MatchMetadata {
     public static final int VERSION_FIELD_NUMBER = 1;
     private int version_;
     /**
-     * <code>required int32 version = 1;</code>
+     * <code>optional int32 version = 1;</code>
      */
     public boolean hasVersion() {
       return ((bitField0_ & 0x00000001) == 0x00000001);
     }
     /**
-     * <code>required int32 version = 1;</code>
+     * <code>optional int32 version = 1;</code>
      */
     public int getVersion() {
       return version_;
@@ -190,13 +190,13 @@ public final class DOTAS2MatchMetadata {
     public static final int MATCH_ID_FIELD_NUMBER = 2;
     private long matchId_;
     /**
-     * <code>required uint64 match_id = 2;</code>
+     * <code>optional uint64 match_id = 2;</code>
      */
     public boolean hasMatchId() {
       return ((bitField0_ & 0x00000002) == 0x00000002);
     }
     /**
-     * <code>required uint64 match_id = 2;</code>
+     * <code>optional uint64 match_id = 2;</code>
      */
     public long getMatchId() {
       return matchId_;
@@ -250,14 +250,6 @@ public final class DOTAS2MatchMetadata {
       if (isInitialized == 1) return true;
       if (isInitialized == 0) return false;
 
-      if (!hasVersion()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!hasMatchId()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
       memoizedIsInitialized = 1;
       return true;
     }
@@ -513,14 +505,6 @@ public final class DOTAS2MatchMetadata {
       }
 
       public final boolean isInitialized() {
-        if (!hasVersion()) {
-          
-          return false;
-        }
-        if (!hasMatchId()) {
-          
-          return false;
-        }
         return true;
       }
 
@@ -545,19 +529,19 @@ public final class DOTAS2MatchMetadata {
 
       private int version_ ;
       /**
-       * <code>required int32 version = 1;</code>
+       * <code>optional int32 version = 1;</code>
        */
       public boolean hasVersion() {
         return ((bitField0_ & 0x00000001) == 0x00000001);
       }
       /**
-       * <code>required int32 version = 1;</code>
+       * <code>optional int32 version = 1;</code>
        */
       public int getVersion() {
         return version_;
       }
       /**
-       * <code>required int32 version = 1;</code>
+       * <code>optional int32 version = 1;</code>
        */
       public Builder setVersion(int value) {
         bitField0_ |= 0x00000001;
@@ -566,7 +550,7 @@ public final class DOTAS2MatchMetadata {
         return this;
       }
       /**
-       * <code>required int32 version = 1;</code>
+       * <code>optional int32 version = 1;</code>
        */
       public Builder clearVersion() {
         bitField0_ = (bitField0_ & ~0x00000001);
@@ -577,19 +561,19 @@ public final class DOTAS2MatchMetadata {
 
       private long matchId_ ;
       /**
-       * <code>required uint64 match_id = 2;</code>
+       * <code>optional uint64 match_id = 2;</code>
        */
       public boolean hasMatchId() {
         return ((bitField0_ & 0x00000002) == 0x00000002);
       }
       /**
-       * <code>required uint64 match_id = 2;</code>
+       * <code>optional uint64 match_id = 2;</code>
        */
       public long getMatchId() {
         return matchId_;
       }
       /**
-       * <code>required uint64 match_id = 2;</code>
+       * <code>optional uint64 match_id = 2;</code>
        */
       public Builder setMatchId(long value) {
         bitField0_ |= 0x00000002;
@@ -598,7 +582,7 @@ public final class DOTAS2MatchMetadata {
         return this;
       }
       /**
-       * <code>required uint64 match_id = 2;</code>
+       * <code>optional uint64 match_id = 2;</code>
        */
       public Builder clearMatchId() {
         bitField0_ = (bitField0_ & ~0x00000002);
@@ -55030,8 +55014,8 @@ public final class DOTAS2MatchMetadata {
       "messages_common_craftworks.proto\032+dota_g" +
       "cmessages_common_monster_hunter.proto\032\027d" +
       "ota_shared_enums.proto\"|\n\026CDOTAMatchMeta" +
-      "dataFile\022\017\n\007version\030\001 \002(\005\022\020\n\010match_id\030\002 " +
-      "\002(\004\022%\n\010metadata\030\003 \001(\0132\023.CDOTAMatchMetada",
+      "dataFile\022\017\n\007version\030\001 \001(\005\022\020\n\010match_id\030\002 " +
+      "\001(\004\022%\n\010metadata\030\003 \001(\0132\023.CDOTAMatchMetada",
       "ta\022\030\n\020private_metadata\030\005 \001(\014\"\2534\n\022CDOTAMa" +
       "tchMetadata\022\'\n\005teams\030\001 \003(\0132\030.CDOTAMatchM" +
       "etadata.Team\022\020\n\010lobby_id\030\003 \001(\006\022\031\n\021report" +

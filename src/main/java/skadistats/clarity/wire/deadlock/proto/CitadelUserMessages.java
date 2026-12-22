@@ -18,13 +18,13 @@ public final class CitadelUserMessages {
      */
     k_EPingMarkerInfo_ShowMarkerAndSound(0, 0),
     /**
-     * <code>k_EPingMarkerInfo_HideMarkerAndSound = 1;</code>
+     * <code>k_EPingMarkerInfo_ShowMarkerOnSender = 1;</code>
      */
-    k_EPingMarkerInfo_HideMarkerAndSound(1, 1),
+    k_EPingMarkerInfo_ShowMarkerOnSender(1, 1),
     /**
-     * <code>k_EPingMarkerInfo_ShowMarkerOnSender = 2;</code>
+     * <code>k_EPingMarkerInfo_HideMarkerAndSound = 2;</code>
      */
-    k_EPingMarkerInfo_ShowMarkerOnSender(2, 2),
+    k_EPingMarkerInfo_HideMarkerAndSound(2, 2),
     /**
      * <code>k_EPingMarkerInfo_OnlyShowMarker = 3;</code>
      */
@@ -48,13 +48,13 @@ public final class CitadelUserMessages {
      */
     public static final int k_EPingMarkerInfo_ShowMarkerAndSound_VALUE = 0;
     /**
-     * <code>k_EPingMarkerInfo_HideMarkerAndSound = 1;</code>
+     * <code>k_EPingMarkerInfo_ShowMarkerOnSender = 1;</code>
      */
-    public static final int k_EPingMarkerInfo_HideMarkerAndSound_VALUE = 1;
+    public static final int k_EPingMarkerInfo_ShowMarkerOnSender_VALUE = 1;
     /**
-     * <code>k_EPingMarkerInfo_ShowMarkerOnSender = 2;</code>
+     * <code>k_EPingMarkerInfo_HideMarkerAndSound = 2;</code>
      */
-    public static final int k_EPingMarkerInfo_ShowMarkerOnSender_VALUE = 2;
+    public static final int k_EPingMarkerInfo_HideMarkerAndSound_VALUE = 2;
     /**
      * <code>k_EPingMarkerInfo_OnlyShowMarker = 3;</code>
      */
@@ -78,8 +78,8 @@ public final class CitadelUserMessages {
     public static ChatMsgPingMarkerInfo valueOf(int value) {
       switch (value) {
         case 0: return k_EPingMarkerInfo_ShowMarkerAndSound;
-        case 1: return k_EPingMarkerInfo_HideMarkerAndSound;
-        case 2: return k_EPingMarkerInfo_ShowMarkerOnSender;
+        case 1: return k_EPingMarkerInfo_ShowMarkerOnSender;
+        case 2: return k_EPingMarkerInfo_HideMarkerAndSound;
         case 3: return k_EPingMarkerInfo_OnlyShowMarker;
         case 4: return k_EPingMarkerInfo_OnlyPlaySound;
         case 5: return k_EPingMarkerInfo_OnlyMiniMap;
@@ -330,13 +330,13 @@ public final class CitadelUserMessages {
      */
     PostProcState_Black(1, 1),
     /**
-     * <code>PostProcState_Blinded = 2;</code>
+     * <code>PostProcState_DoormanHotelVictim = 2;</code>
      */
-    PostProcState_Blinded(2, 2),
+    PostProcState_DoormanHotelVictim(2, 2),
     /**
-     * <code>PostProcState_ShivPossessed = 3;</code>
+     * <code>PostProcState_Blinded = 3;</code>
      */
-    PostProcState_ShivPossessed(3, 3),
+    PostProcState_Blinded(3, 3),
     /**
      * <code>PostProcState_DrifterDarknessCaster = 4;</code>
      */
@@ -356,13 +356,13 @@ public final class CitadelUserMessages {
      */
     public static final int PostProcState_Black_VALUE = 1;
     /**
-     * <code>PostProcState_Blinded = 2;</code>
+     * <code>PostProcState_DoormanHotelVictim = 2;</code>
      */
-    public static final int PostProcState_Blinded_VALUE = 2;
+    public static final int PostProcState_DoormanHotelVictim_VALUE = 2;
     /**
-     * <code>PostProcState_ShivPossessed = 3;</code>
+     * <code>PostProcState_Blinded = 3;</code>
      */
-    public static final int PostProcState_ShivPossessed_VALUE = 3;
+    public static final int PostProcState_Blinded_VALUE = 3;
     /**
      * <code>PostProcState_DrifterDarknessCaster = 4;</code>
      */
@@ -379,8 +379,8 @@ public final class CitadelUserMessages {
       switch (value) {
         case 0: return PostProcState_Killed;
         case 1: return PostProcState_Black;
-        case 2: return PostProcState_Blinded;
-        case 3: return PostProcState_ShivPossessed;
+        case 2: return PostProcState_DoormanHotelVictim;
+        case 3: return PostProcState_Blinded;
         case 4: return PostProcState_DrifterDarknessCaster;
         case 5: return PostProcState_MatchIntro;
         default: return null;
@@ -5105,15 +5105,15 @@ public final class CitadelUserMessages {
       skadistats.clarity.protobuf.MessageOrBuilder {
 
     /**
-     * <code>required .PingCommonData ping_data = 1;</code>
+     * <code>optional .PingCommonData ping_data = 1;</code>
      */
     boolean hasPingData();
     /**
-     * <code>required .PingCommonData ping_data = 1;</code>
+     * <code>optional .PingCommonData ping_data = 1;</code>
      */
     skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.PingCommonData getPingData();
     /**
-     * <code>required .PingCommonData ping_data = 1;</code>
+     * <code>optional .PingCommonData ping_data = 1;</code>
      */
     skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.PingCommonDataOrBuilder getPingDataOrBuilder();
 
@@ -5335,19 +5335,19 @@ public final class CitadelUserMessages {
     public static final int PING_DATA_FIELD_NUMBER = 1;
     private skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.PingCommonData pingData_;
     /**
-     * <code>required .PingCommonData ping_data = 1;</code>
+     * <code>optional .PingCommonData ping_data = 1;</code>
      */
     public boolean hasPingData() {
       return ((bitField0_ & 0x00000001) == 0x00000001);
     }
     /**
-     * <code>required .PingCommonData ping_data = 1;</code>
+     * <code>optional .PingCommonData ping_data = 1;</code>
      */
     public skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.PingCommonData getPingData() {
       return pingData_;
     }
     /**
-     * <code>required .PingCommonData ping_data = 1;</code>
+     * <code>optional .PingCommonData ping_data = 1;</code>
      */
     public skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.PingCommonDataOrBuilder getPingDataOrBuilder() {
       return pingData_;
@@ -5501,10 +5501,6 @@ public final class CitadelUserMessages {
       if (isInitialized == 1) return true;
       if (isInitialized == 0) return false;
 
-      if (!hasPingData()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
       memoizedIsInitialized = 1;
       return true;
     }
@@ -5826,10 +5822,6 @@ public final class CitadelUserMessages {
       }
 
       public final boolean isInitialized() {
-        if (!hasPingData()) {
-          
-          return false;
-        }
         return true;
       }
 
@@ -5856,13 +5848,13 @@ public final class CitadelUserMessages {
       private skadistats.clarity.protobuf.SingleFieldBuilder<
           skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.PingCommonData, skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.PingCommonData.Builder, skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.PingCommonDataOrBuilder> pingDataBuilder_;
       /**
-       * <code>required .PingCommonData ping_data = 1;</code>
+       * <code>optional .PingCommonData ping_data = 1;</code>
        */
       public boolean hasPingData() {
         return ((bitField0_ & 0x00000001) == 0x00000001);
       }
       /**
-       * <code>required .PingCommonData ping_data = 1;</code>
+       * <code>optional .PingCommonData ping_data = 1;</code>
        */
       public skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.PingCommonData getPingData() {
         if (pingDataBuilder_ == null) {
@@ -5872,7 +5864,7 @@ public final class CitadelUserMessages {
         }
       }
       /**
-       * <code>required .PingCommonData ping_data = 1;</code>
+       * <code>optional .PingCommonData ping_data = 1;</code>
        */
       public Builder setPingData(skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.PingCommonData value) {
         if (pingDataBuilder_ == null) {
@@ -5888,7 +5880,7 @@ public final class CitadelUserMessages {
         return this;
       }
       /**
-       * <code>required .PingCommonData ping_data = 1;</code>
+       * <code>optional .PingCommonData ping_data = 1;</code>
        */
       public Builder setPingData(
           skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.PingCommonData.Builder builderForValue) {
@@ -5902,7 +5894,7 @@ public final class CitadelUserMessages {
         return this;
       }
       /**
-       * <code>required .PingCommonData ping_data = 1;</code>
+       * <code>optional .PingCommonData ping_data = 1;</code>
        */
       public Builder mergePingData(skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.PingCommonData value) {
         if (pingDataBuilder_ == null) {
@@ -5921,7 +5913,7 @@ public final class CitadelUserMessages {
         return this;
       }
       /**
-       * <code>required .PingCommonData ping_data = 1;</code>
+       * <code>optional .PingCommonData ping_data = 1;</code>
        */
       public Builder clearPingData() {
         if (pingDataBuilder_ == null) {
@@ -5934,7 +5926,7 @@ public final class CitadelUserMessages {
         return this;
       }
       /**
-       * <code>required .PingCommonData ping_data = 1;</code>
+       * <code>optional .PingCommonData ping_data = 1;</code>
        */
       public skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.PingCommonData.Builder getPingDataBuilder() {
         bitField0_ |= 0x00000001;
@@ -5942,7 +5934,7 @@ public final class CitadelUserMessages {
         return getPingDataFieldBuilder().getBuilder();
       }
       /**
-       * <code>required .PingCommonData ping_data = 1;</code>
+       * <code>optional .PingCommonData ping_data = 1;</code>
        */
       public skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.PingCommonDataOrBuilder getPingDataOrBuilder() {
         if (pingDataBuilder_ != null) {
@@ -5952,7 +5944,7 @@ public final class CitadelUserMessages {
         }
       }
       /**
-       * <code>required .PingCommonData ping_data = 1;</code>
+       * <code>optional .PingCommonData ping_data = 1;</code>
        */
       private skadistats.clarity.protobuf.SingleFieldBuilder<
           skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.PingCommonData, skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.PingCommonData.Builder, skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.PingCommonDataOrBuilder> 
@@ -12264,13 +12256,13 @@ public final class CitadelUserMessages {
     skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.PostProcessingGameStates getState();
 
     /**
-     * <code>optional float start_time = 4;</code>
+     * <code>optional float delay = 4;</code>
      */
-    boolean hasStartTime();
+    boolean hasDelay();
     /**
-     * <code>optional float start_time = 4;</code>
+     * <code>optional float delay = 4;</code>
      */
-    float getStartTime();
+    float getDelay();
 
     /**
      * <code>optional float fade_in_time = 5;</code>
@@ -12383,7 +12375,7 @@ public final class CitadelUserMessages {
             }
             case 37: {
               bitField0_ |= 0x00000008;
-              startTime_ = input.readFloat();
+              delay_ = input.readFloat();
               break;
             }
             case 45: {
@@ -12491,19 +12483,19 @@ public final class CitadelUserMessages {
       return state_;
     }
 
-    public static final int START_TIME_FIELD_NUMBER = 4;
-    private float startTime_;
+    public static final int DELAY_FIELD_NUMBER = 4;
+    private float delay_;
     /**
-     * <code>optional float start_time = 4;</code>
+     * <code>optional float delay = 4;</code>
      */
-    public boolean hasStartTime() {
+    public boolean hasDelay() {
       return ((bitField0_ & 0x00000008) == 0x00000008);
     }
     /**
-     * <code>optional float start_time = 4;</code>
+     * <code>optional float delay = 4;</code>
      */
-    public float getStartTime() {
-      return startTime_;
+    public float getDelay() {
+      return delay_;
     }
 
     public static final int FADE_IN_TIME_FIELD_NUMBER = 5;
@@ -12570,7 +12562,7 @@ public final class CitadelUserMessages {
       entindexOwner_ = -1;
       clearAllStates_ = false;
       state_ = skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.PostProcessingGameStates.PostProcState_Killed;
-      startTime_ = 0F;
+      delay_ = 0F;
       fadeInTime_ = 0F;
       holdTime_ = 0F;
       fadeOutTime_ = 0F;
@@ -12599,7 +12591,7 @@ public final class CitadelUserMessages {
         output.writeEnum(3, state_.getNumber());
       }
       if (((bitField0_ & 0x00000008) == 0x00000008)) {
-        output.writeFloat(4, startTime_);
+        output.writeFloat(4, delay_);
       }
       if (((bitField0_ & 0x00000010) == 0x00000010)) {
         output.writeFloat(5, fadeInTime_);
@@ -12636,7 +12628,7 @@ public final class CitadelUserMessages {
       }
       if (((bitField0_ & 0x00000008) == 0x00000008)) {
         size += skadistats.clarity.protobuf.CodedOutputStream
-          .computeFloatSize(4, startTime_);
+          .computeFloatSize(4, delay_);
       }
       if (((bitField0_ & 0x00000010) == 0x00000010)) {
         size += skadistats.clarity.protobuf.CodedOutputStream
@@ -12777,7 +12769,7 @@ public final class CitadelUserMessages {
         bitField0_ = (bitField0_ & ~0x00000002);
         state_ = skadistats.clarity.wire.deadlock.proto.CitadelUserMessages.PostProcessingGameStates.PostProcState_Killed;
         bitField0_ = (bitField0_ & ~0x00000004);
-        startTime_ = 0F;
+        delay_ = 0F;
         bitField0_ = (bitField0_ & ~0x00000008);
         fadeInTime_ = 0F;
         bitField0_ = (bitField0_ & ~0x00000010);
@@ -12830,7 +12822,7 @@ public final class CitadelUserMessages {
         if (((from_bitField0_ & 0x00000008) == 0x00000008)) {
           to_bitField0_ |= 0x00000008;
         }
-        result.startTime_ = startTime_;
+        result.delay_ = delay_;
         if (((from_bitField0_ & 0x00000010) == 0x00000010)) {
           to_bitField0_ |= 0x00000010;
         }
@@ -12872,8 +12864,8 @@ public final class CitadelUserMessages {
         if (other.hasState()) {
           setState(other.getState());
         }
-        if (other.hasStartTime()) {
-          setStartTime(other.getStartTime());
+        if (other.hasDelay()) {
+          setDelay(other.getDelay());
         }
         if (other.hasFadeInTime()) {
           setFadeInTime(other.getFadeInTime());
@@ -13013,34 +13005,34 @@ public final class CitadelUserMessages {
         return this;
       }
 
-      private float startTime_ ;
+      private float delay_ ;
       /**
-       * <code>optional float start_time = 4;</code>
+       * <code>optional float delay = 4;</code>
        */
-      public boolean hasStartTime() {
+      public boolean hasDelay() {
         return ((bitField0_ & 0x00000008) == 0x00000008);
       }
       /**
-       * <code>optional float start_time = 4;</code>
+       * <code>optional float delay = 4;</code>
        */
-      public float getStartTime() {
-        return startTime_;
+      public float getDelay() {
+        return delay_;
       }
       /**
-       * <code>optional float start_time = 4;</code>
+       * <code>optional float delay = 4;</code>
        */
-      public Builder setStartTime(float value) {
+      public Builder setDelay(float value) {
         bitField0_ |= 0x00000008;
-        startTime_ = value;
+        delay_ = value;
         onChanged();
         return this;
       }
       /**
-       * <code>optional float start_time = 4;</code>
+       * <code>optional float delay = 4;</code>
        */
-      public Builder clearStartTime() {
+      public Builder clearDelay() {
         bitField0_ = (bitField0_ & ~0x00000008);
-        startTime_ = 0F;
+        delay_ = 0F;
         onChanged();
         return this;
       }
@@ -14295,15 +14287,15 @@ public final class CitadelUserMessages {
       skadistats.clarity.protobuf.MessageOrBuilder {
 
     /**
-     * <code>required .CMsgSosStartSoundEvent event = 1;</code>
+     * <code>optional .CMsgSosStartSoundEvent event = 1;</code>
      */
     boolean hasEvent();
     /**
-     * <code>required .CMsgSosStartSoundEvent event = 1;</code>
+     * <code>optional .CMsgSosStartSoundEvent event = 1;</code>
      */
     skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStartSoundEvent getEvent();
     /**
-     * <code>required .CMsgSosStartSoundEvent event = 1;</code>
+     * <code>optional .CMsgSosStartSoundEvent event = 1;</code>
      */
     skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStartSoundEventOrBuilder getEventOrBuilder();
 
@@ -14452,19 +14444,19 @@ public final class CitadelUserMessages {
     public static final int EVENT_FIELD_NUMBER = 1;
     private skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStartSoundEvent event_;
     /**
-     * <code>required .CMsgSosStartSoundEvent event = 1;</code>
+     * <code>optional .CMsgSosStartSoundEvent event = 1;</code>
      */
     public boolean hasEvent() {
       return ((bitField0_ & 0x00000001) == 0x00000001);
     }
     /**
-     * <code>required .CMsgSosStartSoundEvent event = 1;</code>
+     * <code>optional .CMsgSosStartSoundEvent event = 1;</code>
      */
     public skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStartSoundEvent getEvent() {
       return event_;
     }
     /**
-     * <code>required .CMsgSosStartSoundEvent event = 1;</code>
+     * <code>optional .CMsgSosStartSoundEvent event = 1;</code>
      */
     public skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStartSoundEventOrBuilder getEventOrBuilder() {
       return event_;
@@ -14502,10 +14494,6 @@ public final class CitadelUserMessages {
       if (isInitialized == 1) return true;
       if (isInitialized == 0) return false;
 
-      if (!hasEvent()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
       memoizedIsInitialized = 1;
       return true;
     }
@@ -14742,10 +14730,6 @@ public final class CitadelUserMessages {
       }
 
       public final boolean isInitialized() {
-        if (!hasEvent()) {
-          
-          return false;
-        }
         return true;
       }
 
@@ -14772,13 +14756,13 @@ public final class CitadelUserMessages {
       private skadistats.clarity.protobuf.SingleFieldBuilder<
           skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStartSoundEvent, skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStartSoundEvent.Builder, skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStartSoundEventOrBuilder> eventBuilder_;
       /**
-       * <code>required .CMsgSosStartSoundEvent event = 1;</code>
+       * <code>optional .CMsgSosStartSoundEvent event = 1;</code>
        */
       public boolean hasEvent() {
         return ((bitField0_ & 0x00000001) == 0x00000001);
       }
       /**
-       * <code>required .CMsgSosStartSoundEvent event = 1;</code>
+       * <code>optional .CMsgSosStartSoundEvent event = 1;</code>
        */
       public skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStartSoundEvent getEvent() {
         if (eventBuilder_ == null) {
@@ -14788,7 +14772,7 @@ public final class CitadelUserMessages {
         }
       }
       /**
-       * <code>required .CMsgSosStartSoundEvent event = 1;</code>
+       * <code>optional .CMsgSosStartSoundEvent event = 1;</code>
        */
       public Builder setEvent(skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStartSoundEvent value) {
         if (eventBuilder_ == null) {
@@ -14804,7 +14788,7 @@ public final class CitadelUserMessages {
         return this;
       }
       /**
-       * <code>required .CMsgSosStartSoundEvent event = 1;</code>
+       * <code>optional .CMsgSosStartSoundEvent event = 1;</code>
        */
       public Builder setEvent(
           skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStartSoundEvent.Builder builderForValue) {
@@ -14818,7 +14802,7 @@ public final class CitadelUserMessages {
         return this;
       }
       /**
-       * <code>required .CMsgSosStartSoundEvent event = 1;</code>
+       * <code>optional .CMsgSosStartSoundEvent event = 1;</code>
        */
       public Builder mergeEvent(skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStartSoundEvent value) {
         if (eventBuilder_ == null) {
@@ -14837,7 +14821,7 @@ public final class CitadelUserMessages {
         return this;
       }
       /**
-       * <code>required .CMsgSosStartSoundEvent event = 1;</code>
+       * <code>optional .CMsgSosStartSoundEvent event = 1;</code>
        */
       public Builder clearEvent() {
         if (eventBuilder_ == null) {
@@ -14850,7 +14834,7 @@ public final class CitadelUserMessages {
         return this;
       }
       /**
-       * <code>required .CMsgSosStartSoundEvent event = 1;</code>
+       * <code>optional .CMsgSosStartSoundEvent event = 1;</code>
        */
       public skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStartSoundEvent.Builder getEventBuilder() {
         bitField0_ |= 0x00000001;
@@ -14858,7 +14842,7 @@ public final class CitadelUserMessages {
         return getEventFieldBuilder().getBuilder();
       }
       /**
-       * <code>required .CMsgSosStartSoundEvent event = 1;</code>
+       * <code>optional .CMsgSosStartSoundEvent event = 1;</code>
        */
       public skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStartSoundEventOrBuilder getEventOrBuilder() {
         if (eventBuilder_ != null) {
@@ -14868,7 +14852,7 @@ public final class CitadelUserMessages {
         }
       }
       /**
-       * <code>required .CMsgSosStartSoundEvent event = 1;</code>
+       * <code>optional .CMsgSosStartSoundEvent event = 1;</code>
        */
       private skadistats.clarity.protobuf.SingleFieldBuilder<
           skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStartSoundEvent, skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStartSoundEvent.Builder, skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStartSoundEventOrBuilder> 
@@ -14966,15 +14950,15 @@ public final class CitadelUserMessages {
       skadistats.clarity.protobuf.MessageOrBuilder {
 
     /**
-     * <code>required .CMsgSosStopSoundEvent event = 1;</code>
+     * <code>optional .CMsgSosStopSoundEvent event = 1;</code>
      */
     boolean hasEvent();
     /**
-     * <code>required .CMsgSosStopSoundEvent event = 1;</code>
+     * <code>optional .CMsgSosStopSoundEvent event = 1;</code>
      */
     skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStopSoundEvent getEvent();
     /**
-     * <code>required .CMsgSosStopSoundEvent event = 1;</code>
+     * <code>optional .CMsgSosStopSoundEvent event = 1;</code>
      */
     skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStopSoundEventOrBuilder getEventOrBuilder();
 
@@ -15123,19 +15107,19 @@ public final class CitadelUserMessages {
     public static final int EVENT_FIELD_NUMBER = 1;
     private skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStopSoundEvent event_;
     /**
-     * <code>required .CMsgSosStopSoundEvent event = 1;</code>
+     * <code>optional .CMsgSosStopSoundEvent event = 1;</code>
      */
     public boolean hasEvent() {
       return ((bitField0_ & 0x00000001) == 0x00000001);
     }
     /**
-     * <code>required .CMsgSosStopSoundEvent event = 1;</code>
+     * <code>optional .CMsgSosStopSoundEvent event = 1;</code>
      */
     public skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStopSoundEvent getEvent() {
       return event_;
     }
     /**
-     * <code>required .CMsgSosStopSoundEvent event = 1;</code>
+     * <code>optional .CMsgSosStopSoundEvent event = 1;</code>
      */
     public skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStopSoundEventOrBuilder getEventOrBuilder() {
       return event_;
@@ -15173,10 +15157,6 @@ public final class CitadelUserMessages {
       if (isInitialized == 1) return true;
       if (isInitialized == 0) return false;
 
-      if (!hasEvent()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
       memoizedIsInitialized = 1;
       return true;
     }
@@ -15413,10 +15393,6 @@ public final class CitadelUserMessages {
       }
 
       public final boolean isInitialized() {
-        if (!hasEvent()) {
-          
-          return false;
-        }
         return true;
       }
 
@@ -15443,13 +15419,13 @@ public final class CitadelUserMessages {
       private skadistats.clarity.protobuf.SingleFieldBuilder<
           skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStopSoundEvent, skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStopSoundEvent.Builder, skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStopSoundEventOrBuilder> eventBuilder_;
       /**
-       * <code>required .CMsgSosStopSoundEvent event = 1;</code>
+       * <code>optional .CMsgSosStopSoundEvent event = 1;</code>
        */
       public boolean hasEvent() {
         return ((bitField0_ & 0x00000001) == 0x00000001);
       }
       /**
-       * <code>required .CMsgSosStopSoundEvent event = 1;</code>
+       * <code>optional .CMsgSosStopSoundEvent event = 1;</code>
        */
       public skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStopSoundEvent getEvent() {
         if (eventBuilder_ == null) {
@@ -15459,7 +15435,7 @@ public final class CitadelUserMessages {
         }
       }
       /**
-       * <code>required .CMsgSosStopSoundEvent event = 1;</code>
+       * <code>optional .CMsgSosStopSoundEvent event = 1;</code>
        */
       public Builder setEvent(skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStopSoundEvent value) {
         if (eventBuilder_ == null) {
@@ -15475,7 +15451,7 @@ public final class CitadelUserMessages {
         return this;
       }
       /**
-       * <code>required .CMsgSosStopSoundEvent event = 1;</code>
+       * <code>optional .CMsgSosStopSoundEvent event = 1;</code>
        */
       public Builder setEvent(
           skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStopSoundEvent.Builder builderForValue) {
@@ -15489,7 +15465,7 @@ public final class CitadelUserMessages {
         return this;
       }
       /**
-       * <code>required .CMsgSosStopSoundEvent event = 1;</code>
+       * <code>optional .CMsgSosStopSoundEvent event = 1;</code>
        */
       public Builder mergeEvent(skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStopSoundEvent value) {
         if (eventBuilder_ == null) {
@@ -15508,7 +15484,7 @@ public final class CitadelUserMessages {
         return this;
       }
       /**
-       * <code>required .CMsgSosStopSoundEvent event = 1;</code>
+       * <code>optional .CMsgSosStopSoundEvent event = 1;</code>
        */
       public Builder clearEvent() {
         if (eventBuilder_ == null) {
@@ -15521,7 +15497,7 @@ public final class CitadelUserMessages {
         return this;
       }
       /**
-       * <code>required .CMsgSosStopSoundEvent event = 1;</code>
+       * <code>optional .CMsgSosStopSoundEvent event = 1;</code>
        */
       public skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStopSoundEvent.Builder getEventBuilder() {
         bitField0_ |= 0x00000001;
@@ -15529,7 +15505,7 @@ public final class CitadelUserMessages {
         return getEventFieldBuilder().getBuilder();
       }
       /**
-       * <code>required .CMsgSosStopSoundEvent event = 1;</code>
+       * <code>optional .CMsgSosStopSoundEvent event = 1;</code>
        */
       public skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStopSoundEventOrBuilder getEventOrBuilder() {
         if (eventBuilder_ != null) {
@@ -15539,7 +15515,7 @@ public final class CitadelUserMessages {
         }
       }
       /**
-       * <code>required .CMsgSosStopSoundEvent event = 1;</code>
+       * <code>optional .CMsgSosStopSoundEvent event = 1;</code>
        */
       private skadistats.clarity.protobuf.SingleFieldBuilder<
           skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStopSoundEvent, skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStopSoundEvent.Builder, skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStopSoundEventOrBuilder> 
@@ -15637,15 +15613,15 @@ public final class CitadelUserMessages {
       skadistats.clarity.protobuf.MessageOrBuilder {
 
     /**
-     * <code>required .CMsgSosStopSoundEventHash event = 1;</code>
+     * <code>optional .CMsgSosStopSoundEventHash event = 1;</code>
      */
     boolean hasEvent();
     /**
-     * <code>required .CMsgSosStopSoundEventHash event = 1;</code>
+     * <code>optional .CMsgSosStopSoundEventHash event = 1;</code>
      */
     skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStopSoundEventHash getEvent();
     /**
-     * <code>required .CMsgSosStopSoundEventHash event = 1;</code>
+     * <code>optional .CMsgSosStopSoundEventHash event = 1;</code>
      */
     skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStopSoundEventHashOrBuilder getEventOrBuilder();
 
@@ -15794,19 +15770,19 @@ public final class CitadelUserMessages {
     public static final int EVENT_FIELD_NUMBER = 1;
     private skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStopSoundEventHash event_;
     /**
-     * <code>required .CMsgSosStopSoundEventHash event = 1;</code>
+     * <code>optional .CMsgSosStopSoundEventHash event = 1;</code>
      */
     public boolean hasEvent() {
       return ((bitField0_ & 0x00000001) == 0x00000001);
     }
     /**
-     * <code>required .CMsgSosStopSoundEventHash event = 1;</code>
+     * <code>optional .CMsgSosStopSoundEventHash event = 1;</code>
      */
     public skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStopSoundEventHash getEvent() {
       return event_;
     }
     /**
-     * <code>required .CMsgSosStopSoundEventHash event = 1;</code>
+     * <code>optional .CMsgSosStopSoundEventHash event = 1;</code>
      */
     public skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStopSoundEventHashOrBuilder getEventOrBuilder() {
       return event_;
@@ -15844,10 +15820,6 @@ public final class CitadelUserMessages {
       if (isInitialized == 1) return true;
       if (isInitialized == 0) return false;
 
-      if (!hasEvent()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
       memoizedIsInitialized = 1;
       return true;
     }
@@ -16084,10 +16056,6 @@ public final class CitadelUserMessages {
       }
 
       public final boolean isInitialized() {
-        if (!hasEvent()) {
-          
-          return false;
-        }
         return true;
       }
 
@@ -16114,13 +16082,13 @@ public final class CitadelUserMessages {
       private skadistats.clarity.protobuf.SingleFieldBuilder<
           skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStopSoundEventHash, skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStopSoundEventHash.Builder, skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStopSoundEventHashOrBuilder> eventBuilder_;
       /**
-       * <code>required .CMsgSosStopSoundEventHash event = 1;</code>
+       * <code>optional .CMsgSosStopSoundEventHash event = 1;</code>
        */
       public boolean hasEvent() {
         return ((bitField0_ & 0x00000001) == 0x00000001);
       }
       /**
-       * <code>required .CMsgSosStopSoundEventHash event = 1;</code>
+       * <code>optional .CMsgSosStopSoundEventHash event = 1;</code>
        */
       public skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStopSoundEventHash getEvent() {
         if (eventBuilder_ == null) {
@@ -16130,7 +16098,7 @@ public final class CitadelUserMessages {
         }
       }
       /**
-       * <code>required .CMsgSosStopSoundEventHash event = 1;</code>
+       * <code>optional .CMsgSosStopSoundEventHash event = 1;</code>
        */
       public Builder setEvent(skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStopSoundEventHash value) {
         if (eventBuilder_ == null) {
@@ -16146,7 +16114,7 @@ public final class CitadelUserMessages {
         return this;
       }
       /**
-       * <code>required .CMsgSosStopSoundEventHash event = 1;</code>
+       * <code>optional .CMsgSosStopSoundEventHash event = 1;</code>
        */
       public Builder setEvent(
           skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStopSoundEventHash.Builder builderForValue) {
@@ -16160,7 +16128,7 @@ public final class CitadelUserMessages {
         return this;
       }
       /**
-       * <code>required .CMsgSosStopSoundEventHash event = 1;</code>
+       * <code>optional .CMsgSosStopSoundEventHash event = 1;</code>
        */
       public Builder mergeEvent(skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStopSoundEventHash value) {
         if (eventBuilder_ == null) {
@@ -16179,7 +16147,7 @@ public final class CitadelUserMessages {
         return this;
       }
       /**
-       * <code>required .CMsgSosStopSoundEventHash event = 1;</code>
+       * <code>optional .CMsgSosStopSoundEventHash event = 1;</code>
        */
       public Builder clearEvent() {
         if (eventBuilder_ == null) {
@@ -16192,7 +16160,7 @@ public final class CitadelUserMessages {
         return this;
       }
       /**
-       * <code>required .CMsgSosStopSoundEventHash event = 1;</code>
+       * <code>optional .CMsgSosStopSoundEventHash event = 1;</code>
        */
       public skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStopSoundEventHash.Builder getEventBuilder() {
         bitField0_ |= 0x00000001;
@@ -16200,7 +16168,7 @@ public final class CitadelUserMessages {
         return getEventFieldBuilder().getBuilder();
       }
       /**
-       * <code>required .CMsgSosStopSoundEventHash event = 1;</code>
+       * <code>optional .CMsgSosStopSoundEventHash event = 1;</code>
        */
       public skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStopSoundEventHashOrBuilder getEventOrBuilder() {
         if (eventBuilder_ != null) {
@@ -16210,7 +16178,7 @@ public final class CitadelUserMessages {
         }
       }
       /**
-       * <code>required .CMsgSosStopSoundEventHash event = 1;</code>
+       * <code>optional .CMsgSosStopSoundEventHash event = 1;</code>
        */
       private skadistats.clarity.protobuf.SingleFieldBuilder<
           skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStopSoundEventHash, skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStopSoundEventHash.Builder, skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosStopSoundEventHashOrBuilder> 
@@ -16308,15 +16276,15 @@ public final class CitadelUserMessages {
       skadistats.clarity.protobuf.MessageOrBuilder {
 
     /**
-     * <code>required .CMsgSosSetSoundEventParams event = 1;</code>
+     * <code>optional .CMsgSosSetSoundEventParams event = 1;</code>
      */
     boolean hasEvent();
     /**
-     * <code>required .CMsgSosSetSoundEventParams event = 1;</code>
+     * <code>optional .CMsgSosSetSoundEventParams event = 1;</code>
      */
     skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosSetSoundEventParams getEvent();
     /**
-     * <code>required .CMsgSosSetSoundEventParams event = 1;</code>
+     * <code>optional .CMsgSosSetSoundEventParams event = 1;</code>
      */
     skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosSetSoundEventParamsOrBuilder getEventOrBuilder();
 
@@ -16465,19 +16433,19 @@ public final class CitadelUserMessages {
     public static final int EVENT_FIELD_NUMBER = 1;
     private skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosSetSoundEventParams event_;
     /**
-     * <code>required .CMsgSosSetSoundEventParams event = 1;</code>
+     * <code>optional .CMsgSosSetSoundEventParams event = 1;</code>
      */
     public boolean hasEvent() {
       return ((bitField0_ & 0x00000001) == 0x00000001);
     }
     /**
-     * <code>required .CMsgSosSetSoundEventParams event = 1;</code>
+     * <code>optional .CMsgSosSetSoundEventParams event = 1;</code>
      */
     public skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosSetSoundEventParams getEvent() {
       return event_;
     }
     /**
-     * <code>required .CMsgSosSetSoundEventParams event = 1;</code>
+     * <code>optional .CMsgSosSetSoundEventParams event = 1;</code>
      */
     public skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosSetSoundEventParamsOrBuilder getEventOrBuilder() {
       return event_;
@@ -16515,10 +16483,6 @@ public final class CitadelUserMessages {
       if (isInitialized == 1) return true;
       if (isInitialized == 0) return false;
 
-      if (!hasEvent()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
       memoizedIsInitialized = 1;
       return true;
     }
@@ -16755,10 +16719,6 @@ public final class CitadelUserMessages {
       }
 
       public final boolean isInitialized() {
-        if (!hasEvent()) {
-          
-          return false;
-        }
         return true;
       }
 
@@ -16785,13 +16745,13 @@ public final class CitadelUserMessages {
       private skadistats.clarity.protobuf.SingleFieldBuilder<
           skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosSetSoundEventParams, skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosSetSoundEventParams.Builder, skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosSetSoundEventParamsOrBuilder> eventBuilder_;
       /**
-       * <code>required .CMsgSosSetSoundEventParams event = 1;</code>
+       * <code>optional .CMsgSosSetSoundEventParams event = 1;</code>
        */
       public boolean hasEvent() {
         return ((bitField0_ & 0x00000001) == 0x00000001);
       }
       /**
-       * <code>required .CMsgSosSetSoundEventParams event = 1;</code>
+       * <code>optional .CMsgSosSetSoundEventParams event = 1;</code>
        */
       public skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosSetSoundEventParams getEvent() {
         if (eventBuilder_ == null) {
@@ -16801,7 +16761,7 @@ public final class CitadelUserMessages {
         }
       }
       /**
-       * <code>required .CMsgSosSetSoundEventParams event = 1;</code>
+       * <code>optional .CMsgSosSetSoundEventParams event = 1;</code>
        */
       public Builder setEvent(skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosSetSoundEventParams value) {
         if (eventBuilder_ == null) {
@@ -16817,7 +16777,7 @@ public final class CitadelUserMessages {
         return this;
       }
       /**
-       * <code>required .CMsgSosSetSoundEventParams event = 1;</code>
+       * <code>optional .CMsgSosSetSoundEventParams event = 1;</code>
        */
       public Builder setEvent(
           skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosSetSoundEventParams.Builder builderForValue) {
@@ -16831,7 +16791,7 @@ public final class CitadelUserMessages {
         return this;
       }
       /**
-       * <code>required .CMsgSosSetSoundEventParams event = 1;</code>
+       * <code>optional .CMsgSosSetSoundEventParams event = 1;</code>
        */
       public Builder mergeEvent(skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosSetSoundEventParams value) {
         if (eventBuilder_ == null) {
@@ -16850,7 +16810,7 @@ public final class CitadelUserMessages {
         return this;
       }
       /**
-       * <code>required .CMsgSosSetSoundEventParams event = 1;</code>
+       * <code>optional .CMsgSosSetSoundEventParams event = 1;</code>
        */
       public Builder clearEvent() {
         if (eventBuilder_ == null) {
@@ -16863,7 +16823,7 @@ public final class CitadelUserMessages {
         return this;
       }
       /**
-       * <code>required .CMsgSosSetSoundEventParams event = 1;</code>
+       * <code>optional .CMsgSosSetSoundEventParams event = 1;</code>
        */
       public skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosSetSoundEventParams.Builder getEventBuilder() {
         bitField0_ |= 0x00000001;
@@ -16871,7 +16831,7 @@ public final class CitadelUserMessages {
         return getEventFieldBuilder().getBuilder();
       }
       /**
-       * <code>required .CMsgSosSetSoundEventParams event = 1;</code>
+       * <code>optional .CMsgSosSetSoundEventParams event = 1;</code>
        */
       public skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosSetSoundEventParamsOrBuilder getEventOrBuilder() {
         if (eventBuilder_ != null) {
@@ -16881,7 +16841,7 @@ public final class CitadelUserMessages {
         }
       }
       /**
-       * <code>required .CMsgSosSetSoundEventParams event = 1;</code>
+       * <code>optional .CMsgSosSetSoundEventParams event = 1;</code>
        */
       private skadistats.clarity.protobuf.SingleFieldBuilder<
           skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosSetSoundEventParams, skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosSetSoundEventParams.Builder, skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosSetSoundEventParamsOrBuilder> 
@@ -16979,15 +16939,15 @@ public final class CitadelUserMessages {
       skadistats.clarity.protobuf.MessageOrBuilder {
 
     /**
-     * <code>required .CMsgSosSetLibraryStackFields event = 1;</code>
+     * <code>optional .CMsgSosSetLibraryStackFields event = 1;</code>
      */
     boolean hasEvent();
     /**
-     * <code>required .CMsgSosSetLibraryStackFields event = 1;</code>
+     * <code>optional .CMsgSosSetLibraryStackFields event = 1;</code>
      */
     skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosSetLibraryStackFields getEvent();
     /**
-     * <code>required .CMsgSosSetLibraryStackFields event = 1;</code>
+     * <code>optional .CMsgSosSetLibraryStackFields event = 1;</code>
      */
     skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosSetLibraryStackFieldsOrBuilder getEventOrBuilder();
 
@@ -17136,19 +17096,19 @@ public final class CitadelUserMessages {
     public static final int EVENT_FIELD_NUMBER = 1;
     private skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosSetLibraryStackFields event_;
     /**
-     * <code>required .CMsgSosSetLibraryStackFields event = 1;</code>
+     * <code>optional .CMsgSosSetLibraryStackFields event = 1;</code>
      */
     public boolean hasEvent() {
       return ((bitField0_ & 0x00000001) == 0x00000001);
     }
     /**
-     * <code>required .CMsgSosSetLibraryStackFields event = 1;</code>
+     * <code>optional .CMsgSosSetLibraryStackFields event = 1;</code>
      */
     public skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosSetLibraryStackFields getEvent() {
       return event_;
     }
     /**
-     * <code>required .CMsgSosSetLibraryStackFields event = 1;</code>
+     * <code>optional .CMsgSosSetLibraryStackFields event = 1;</code>
      */
     public skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosSetLibraryStackFieldsOrBuilder getEventOrBuilder() {
       return event_;
@@ -17186,10 +17146,6 @@ public final class CitadelUserMessages {
       if (isInitialized == 1) return true;
       if (isInitialized == 0) return false;
 
-      if (!hasEvent()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
       memoizedIsInitialized = 1;
       return true;
     }
@@ -17426,10 +17382,6 @@ public final class CitadelUserMessages {
       }
 
       public final boolean isInitialized() {
-        if (!hasEvent()) {
-          
-          return false;
-        }
         return true;
       }
 
@@ -17456,13 +17408,13 @@ public final class CitadelUserMessages {
       private skadistats.clarity.protobuf.SingleFieldBuilder<
           skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosSetLibraryStackFields, skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosSetLibraryStackFields.Builder, skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosSetLibraryStackFieldsOrBuilder> eventBuilder_;
       /**
-       * <code>required .CMsgSosSetLibraryStackFields event = 1;</code>
+       * <code>optional .CMsgSosSetLibraryStackFields event = 1;</code>
        */
       public boolean hasEvent() {
         return ((bitField0_ & 0x00000001) == 0x00000001);
       }
       /**
-       * <code>required .CMsgSosSetLibraryStackFields event = 1;</code>
+       * <code>optional .CMsgSosSetLibraryStackFields event = 1;</code>
        */
       public skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosSetLibraryStackFields getEvent() {
         if (eventBuilder_ == null) {
@@ -17472,7 +17424,7 @@ public final class CitadelUserMessages {
         }
       }
       /**
-       * <code>required .CMsgSosSetLibraryStackFields event = 1;</code>
+       * <code>optional .CMsgSosSetLibraryStackFields event = 1;</code>
        */
       public Builder setEvent(skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosSetLibraryStackFields value) {
         if (eventBuilder_ == null) {
@@ -17488,7 +17440,7 @@ public final class CitadelUserMessages {
         return this;
       }
       /**
-       * <code>required .CMsgSosSetLibraryStackFields event = 1;</code>
+       * <code>optional .CMsgSosSetLibraryStackFields event = 1;</code>
        */
       public Builder setEvent(
           skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosSetLibraryStackFields.Builder builderForValue) {
@@ -17502,7 +17454,7 @@ public final class CitadelUserMessages {
         return this;
       }
       /**
-       * <code>required .CMsgSosSetLibraryStackFields event = 1;</code>
+       * <code>optional .CMsgSosSetLibraryStackFields event = 1;</code>
        */
       public Builder mergeEvent(skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosSetLibraryStackFields value) {
         if (eventBuilder_ == null) {
@@ -17521,7 +17473,7 @@ public final class CitadelUserMessages {
         return this;
       }
       /**
-       * <code>required .CMsgSosSetLibraryStackFields event = 1;</code>
+       * <code>optional .CMsgSosSetLibraryStackFields event = 1;</code>
        */
       public Builder clearEvent() {
         if (eventBuilder_ == null) {
@@ -17534,7 +17486,7 @@ public final class CitadelUserMessages {
         return this;
       }
       /**
-       * <code>required .CMsgSosSetLibraryStackFields event = 1;</code>
+       * <code>optional .CMsgSosSetLibraryStackFields event = 1;</code>
        */
       public skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosSetLibraryStackFields.Builder getEventBuilder() {
         bitField0_ |= 0x00000001;
@@ -17542,7 +17494,7 @@ public final class CitadelUserMessages {
         return getEventFieldBuilder().getBuilder();
       }
       /**
-       * <code>required .CMsgSosSetLibraryStackFields event = 1;</code>
+       * <code>optional .CMsgSosSetLibraryStackFields event = 1;</code>
        */
       public skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosSetLibraryStackFieldsOrBuilder getEventOrBuilder() {
         if (eventBuilder_ != null) {
@@ -17552,7 +17504,7 @@ public final class CitadelUserMessages {
         }
       }
       /**
-       * <code>required .CMsgSosSetLibraryStackFields event = 1;</code>
+       * <code>optional .CMsgSosSetLibraryStackFields event = 1;</code>
        */
       private skadistats.clarity.protobuf.SingleFieldBuilder<
           skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosSetLibraryStackFields, skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosSetLibraryStackFields.Builder, skadistats.clarity.wire.shared.s2.proto.S2GameEvents.CMsgSosSetLibraryStackFieldsOrBuilder> 
@@ -17668,38 +17620,38 @@ public final class CitadelUserMessages {
     int getObjectiveMaskChange();
 
     /**
-     * <code>required uint32 entity_killed = 3 [default = 16777215];</code>
+     * <code>optional uint32 entity_killed = 3 [default = 16777215];</code>
      */
     boolean hasEntityKilled();
     /**
-     * <code>required uint32 entity_killed = 3 [default = 16777215];</code>
+     * <code>optional uint32 entity_killed = 3 [default = 16777215];</code>
      */
     int getEntityKilled();
 
     /**
-     * <code>required int32 entity_killed_class = 4;</code>
+     * <code>optional int32 entity_killed_class = 4;</code>
      */
     boolean hasEntityKilledClass();
     /**
-     * <code>required int32 entity_killed_class = 4;</code>
+     * <code>optional int32 entity_killed_class = 4;</code>
      */
     int getEntityKilledClass();
 
     /**
-     * <code>required uint32 entity_killer = 5 [default = 16777215];</code>
+     * <code>optional uint32 entity_killer = 5 [default = 16777215];</code>
      */
     boolean hasEntityKiller();
     /**
-     * <code>required uint32 entity_killer = 5 [default = 16777215];</code>
+     * <code>optional uint32 entity_killer = 5 [default = 16777215];</code>
      */
     int getEntityKiller();
 
     /**
-     * <code>required float gametime = 6;</code>
+     * <code>optional float gametime = 6;</code>
      */
     boolean hasGametime();
     /**
-     * <code>required float gametime = 6;</code>
+     * <code>optional float gametime = 6;</code>
      */
     float getGametime();
 
@@ -17926,13 +17878,13 @@ public final class CitadelUserMessages {
     public static final int ENTITY_KILLED_FIELD_NUMBER = 3;
     private int entityKilled_;
     /**
-     * <code>required uint32 entity_killed = 3 [default = 16777215];</code>
+     * <code>optional uint32 entity_killed = 3 [default = 16777215];</code>
      */
     public boolean hasEntityKilled() {
       return ((bitField0_ & 0x00000004) == 0x00000004);
     }
     /**
-     * <code>required uint32 entity_killed = 3 [default = 16777215];</code>
+     * <code>optional uint32 entity_killed = 3 [default = 16777215];</code>
      */
     public int getEntityKilled() {
       return entityKilled_;
@@ -17941,13 +17893,13 @@ public final class CitadelUserMessages {
     public static final int ENTITY_KILLED_CLASS_FIELD_NUMBER = 4;
     private int entityKilledClass_;
     /**
-     * <code>required int32 entity_killed_class = 4;</code>
+     * <code>optional int32 entity_killed_class = 4;</code>
      */
     public boolean hasEntityKilledClass() {
       return ((bitField0_ & 0x00000008) == 0x00000008);
     }
     /**
-     * <code>required int32 entity_killed_class = 4;</code>
+     * <code>optional int32 entity_killed_class = 4;</code>
      */
     public int getEntityKilledClass() {
       return entityKilledClass_;
@@ -17956,13 +17908,13 @@ public final class CitadelUserMessages {
     public static final int ENTITY_KILLER_FIELD_NUMBER = 5;
     private int entityKiller_;
     /**
-     * <code>required uint32 entity_killer = 5 [default = 16777215];</code>
+     * <code>optional uint32 entity_killer = 5 [default = 16777215];</code>
      */
     public boolean hasEntityKiller() {
       return ((bitField0_ & 0x00000010) == 0x00000010);
     }
     /**
-     * <code>required uint32 entity_killer = 5 [default = 16777215];</code>
+     * <code>optional uint32 entity_killer = 5 [default = 16777215];</code>
      */
     public int getEntityKiller() {
       return entityKiller_;
@@ -17971,13 +17923,13 @@ public final class CitadelUserMessages {
     public static final int GAMETIME_FIELD_NUMBER = 6;
     private float gametime_;
     /**
-     * <code>required float gametime = 6;</code>
+     * <code>optional float gametime = 6;</code>
      */
     public boolean hasGametime() {
       return ((bitField0_ & 0x00000020) == 0x00000020);
     }
     /**
-     * <code>required float gametime = 6;</code>
+     * <code>optional float gametime = 6;</code>
      */
     public float getGametime() {
       return gametime_;
@@ -18067,22 +18019,6 @@ public final class CitadelUserMessages {
       if (isInitialized == 1) return true;
       if (isInitialized == 0) return false;
 
-      if (!hasEntityKilled()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!hasEntityKilledClass()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!hasEntityKiller()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
-      if (!hasGametime()) {
-        memoizedIsInitialized = 0;
-        return false;
-      }
       memoizedIsInitialized = 1;
       return true;
     }
@@ -18434,22 +18370,6 @@ public final class CitadelUserMessages {
       }
 
       public final boolean isInitialized() {
-        if (!hasEntityKilled()) {
-          
-          return false;
-        }
-        if (!hasEntityKilledClass()) {
-          
-          return false;
-        }
-        if (!hasEntityKiller()) {
-          
-          return false;
-        }
-        if (!hasGametime()) {
-          
-          return false;
-        }
         return true;
       }
 
@@ -18538,19 +18458,19 @@ public final class CitadelUserMessages {
 
       private int entityKilled_ = 16777215;
       /**
-       * <code>required uint32 entity_killed = 3 [default = 16777215];</code>
+       * <code>optional uint32 entity_killed = 3 [default = 16777215];</code>
        */
       public boolean hasEntityKilled() {
         return ((bitField0_ & 0x00000004) == 0x00000004);
       }
       /**
-       * <code>required uint32 entity_killed = 3 [default = 16777215];</code>
+       * <code>optional uint32 entity_killed = 3 [default = 16777215];</code>
        */
       public int getEntityKilled() {
         return entityKilled_;
       }
       /**
-       * <code>required uint32 entity_killed = 3 [default = 16777215];</code>
+       * <code>optional uint32 entity_killed = 3 [default = 16777215];</code>
        */
       public Builder setEntityKilled(int value) {
         bitField0_ |= 0x00000004;
@@ -18559,7 +18479,7 @@ public final class CitadelUserMessages {
         return this;
       }
       /**
-       * <code>required uint32 entity_killed = 3 [default = 16777215];</code>
+       * <code>optional uint32 entity_killed = 3 [default = 16777215];</code>
        */
       public Builder clearEntityKilled() {
         bitField0_ = (bitField0_ & ~0x00000004);
@@ -18570,19 +18490,19 @@ public final class CitadelUserMessages {
 
       private int entityKilledClass_ ;
       /**
-       * <code>required int32 entity_killed_class = 4;</code>
+       * <code>optional int32 entity_killed_class = 4;</code>
        */
       public boolean hasEntityKilledClass() {
         return ((bitField0_ & 0x00000008) == 0x00000008);
       }
       /**
-       * <code>required int32 entity_killed_class = 4;</code>
+       * <code>optional int32 entity_killed_class = 4;</code>
        */
       public int getEntityKilledClass() {
         return entityKilledClass_;
       }
       /**
-       * <code>required int32 entity_killed_class = 4;</code>
+       * <code>optional int32 entity_killed_class = 4;</code>
        */
       public Builder setEntityKilledClass(int value) {
         bitField0_ |= 0x00000008;
@@ -18591,7 +18511,7 @@ public final class CitadelUserMessages {
         return this;
       }
       /**
-       * <code>required int32 entity_killed_class = 4;</code>
+       * <code>optional int32 entity_killed_class = 4;</code>
        */
       public Builder clearEntityKilledClass() {
         bitField0_ = (bitField0_ & ~0x00000008);
@@ -18602,19 +18522,19 @@ public final class CitadelUserMessages {
 
       private int entityKiller_ = 16777215;
       /**
-       * <code>required uint32 entity_killer = 5 [default = 16777215];</code>
+       * <code>optional uint32 entity_killer = 5 [default = 16777215];</code>
        */
       public boolean hasEntityKiller() {
         return ((bitField0_ & 0x00000010) == 0x00000010);
       }
       /**
-       * <code>required uint32 entity_killer = 5 [default = 16777215];</code>
+       * <code>optional uint32 entity_killer = 5 [default = 16777215];</code>
        */
       public int getEntityKiller() {
         return entityKiller_;
       }
       /**
-       * <code>required uint32 entity_killer = 5 [default = 16777215];</code>
+       * <code>optional uint32 entity_killer = 5 [default = 16777215];</code>
        */
       public Builder setEntityKiller(int value) {
         bitField0_ |= 0x00000010;
@@ -18623,7 +18543,7 @@ public final class CitadelUserMessages {
         return this;
       }
       /**
-       * <code>required uint32 entity_killer = 5 [default = 16777215];</code>
+       * <code>optional uint32 entity_killer = 5 [default = 16777215];</code>
        */
       public Builder clearEntityKiller() {
         bitField0_ = (bitField0_ & ~0x00000010);
@@ -18634,19 +18554,19 @@ public final class CitadelUserMessages {
 
       private float gametime_ ;
       /**
-       * <code>required float gametime = 6;</code>
+       * <code>optional float gametime = 6;</code>
        */
       public boolean hasGametime() {
         return ((bitField0_ & 0x00000020) == 0x00000020);
       }
       /**
-       * <code>required float gametime = 6;</code>
+       * <code>optional float gametime = 6;</code>
        */
       public float getGametime() {
         return gametime_;
       }
       /**
-       * <code>required float gametime = 6;</code>
+       * <code>optional float gametime = 6;</code>
        */
       public Builder setGametime(float value) {
         bitField0_ |= 0x00000020;
@@ -18655,7 +18575,7 @@ public final class CitadelUserMessages {
         return this;
       }
       /**
-       * <code>required float gametime = 6;</code>
+       * <code>optional float gametime = 6;</code>
        */
       public Builder clearGametime() {
         bitField0_ = (bitField0_ & ~0x00000020);
@@ -40244,7 +40164,7 @@ public final class CitadelUserMessages {
       "\030\010 \001(\0162\016.CMsgLaneColor:\024k_ELaneColor_Inv",
       "alid\022\026\n\016ping_anim_type\030\t \001(\005\022\022\n\nability_" +
       "id\030\n \001(\r\022\031\n\021is_corrupted_item\030\013 \001(\010\"\267\002\n\027" +
-      "CCitadelUserMsg_MapPing\022\"\n\tping_data\030\001 \002" +
+      "CCitadelUserMsg_MapPing\022\"\n\tping_data\030\001 \001" +
       "(\0132\017.PingCommonData\022\022\n\nevent_type\030\002 \001(\r\022" +
       "`\n\032ping_marker_and_sound_info\030\003 \001(\0162\026.Ch" +
       "atMsgPingMarkerInfo:$k_EPingMarkerInfo_S" +
@@ -40284,171 +40204,171 @@ public final class CitadelUserMessages {
       "g\030\001 \001(\0132\013.CEntityMsg\022\037\n\ndamage_pos\030\002 \001(\013",
       "2\013.CMsgVector\022\016\n\006damage\030\003 \001(\002\022!\n\014damage_" +
       "force\030\004 \001(\0132\013.CMsgVector\022\024\n\014radial_force" +
-      "\030\005 \001(\002\"\375\001\n\"CCitadelUserMsg_PostProcessin" +
+      "\030\005 \001(\002\"\370\001\n\"CCitadelUserMsg_PostProcessin" +
       "gAnim\022\032\n\016entindex_owner\030\001 \001(\005:\002-1\022\030\n\020cle" +
       "ar_all_states\030\002 \001(\010\022>\n\005state\030\003 \001(\0162\031.Pos" +
       "tProcessingGameStates:\024PostProcState_Kil" +
-      "led\022\022\n\nstart_time\030\004 \001(\002\022\024\n\014fade_in_time\030" +
-      "\005 \001(\002\022\021\n\thold_time\030\006 \001(\002\022\025\n\rfade_out_tim" +
-      "e\030\007 \001(\002\022\r\n\005scale\030\010 \001(\002\"\212\001\n!CCitadelUserM" +
-      "essage_AbilityNotify\022\033\n\017entindex_victim\030",
-      "\001 \001(\005:\002-1\022\035\n\021entindex_attacker\030\002 \001(\005:\002-1" +
-      "\022\022\n\nability_id\030\003 \001(\r\022\025\n\rstatus_impact\030\004 " +
-      "\001(\r\"I\n\034CCitadelUserMessage_GameOver\022\024\n\014w" +
-      "inning_team\030\001 \001(\005\022\023\n\013just_a_test\030\002 \001(\010\"j" +
-      "\n*CCitadelUserMsg_ParticipantStartSoundE" +
-      "vent\022&\n\005event\030\001 \002(\0132\027.CMsgSosStartSoundE" +
-      "vent\022\024\n\014player_slots\030\002 \003(\005\"h\n)CCitadelUs" +
-      "erMsg_ParticipantStopSoundEvent\022%\n\005event" +
-      "\030\001 \002(\0132\026.CMsgSosStopSoundEvent\022\024\n\014player" +
-      "_slots\030\002 \003(\005\"p\n-CCitadelUserMsg_Particip",
-      "antStopSoundEventHash\022)\n\005event\030\001 \002(\0132\032.C" +
-      "MsgSosStopSoundEventHash\022\024\n\014player_slots" +
-      "\030\002 \003(\005\"r\n.CCitadelUserMsg_ParticipantSet" +
-      "SoundEventParams\022*\n\005event\030\001 \002(\0132\033.CMsgSo" +
-      "sSetSoundEventParams\022\024\n\014player_slots\030\002 \003" +
-      "(\005\"v\n0CCitadelUserMsg_ParticipantSetLibr" +
-      "aryStackFields\022,\n\005event\030\001 \002(\0132\035.CMsgSosS" +
-      "etLibraryStackFields\022\024\n\014player_slots\030\002 \003" +
-      "(\005\"\266\002\n\032CCitadelUserMsg_BossKilled\022\026\n\016obj" +
-      "ective_team\030\001 \001(\005\022\035\n\025objective_mask_chan",
-      "ge\030\002 \001(\005\022\037\n\rentity_killed\030\003 \002(\r:\0101677721" +
-      "5\022\033\n\023entity_killed_class\030\004 \002(\005\022\037\n\rentity" +
-      "_killer\030\005 \002(\r:\01016777215\022\020\n\010gametime\030\006 \002(" +
-      "\002\022\030\n\020bosses_remaining\030\007 \001(\005\022$\n\017entity_po" +
-      "sition\030\010 \001(\0132\013.CMsgVector\022\025\n\rkillfeed_go" +
-      "ld\030\t \001(\005\022\031\n\021killer_ability_id\030\n \001(\r\"m\n\033C" +
-      "CitadelUserMsg_BossDamaged\022\026\n\016objective_" +
-      "team\030\001 \001(\005\022\024\n\014objective_id\030\002 \001(\005\022 \n\016enti" +
-      "ty_damaged\030\003 \001(\r:\01016777215\" \n\036CCitadelUs" +
-      "erMsg_MidBossSpawned\"y\n\033CCitadelUserMsg_",
-      "RejuvStatus\022\024\n\014killing_team\030\001 \001(\005\022\035\n\013pla" +
-      "yer_pawn\030\002 \001(\r:\01016777215\022\021\n\tuser_team\030\003 " +
-      "\001(\005\022\022\n\nevent_type\030\004 \001(\005\"\221\001\n\032CCitadelUser" +
-      "Msg_KillStreak\022\035\n\013player_pawn\030\001 \001(\r:\010167" +
-      "77215\022\021\n\tnum_kills\030\002 \001(\005\022\026\n\016is_first_blo" +
-      "od\030\003 \001(\010\022\024\n\014streak_ended\030\004 \001(\010\022\023\n\010durati" +
-      "on\030\005 \001(\002:\0015\"\222\001\n\027CCitadelUserMsg_TeamMsg\022" +
-      "\022\n\nevent_type\030\001 \001(\005\022\023\n\013team_number\030\002 \001(\005" +
-      "\022\022\n\nlane_color\030\003 \001(\005\022#\n\021player_controlle" +
-      "r\030\004 \001(\r:\01016777215\022\025\n\rkillfeed_gold\030\005 \001(\005",
-      "\"l\n\037CCitadelUserMsg_PlayerRespawned\022\035\n\013p" +
-      "layer_pawn\030\001 \001(\r:\01016777215\022\022\n\nfacing_yaw" +
-      "\030\002 \001(\002\022\026\n\016respawn_reason\030\003 \001(\r\":\n\037CCitad" +
-      "elUserMsg_CallCheaterVote\022\027\n\013player_slot" +
-      "\030\001 \001(\005:\002-1\"R\n CCitadelUserMsg_FlexSlotUn" +
-      "locked\022\023\n\013team_number\030\001 \001(\005\022\031\n\021flexslot_" +
-      "unlocked\030\002 \001(\005\"v\n,CCitadelUserMessage_It" +
-      "emPurchaseNotification\022\022\n\006userid\030\001 \001(\005:\002" +
-      "-1\022\022\n\nability_id\030\002 \001(\r\022\014\n\004sell\030\003 \001(\010\022\020\n\010" +
-      "quickbuy\030\004 \001(\010\"R\n\034CCitadelUserMsg_Season",
-      "alKill\022\030\n\006killer\030\001 \001(\r:\01016777215\022\030\n\006vict" +
-      "im\030\002 \001(\r:\01016777215\"C\n\032CCitadelUserMsg_Mu" +
-      "sicQueue\022\023\n\013music_state\030\001 \001(\005\022\020\n\010overrid" +
-      "e\030\002 \001(\010\"H\n\037CCitadelUserMsg_AG2ParamTrigg" +
-      "er\022\020\n\010param_id\030\001 \001(\t\022\023\n\013param_value\030\002 \001(" +
-      "\t\"o\n\037CCitadelUserMsg_EntityPortalled\022\"\n\020" +
-      "entity_portalled\030\001 \001(\r:\01016777215\022(\n\020port" +
-      "al_transform\030\002 \001(\0132\016.CMsgTransform\"|\n\"CC" +
-      "itadelUserMsg_StreetBrawlScoring\022\024\n\014scor" +
-      "ing_team\030\001 \001(\005\022\023\n\013just_a_test\030\002 \001(\010\022\026\n\016s",
-      "apphire_score\030\003 \001(\005\022\023\n\013amber_score\030\004 \001(\005" +
-      "\"\250\002\n#CCitadelUserMsg_HudGameAnnouncement" +
-      "\022\027\n\017title_locstring\030\001 \001(\t\022\035\n\025description" +
-      "_locstring\030\002 \001(\t\022\021\n\tclassname\030\003 \003(\t\022\034\n\024d" +
-      "ialog_variable_name\030\004 \003(\t\022!\n\031dialog_vari" +
-      "able_locstring\030\005 \003(\t\022\031\n\021duration_overrid" +
-      "e\030\006 \001(\002\022\025\n\rsnippet_panel\030\007 \001(\t\022 \n\030dialog" +
-      "_variable_int_name\030\010 \003(\t\022!\n\031dialog_varia" +
-      "ble_int_value\030\t \003(\005\"h\n!CCitadelUserMsg_I" +
-      "temDraftReaction\022\"\n\tping_data\030\001 \001(\0132\017.Pi",
-      "ngCommonData\022\014\n\004rare\030\002 \001(\010\022\021\n\tlegendary\030" +
-      "\003 \001(\010\"t\n(CCitadelUserMessage_ImportantAb" +
-      "ilityUsed\022\030\n\006player\030\001 \001(\r:\01016777215\022\030\n\006c" +
-      "aster\030\002 \001(\r:\01016777215\022\024\n\014ability_name\030\003 " +
-      "\001(\t\"7\n\034CCitadelUserMsg_BannedHeroes\022\027\n\017b" +
-      "anned_hero_ids\030\001 \003(\r\"\245\002\n CCitadelUserMsg" +
-      "_AbilitiesChanged\022!\n\025purchaser_player_sl" +
-      "ot\030\001 \001(\005:\002-1\022\022\n\nability_id\030\002 \001(\r\022B\n\006chan" +
-      "ge\030\003 \001(\0162(.CCitadelUserMsg_AbilitiesChan" +
-      "ged.Change:\010EInvalid\"\205\001\n\006Change\022\025\n\010EInva",
-      "lid\020\377\377\377\377\377\377\377\377\377\001\022\016\n\nEPurchased\020\000\022\r\n\tEUpgra" +
-      "ded\020\001\022\t\n\005ESold\020\002\022\034\n\030ESwappedActivatedAbi" +
-      "lity\020\003\022\016\n\nELeveledUp\020\004\022\014\n\010EFailure\020\005\"\331\n\n" +
-      " CCitadelUserMsg_CameraController\022.\n\006act" +
-      "ion\030\001 \001(\0162\r.CameraAction:\017k_EAction_AddO" +
-      "p\0229\n\toperation\030\002 \001(\0162\020.CameraOperation:\024" +
-      "k_ECameraOp_Maintain\0221\n\005param\030\003 \001(\0162\014.Ca" +
-      "meraParam:\024k_EParam_ClearAllOps\022D\n\nparam" +
-      "_mode\030\014 \001(\0162\020.CameraParamMode:\036k_EParamM" +
-      "ode_AllowInOneContext\022\r\n\005delay\030\004 \001(\002\022\027\n\017",
-      "relative_values\030\013 \001(\010\022\031\n\021context_symbol_" +
-      "id\030\005 \001(\r\022\023\n\010priority\030\r \001(\r:\0011\022\035\n\013target_" +
-      "pawn\030\016 \001(\r:\01016777215\022<\n\010maintain\030\006 \001(\0132*" +
-      ".CCitadelUserMsg_CameraController.Mainta" +
-      "in\022<\n\010approach\030\007 \001(\0132*.CCitadelUserMsg_C" +
-      "ameraController.Approach\0228\n\006spring\030\010 \001(\013" +
-      "2(.CCitadelUserMsg_CameraController.Spri" +
-      "ng\0224\n\004lerp\030\t \001(\0132&.CCitadelUserMsg_Camer" +
-      "aController.Lerp\0222\n\003lag\030\n \001(\0132%.CCitadel" +
-      "UserMsg_CameraController.Lag\032\037\n\010Maintain",
-      "\022\023\n\010duration\030\001 \001(\002:\0010\032\304\001\n\010Approach\022\022\n\005sp" +
-      "eed\030\001 \001(\002:\003600\022\032\n\rdefault_speed\030\002 \001(\002:\0036" +
-      "00\022\032\n\014acceleration\030\003 \001(\002:\0041000\022\027\n\014min_du" +
-      "ration\030\004 \001(\002:\0010\022\026\n\016approach_float\030\005 \001(\002\022" +
-      "$\n\017approach_vector\030\006 \001(\0132\013.CMsgVector\022\025\n" +
-      "\rchase_default\030\007 \001(\010\032\216\001\n\006Spring\022\033\n\017sprin" +
-      "g_strength\030\001 \001(\002:\00210\022\024\n\tmin_speed\030\004 \001(\002:" +
-      "\0010\022\027\n\014max_duration\030\005 \001(\002:\0010\022\024\n\014target_fl" +
-      "oat\030\006 \001(\002\022\"\n\rtarget_vector\030\007 \001(\0132\013.CMsgV" +
-      "ector\032\243\001\n\004Lerp\022\023\n\013start_float\030\001 \001(\002\022!\n\014s",
-      "tart_vector\030\002 \001(\0132\013.CMsgVector\022\021\n\tend_fl" +
-      "oat\030\003 \001(\002\022\037\n\nend_vector\030\004 \001(\0132\013.CMsgVect" +
-      "or\022\014\n\004bias\030\005 \001(\002\022\014\n\004gain\030\006 \001(\002\022\023\n\010durati" +
-      "on\030\007 \001(\002:\0011\032\232\001\n\003Lag\022\024\n\014min_duration\030\001 \001(" +
-      "\002\022\020\n\010lag_time\030\002 \001(\002\022\021\n\tmax_speed\030\003 \001(\002\022\027" +
-      "\n\017spring_strength\030\004 \001(\002\022?\n1increase_spri" +
-      "ng_strength_to_keep_target_on_screen\030\005 \001" +
-      "(\010:\004true\"\377\001\n\037CCitadelUserMsg_CurrencyCha" +
-      "nged\022\022\n\006userid\030\001 \001(\005:\002-1\022\025\n\rcurrency_typ" +
-      "e\030\002 \001(\005\022\027\n\017currency_source\030\003 \001(\005\022\r\n\005delt",
-      "a\030\004 \001(\005\022\024\n\014notification\030\005 \001(\010\022\030\n\006victim\030" +
-      "\006 \001(\r:\01016777215\022\037\n\nvictim_pos\030\007 \001(\0132\013.CM" +
-      "sgVector\022\021\n\tplaysound\030\010 \001(\005\022\022\n\nability_i" +
-      "d\030\t \001(\r\022\021\n\tnew_value\030\n \001(\r\"l\n\034CCitadelUs" +
-      "erMsg_PlayerTyping\022\027\n\013player_slot\030\001 \001(\005:" +
-      "\002-1\022\021\n\tgame_time\030\002 \001(\002\022\020\n\010all_chat\030\003 \001(\010" +
-      "\022\016\n\006typing\030\004 \001(\010\"u\n\034CCitadelUserMsg_Item" +
-      "Acquired\022\030\n\006player\030\001 \001(\r:\01016777215\022\022\n\nab" +
-      "ility_id\030\002 \001(\r\022\024\n\014upgrade_bits\030\003 \001(\r\022\021\n\t" +
-      "purchased\030\004 \001(\010\"j\n\"CCitadelUserMsg_MapTa",
-      "rgetingCursor\022\036\n\022sender_player_slot\030\001 \001(" +
-      "\005:\002-1\022\t\n\001x\030\002 \001(\005\022\t\n\001y\030\003 \001(\005\022\016\n\006active\030\004 " +
-      "\001(\010*\262\002\n\025ChatMsgPingMarkerInfo\022(\n$k_EPing" +
-      "MarkerInfo_ShowMarkerAndSound\020\000\022(\n$k_EPi" +
-      "ngMarkerInfo_HideMarkerAndSound\020\001\022(\n$k_E" +
-      "PingMarkerInfo_ShowMarkerOnSender\020\002\022$\n k" +
-      "_EPingMarkerInfo_OnlyShowMarker\020\003\022#\n\037k_E" +
-      "PingMarkerInfo_OnlyPlaySound\020\004\022!\n\035k_EPin" +
-      "gMarkerInfo_OnlyMiniMap\020\005\022-\n)k_EPingMark" +
-      "erInfo_NoMarkerYesSoundMiniMap\020\006*\231\004\n\023ECi",
-      "tadelChatMessage\022*\n&CITADEL_CHAT_MESSAGE" +
-      "_UNPAUSE_COUNTDOWN\020\001\022!\n\035CITADEL_CHAT_MES" +
-      "SAGE_UNPAUSED\020\002\022&\n\"CITADEL_CHAT_MESSAGE_" +
-      "AUTO_UNPAUSED\020\003\022(\n$CITADEL_CHAT_MESSAGE_" +
-      "PAUSE_COUNTDOWN\020\004\022\037\n\033CITADEL_CHAT_MESSAG" +
-      "E_PAUSED\020\005\022\"\n\036CITADEL_CHAT_MESSAGE_YOUPA" +
-      "USED\020\006\022\"\n\036CITADEL_CHAT_MESSAGE_CANTPAUSE" +
-      "\020\007\022(\n$CITADEL_CHAT_MESSAGE_CANTUNPAUSETE" +
-      "AM\020\010\022%\n!CITADEL_CHAT_MESSAGE_NOPAUSESLEF" +
-      "T\020\t\022%\n!CITADEL_CHAT_MESSAGE_CANTPAUSEYET",
-      "\020\n\022*\n&CITADEL_CHAT_MESSAGE_PREGAME_COUNT" +
-      "DOWN\020\013\022)\n%CITADEL_CHAT_MESSAGE_NOTEAMPAU" +
-      "SESLEFT\020\014\022)\n%CITADEL_CHAT_MESSAGE_COMMS_" +
-      "RESTRICTED\020\r*\320\001\n\030PostProcessingGameState" +
-      "s\022\030\n\024PostProcState_Killed\020\000\022\027\n\023PostProcS" +
-      "tate_Black\020\001\022\031\n\025PostProcState_Blinded\020\002\022" +
-      "\037\n\033PostProcState_ShivPossessed\020\003\022\'\n#Post" +
+      "led\022\r\n\005delay\030\004 \001(\002\022\024\n\014fade_in_time\030\005 \001(\002" +
+      "\022\021\n\thold_time\030\006 \001(\002\022\025\n\rfade_out_time\030\007 \001" +
+      "(\002\022\r\n\005scale\030\010 \001(\002\"\212\001\n!CCitadelUserMessag" +
+      "e_AbilityNotify\022\033\n\017entindex_victim\030\001 \001(\005",
+      ":\002-1\022\035\n\021entindex_attacker\030\002 \001(\005:\002-1\022\022\n\na" +
+      "bility_id\030\003 \001(\r\022\025\n\rstatus_impact\030\004 \001(\r\"I" +
+      "\n\034CCitadelUserMessage_GameOver\022\024\n\014winnin" +
+      "g_team\030\001 \001(\005\022\023\n\013just_a_test\030\002 \001(\010\"j\n*CCi" +
+      "tadelUserMsg_ParticipantStartSoundEvent\022" +
+      "&\n\005event\030\001 \001(\0132\027.CMsgSosStartSoundEvent\022" +
+      "\024\n\014player_slots\030\002 \003(\005\"h\n)CCitadelUserMsg" +
+      "_ParticipantStopSoundEvent\022%\n\005event\030\001 \001(" +
+      "\0132\026.CMsgSosStopSoundEvent\022\024\n\014player_slot" +
+      "s\030\002 \003(\005\"p\n-CCitadelUserMsg_ParticipantSt",
+      "opSoundEventHash\022)\n\005event\030\001 \001(\0132\032.CMsgSo" +
+      "sStopSoundEventHash\022\024\n\014player_slots\030\002 \003(" +
+      "\005\"r\n.CCitadelUserMsg_ParticipantSetSound" +
+      "EventParams\022*\n\005event\030\001 \001(\0132\033.CMsgSosSetS" +
+      "oundEventParams\022\024\n\014player_slots\030\002 \003(\005\"v\n" +
+      "0CCitadelUserMsg_ParticipantSetLibrarySt" +
+      "ackFields\022,\n\005event\030\001 \001(\0132\035.CMsgSosSetLib" +
+      "raryStackFields\022\024\n\014player_slots\030\002 \003(\005\"\266\002" +
+      "\n\032CCitadelUserMsg_BossKilled\022\026\n\016objectiv" +
+      "e_team\030\001 \001(\005\022\035\n\025objective_mask_change\030\002 ",
+      "\001(\005\022\037\n\rentity_killed\030\003 \001(\r:\01016777215\022\033\n\023" +
+      "entity_killed_class\030\004 \001(\005\022\037\n\rentity_kill" +
+      "er\030\005 \001(\r:\01016777215\022\020\n\010gametime\030\006 \001(\002\022\030\n\020" +
+      "bosses_remaining\030\007 \001(\005\022$\n\017entity_positio" +
+      "n\030\010 \001(\0132\013.CMsgVector\022\025\n\rkillfeed_gold\030\t " +
+      "\001(\005\022\031\n\021killer_ability_id\030\n \001(\r\"m\n\033CCitad" +
+      "elUserMsg_BossDamaged\022\026\n\016objective_team\030" +
+      "\001 \001(\005\022\024\n\014objective_id\030\002 \001(\005\022 \n\016entity_da" +
+      "maged\030\003 \001(\r:\01016777215\" \n\036CCitadelUserMsg" +
+      "_MidBossSpawned\"y\n\033CCitadelUserMsg_Rejuv",
+      "Status\022\024\n\014killing_team\030\001 \001(\005\022\035\n\013player_p" +
+      "awn\030\002 \001(\r:\01016777215\022\021\n\tuser_team\030\003 \001(\005\022\022" +
+      "\n\nevent_type\030\004 \001(\005\"\221\001\n\032CCitadelUserMsg_K" +
+      "illStreak\022\035\n\013player_pawn\030\001 \001(\r:\01016777215" +
+      "\022\021\n\tnum_kills\030\002 \001(\005\022\026\n\016is_first_blood\030\003 " +
+      "\001(\010\022\024\n\014streak_ended\030\004 \001(\010\022\023\n\010duration\030\005 " +
+      "\001(\002:\0015\"\222\001\n\027CCitadelUserMsg_TeamMsg\022\022\n\nev" +
+      "ent_type\030\001 \001(\005\022\023\n\013team_number\030\002 \001(\005\022\022\n\nl" +
+      "ane_color\030\003 \001(\005\022#\n\021player_controller\030\004 \001" +
+      "(\r:\01016777215\022\025\n\rkillfeed_gold\030\005 \001(\005\"l\n\037C",
+      "CitadelUserMsg_PlayerRespawned\022\035\n\013player" +
+      "_pawn\030\001 \001(\r:\01016777215\022\022\n\nfacing_yaw\030\002 \001(" +
+      "\002\022\026\n\016respawn_reason\030\003 \001(\r\":\n\037CCitadelUse" +
+      "rMsg_CallCheaterVote\022\027\n\013player_slot\030\001 \001(" +
+      "\005:\002-1\"R\n CCitadelUserMsg_FlexSlotUnlocke" +
+      "d\022\023\n\013team_number\030\001 \001(\005\022\031\n\021flexslot_unloc" +
+      "ked\030\002 \001(\005\"v\n,CCitadelUserMessage_ItemPur" +
+      "chaseNotification\022\022\n\006userid\030\001 \001(\005:\002-1\022\022\n" +
+      "\nability_id\030\002 \001(\r\022\014\n\004sell\030\003 \001(\010\022\020\n\010quick" +
+      "buy\030\004 \001(\010\"R\n\034CCitadelUserMsg_SeasonalKil",
+      "l\022\030\n\006killer\030\001 \001(\r:\01016777215\022\030\n\006victim\030\002 " +
+      "\001(\r:\01016777215\"C\n\032CCitadelUserMsg_MusicQu" +
+      "eue\022\023\n\013music_state\030\001 \001(\005\022\020\n\010override\030\002 \001" +
+      "(\010\"H\n\037CCitadelUserMsg_AG2ParamTrigger\022\020\n" +
+      "\010param_id\030\001 \001(\t\022\023\n\013param_value\030\002 \001(\t\"o\n\037" +
+      "CCitadelUserMsg_EntityPortalled\022\"\n\020entit" +
+      "y_portalled\030\001 \001(\r:\01016777215\022(\n\020portal_tr" +
+      "ansform\030\002 \001(\0132\016.CMsgTransform\"|\n\"CCitade" +
+      "lUserMsg_StreetBrawlScoring\022\024\n\014scoring_t" +
+      "eam\030\001 \001(\005\022\023\n\013just_a_test\030\002 \001(\010\022\026\n\016sapphi",
+      "re_score\030\003 \001(\005\022\023\n\013amber_score\030\004 \001(\005\"\250\002\n#" +
+      "CCitadelUserMsg_HudGameAnnouncement\022\027\n\017t" +
+      "itle_locstring\030\001 \001(\t\022\035\n\025description_locs" +
+      "tring\030\002 \001(\t\022\021\n\tclassname\030\003 \003(\t\022\034\n\024dialog" +
+      "_variable_name\030\004 \003(\t\022!\n\031dialog_variable_" +
+      "locstring\030\005 \003(\t\022\031\n\021duration_override\030\006 \001" +
+      "(\002\022\025\n\rsnippet_panel\030\007 \001(\t\022 \n\030dialog_vari" +
+      "able_int_name\030\010 \003(\t\022!\n\031dialog_variable_i" +
+      "nt_value\030\t \003(\005\"h\n!CCitadelUserMsg_ItemDr" +
+      "aftReaction\022\"\n\tping_data\030\001 \001(\0132\017.PingCom",
+      "monData\022\014\n\004rare\030\002 \001(\010\022\021\n\tlegendary\030\003 \001(\010" +
+      "\"t\n(CCitadelUserMessage_ImportantAbility" +
+      "Used\022\030\n\006player\030\001 \001(\r:\01016777215\022\030\n\006caster" +
+      "\030\002 \001(\r:\01016777215\022\024\n\014ability_name\030\003 \001(\t\"7" +
+      "\n\034CCitadelUserMsg_BannedHeroes\022\027\n\017banned" +
+      "_hero_ids\030\001 \003(\r\"\245\002\n CCitadelUserMsg_Abil" +
+      "itiesChanged\022!\n\025purchaser_player_slot\030\001 " +
+      "\001(\005:\002-1\022\022\n\nability_id\030\002 \001(\r\022B\n\006change\030\003 " +
+      "\001(\0162(.CCitadelUserMsg_AbilitiesChanged.C" +
+      "hange:\010EInvalid\"\205\001\n\006Change\022\025\n\010EInvalid\020\377",
+      "\377\377\377\377\377\377\377\377\001\022\016\n\nEPurchased\020\000\022\r\n\tEUpgraded\020\001" +
+      "\022\t\n\005ESold\020\002\022\034\n\030ESwappedActivatedAbility\020" +
+      "\003\022\016\n\nELeveledUp\020\004\022\014\n\010EFailure\020\005\"\331\n\n CCit" +
+      "adelUserMsg_CameraController\022.\n\006action\030\001" +
+      " \001(\0162\r.CameraAction:\017k_EAction_AddOp\0229\n\t" +
+      "operation\030\002 \001(\0162\020.CameraOperation:\024k_ECa" +
+      "meraOp_Maintain\0221\n\005param\030\003 \001(\0162\014.CameraP" +
+      "aram:\024k_EParam_ClearAllOps\022D\n\nparam_mode" +
+      "\030\014 \001(\0162\020.CameraParamMode:\036k_EParamMode_A" +
+      "llowInOneContext\022\r\n\005delay\030\004 \001(\002\022\027\n\017relat",
+      "ive_values\030\013 \001(\010\022\031\n\021context_symbol_id\030\005 " +
+      "\001(\r\022\023\n\010priority\030\r \001(\r:\0011\022\035\n\013target_pawn\030" +
+      "\016 \001(\r:\01016777215\022<\n\010maintain\030\006 \001(\0132*.CCit" +
+      "adelUserMsg_CameraController.Maintain\022<\n" +
+      "\010approach\030\007 \001(\0132*.CCitadelUserMsg_Camera" +
+      "Controller.Approach\0228\n\006spring\030\010 \001(\0132(.CC" +
+      "itadelUserMsg_CameraController.Spring\0224\n" +
+      "\004lerp\030\t \001(\0132&.CCitadelUserMsg_CameraCont" +
+      "roller.Lerp\0222\n\003lag\030\n \001(\0132%.CCitadelUserM" +
+      "sg_CameraController.Lag\032\037\n\010Maintain\022\023\n\010d",
+      "uration\030\001 \001(\002:\0010\032\304\001\n\010Approach\022\022\n\005speed\030\001" +
+      " \001(\002:\003600\022\032\n\rdefault_speed\030\002 \001(\002:\003600\022\032\n" +
+      "\014acceleration\030\003 \001(\002:\0041000\022\027\n\014min_duratio" +
+      "n\030\004 \001(\002:\0010\022\026\n\016approach_float\030\005 \001(\002\022$\n\017ap" +
+      "proach_vector\030\006 \001(\0132\013.CMsgVector\022\025\n\rchas" +
+      "e_default\030\007 \001(\010\032\216\001\n\006Spring\022\033\n\017spring_str" +
+      "ength\030\001 \001(\002:\00210\022\024\n\tmin_speed\030\004 \001(\002:\0010\022\027\n" +
+      "\014max_duration\030\005 \001(\002:\0010\022\024\n\014target_float\030\006" +
+      " \001(\002\022\"\n\rtarget_vector\030\007 \001(\0132\013.CMsgVector" +
+      "\032\243\001\n\004Lerp\022\023\n\013start_float\030\001 \001(\002\022!\n\014start_",
+      "vector\030\002 \001(\0132\013.CMsgVector\022\021\n\tend_float\030\003" +
+      " \001(\002\022\037\n\nend_vector\030\004 \001(\0132\013.CMsgVector\022\014\n" +
+      "\004bias\030\005 \001(\002\022\014\n\004gain\030\006 \001(\002\022\023\n\010duration\030\007 " +
+      "\001(\002:\0011\032\232\001\n\003Lag\022\024\n\014min_duration\030\001 \001(\002\022\020\n\010" +
+      "lag_time\030\002 \001(\002\022\021\n\tmax_speed\030\003 \001(\002\022\027\n\017spr" +
+      "ing_strength\030\004 \001(\002\022?\n1increase_spring_st" +
+      "rength_to_keep_target_on_screen\030\005 \001(\010:\004t" +
+      "rue\"\377\001\n\037CCitadelUserMsg_CurrencyChanged\022" +
+      "\022\n\006userid\030\001 \001(\005:\002-1\022\025\n\rcurrency_type\030\002 \001" +
+      "(\005\022\027\n\017currency_source\030\003 \001(\005\022\r\n\005delta\030\004 \001",
+      "(\005\022\024\n\014notification\030\005 \001(\010\022\030\n\006victim\030\006 \001(\r" +
+      ":\01016777215\022\037\n\nvictim_pos\030\007 \001(\0132\013.CMsgVec" +
+      "tor\022\021\n\tplaysound\030\010 \001(\005\022\022\n\nability_id\030\t \001" +
+      "(\r\022\021\n\tnew_value\030\n \001(\r\"l\n\034CCitadelUserMsg" +
+      "_PlayerTyping\022\027\n\013player_slot\030\001 \001(\005:\002-1\022\021" +
+      "\n\tgame_time\030\002 \001(\002\022\020\n\010all_chat\030\003 \001(\010\022\016\n\006t" +
+      "yping\030\004 \001(\010\"u\n\034CCitadelUserMsg_ItemAcqui" +
+      "red\022\030\n\006player\030\001 \001(\r:\01016777215\022\022\n\nability" +
+      "_id\030\002 \001(\r\022\024\n\014upgrade_bits\030\003 \001(\r\022\021\n\tpurch" +
+      "ased\030\004 \001(\010\"j\n\"CCitadelUserMsg_MapTargeti",
+      "ngCursor\022\036\n\022sender_player_slot\030\001 \001(\005:\002-1" +
+      "\022\t\n\001x\030\002 \001(\005\022\t\n\001y\030\003 \001(\005\022\016\n\006active\030\004 \001(\010*\262" +
+      "\002\n\025ChatMsgPingMarkerInfo\022(\n$k_EPingMarke" +
+      "rInfo_ShowMarkerAndSound\020\000\022(\n$k_EPingMar" +
+      "kerInfo_ShowMarkerOnSender\020\001\022(\n$k_EPingM" +
+      "arkerInfo_HideMarkerAndSound\020\002\022$\n k_EPin" +
+      "gMarkerInfo_OnlyShowMarker\020\003\022#\n\037k_EPingM" +
+      "arkerInfo_OnlyPlaySound\020\004\022!\n\035k_EPingMark" +
+      "erInfo_OnlyMiniMap\020\005\022-\n)k_EPingMarkerInf" +
+      "o_NoMarkerYesSoundMiniMap\020\006*\231\004\n\023ECitadel",
+      "ChatMessage\022*\n&CITADEL_CHAT_MESSAGE_UNPA" +
+      "USE_COUNTDOWN\020\001\022!\n\035CITADEL_CHAT_MESSAGE_" +
+      "UNPAUSED\020\002\022&\n\"CITADEL_CHAT_MESSAGE_AUTO_" +
+      "UNPAUSED\020\003\022(\n$CITADEL_CHAT_MESSAGE_PAUSE" +
+      "_COUNTDOWN\020\004\022\037\n\033CITADEL_CHAT_MESSAGE_PAU" +
+      "SED\020\005\022\"\n\036CITADEL_CHAT_MESSAGE_YOUPAUSED\020" +
+      "\006\022\"\n\036CITADEL_CHAT_MESSAGE_CANTPAUSE\020\007\022(\n" +
+      "$CITADEL_CHAT_MESSAGE_CANTUNPAUSETEAM\020\010\022" +
+      "%\n!CITADEL_CHAT_MESSAGE_NOPAUSESLEFT\020\t\022%" +
+      "\n!CITADEL_CHAT_MESSAGE_CANTPAUSEYET\020\n\022*\n",
+      "&CITADEL_CHAT_MESSAGE_PREGAME_COUNTDOWN\020" +
+      "\013\022)\n%CITADEL_CHAT_MESSAGE_NOTEAMPAUSESLE" +
+      "FT\020\014\022)\n%CITADEL_CHAT_MESSAGE_COMMS_RESTR" +
+      "ICTED\020\r*\325\001\n\030PostProcessingGameStates\022\030\n\024" +
+      "PostProcState_Killed\020\000\022\027\n\023PostProcState_" +
+      "Black\020\001\022$\n PostProcState_DoormanHotelVic" +
+      "tim\020\002\022\031\n\025PostProcState_Blinded\020\003\022\'\n#Post" +
       "ProcState_DrifterDarknessCaster\020\004\022\034\n\030Pos" +
       "tProcState_MatchIntro\020\005*`\n\014CameraAction\022" +
       "\023\n\017k_EAction_AddOp\020\000\022\031\n\025k_EAction_ClearA",
@@ -40548,7 +40468,7 @@ public final class CitadelUserMessages {
     internal_static_CCitadelUserMsg_PostProcessingAnim_fieldAccessorTable = new
       skadistats.clarity.protobuf.GeneratedMessage.FieldAccessorTable(
         internal_static_CCitadelUserMsg_PostProcessingAnim_descriptor,
-        new java.lang.String[] { "EntindexOwner", "ClearAllStates", "State", "StartTime", "FadeInTime", "HoldTime", "FadeOutTime", "Scale", });
+        new java.lang.String[] { "EntindexOwner", "ClearAllStates", "State", "Delay", "FadeInTime", "HoldTime", "FadeOutTime", "Scale", });
     internal_static_CCitadelUserMessage_AbilityNotify_descriptor =
       getDescriptor().getMessageTypes().get(11);
     internal_static_CCitadelUserMessage_AbilityNotify_fieldAccessorTable = new
