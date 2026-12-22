@@ -1,0 +1,85 @@
+option java_package = "skadistats.clarity.wire.dota.s1.proto";
+option java_outer_classname = "DOTAS1UserMessages";
+
+import "networkbasetypes-common.proto";
+import "usermessages-demo.proto";
+
+message CDOTAUserMsg_ParticleManager {
+	message ReleaseParticleIndex {
+	}
+
+	message CreateParticle {
+		optional int32 particle_name_index = 1;
+		optional int32 attach_type = 2;
+		optional int32 entity_handle = 3;
+		optional int32 entity_handle_for_modifiers = 4;
+	}
+
+	message DestroyParticle {
+		optional bool destroy_immediately = 1;
+	}
+
+	message DestroyParticleInvolving {
+		optional bool destroy_immediately = 1;
+		optional int32 entity_handle = 3;
+	}
+
+	message UpdateParticle {
+		optional int32 control_point = 1;
+		optional .CMsgVector position = 2;
+	}
+
+	message UpdateParticleFwd {
+		optional int32 control_point = 1;
+		optional .CMsgVector forward = 2;
+	}
+
+	message UpdateParticleOrient {
+		optional int32 control_point = 1;
+		optional .CMsgVector forward = 2;
+		optional .CMsgVector right = 3;
+		optional .CMsgVector up = 4;
+	}
+
+	message UpdateParticleFallback {
+		optional int32 control_point = 1;
+		optional .CMsgVector position = 2;
+	}
+
+	message UpdateParticleOffset {
+		optional int32 control_point = 1;
+		optional .CMsgVector origin_offset = 2;
+	}
+
+	message UpdateParticleEnt {
+		optional int32 control_point = 1;
+		optional int32 entity_handle = 2;
+		optional int32 attach_type = 3;
+		optional int32 attachment = 4;
+		optional .CMsgVector fallback_position = 5;
+		optional bool include_wearables = 6;
+	}
+
+	message UpdateParticleSetFrozen {
+		optional bool set_frozen = 1;
+	}
+
+	message UpdateParticleShouldDraw {
+		optional bool should_draw = 1;
+	}
+
+	required .PARTICLE_MESSAGE type = 1 [default = GAME_PARTICLE_MANAGER_EVENT_CREATE];
+	required uint32 index = 2;
+	optional .CDOTAUserMsg_ParticleManager.ReleaseParticleIndex release_particle_index = 3;
+	optional .CDOTAUserMsg_ParticleManager.CreateParticle create_particle = 4;
+	optional .CDOTAUserMsg_ParticleManager.DestroyParticle destroy_particle = 5;
+	optional .CDOTAUserMsg_ParticleManager.DestroyParticleInvolving destroy_particle_involving = 6;
+	optional .CDOTAUserMsg_ParticleManager.UpdateParticle update_particle = 7;
+	optional .CDOTAUserMsg_ParticleManager.UpdateParticleFwd update_particle_fwd = 8;
+	optional .CDOTAUserMsg_ParticleManager.UpdateParticleOrient update_particle_orient = 9;
+	optional .CDOTAUserMsg_ParticleManager.UpdateParticleFallback update_particle_fallback = 10;
+	optional .CDOTAUserMsg_ParticleManager.UpdateParticleOffset update_particle_offset = 11;
+	optional .CDOTAUserMsg_ParticleManager.UpdateParticleEnt update_particle_ent = 12;
+	optional .CDOTAUserMsg_ParticleManager.UpdateParticleShouldDraw update_particle_should_draw = 14;
+	optional .CDOTAUserMsg_ParticleManager.UpdateParticleSetFrozen update_particle_set_frozen = 15;
+}
