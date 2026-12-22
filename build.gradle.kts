@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "com.skadistats"
-version = "7.1"
+version = "7.2"
 
 java {
     toolchain {
